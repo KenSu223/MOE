@@ -101,10 +101,13 @@ def main():
     p.add_argument("--phase7-dir", type=Path, required=True, help="results/relp_sva_moe/<model>/paper/<task>")
     p.add_argument("--output-dir", type=Path, required=True)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--dtype", choices=("bfloat16", "float32"), default="bfloat16", help="Phase 9: fp32 runs (OLMoE noise test)")
     p.add_argument("--variants-B", nargs="+", default=None, help="rules: variants at endpoint B (default: all)")
     p.add_argument("--variants-A", nargs="+", default=None, help="rules: variants at endpoint A (default: all)")
     p.add_argument("--path-variants", nargs="+", default=["relp", "relp_rw", "grad_rw"])
     p.add_argument("--path-steps", type=int, default=8)
+    p.add_argument("--path-form", choices=("increment", "standard", "both"), default="increment",
+                   help="Phase 9: increment = path integral (Phase 8); standard = EAP-IG-inputs form (relp_moe_p9.standard_triples)")
     p.add_argument("--chunk", type=int, default=100, help="path: pairs per chunk")
     p.add_argument("--freeze-rows", type=int, default=100)
     p.add_argument("--neuron-top", type=int, default=1000)
@@ -124,7 +127,7 @@ def main():
     import relp_moe_p8_data as D
     meta, _ = S.read_split(a.manifest_dir, a.task, "calibration")
     S.check_tokenizer_files(a.model_dir, meta)
-    m = RuleRelP(str(a.model_dir.resolve()), device=a.device, dtype=torch.bfloat16)
+    m = RuleRelP(str(a.model_dir.resolve()), device=a.device, dtype=getattr(torch, a.dtype))
     ident = R.identity(m, a.model_dir, S)
     v = json.loads(a.verification.read_text())
     if not v.get("passed") or v["identity"] != ident or v["task"] != a.task or v["manifest_sha256"] != S.sha(a.manifest_dir / "manifest.json"):
@@ -196,20 +199,34 @@ def main():
             vs = a.path_variants
             K = a.path_steps
             pe = {k_: [] for k_ in vs}
+            pe_std = {k_: [] for k_ in vs}
             deltas = []
             for c0 in range(0, n, a.chunk):
                 c1 = min(n, c0 + a.chunk)
                 gp = path_forward(m, A[c0:c1], Bb[c0:c1], tg[c0:c1], fo[c0:c1], K)
-                res = multi_backward(m, gp, path_triples(c1 - c0, K), pm[c0:c1], vs, tau=tau_t)
-                for k_ in vs:
-                    pe[k_].append(res[k_]["pair_expert"])
+                if a.path_form in ("increment", "both"):
+                    res = multi_backward(m, gp, path_triples(c1 - c0, K), pm[c0:c1], vs, tau=tau_t)
+                    for k_ in vs:
+                        pe[k_].append(res[k_]["pair_expert"])
+                    del res
+                if a.path_form in ("standard", "both"):
+                    from moetrace.relp_moe_p9 import standard_triples
+                    res = multi_backward(m, gp, standard_triples(c1 - c0, K), pm[c0:c1], vs, tau=tau_t)
+                    for k_ in vs:
+                        pe_std[k_].append(res[k_]["pair_expert"])
+                    del res
                 deltas.append(gp.delta.view(K + 1, c1 - c0).cpu())
                 print(f"path pairs {c1}/{n} ({time.time() - t0:.0f}s)", flush=True)
-                del gp, res
+                del gp
                 torch.cuda.empty_cache()
-            pe = {k_: torch.cat(x_) for k_, x_ in pe.items()}
-            D.save_sparse(out / "scores_path.npz", pe, extra={"deltas": torch.cat(deltas, 1).numpy()})
-            done(rows=n, steps=K, variants=vs, tau_per_layer=tau.tolist(),
+            if a.path_form in ("increment", "both"):
+                pe = {k_: torch.cat(x_) for k_, x_ in pe.items()}
+                D.save_sparse(out / "scores_path.npz", pe, extra={"deltas": torch.cat(deltas, 1).numpy()})
+            if a.path_form in ("standard", "both"):
+                pe_std = {k_: torch.cat(x_) for k_, x_ in pe_std.items()}
+                D.save_sparse(out / "scores_path_std.npz", pe_std, extra={"deltas": torch.cat(deltas, 1).numpy()})
+            done(rows=n, steps=K, variants=vs, tau_per_layer=tau.tolist(), path_form=a.path_form,
+                 score_std="sum_j w_j (q_A - q_B) . beta_j, trapezoid weights (scores_path_std.npz; Phase 9)",
                  score="sum_j (q_{j+1} - q_j) . (beta_j + beta_{j+1}) / 2 on the straight line from the B to the A embeddings")
         print(f"{a.command} done in {time.time() - t0:.0f}s", flush=True)
         return

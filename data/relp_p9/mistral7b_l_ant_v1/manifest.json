@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "mistralai/Mistral-7B-v0.1",
+    "revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "tokenizer_files": [
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "tokenizer.model"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "cf25cdf4719f181d1d1d371973285d9afe9afde0d0c6a6fd48de857555ce1e0d",
+      "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+      "tokenizer.json": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720",
+      "tokenizer_config.json": "ddb008229511e51607002ffe28925001c4a9ca4177dc4de3a655d085cc610b99",
+      "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "cf25cdf4719f181d1d1d371973285d9afe9afde0d0c6a6fd48de857555ce1e0d",
+    "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+    "tokenizer.json": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720",
+    "tokenizer_config.json": "ddb008229511e51607002ffe28925001c4a9ca4177dc4de3a655d085cc610b99",
+    "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+  },
+  "source_revision": "data/dial/pairs_l_ant_mistral7b_bos.parquet + data/dial/case_sets_l_ant_mistral7b_bos.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "l_ant": {
+      "task": "l_ant",
+      "files_sha256": {
+        "discovery": "7265d6ad8e0c523dd8eee701084e34ba2f624231c7de2ee5fad59d63a364ee95",
+        "calibration": "3680eb2136d683866429f8c30773ca08d5740f05f00ff151b8383b97216efb6d",
+        "validation": "44df1dbf871c8f05a436c9b76460b7e3fe259cd36a9d309e31c20123e3c1dbf2",
+        "test": "dd01af112d061ae93e6240e4ed5da11f24d2fee0a03d3621c8a056e4a5914160"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 252,
+          "groups": 42,
+          "pairs": 126,
+          "lengths": {
+            "6": 84,
+            "8": 84,
+            "13": 84
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 84,
+            "t1": 84,
+            "t2": 84
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 5,
+          "pairs": 15,
+          "lengths": {
+            "6": 10,
+            "8": 10,
+            "13": 10
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 10,
+            "t1": 10,
+            "t2": 10
+          }
+        },
+        "validation": {
+          "rows": 108,
+          "groups": 18,
+          "pairs": 54,
+          "lengths": {
+            "6": 36,
+            "8": 36,
+            "13": 36
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 36,
+            "t1": 36,
+            "t2": 36
+          }
+        },
+        "test": {
+          "rows": 114,
+          "groups": 19,
+          "pairs": 57,
+          "lengths": {
+            "6": 38,
+            "8": 38,
+            "13": 38
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 38,
+            "t1": 38,
+            "t2": 38
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/dial/pairs_l_ant_mistral7b_bos.parquet",
+        "case_sets": "data/dial/case_sets_l_ant_mistral7b_bos.json",
+        "source_sha256": {
+          "pairs_l_ant_mistral7b_bos.parquet": "986094f64c75ce654a6b588cf0cbe8d5b29d76185eca2561d7102a232c183e8f",
+          "case_sets_l_ant_mistral7b_bos.json": "1fdc60aa6216963825f21d84d3206a3143feb9ad5ea8f96d761a682a11911bbd"
+        },
+        "case_set_pairs": {
+          "discovery": 126,
+          "validation": 126
+        }
+      },
+      "ids_checked_with": "pinned tokenizer mistralai/Mistral-7B-v0.1@27d67f1b5f57dc0953326b2601d68371d40ea8da (check-dense)",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true
+    }
+  }
+}

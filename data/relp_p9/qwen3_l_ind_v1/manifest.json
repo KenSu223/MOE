@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "Qwen/Qwen3-30B-A3B-Base",
+    "revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+    "tokenizer_files": [
+      "config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "7e4142150e976c6b4796adf88fce0a2a23e581ed63bcede7e1d69a645e73b362",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "7e4142150e976c6b4796adf88fce0a2a23e581ed63bcede7e1d69a645e73b362",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+  },
+  "source_revision": "data/dial/pairs_l_ind_qwen3.parquet + data/dial/case_sets_l_ind_qwen3.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "l_ind": {
+      "task": "l_ind",
+      "files_sha256": {
+        "discovery": "f2e4c7ab44845c19211bb4e295c92a6c7bf072005a6fa36cba19fdec064dd264",
+        "calibration": "1793c860cac1ee901a8535184daa42cc410c63d3d44396f99ef81ce1b1828a99",
+        "validation": "3234f12e8ac5e3b80f406414b877681be74fd629bc3124988e382d6564c2621c",
+        "test": "f400bdeca2c4202bec1199aed789ea64ef7ef6b4cd6027619b7cc854124d0281"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 72,
+          "groups": 18,
+          "pairs": 36,
+          "lengths": {
+            "19": 72
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.0,
+            "max": 2
+          },
+          "cases": {
+            "o1": 36,
+            "o2": 36
+          }
+        },
+        "calibration": {
+          "rows": 16,
+          "groups": 4,
+          "pairs": 8,
+          "lengths": {
+            "19": 16
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.0,
+            "max": 2
+          },
+          "cases": {
+            "o1": 8,
+            "o2": 8
+          }
+        },
+        "validation": {
+          "rows": 20,
+          "groups": 5,
+          "pairs": 10,
+          "lengths": {
+            "19": 20
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.0,
+            "max": 2
+          },
+          "cases": {
+            "o1": 10,
+            "o2": 10
+          }
+        },
+        "test": {
+          "rows": 24,
+          "groups": 6,
+          "pairs": 12,
+          "lengths": {
+            "19": 24
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.0,
+            "max": 2
+          },
+          "cases": {
+            "o1": 12,
+            "o2": 12
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/dial/pairs_l_ind_qwen3.parquet",
+        "case_sets": "data/dial/case_sets_l_ind_qwen3.json",
+        "source_sha256": {
+          "pairs_l_ind_qwen3.parquet": "7b06b11e15446bf9d5176d93434005cd0b63684d574694a88b2e02ebec0d21fc",
+          "case_sets_l_ind_qwen3.json": "a7834d5cdf28000939397f6a76158bd827bae8a8a1e36d1e349126b6e3dbc587"
+        },
+        "case_set_pairs": {
+          "discovery": 66,
+          "validation": 66
+        },
+        "pooled": "Phase-6 pooled cell (discovery = validation = 66 pairs); split here by the items' fixed Phase-6 split: 36 discovery / 30 held-out pairs"
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 7 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true
+    }
+  }
+}

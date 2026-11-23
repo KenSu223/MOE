@@ -1,0 +1,1319 @@
+2026-11-19T22:20:07Z START relp-p9-mistral7b-simple-verify (waited 420s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.020919322967529297, "metric_functional_batched_vs_single_max_abs": 0.020919322967529297, "metric_abs_mean": 5.166693687438965, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-19T22:20:30Z END   relp-p9-mistral7b-simple-verify rc=0 (23s)
+2026-11-19T22:21:05Z START relp-p9-mistral7b-simple-score_zero (waited 35s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/simple/score_zero
+scored 236/236
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T22:21:16Z END   relp-p9-mistral7b-simple-score_zero rc=0 (11s)
+2026-11-19T22:24:29Z START relp-p9-mistral7b-simple-score_mean (waited 193s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mistral7b/paper/simple/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/simple/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T22:24:37Z END   relp-p9-mistral7b-simple-score_mean rc=0 (8s)
+2026-11-19T22:26:06Z START relp-p9-mistral7b-simple-validation (waited 89s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mistral7b/paper/simple/score_zero results/relp_sva_moe/mistral7b/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/simple/validation
+2026-11-19T22:27:01Z END   relp-p9-mistral7b-simple-validation rc=0 (55s)
+2026-11-19T22:27:46Z START relp-p9-mistral7b-simple-test (waited 45s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --split test --score-dirs results/relp_sva_moe/mistral7b/paper/simple/score_zero results/relp_sva_moe/mistral7b/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/simple/test
+2026-11-19T22:28:41Z END   relp-p9-mistral7b-simple-test rc=0 (55s)
+2026-11-19T22:29:03Z START relp-p9-mistral7b-simple-endpointB (waited 22s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/simple/score_endpointB
+endpointB done in 7s
+2026-11-19T22:29:16Z END   relp-p9-mistral7b-simple-endpointB rc=0 (13s)
+2026-11-19T22:30:03Z START relp-p9-mistral7b-simple-patch_full (waited 47s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/simple/patch_full
+316 rows, 40448 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 40448 units in 18s
+patch done in 20s
+2026-11-19T22:30:29Z END   relp-p9-mistral7b-simple-patch_full rc=0 (26s)
+2026-11-19T22:31:01Z START relp-p9-mistral7b-simple-noise (waited 32s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mistral7b/paper/simple/p8_noise
+40 rows, 5120 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 5120 units in 4s
+patch done in 6s
+2026-11-19T22:31:13Z END   relp-p9-mistral7b-simple-noise rc=0 (12s)
+2026-11-19T22:31:48Z START relp-p9-mistral7b-simple-probe (waited 35s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/simple/p8_probe
+probe done in 2s
+2026-11-19T22:31:56Z END   relp-p9-mistral7b-simple-probe rc=0 (8s)
+2026-11-19T22:35:13Z START relp-p9-mistral7b-simple-rules (waited 197s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/simple/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.526157855987549}
+endpoint B: 12 variants in 13s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.526157855987549}
+endpoint A: 12 variants in 13s
+rules done in 28s
+2026-11-19T22:35:47Z END   relp-p9-mistral7b-simple-rules rc=0 (34s)
+2026-11-19T22:36:09Z START relp-p9-mistral7b-simple-path (waited 22s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --output-dir results/relp_sva_moe/mistral7b/paper/simple/p8_path
+path pairs 100/236 (16s)
+path pairs 200/236 (33s)
+path pairs 236/236 (42s)
+path done in 42s
+2026-11-19T22:36:56Z END   relp-p9-mistral7b-simple-path rc=0 (47s)
+2026-11-19T22:38:15Z START relp-p9-mistral7b-simple-addback (waited 78s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p9_addback
+24 rankings, 162 labels, 64 eligible units
+labels 113/162 (56s)
+labels 162/162 (80s)
+addback done in 81s
+2026-11-19T22:39:42Z END   relp-p9-mistral7b-simple-addback rc=0 (87s)
+2026-11-19T22:40:23Z START relp-p9-mistral7b-nounpp-verify (waited 41s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.03784465789794922, "metric_functional_batched_vs_single_max_abs": 0.03784465789794922, "metric_abs_mean": 3.9927377700805664, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-19T22:40:36Z END   relp-p9-mistral7b-nounpp-verify rc=0 (13s)
+2026-11-19T22:41:15Z START relp-p9-mistral7b-nounpp-score_zero (waited 39s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T22:41:28Z END   relp-p9-mistral7b-nounpp-score_zero rc=0 (13s)
+2026-11-19T22:45:45Z START relp-p9-mistral7b-nounpp-score_mean (waited 257s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mistral7b/paper/nounpp/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T22:45:53Z END   relp-p9-mistral7b-nounpp-score_mean rc=0 (8s)
+2026-11-19T22:46:26Z START relp-p9-mistral7b-nounpp-validation (waited 33s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mistral7b/paper/nounpp/score_zero results/relp_sva_moe/mistral7b/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/validation
+2026-11-19T22:47:44Z END   relp-p9-mistral7b-nounpp-validation rc=0 (78s)
+2026-11-19T22:48:23Z START relp-p9-mistral7b-nounpp-test (waited 39s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --split test --score-dirs results/relp_sva_moe/mistral7b/paper/nounpp/score_zero results/relp_sva_moe/mistral7b/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/test
+2026-11-19T22:49:41Z END   relp-p9-mistral7b-nounpp-test rc=0 (78s)
+2026-11-19T22:50:38Z START relp-p9-mistral7b-nounpp-endpointB (waited 57s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/score_endpointB
+endpointB done in 10s
+2026-11-19T22:50:54Z END   relp-p9-mistral7b-nounpp-endpointB rc=0 (16s)
+2026-11-19T22:51:58Z START relp-p9-mistral7b-nounpp-patch_full (waited 64s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/patch_full
+380 rows, 194560 units (4 positions), 2 passes (cap 122070 units)
+pass 1/2: 121856 units in 94s
+pass 2/2: 72704 units in 57s
+patch done in 153s
+2026-11-19T22:54:37Z END   relp-p9-mistral7b-nounpp-patch_full rc=0 (159s)
+2026-11-19T23:01:20Z START relp-p9-mistral7b-nounpp-noise (waited 403s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p8_noise
+40 rows, 20480 units (4 positions), 1 passes (cap 122070 units)
+pass 1/1: 20480 units in 17s
+patch done in 19s
+2026-11-19T23:01:45Z END   relp-p9-mistral7b-nounpp-noise rc=0 (25s)
+2026-11-19T23:02:13Z START relp-p9-mistral7b-nounpp-probe (waited 28s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p8_probe
+probe done in 3s
+2026-11-19T23:02:22Z END   relp-p9-mistral7b-nounpp-probe rc=0 (9s)
+2026-11-19T23:02:56Z START relp-p9-mistral7b-nounpp-rules (waited 34s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.8831849098205566}
+endpoint B: 12 variants in 28s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.0008974075317383}
+endpoint A: 12 variants in 28s
+rules done in 58s
+2026-11-19T23:04:00Z END   relp-p9-mistral7b-nounpp-rules rc=0 (64s)
+2026-11-19T23:04:25Z START relp-p9-mistral7b-nounpp-path (waited 25s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p8_path
+path pairs 100/300 (29s)
+path pairs 200/300 (58s)
+path pairs 300/300 (86s)
+path done in 86s
+2026-11-19T23:05:57Z END   relp-p9-mistral7b-nounpp-path rc=0 (92s)
+2026-11-19T23:06:27Z START relp-p9-mistral7b-nounpp-addback (waited 30s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p9_addback
+24 rankings, 188 labels, 160 eligible units
+labels 56/188 (47s)
+labels 112/188 (94s)
+labels 168/188 (140s)
+labels 188/188 (158s)
+addback done in 159s
+2026-11-19T23:09:12Z END   relp-p9-mistral7b-nounpp-addback rc=0 (165s)
+2026-11-19T23:10:48Z START relp-p9-mistral7b-rc-verify (waited 96s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.0919044017791748, "metric_functional_batched_vs_single_max_abs": 0.0919044017791748, "metric_abs_mean": 3.5667521953582764, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-19T23:11:01Z END   relp-p9-mistral7b-rc-verify rc=0 (13s)
+2026-11-19T23:11:27Z START relp-p9-mistral7b-rc-score_zero (waited 26s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T23:11:40Z END   relp-p9-mistral7b-rc-score_zero rc=0 (13s)
+2026-11-19T23:13:22Z START relp-p9-mistral7b-rc-score_mean (waited 102s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mistral7b/paper/rc/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T23:13:31Z END   relp-p9-mistral7b-rc-score_mean rc=0 (9s)
+2026-11-19T23:14:23Z START relp-p9-mistral7b-rc-validation (waited 52s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mistral7b/paper/rc/score_zero results/relp_sva_moe/mistral7b/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/rc/validation
+2026-11-19T23:15:49Z END   relp-p9-mistral7b-rc-validation rc=0 (86s)
+2026-11-19T23:16:33Z START relp-p9-mistral7b-rc-test (waited 44s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/mistral7b/paper/rc/score_zero results/relp_sva_moe/mistral7b/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/rc/test
+2026-11-19T23:17:59Z END   relp-p9-mistral7b-rc-test rc=0 (86s)
+2026-11-19T23:21:15Z START relp-p9-mistral7b-rc-endpointB (waited 196s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/rc/score_endpointB
+endpointB done in 11s
+2026-11-19T23:21:32Z END   relp-p9-mistral7b-rc-endpointB rc=0 (17s)
+2026-11-19T23:34:49Z START relp-p9-mistral7b-rc-patch_full (waited 797s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/rc/patch_full
+380 rows, 243200 units (5 positions), 3 passes (cap 104631 units)
+pass 1/3: 104320 units in 94s
+pass 2/3: 104320 units in 94s
+pass 3/3: 34560 units in 32s
+patch done in 233s
+2026-11-19T23:38:58Z END   relp-p9-mistral7b-rc-patch_full rc=0 (249s)
+2026-11-19T23:44:13Z START relp-p9-mistral7b-rc-noise (waited 315s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mistral7b/paper/rc/p8_noise
+40 rows, 25600 units (5 positions), 1 passes (cap 104631 units)
+pass 1/1: 25600 units in 25s
+patch done in 37s
+2026-11-19T23:45:06Z END   relp-p9-mistral7b-rc-noise rc=0 (53s)
+2026-11-20T00:04:15Z START relp-p9-mistral7b-rc-probe (waited 1149s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/rc/p8_probe
+probe done in 13s
+2026-11-20T00:04:44Z END   relp-p9-mistral7b-rc-probe rc=0 (29s)
+2026-11-20T00:18:21Z START relp-p9-mistral7b-rc-rules (waited 817s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.525949239730835}
+endpoint B: 12 variants in 33s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.3828861713409424}
+endpoint A: 12 variants in 32s
+rules done in 78s
+2026-11-20T00:19:50Z END   relp-p9-mistral7b-rc-rules rc=0 (89s)
+2026-11-20T00:40:26Z START relp-p9-mistral7b-rc-path (waited 1236s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --output-dir results/relp_sva_moe/mistral7b/paper/rc/p8_path
+path pairs 100/300 (43s)
+path pairs 200/300 (75s)
+path pairs 300/300 (108s)
+path done in 108s
+2026-11-20T00:42:30Z END   relp-p9-mistral7b-rc-path rc=0 (124s)
+2026-11-20T00:55:22Z START relp-p9-mistral7b-rc-addback (waited 772s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p9_addback
+24 rankings, 188 labels, 192 eligible units
+labels 48/188 (49s)
+labels 96/188 (95s)
+labels 144/188 (140s)
+labels 188/188 (183s)
+addback done in 183s
+2026-11-20T00:58:42Z END   relp-p9-mistral7b-rc-addback rc=0 (200s)
+2026-11-20T01:24:13Z START relp-p9-mistral7b-within_rc-verify (waited 1531s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.02817511558532715, "metric_functional_batched_vs_single_max_abs": 0.02817511558532715, "metric_abs_mean": 4.061511516571045, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-20T01:24:48Z END   relp-p9-mistral7b-within_rc-verify rc=0 (35s)
+2026-11-20T01:35:05Z START relp-p9-mistral7b-within_rc-score_zero (waited 617s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-20T01:35:41Z END   relp-p9-mistral7b-within_rc-score_zero rc=0 (36s)
+2026-11-20T01:57:44Z START relp-p9-mistral7b-within_rc-score_mean (waited 1323s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mistral7b/paper/within_rc/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-20T01:58:16Z END   relp-p9-mistral7b-within_rc-score_mean rc=0 (32s)
+2026-11-20T02:12:03Z START relp-p9-mistral7b-within_rc-validation (waited 827s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mistral7b/paper/within_rc/score_zero results/relp_sva_moe/mistral7b/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/validation
+2026-11-20T02:13:31Z END   relp-p9-mistral7b-within_rc-validation rc=0 (88s)
+2026-11-20T02:15:01Z START relp-p9-mistral7b-within_rc-test (waited 90s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/mistral7b/paper/within_rc/score_zero results/relp_sva_moe/mistral7b/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/test
+2026-11-20T02:16:30Z END   relp-p9-mistral7b-within_rc-test rc=0 (89s)
+2026-11-20T02:16:32Z START relp-p9-mistral7b-within_rc-endpointB (waited 2s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/score_endpointB
+endpointB done in 10s
+2026-11-20T02:16:47Z END   relp-p9-mistral7b-within_rc-endpointB rc=0 (15s)
+2026-11-20T02:36:07Z START relp-p9-mistral7b-within_rc-patch_full (waited 1160s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/patch_full
+380 rows, 48640 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 48640 units in 39s
+patch done in 52s
+2026-11-20T02:37:16Z END   relp-p9-mistral7b-within_rc-patch_full rc=0 (69s)
+2026-11-20T03:22:33Z START relp-p9-mistral7b-within_rc-noise (waited 2717s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p8_noise
+40 rows, 5120 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 5120 units in 6s
+patch done in 19s
+2026-11-20T03:23:08Z END   relp-p9-mistral7b-within_rc-noise rc=0 (35s)
+2026-11-20T03:24:35Z START relp-p9-mistral7b-within_rc-probe (waited 87s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p8_probe
+probe done in 13s
+2026-11-20T03:25:06Z END   relp-p9-mistral7b-within_rc-probe rc=0 (31s)
+2026-11-20T03:32:13Z START relp-p9-mistral7b-within_rc-rules (waited 427s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.7389168739318848}
+endpoint B: 12 variants in 28s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.6777915954589844}
+endpoint A: 12 variants in 28s
+rules done in 68s
+2026-11-20T03:33:38Z END   relp-p9-mistral7b-within_rc-rules rc=0 (85s)
+2026-11-20T03:33:40Z START relp-p9-mistral7b-within_rc-path (waited 2s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p8_path
+path pairs 100/300 (29s)
+path pairs 200/300 (57s)
+path pairs 300/300 (86s)
+path done in 86s
+2026-11-20T03:35:11Z END   relp-p9-mistral7b-within_rc-path rc=0 (91s)
+2026-11-20T03:36:44Z START relp-p9-mistral7b-within_rc-addback (waited 93s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p9_addback
+24 rankings, 188 labels, 160 eligible units
+labels 56/188 (49s)
+labels 112/188 (96s)
+labels 168/188 (142s)
+labels 188/188 (160s)
+addback done in 161s
+2026-11-20T03:39:42Z END   relp-p9-mistral7b-within_rc-addback rc=0 (178s)
+2026-11-20T03:47:22Z START relp-p9-mistral7b-l_ioi-verify (waited 460s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T03:47:55Z END   relp-p9-mistral7b-l_ioi-verify rc=0 (33s)
+2026-11-20T03:47:58Z START relp-p9-mistral7b-l_ioi-rules (waited 3s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi
+rules done in 71s
+2026-11-20T03:49:12Z END   relp-p9-mistral7b-l_ioi-rules rc=0 (74s)
+2026-11-20T03:51:12Z START relp-p9-mistral7b-l_ioi-path (waited 120s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 118, in _to_device
+    gate_up=buf.gate_up.to(d, dt, non_blocking=True), down=buf.down.to(d, dt, non_blocking=True),
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 224.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 27.44 MiB is free. Including non-PyTorch memory, this process has 22.03 GiB memory in use. Of the allocated memory 20.64 GiB is allocated by PyTorch, and 1.03 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T03:51:35Z END   relp-p9-mistral7b-l_ioi-path rc=1 (23s)
+2026-11-20T04:01:19Z START relp-p9-mistral7b-e3_e2a-verify (waited 584s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T04:01:33Z END   relp-p9-mistral7b-e3_e2a-verify rc=0 (14s)
+2026-11-20T04:08:29Z START relp-p9-mistral7b-e3_e2a-rules (waited 416s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a
+rules done in 100s
+2026-11-20T04:10:20Z END   relp-p9-mistral7b-e3_e2a-rules rc=0 (111s)
+2026-11-20T04:55:02Z START relp-p9-mistral7b-e3_e2a-path (waited 2681s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 116, in _to_device
+    ln1=cv(sm["ln1"]), ln2=cv(sm["ln2"]), wq=cv(sm["wq"]), wk=cv(sm["wk"]), wv=cv(sm["wv"]), wo=cv(sm["wo"]),
+                                             ~~^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 113, in <lambda>
+    cv = lambda t: None if t is None else t.to(d, dt, non_blocking=False)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 9.44 MiB is free. Including non-PyTorch memory, this process has 22.04 GiB memory in use. Of the allocated memory 21.31 GiB is allocated by PyTorch, and 307.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T04:55:38Z END   relp-p9-mistral7b-e3_e2a-path rc=1 (36s)
+2026-11-20T04:57:48Z START relp-p9-mistral7b-l_ant-verify (waited 130s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T04:58:20Z END   relp-p9-mistral7b-l_ant-verify rc=0 (32s)
+2026-11-20T05:00:02Z START relp-p9-mistral7b-l_ant-rules (waited 101s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant
+rules done in 52s
+2026-11-20T05:01:00Z END   relp-p9-mistral7b-l_ant-rules rc=0 (58s)
+2026-11-20T05:02:36Z START relp-p9-mistral7b-l_ant-path (waited 96s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in <lambda>
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 256, in job
+    res = multi_backward(mp, g, path_triples(c1 - c0, K), pm[c0:c1], vs)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 276, in multi_backward
+    dq = q_a.float() - q_b.float()
+         ~~~~~~~~~~~~^~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 516.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 157.44 MiB is free. Including non-PyTorch memory, this process has 21.90 GiB memory in use. Of the allocated memory 17.76 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T05:03:19Z END   relp-p9-mistral7b-l_ant-path rc=1 (43s)
+2026-11-20T05:06:24Z START relp-p9-mistral7b-l_prop-verify (waited 185s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T05:07:00Z END   relp-p9-mistral7b-l_prop-verify rc=0 (36s)
+2026-11-20T05:08:41Z START relp-p9-mistral7b-l_prop-rules (waited 101s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop
+rules done in 54s
+2026-11-20T05:09:46Z END   relp-p9-mistral7b-l_prop-rules rc=0 (65s)
+2026-11-20T05:15:31Z START relp-p9-mistral7b-l_prop-path (waited 345s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop
+path done in 69s
+2026-11-20T05:16:52Z END   relp-p9-mistral7b-l_prop-path rc=0 (81s)
+2026-11-20T05:18:44Z START relp-p9-mistral7b-l_prop-patch (waited 112s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop --patch-splits discovery --patch-positions roles --directions denoise
+patch: 31488 units x 1 variants in 7 buckets, ~1 passes
+patch_T6: 70 rows, 4864 units x 1 variants, 1 passes
+patch_T7: 176 rows, 13056 units x 1 variants, 1 passes
+patch_T8: 68 rows, 4096 units x 1 variants, 1 passes
+patch_T9: 28 rows, 1280 units x 1 variants, 1 passes
+patch_T10: 32 rows, 2816 units x 1 variants, 1 passes
+patch_T12: 50 rows, 3328 units x 1 variants, 1 passes
+patch_T16: 48 rows, 2048 units x 1 variants, 1 passes
+patch_T6 pass 1/1: 4864 units in 39s
+patch_T7 pass 1/1: 13056 units in 39s
+patch_T8 pass 1/1: 4096 units in 39s
+patch_T9 pass 1/1: 1280 units in 39s
+patch_T10 pass 1/1: 2816 units in 39s
+patch_T12 pass 1/1: 3328 units in 39s
+patch_T16 pass 1/1: 2048 units in 39s
+patch done in 59s
+2026-11-20T05:19:52Z END   relp-p9-mistral7b-l_prop-patch rc=0 (68s)
+2026-11-20T05:21:26Z START relp-p9-mistral7b-l_prop-addback (waited 94s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop --nominate
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 32/156 (55s)
+role: labels 64/156 (104s)
+role: labels 96/156 (153s)
+role: labels 128/156 (201s)
+role: labels 156/156 (244s)
+all: labels 32/71 (288s)
+all: labels 64/71 (332s)
+all: labels 71/71 (345s)
+addback done in 345s
+2026-11-20T05:27:15Z END   relp-p9-mistral7b-l_prop-addback rc=0 (349s)
+2026-11-20T05:28:46Z START relp-p9-mistral7b-l_prop-neurons (waited 91s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop
+neurons: groups 8/10 (24s)
+neurons: groups 10/10 (29s)
+neurons done in 29s
+2026-11-20T05:29:29Z END   relp-p9-mistral7b-l_prop-neurons rc=0 (43s)
+2026-11-20T05:32:16Z START relp-p9-mistral7b-l_prop-neuronpatch (waited 167s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop
+np_T6: 16 rows, 3200 units x 1 variants, 1 passes
+np_T7: 38 rows, 7600 units x 1 variants, 1 passes
+np_T8: 12 rows, 2400 units x 1 variants, 1 passes
+np_T9: 8 rows, 1600 units x 1 variants, 1 passes
+np_T10: 10 rows, 2000 units x 1 variants, 1 passes
+np_T12: 10 rows, 2000 units x 1 variants, 1 passes
+np_T16: 6 rows, 1200 units x 1 variants, 1 passes
+np_T6 pass 1/1: 3200 units in 11s
+np_T7 pass 1/1: 7600 units in 11s
+np_T8 pass 1/1: 2400 units in 11s
+np_T9 pass 1/1: 1600 units in 11s
+np_T10 pass 1/1: 2000 units in 11s
+np_T12 pass 1/1: 2000 units in 11s
+np_T16 pass 1/1: 1200 units in 11s
+neuronpatch done in 31s
+2026-11-20T05:32:56Z END   relp-p9-mistral7b-l_prop-neuronpatch rc=0 (40s)
+2026-11-20T05:34:39Z START relp-p9-mistral7b-l_bind-verify (waited 103s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T05:35:13Z END   relp-p9-mistral7b-l_bind-verify rc=0 (34s)
+2026-11-20T05:36:38Z START relp-p9-mistral7b-l_bind-rules (waited 85s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind
+rules done in 91s
+2026-11-20T05:38:13Z END   relp-p9-mistral7b-l_bind-rules rc=0 (95s)
+2026-11-20T05:39:47Z START relp-p9-mistral7b-l_bind-path (waited 94s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in <lambda>
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 256, in job
+    res = multi_backward(mp, g, path_triples(c1 - c0, K), pm[c0:c1], vs)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 287, in multi_backward
+    sc = dq * beta.float()
+         ~~~^~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.79 GiB. GPU 0 has a total capacity of 22.06 GiB of which 621.44 MiB is free. Including non-PyTorch memory, this process has 21.45 GiB memory in use. Of the allocated memory 18.25 GiB is allocated by PyTorch, and 2.89 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T05:40:15Z END   relp-p9-mistral7b-l_bind-path rc=1 (28s)
+2026-11-20T05:41:37Z START relp-p9-mistral7b-l_ind-verify (waited 82s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T05:42:06Z END   relp-p9-mistral7b-l_ind-verify rc=0 (29s)
+2026-11-20T05:43:54Z START relp-p9-mistral7b-l_ind-rules (waited 108s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind
+rules done in 89s
+2026-11-20T05:45:31Z END   relp-p9-mistral7b-l_ind-rules rc=0 (97s)
+2026-11-20T05:48:12Z START relp-p9-mistral7b-l_ind-path (waited 161s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in <lambda>
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 256, in job
+    res = multi_backward(mp, g, path_triples(c1 - c0, K), pm[c0:c1], vs)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 254, in multi_backward
+    hout, rec = m.layer(hin, w, cos, sin, mask, relp=True, pairs=vi == 0)
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 142, in experts
+    q = (a * wt).to(self.dtype).detach()[:, None]
+         ~~^~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.01 GiB. GPU 0 has a total capacity of 22.06 GiB of which 385.44 MiB is free. Including non-PyTorch memory, this process has 21.68 GiB memory in use. Of the allocated memory 18.43 GiB is allocated by PyTorch, and 2.94 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T05:48:42Z END   relp-p9-mistral7b-l_ind-path rc=1 (30s)
+2026-11-20T05:50:25Z START relp-p9-mistral7b-e3_a2e-verify (waited 103s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T05:51:01Z END   relp-p9-mistral7b-e3_a2e-verify rc=0 (36s)
+2026-11-20T05:53:16Z START relp-p9-mistral7b-e3_a2e-rules (waited 135s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e
+rules done in 85s
+2026-11-20T05:54:45Z END   relp-p9-mistral7b-e3_a2e-rules rc=0 (89s)
+2026-11-20T05:56:23Z START relp-p9-mistral7b-e3_a2e-path (waited 98s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 116, in _to_device
+    ln1=cv(sm["ln1"]), ln2=cv(sm["ln2"]), wq=cv(sm["wq"]), wk=cv(sm["wk"]), wv=cv(sm["wv"]), wo=cv(sm["wo"]),
+                                             ~~^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 113, in <lambda>
+    cv = lambda t: None if t is None else t.to(d, dt, non_blocking=False)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 5.44 MiB is free. Including non-PyTorch memory, this process has 22.05 GiB memory in use. Of the allocated memory 21.29 GiB is allocated by PyTorch, and 360.06 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T05:56:51Z END   relp-p9-mistral7b-e3_a2e-path rc=1 (28s)
+2026-11-20T06:01:56Z START relp-p9-mistral7b-e3p3_a2e-verify (waited 305s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-20T06:02:32Z END   relp-p9-mistral7b-e3p3_a2e-verify rc=0 (36s)
+2026-11-20T06:04:17Z START relp-p9-mistral7b-e3p3_a2e-rules (waited 105s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e
+rules done in 73s
+2026-11-20T06:05:39Z END   relp-p9-mistral7b-e3p3_a2e-rules rc=0 (82s)
+2026-11-20T06:10:32Z START relp-p9-mistral7b-e3p3_a2e-path (waited 293s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 116, in _to_device
+    ln1=cv(sm["ln1"]), ln2=cv(sm["ln2"]), wq=cv(sm["wq"]), wk=cv(sm["wk"]), wv=cv(sm["wv"]), wo=cv(sm["wo"]),
+                                             ~~^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 113, in <lambda>
+    cv = lambda t: None if t is None else t.to(d, dt, non_blocking=False)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 29.44 MiB is free. Including non-PyTorch memory, this process has 22.02 GiB memory in use. Of the allocated memory 20.89 GiB is allocated by PyTorch, and 754.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T06:11:06Z END   relp-p9-mistral7b-e3p3_a2e-path rc=1 (34s)
+2026-11-20T07:51:57Z START relp-p9-mistral7b-l_ioi-path (waited 153s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --chunk 25
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 118, in _to_device
+    gate_up=buf.gate_up.to(d, dt, non_blocking=True), down=buf.down.to(d, dt, non_blocking=True),
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 224.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 197.44 MiB is free. Including non-PyTorch memory, this process has 21.86 GiB memory in use. Of the allocated memory 19.76 GiB is allocated by PyTorch, and 1.75 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T07:52:32Z END   relp-p9-mistral7b-l_ioi-path rc=1 (35s)
+2026-11-20T07:55:03Z START relp-p9-mistral7b-e3_e2a-path (waited 151s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --chunk 25
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 116, in _to_device
+    ln1=cv(sm["ln1"]), ln2=cv(sm["ln2"]), wq=cv(sm["wq"]), wk=cv(sm["wk"]), wv=cv(sm["wv"]), wo=cv(sm["wo"]),
+                                             ~~^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 113, in <lambda>
+    cv = lambda t: None if t is None else t.to(d, dt, non_blocking=False)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 23.44 MiB is free. Including non-PyTorch memory, this process has 22.03 GiB memory in use. Of the allocated memory 21.14 GiB is allocated by PyTorch, and 472.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T07:55:32Z END   relp-p9-mistral7b-e3_e2a-path rc=1 (29s)
+2026-11-20T07:59:30Z START relp-p9-mistral7b-l_ant-path (waited 238s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant --chunk 25
+path done in 83s
+2026-11-20T08:01:01Z END   relp-p9-mistral7b-l_ant-path rc=0 (91s)
+2026-11-20T08:07:36Z START relp-p9-mistral7b-l_ant-patch (waited 395s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32256 units x 1 variants in 3 buckets, ~1 passes
+patch_T6: 158 rows, 10752 units x 1 variants, 1 passes
+patch_T8: 158 rows, 10752 units x 1 variants, 1 passes
+patch_T13: 158 rows, 10752 units x 1 variants, 1 passes
+patch_T6 pass 1/1: 10752 units in 41s
+patch_T8 pass 1/1: 10752 units in 41s
+patch_T13 pass 1/1: 10752 units in 41s
+patch done in 61s
+2026-11-20T08:08:46Z END   relp-p9-mistral7b-l_ant-patch rc=0 (70s)
+2026-11-20T08:13:34Z START relp-p9-mistral7b-l_ant-addback (waited 288s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant --nominate
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 33/156 (52s)
+role: labels 66/156 (97s)
+role: labels 99/156 (141s)
+role: labels 132/156 (185s)
+role: labels 156/156 (218s)
+all: labels 33/71 (259s)
+all: labels 66/71 (301s)
+all: labels 71/71 (310s)
+addback done in 310s
+2026-11-20T08:18:53Z END   relp-p9-mistral7b-l_ant-addback rc=0 (319s)
+2026-11-20T08:25:09Z START relp-p9-mistral7b-l_ant-neurons (waited 376s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant
+neurons: groups 3/3 (25s)
+neurons done in 25s
+2026-11-20T08:25:42Z END   relp-p9-mistral7b-l_ant-neurons rc=0 (33s)
+2026-11-20T08:30:06Z START relp-p9-mistral7b-l_ant-neuronpatch (waited 264s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant
+np_T6: 32 rows, 6400 units x 1 variants, 1 passes
+np_T8: 38 rows, 7600 units x 1 variants, 1 passes
+np_T13: 30 rows, 6000 units x 1 variants, 1 passes
+np_T6 pass 1/1: 6400 units in 15s
+np_T8 pass 1/1: 7600 units in 15s
+np_T13 pass 1/1: 6000 units in 14s
+neuronpatch done in 35s
+2026-11-20T08:30:53Z END   relp-p9-mistral7b-l_ant-neuronpatch rc=0 (47s)
+2026-11-20T08:32:03Z START relp-p9-mistral7b-l_bind-path (waited 70s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --chunk 25
+path done in 171s
+2026-11-20T08:35:02Z END   relp-p9-mistral7b-l_bind-path rc=0 (179s)
+2026-11-20T08:35:40Z START relp-p9-mistral7b-l_bind-patch (waited 38s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32768 units x 1 variants in 1 buckets, ~2 passes
+patch_T22: 480 rows, 32768 units x 1 variants, 2 passes
+patch_T22 pass 1/2: 16640 units in 49s
+patch_T22 pass 2/2: 16128 units in 51s
+patch done in 114s
+2026-11-20T08:37:38Z END   relp-p9-mistral7b-l_bind-patch rc=0 (118s)
+2026-11-20T08:38:58Z START relp-p9-mistral7b-l_bind-addback (waited 80s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --nominate
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 13/156 (41s)
+role: labels 26/156 (85s)
+role: labels 39/156 (126s)
+role: labels 52/156 (167s)
+role: labels 65/156 (209s)
+role: labels 78/156 (250s)
+role: labels 91/156 (291s)
+role: labels 104/156 (332s)
+role: labels 117/156 (373s)
+role: labels 130/156 (414s)
+role: labels 143/156 (456s)
+role: labels 156/156 (498s)
+all: labels 13/71 (536s)
+all: labels 26/71 (577s)
+all: labels 39/71 (616s)
+all: labels 52/71 (656s)
+all: labels 65/71 (696s)
+all: labels 71/71 (717s)
+addback done in 717s
+2026-11-20T08:50:58Z END   relp-p9-mistral7b-l_bind-addback rc=0 (720s)
+2026-11-20T08:51:22Z START relp-p9-mistral7b-l_bind-neurons (waited 24s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind
+neurons: groups 1/1 (16s)
+neurons done in 16s
+2026-11-20T08:51:41Z END   relp-p9-mistral7b-l_bind-neurons rc=0 (19s)
+2026-11-20T08:52:00Z START relp-p9-mistral7b-l_bind-neuronpatch (waited 19s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind
+np_T22: 100 rows, 20000 units x 1 variants, 1 passes
+np_T22 pass 1/1: 20000 units in 16s
+neuronpatch done in 22s
+2026-11-20T08:52:24Z END   relp-p9-mistral7b-l_bind-neuronpatch rc=0 (24s)
+2026-11-20T08:52:40Z START relp-p9-mistral7b-l_ind-path (waited 16s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind --chunk 25
+path done in 155s
+2026-11-20T08:55:18Z END   relp-p9-mistral7b-l_ind-path rc=0 (158s)
+2026-11-20T08:55:50Z START relp-p9-mistral7b-l_ind-patch (waited 32s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32768 units x 1 variants in 1 buckets, ~2 passes
+patch_T21: 480 rows, 32768 units x 1 variants, 2 passes
+patch_T21 pass 1/2: 16640 units in 47s
+patch_T21 pass 2/2: 16128 units in 49s
+patch done in 105s
+2026-11-20T08:57:39Z END   relp-p9-mistral7b-l_ind-patch rc=0 (109s)
+2026-11-20T08:57:58Z START relp-p9-mistral7b-l_ind-addback (waited 19s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind --nominate
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 14/156 (43s)
+role: labels 28/156 (87s)
+role: labels 42/156 (130s)
+role: labels 56/156 (172s)
+role: labels 70/156 (214s)
+role: labels 84/156 (257s)
+role: labels 98/156 (299s)
+role: labels 112/156 (341s)
+role: labels 126/156 (384s)
+role: labels 140/156 (426s)
+role: labels 154/156 (468s)
+role: labels 156/156 (478s)
+all: labels 14/71 (517s)
+all: labels 28/71 (559s)
+all: labels 42/71 (600s)
+all: labels 56/71 (641s)
+all: labels 70/71 (682s)
+all: labels 71/71 (689s)
+addback done in 689s
+2026-11-20T09:09:30Z END   relp-p9-mistral7b-l_ind-addback rc=0 (692s)
+2026-11-20T09:09:45Z START relp-p9-mistral7b-l_ind-neurons (waited 15s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind
+neurons: groups 1/1 (15s)
+neurons done in 15s
+2026-11-20T09:10:04Z END   relp-p9-mistral7b-l_ind-neurons rc=0 (18s)
+2026-11-20T09:10:18Z START relp-p9-mistral7b-l_ind-neuronpatch (waited 14s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind
+np_T21: 100 rows, 20000 units x 1 variants, 1 passes
+np_T21 pass 1/1: 20000 units in 9s
+neuronpatch done in 15s
+2026-11-20T09:10:36Z END   relp-p9-mistral7b-l_ind-neuronpatch rc=0 (18s)
+2026-11-20T09:10:53Z START relp-p9-mistral7b-e3_a2e-path (waited 17s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e --chunk 25
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 116, in _to_device
+    ln1=cv(sm["ln1"]), ln2=cv(sm["ln2"]), wq=cv(sm["wq"]), wk=cv(sm["wk"]), wv=cv(sm["wv"]), wo=cv(sm["wo"]),
+                                             ~~^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 113, in <lambda>
+    cv = lambda t: None if t is None else t.to(d, dt, non_blocking=False)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 9.44 MiB is free. Including non-PyTorch memory, this process has 22.04 GiB memory in use. Of the allocated memory 21.38 GiB is allocated by PyTorch, and 267.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T09:11:12Z END   relp-p9-mistral7b-e3_a2e-path rc=1 (19s)
+2026-11-20T09:11:27Z START relp-p9-mistral7b-e3p3_a2e-path (waited 15s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e --chunk 25
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 269, in main
+    res = run_buckets(disc, job)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 197, in run_buckets
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 116, in _to_device
+    ln1=cv(sm["ln1"]), ln2=cv(sm["ln2"]), wq=cv(sm["wq"]), wk=cv(sm["wk"]), wv=cv(sm["wv"]), wo=cv(sm["wo"]),
+                                             ~~^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 113, in <lambda>
+    cv = lambda t: None if t is None else t.to(d, dt, non_blocking=False)
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 29.44 MiB is free. Including non-PyTorch memory, this process has 22.02 GiB memory in use. Of the allocated memory 20.89 GiB is allocated by PyTorch, and 754.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T09:11:45Z END   relp-p9-mistral7b-e3p3_a2e-path rc=1 (18s)
+2026-11-20T20:30:16Z START relp-p9-mistral7b-l_ioi-path (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/7 (62s)
+buckets 4/7 (99s)
+buckets 6/7 (126s)
+buckets 7/7 (146s)
+path done in 146s
+2026-11-20T20:32:45Z END   relp-p9-mistral7b-l_ioi-path rc=0 (149s)
+2026-11-20T20:32:45Z START relp-p9-mistral7b-l_ioi-patch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32768 units x 1 variants in 7 buckets, ~2 passes
+patch_T15: 36 rows, 2304 units x 1 variants, 2 passes
+patch_T16: 192 rows, 11008 units x 1 variants, 2 passes
+patch_T17: 68 rows, 4608 units x 1 variants, 2 passes
+patch_T18: 56 rows, 5120 units x 1 variants, 2 passes
+patch_T19: 52 rows, 3584 units x 1 variants, 2 passes
+patch_T20: 32 rows, 2304 units x 1 variants, 2 passes
+patch_T21: 46 rows, 3840 units x 1 variants, 2 passes
+patch_T15 pass 1/2: 1152 units in 40s
+patch_T16 pass 1/2: 5504 units in 40s
+patch_T17 pass 1/2: 2304 units in 40s
+patch_T18 pass 1/2: 2560 units in 40s
+patch_T19 pass 1/2: 1792 units in 40s
+patch_T20 pass 1/2: 1152 units in 40s
+patch_T21 pass 1/2: 1920 units in 40s
+patch_T15 pass 2/2: 1152 units in 43s
+patch_T16 pass 2/2: 5504 units in 43s
+patch_T17 pass 2/2: 2304 units in 43s
+patch_T18 pass 2/2: 2560 units in 43s
+patch_T19 pass 2/2: 1792 units in 43s
+patch_T20 pass 2/2: 1152 units in 43s
+patch_T21 pass 2/2: 1920 units in 43s
+patch done in 93s
+2026-11-20T20:34:21Z END   relp-p9-mistral7b-l_ioi-patch rc=0 (96s)
+2026-11-20T20:34:21Z START relp-p9-mistral7b-l_ioi-addback (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 17/156 (45s)
+role: labels 34/156 (94s)
+role: labels 51/156 (140s)
+role: labels 68/156 (186s)
+role: labels 85/156 (232s)
+role: labels 102/156 (278s)
+role: labels 119/156 (323s)
+role: labels 136/156 (369s)
+role: labels 153/156 (415s)
+role: labels 156/156 (427s)
+all: labels 17/71 (469s)
+all: labels 34/71 (512s)
+all: labels 51/71 (556s)
+all: labels 68/71 (599s)
+all: labels 71/71 (611s)
+addback done in 611s
+2026-11-20T20:44:35Z END   relp-p9-mistral7b-l_ioi-addback rc=0 (614s)
+2026-11-20T20:44:35Z START relp-p9-mistral7b-l_ioi-neurons (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi
+neurons: groups 8/10 (13s)
+neurons: groups 10/10 (18s)
+neurons done in 18s
+2026-11-20T20:44:57Z END   relp-p9-mistral7b-l_ioi-neurons rc=0 (22s)
+2026-11-20T20:44:57Z START relp-p9-mistral7b-l_ioi-neuronpatch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi
+np_T15: 4 rows, 800 units x 1 variants, 1 passes
+np_T16: 34 rows, 6800 units x 1 variants, 2 passes
+np_T17: 16 rows, 3200 units x 1 variants, 1 passes
+np_T18: 14 rows, 2800 units x 1 variants, 1 passes
+np_T19: 14 rows, 2800 units x 1 variants, 1 passes
+np_T20: 10 rows, 2000 units x 1 variants, 1 passes
+np_T21: 8 rows, 1600 units x 1 variants, 1 passes
+np_T15 pass 1/1: 800 units in 8s
+np_T16 pass 1/2: 6400 units in 8s
+np_T17 pass 1/1: 3200 units in 8s
+np_T18 pass 1/1: 2800 units in 8s
+np_T19 pass 1/1: 2800 units in 8s
+np_T20 pass 1/1: 2000 units in 8s
+np_T21 pass 1/1: 1600 units in 8s
+np_T16 pass 2/2: 400 units in 2s
+neuronpatch done in 16s
+2026-11-20T20:45:16Z END   relp-p9-mistral7b-l_ioi-neuronpatch rc=0 (19s)
+2026-11-20T20:45:16Z START relp-p9-mistral7b-e3_e2a-path (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/16 (11s)
+buckets 4/16 (43s)
+buckets 6/16 (75s)
+buckets 8/16 (110s)
+buckets 10/16 (129s)
+buckets 12/16 (134s)
+buckets 14/16 (145s)
+buckets 16/16 (151s)
+path done in 151s
+2026-11-20T20:47:50Z END   relp-p9-mistral7b-e3_e2a-path rc=0 (154s)
+2026-11-20T20:47:50Z START relp-p9-mistral7b-e3_e2a-patch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32768 units x 1 variants in 17 buckets, ~2 passes
+patch_T14: 2 rows, 256 units x 1 variants, 2 passes
+patch_T15: 24 rows, 1280 units x 1 variants, 2 passes
+patch_T16: 58 rows, 5120 units x 1 variants, 2 passes
+patch_T17: 70 rows, 3840 units x 1 variants, 2 passes
+patch_T18: 60 rows, 4608 units x 1 variants, 2 passes
+patch_T19: 62 rows, 3328 units x 1 variants, 2 passes
+patch_T20: 46 rows, 3072 units x 1 variants, 2 passes
+patch_T21: 56 rows, 4864 units x 1 variants, 2 passes
+patch_T22: 38 rows, 2560 units x 1 variants, 2 passes
+patch_T23: 28 rows, 1280 units x 1 variants, 2 passes
+patch_T24: 6 rows, 256 units x 1 variants, 2 passes
+patch_T25: 6 rows, 256 units x 1 variants, 2 passes
+patch_T26: 8 rows, 512 units x 1 variants, 2 passes
+patch_T27: 8 rows, 1024 units x 1 variants, 2 passes
+patch_T28: 6 rows, 256 units x 1 variants, 2 passes
+patch_T32: 2 rows, 256 units x 1 variants, 2 passes
+patch_T14 pass 1/2: 128 units in 46s
+patch_T15 pass 1/2: 640 units in 46s
+patch_T16 pass 1/2: 2560 units in 46s
+patch_T17 pass 1/2: 1920 units in 46s
+patch_T18 pass 1/2: 2304 units in 46s
+patch_T19 pass 1/2: 1664 units in 46s
+patch_T20 pass 1/2: 1536 units in 46s
+patch_T21 pass 1/2: 2432 units in 46s
+patch_T22 pass 1/2: 1280 units in 46s
+patch_T23 pass 1/2: 640 units in 46s
+patch_T24 pass 1/2: 128 units in 46s
+patch_T25 pass 1/2: 128 units in 46s
+patch_T26 pass 1/2: 256 units in 46s
+patch_T27 pass 1/2: 512 units in 46s
+patch_T28 pass 1/2: 128 units in 46s
+patch_T32 pass 1/2: 128 units in 46s
+patch_T14 pass 2/2: 128 units in 48s
+patch_T15 pass 2/2: 640 units in 48s
+patch_T16 pass 2/2: 2560 units in 48s
+patch_T17 pass 2/2: 1920 units in 48s
+patch_T18 pass 2/2: 2304 units in 48s
+patch_T19 pass 2/2: 1664 units in 48s
+patch_T20 pass 2/2: 1536 units in 48s
+patch_T21 pass 2/2: 2432 units in 48s
+patch_T22 pass 2/2: 1280 units in 48s
+patch_T23 pass 2/2: 640 units in 48s
+patch_T24 pass 2/2: 128 units in 48s
+patch_T25 pass 2/2: 128 units in 48s
+patch_T26 pass 2/2: 256 units in 48s
+patch_T27 pass 2/2: 512 units in 48s
+patch_T28 pass 2/2: 128 units in 48s
+patch_T32 pass 2/2: 128 units in 48s
+patch done in 105s
+2026-11-20T20:49:38Z END   relp-p9-mistral7b-e3_e2a-patch rc=0 (108s)
+2026-11-20T20:49:38Z START relp-p9-mistral7b-e3_e2a-addback (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 15/156 (46s)
+role: labels 30/156 (101s)
+role: labels 45/156 (149s)
+role: labels 60/156 (200s)
+role: labels 75/156 (248s)
+role: labels 90/156 (299s)
+role: labels 105/156 (347s)
+role: labels 120/156 (398s)
+role: labels 135/156 (446s)
+role: labels 150/156 (498s)
+role: labels 156/156 (520s)
+all: labels 15/71 (562s)
+all: labels 30/71 (610s)
+all: labels 45/71 (656s)
+all: labels 60/71 (701s)
+all: labels 71/71 (737s)
+addback done in 737s
+2026-11-20T21:01:59Z END   relp-p9-mistral7b-e3_e2a-addback rc=0 (741s)
+2026-11-20T21:01:59Z START relp-p9-mistral7b-e3_e2a-neurons (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a
+neurons: groups 8/28 (11s)
+neurons: groups 16/28 (18s)
+neurons: groups 24/28 (24s)
+neurons: groups 28/28 (28s)
+neurons done in 28s
+2026-11-20T21:02:30Z END   relp-p9-mistral7b-e3_e2a-neurons rc=0 (31s)
+2026-11-20T21:02:30Z START relp-p9-mistral7b-e3_e2a-neuronpatch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a
+np_T14: 2 rows, 400 units x 1 variants, 1 passes
+np_T15: 4 rows, 800 units x 1 variants, 1 passes
+np_T16: 20 rows, 4000 units x 1 variants, 2 passes
+np_T17: 10 rows, 2000 units x 1 variants, 1 passes
+np_T18: 14 rows, 2800 units x 1 variants, 1 passes
+np_T19: 8 rows, 1600 units x 1 variants, 1 passes
+np_T20: 12 rows, 2400 units x 1 variants, 1 passes
+np_T21: 8 rows, 1600 units x 1 variants, 1 passes
+np_T22: 10 rows, 2000 units x 1 variants, 1 passes
+np_T23: 2 rows, 400 units x 1 variants, 1 passes
+np_T26: 2 rows, 400 units x 1 variants, 1 passes
+np_T27: 6 rows, 1200 units x 1 variants, 1 passes
+np_T28: 2 rows, 400 units x 1 variants, 1 passes
+np_T14 pass 1/1: 400 units in 22s
+np_T15 pass 1/1: 800 units in 22s
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 176, in main
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 176, in <lambda>
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, idx) for idx in bk.values()])
+                                           ~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 174, in job
+    r_ = P2.run_units(mp, A, Bb, tg, fo, u, ("natural",), a.buf_gb / max(1, len(bk)), a.sub_rows, out, f"np_T{A.shape[1]}")
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run.py", line 77, in run_units
+    r = patch_p8(m, A[idx], Bb[idx], [tg[i] for i in idx], [fo[i] for i in idx], uu, variants=variants,
+                 sub_rows=sub_rows)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 581, in patch_p8
+    os_, _, _, _ = _experts_gate(m, xs, ti, tw, w, forced=forced)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 404, in _experts_gate
+    y = y * topw[tok, pos, None]
+        ~~^~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 750.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 503.44 MiB is free. Including non-PyTorch memory, this process has 21.56 GiB memory in use. Of the allocated memory 17.96 GiB is allocated by PyTorch, and 3.21 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T21:03:02Z END   relp-p9-mistral7b-e3_e2a-neuronpatch rc=1 (32s)
+2026-11-20T21:03:02Z START relp-p9-mistral7b-e3_a2e-path (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/13 (23s)
+buckets 4/13 (57s)
+buckets 6/13 (81s)
+buckets 8/13 (108s)
+buckets 10/13 (115s)
+buckets 12/13 (122s)
+buckets 13/13 (127s)
+path done in 127s
+2026-11-20T21:05:12Z END   relp-p9-mistral7b-e3_a2e-path rc=0 (130s)
+2026-11-20T21:05:12Z START relp-p9-mistral7b-e3_a2e-patch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 17408 units x 1 variants in 13 buckets, ~2 passes
+patch_T27: 2 rows, 256 units x 1 variants, 2 passes
+patch_T28: 26 rows, 3072 units x 1 variants, 2 passes
+patch_T29: 28 rows, 1792 units x 1 variants, 2 passes
+patch_T30: 32 rows, 3328 units x 1 variants, 2 passes
+patch_T31: 20 rows, 1536 units x 1 variants, 2 passes
+patch_T32: 24 rows, 2048 units x 1 variants, 2 passes
+patch_T33: 30 rows, 2560 units x 1 variants, 2 passes
+patch_T34: 20 rows, 1536 units x 1 variants, 2 passes
+patch_T36: 2 rows, 256 units x 1 variants, 2 passes
+patch_T37: 8 rows, 256 units x 1 variants, 2 passes
+patch_T38: 4 rows, 256 units x 1 variants, 2 passes
+patch_T39: 2 rows, 256 units x 1 variants, 2 passes
+patch_T40: 4 rows, 256 units x 1 variants, 2 passes
+patch_T27 pass 1/2: 128 units in 40s
+patch_T28 pass 1/2: 1536 units in 40s
+patch_T29 pass 1/2: 896 units in 40s
+patch_T30 pass 1/2: 1664 units in 40s
+patch_T31 pass 1/2: 768 units in 40s
+patch_T32 pass 1/2: 1024 units in 40s
+patch_T33 pass 1/2: 1280 units in 40s
+patch_T34 pass 1/2: 768 units in 40s
+patch_T36 pass 1/2: 128 units in 40s
+patch_T37 pass 1/2: 128 units in 40s
+patch_T38 pass 1/2: 128 units in 40s
+patch_T39 pass 1/2: 128 units in 40s
+patch_T40 pass 1/2: 128 units in 40s
+patch_T27 pass 2/2: 128 units in 41s
+patch_T28 pass 2/2: 1536 units in 41s
+patch_T29 pass 2/2: 896 units in 41s
+patch_T30 pass 2/2: 1664 units in 41s
+patch_T31 pass 2/2: 768 units in 41s
+patch_T32 pass 2/2: 1024 units in 41s
+patch_T33 pass 2/2: 1280 units in 41s
+patch_T34 pass 2/2: 768 units in 41s
+patch_T36 pass 2/2: 128 units in 41s
+patch_T37 pass 2/2: 128 units in 41s
+patch_T38 pass 2/2: 128 units in 41s
+patch_T39 pass 2/2: 128 units in 41s
+patch_T40 pass 2/2: 128 units in 41s
+patch done in 90s
+2026-11-20T21:06:45Z END   relp-p9-mistral7b-e3_a2e-patch rc=0 (93s)
+2026-11-20T21:06:45Z START relp-p9-mistral7b-e3_a2e-addback (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 31/156 (55s)
+role: labels 62/156 (107s)
+role: labels 93/156 (159s)
+role: labels 124/156 (211s)
+role: labels 155/156 (264s)
+role: labels 156/156 (270s)
+all: labels 31/71 (316s)
+all: labels 62/71 (362s)
+all: labels 71/71 (379s)
+addback done in 379s
+2026-11-20T21:13:08Z END   relp-p9-mistral7b-e3_a2e-addback rc=0 (383s)
+2026-11-20T21:13:08Z START relp-p9-mistral7b-e3_a2e-neurons (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e
+neurons: groups 8/15 (12s)
+neurons: groups 15/15 (19s)
+neurons done in 19s
+2026-11-20T21:13:29Z END   relp-p9-mistral7b-e3_a2e-neurons rc=0 (21s)
+2026-11-20T21:13:29Z START relp-p9-mistral7b-e3_a2e-neuronpatch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e
+np_T28: 18 rows, 3600 units x 1 variants, 2 passes
+np_T29: 10 rows, 2000 units x 1 variants, 1 passes
+np_T30: 18 rows, 3600 units x 1 variants, 2 passes
+np_T31: 8 rows, 1600 units x 1 variants, 1 passes
+np_T32: 14 rows, 2800 units x 1 variants, 2 passes
+np_T33: 18 rows, 3600 units x 1 variants, 2 passes
+np_T34: 8 rows, 1600 units x 1 variants, 1 passes
+np_T36: 2 rows, 400 units x 1 variants, 1 passes
+np_T39: 2 rows, 400 units x 1 variants, 1 passes
+np_T40: 2 rows, 400 units x 1 variants, 1 passes
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 176, in main
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 176, in <lambda>
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, idx) for idx in bk.values()])
+                                           ~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 174, in job
+    r_ = P2.run_units(mp, A, Bb, tg, fo, u, ("natural",), a.buf_gb / max(1, len(bk)), a.sub_rows, out, f"np_T{A.shape[1]}")
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run.py", line 77, in run_units
+    r = patch_p8(m, A[idx], Bb[idx], [tg[i] for i in idx], [fo[i] for i in idx], uu, variants=variants,
+                 sub_rows=sub_rows)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 581, in patch_p8
+    os_, _, _, _ = _experts_gate(m, xs, ti, tw, w, forced=forced)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 400, in _experts_gate
+    a = sv * u
+        ~~~^~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.32 GiB. GPU 0 has a total capacity of 22.06 GiB of which 909.44 MiB is free. Including non-PyTorch memory, this process has 21.16 GiB memory in use. Of the allocated memory 16.68 GiB is allocated by PyTorch, and 4.11 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T21:13:55Z END   relp-p9-mistral7b-e3_a2e-neuronpatch rc=1 (26s)
+2026-11-20T21:13:55Z START relp-p9-mistral7b-e3p3_a2e-path (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/12 (9s)
+buckets 4/12 (30s)
+buckets 6/12 (50s)
+buckets 8/12 (77s)
+buckets 10/12 (90s)
+buckets 12/12 (97s)
+path done in 97s
+2026-11-20T21:15:35Z END   relp-p9-mistral7b-e3p3_a2e-path rc=0 (100s)
+2026-11-20T21:15:35Z START relp-p9-mistral7b-e3p3_a2e-patch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 13312 units x 1 variants in 16 buckets, ~2 passes
+patch_T26: 2 rows, 256 units x 1 variants, 2 passes
+patch_T27: 4 rows, 256 units x 1 variants, 2 passes
+patch_T28: 28 rows, 2560 units x 1 variants, 2 passes
+patch_T29: 22 rows, 1024 units x 1 variants, 2 passes
+patch_T30: 22 rows, 1536 units x 1 variants, 2 passes
+patch_T31: 30 rows, 1536 units x 1 variants, 2 passes
+patch_T32: 20 rows, 2048 units x 1 variants, 2 passes
+patch_T33: 24 rows, 2048 units x 1 variants, 2 passes
+patch_T34: 6 rows, 768 units x 1 variants, 2 passes
+patch_T35: 12 rows, 768 units x 1 variants, 2 passes
+patch_T37: 6 rows, 256 units x 1 variants, 2 passes
+patch_T39: 2 rows, 256 units x 1 variants, 2 passes
+patch_T26 pass 1/2: 128 units in 31s
+patch_T27 pass 1/2: 128 units in 31s
+patch_T28 pass 1/2: 1280 units in 31s
+patch_T29 pass 1/2: 512 units in 31s
+patch_T30 pass 1/2: 768 units in 31s
+patch_T31 pass 1/2: 768 units in 31s
+patch_T32 pass 1/2: 1024 units in 31s
+patch_T33 pass 1/2: 1024 units in 31s
+patch_T34 pass 1/2: 384 units in 31s
+patch_T35 pass 1/2: 384 units in 31s
+patch_T37 pass 1/2: 128 units in 31s
+patch_T39 pass 1/2: 128 units in 31s
+patch_T26 pass 2/2: 128 units in 32s
+patch_T27 pass 2/2: 128 units in 32s
+patch_T28 pass 2/2: 1280 units in 32s
+patch_T29 pass 2/2: 512 units in 32s
+patch_T30 pass 2/2: 768 units in 32s
+patch_T31 pass 2/2: 768 units in 32s
+patch_T32 pass 2/2: 1024 units in 32s
+patch_T33 pass 2/2: 1024 units in 32s
+patch_T34 pass 2/2: 384 units in 32s
+patch_T35 pass 2/2: 384 units in 32s
+patch_T37 pass 2/2: 128 units in 32s
+patch_T39 pass 2/2: 128 units in 32s
+patch done in 72s
+2026-11-20T21:16:50Z END   relp-p9-mistral7b-e3p3_a2e-patch rc=0 (75s)
+2026-11-20T21:16:50Z START relp-p9-mistral7b-e3p3_a2e-addback (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 25/156 (55s)
+role: labels 50/156 (108s)
+role: labels 75/156 (160s)
+role: labels 100/156 (213s)
+role: labels 125/156 (266s)
+role: labels 150/156 (320s)
+role: labels 156/156 (335s)
+all: labels 25/71 (381s)
+all: labels 50/71 (428s)
+all: labels 71/71 (469s)
+addback done in 469s
+2026-11-20T21:24:42Z END   relp-p9-mistral7b-e3p3_a2e-addback rc=0 (472s)
+2026-11-20T21:24:42Z START relp-p9-mistral7b-e3p3_a2e-neurons (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e
+neurons: groups 8/14 (11s)
+neurons: groups 14/14 (17s)
+neurons done in 17s
+2026-11-20T21:25:02Z END   relp-p9-mistral7b-e3p3_a2e-neurons rc=0 (20s)
+2026-11-20T21:25:02Z START relp-p9-mistral7b-e3p3_a2e-neuronpatch (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e
+np_T26: 2 rows, 400 units x 1 variants, 1 passes
+np_T27: 2 rows, 400 units x 1 variants, 1 passes
+np_T28: 18 rows, 3600 units x 1 variants, 2 passes
+np_T29: 8 rows, 1600 units x 1 variants, 1 passes
+np_T30: 12 rows, 2400 units x 1 variants, 2 passes
+np_T31: 12 rows, 2400 units x 1 variants, 2 passes
+np_T32: 14 rows, 2800 units x 1 variants, 2 passes
+np_T33: 16 rows, 3200 units x 1 variants, 2 passes
+np_T34: 6 rows, 1200 units x 1 variants, 1 passes
+np_T35: 6 rows, 1200 units x 1 variants, 1 passes
+np_T37: 2 rows, 400 units x 1 variants, 1 passes
+np_T39: 2 rows, 400 units x 1 variants, 1 passes
+np_T26 pass 1/1: 400 units in 16s
+np_T27 pass 1/1: 400 units in 16s
+np_T28 pass 1/2: 2000 units in 16s
+np_T29 pass 1/1: 1600 units in 16s
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 176, in main
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 176, in <lambda>
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, idx) for idx in bk.values()])
+                                           ~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 174, in job
+    r_ = P2.run_units(mp, A, Bb, tg, fo, u, ("natural",), a.buf_gb / max(1, len(bk)), a.sub_rows, out, f"np_T{A.shape[1]}")
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run.py", line 77, in run_units
+    r = patch_p8(m, A[idx], Bb[idx], [tg[i] for i in idx], [fo[i] for i in idx], uu, variants=variants,
+                 sub_rows=sub_rows)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 581, in patch_p8
+    os_, _, _, _ = _experts_gate(m, xs, ti, tw, w, forced=forced)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 400, in _experts_gate
+    a = sv * u
+        ~~~^~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.11 GiB. GPU 0 has a total capacity of 22.06 GiB of which 801.44 MiB is free. Including non-PyTorch memory, this process has 21.27 GiB memory in use. Of the allocated memory 16.10 GiB is allocated by PyTorch, and 4.78 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-20T21:25:28Z END   relp-p9-mistral7b-e3p3_a2e-neuronpatch rc=1 (26s)
+2026-11-20T23:52:11Z START relp-p9-mistral7b-e3_e2a-neuronpatch (waited 0s): .venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --sub-rows 300 --buf-gb 2
+np_T14: 2 rows, 400 units x 1 variants, 1 passes
+np_T15: 4 rows, 800 units x 1 variants, 1 passes
+np_T16: 20 rows, 4000 units x 1 variants, 4 passes
+np_T17: 10 rows, 2000 units x 1 variants, 2 passes
+np_T18: 14 rows, 2800 units x 1 variants, 3 passes
+np_T19: 8 rows, 1600 units x 1 variants, 2 passes
+np_T20: 12 rows, 2400 units x 1 variants, 3 passes
+np_T21: 8 rows, 1600 units x 1 variants, 2 passes
+np_T22: 10 rows, 2000 units x 1 variants, 3 passes
+np_T23: 2 rows, 400 units x 1 variants, 1 passes
+np_T26: 2 rows, 400 units x 1 variants, 1 passes
+np_T27: 6 rows, 1200 units x 1 variants, 2 passes
+np_T28: 2 rows, 400 units x 1 variants, 1 passes
+np_T14 pass 1/1: 400 units in 14s
+np_T15 pass 1/1: 800 units in 14s
+np_T16 pass 1/4: 1000 units in 13s
+np_T17 pass 1/2: 1000 units in 13s
+np_T18 pass 1/3: 1000 units in 13s
+np_T19 pass 1/2: 800 units in 13s
+np_T20 pass 1/3: 800 units in 13s
+np_T21 pass 1/2: 800 units in 13s
+np_T22 pass 1/3: 800 units in 13s
+np_T23 pass 1/1: 400 units in 13s
+np_T26 pass 1/1: 400 units in 13s
+np_T27 pass 1/2: 600 units in 13s
+np_T28 pass 1/1: 400 units in 13s
+np_T16 pass 2/4: 1000 units in 10s
+np_T17 pass 2/2: 1000 units in 10s
+np_T18 pass 2/3: 1000 units in 10s
+np_T19 pass 2/2: 800 units in 10s
+np_T20 pass 2/3: 800 units in 10s
+np_T21 pass 2/2: 800 units in 10s
+np_T22 pass 2/3: 800 units in 10s
+np_T27 pass 2/2: 600 units in 10s
+np_T16 pass 3/4: 1000 units in 5s
+np_T18 pass 3/3: 800 units in 5s
+np_T20 pass 3/3: 800 units in 5s
+np_T22 pass 3/3: 400 units in 5s
+np_T16 pass 4/4: 1000 units in 3s
+neuronpatch done in 38s
+2026-11-20T23:52:52Z END   relp-p9-mistral7b-e3_e2a-neuronpatch rc=0 (41s)
+2026-11-20T23:52:52Z START relp-p9-mistral7b-e3_a2e-neuronpatch (waited 0s): .venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e --sub-rows 300 --buf-gb 2
+np_T28: 18 rows, 3600 units x 1 variants, 5 passes
+np_T29: 10 rows, 2000 units x 1 variants, 3 passes
+np_T30: 18 rows, 3600 units x 1 variants, 5 passes
+np_T31: 8 rows, 1600 units x 1 variants, 3 passes
+np_T32: 14 rows, 2800 units x 1 variants, 5 passes
+np_T33: 18 rows, 3600 units x 1 variants, 6 passes
+np_T34: 8 rows, 1600 units x 1 variants, 3 passes
+np_T36: 2 rows, 400 units x 1 variants, 1 passes
+np_T39: 2 rows, 400 units x 1 variants, 1 passes
+np_T40: 2 rows, 400 units x 1 variants, 1 passes
+np_T28 pass 1/5: 800 units in 10s
+np_T29 pass 1/3: 800 units in 10s
+np_T30 pass 1/5: 800 units in 10s
+np_T31 pass 1/3: 600 units in 10s
+np_T32 pass 1/5: 600 units in 10s
+np_T33 pass 1/6: 600 units in 10s
+np_T34 pass 1/3: 600 units in 10s
+np_T36 pass 1/1: 400 units in 10s
+np_T39 pass 1/1: 400 units in 10s
+np_T40 pass 1/1: 400 units in 10s
+np_T28 pass 2/5: 800 units in 8s
+np_T29 pass 2/3: 800 units in 8s
+np_T30 pass 2/5: 800 units in 8s
+np_T31 pass 2/3: 600 units in 8s
+np_T32 pass 2/5: 600 units in 8s
+np_T33 pass 2/6: 600 units in 8s
+np_T34 pass 2/3: 600 units in 8s
+np_T28 pass 3/5: 800 units in 7s
+np_T29 pass 3/3: 400 units in 7s
+np_T30 pass 3/5: 800 units in 7s
+np_T31 pass 3/3: 400 units in 7s
+np_T32 pass 3/5: 600 units in 7s
+np_T33 pass 3/6: 600 units in 7s
+np_T34 pass 3/3: 400 units in 7s
+np_T28 pass 4/5: 800 units in 5s
+np_T30 pass 4/5: 800 units in 5s
+np_T32 pass 4/5: 600 units in 5s
+np_T33 pass 4/6: 600 units in 5s
+np_T28 pass 5/5: 400 units in 4s
+np_T30 pass 5/5: 400 units in 4s
+np_T32 pass 5/5: 400 units in 4s
+np_T33 pass 5/6: 600 units in 4s
+np_T33 pass 6/6: 600 units in 2s
+neuronpatch done in 44s
+2026-11-20T23:53:39Z END   relp-p9-mistral7b-e3_a2e-neuronpatch rc=0 (47s)
+2026-11-20T23:53:39Z START relp-p9-mistral7b-e3p3_a2e-neuronpatch (waited 0s): .venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e --sub-rows 300 --buf-gb 2
+np_T26: 2 rows, 400 units x 1 variants, 1 passes
+np_T27: 2 rows, 400 units x 1 variants, 1 passes
+np_T28: 18 rows, 3600 units x 1 variants, 6 passes
+np_T29: 8 rows, 1600 units x 1 variants, 3 passes
+np_T30: 12 rows, 2400 units x 1 variants, 4 passes
+np_T31: 12 rows, 2400 units x 1 variants, 4 passes
+np_T32: 14 rows, 2800 units x 1 variants, 5 passes
+np_T33: 16 rows, 3200 units x 1 variants, 6 passes
+np_T34: 6 rows, 1200 units x 1 variants, 3 passes
+np_T35: 6 rows, 1200 units x 1 variants, 3 passes
+np_T37: 2 rows, 400 units x 1 variants, 1 passes
+np_T39: 2 rows, 400 units x 1 variants, 1 passes
+np_T26 pass 1/1: 400 units in 9s
+np_T27 pass 1/1: 400 units in 9s
+np_T28 pass 1/6: 600 units in 9s
+np_T29 pass 1/3: 600 units in 9s
+np_T30 pass 1/4: 600 units in 9s
+np_T31 pass 1/4: 600 units in 9s
+np_T32 pass 1/5: 600 units in 9s
+np_T33 pass 1/6: 600 units in 9s
+np_T34 pass 1/3: 400 units in 9s
+np_T35 pass 1/3: 400 units in 9s
+np_T37 pass 1/1: 400 units in 9s
+np_T39 pass 1/1: 400 units in 9s
+np_T28 pass 2/6: 600 units in 7s
+np_T29 pass 2/3: 600 units in 7s
+np_T30 pass 2/4: 600 units in 7s
+np_T31 pass 2/4: 600 units in 7s
+np_T32 pass 2/5: 600 units in 7s
+np_T33 pass 2/6: 600 units in 7s
+np_T34 pass 2/3: 400 units in 7s
+np_T35 pass 2/3: 400 units in 7s
+np_T28 pass 3/6: 600 units in 6s
+np_T29 pass 3/3: 400 units in 7s
+np_T30 pass 3/4: 600 units in 7s
+np_T31 pass 3/4: 600 units in 7s
+np_T32 pass 3/5: 600 units in 7s
+np_T33 pass 3/6: 600 units in 7s
+np_T34 pass 3/3: 400 units in 7s
+np_T35 pass 3/3: 400 units in 7s
+np_T28 pass 4/6: 600 units in 5s
+np_T30 pass 4/4: 600 units in 5s
+np_T31 pass 4/4: 600 units in 5s
+np_T32 pass 4/5: 600 units in 5s
+np_T33 pass 4/6: 600 units in 5s
+np_T28 pass 5/6: 600 units in 3s
+np_T32 pass 5/5: 400 units in 3s
+np_T33 pass 5/6: 600 units in 3s
+np_T28 pass 6/6: 600 units in 3s
+np_T33 pass 6/6: 200 units in 3s
+neuronpatch done in 40s
+2026-11-20T23:54:22Z END   relp-p9-mistral7b-e3p3_a2e-neuronpatch rc=0 (43s)

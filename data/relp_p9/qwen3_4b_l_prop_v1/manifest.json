@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "tokenizer_files": [
+      "config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+  },
+  "source_revision": "data/dial/pairs_l_prop_qwen3_4b.parquet + data/dial/case_sets_l_prop_qwen3_4b.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "l_prop": {
+      "task": "l_prop",
+      "files_sha256": {
+        "discovery": "9e35ece47bff271b680a6d020ee395a80e15aa1a9af73ecaa7f746c1c44564cf",
+        "calibration": "71394cf1c39fb489eca7676aeeff5483084c8d016e8155df37ae49a5305957f3",
+        "validation": "dc442ef5389114c5f587aadee49121aa4d622161b992d6a9ac0f847ed4ba1b78",
+        "test": "269abc71ab29f354b05f51cd05844e50bfd1f626b6f571ceabf20f23c40b981e"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 256,
+          "groups": 115,
+          "pairs": 128,
+          "lengths": {
+            "5": 28,
+            "6": 50,
+            "7": 56,
+            "8": 46,
+            "9": 12,
+            "10": 14,
+            "15": 50
+          },
+          "positions_first_change_to_final": {
+            "mean": 5.12,
+            "max": 8
+          },
+          "cases": {
+            "object_color": 20,
+            "object_material": 54,
+            "object_superclass": 56,
+            "substance_phase": 106,
+            "work_location": 20
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 13,
+          "pairs": 15,
+          "lengths": {
+            "5": 8,
+            "6": 8,
+            "7": 4,
+            "9": 4,
+            "10": 2,
+            "15": 4
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.13,
+            "max": 8
+          },
+          "cases": {
+            "object_color": 6,
+            "object_material": 12,
+            "substance_phase": 8,
+            "work_location": 4
+          }
+        },
+        "validation": {
+          "rows": 110,
+          "groups": 50,
+          "pairs": 55,
+          "lengths": {
+            "3": 4,
+            "5": 14,
+            "6": 32,
+            "7": 22,
+            "8": 4,
+            "9": 4,
+            "10": 6,
+            "15": 24
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.69,
+            "max": 8
+          },
+          "cases": {
+            "object_color": 10,
+            "object_material": 30,
+            "object_superclass": 8,
+            "object_taste": 6,
+            "substance_phase": 46,
+            "work_location": 10
+          }
+        },
+        "test": {
+          "rows": 116,
+          "groups": 50,
+          "pairs": 58,
+          "lengths": {
+            "3": 2,
+            "5": 8,
+            "6": 34,
+            "7": 34,
+            "9": 6,
+            "10": 16,
+            "15": 16
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.14,
+            "max": 8
+          },
+          "cases": {
+            "object_color": 22,
+            "object_material": 22,
+            "object_superclass": 4,
+            "object_taste": 6,
+            "substance_phase": 50,
+            "work_location": 12
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/dial/pairs_l_prop_qwen3_4b.parquet",
+        "case_sets": "data/dial/case_sets_l_prop_qwen3_4b.json",
+        "source_sha256": {
+          "pairs_l_prop_qwen3_4b.parquet": "c2dd6f5a22de29bd6d17c4f35f9aac0f1fb6460ae26f52d63ff9afb9292aa38b",
+          "case_sets_l_prop_qwen3_4b.json": "1c224687eb9a388ea8d69ae1fcb6d22860bcdb4e7a515567d4a973acb3e60b9f"
+        },
+        "case_set_pairs": {
+          "discovery": 128,
+          "validation": 128
+        }
+      },
+      "ids_checked_with": "pinned tokenizer Qwen/Qwen3-4B-Base@906bfd4b4dc7f14ee4320094d8b41684abff8539 (check-dense)",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true
+    }
+  }
+}

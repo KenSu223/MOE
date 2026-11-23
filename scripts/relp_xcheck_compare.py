@@ -1,0 +1,116 @@
+"""CPU comparison for docs/relp_transluce_check.md step 2 (.venv-analysis).
+
+A. Node scores on the same discovery pairs: the authors' NAP RelP (results/relp_xcheck/<model>/<task>/nodes_relp.pt) vs our protocol
+   RelP means (results/relp_sva_moe/<model>/paper/<task>/score_zero/aggregate.pt, endpoint A, mean over the same 300 rows):
+   Pearson over all neurons x positions, slope (theirs on ours), relative L2, sign agreement and overlap of the top-K by |score|.
+B. Faithfulness / completeness on the same 40 test pairs and the same K: the authors' eval (mean over the PATCH inputs of the batch)
+   vs our protocol keep / remove (calibration CLEAN mean, test_neuron_mean_q_routed) and zero baseline (test_neuron_zero).
+Writes results/tables/relp_xcheck_transluce.md and results/relp_xcheck/<model>/compare.json."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from relp_moe_p9_auc import md  # noqa: E402
+import pandas as pd  # noqa: E402
+
+TASKS = ("simple", "nounpp", "rc", "within_rc")
+
+
+def ours_mean(model, task):
+    a = torch.load(ROOT / f"results/relp_sva_moe/{model}/paper/{task}/score_zero/aggregate.pt", map_location="cpu", weights_only=False)
+    return a["mean"][:, :, 0, :].double().numpy(), int(a["n"])          # [L, T, I]
+
+
+def theirs(model, task, method="relp"):
+    f = ROOT / f"results/relp_xcheck/{model}/{task}/nodes_{method}.pt"
+    if not f.exists():
+        return None, None
+    z = torch.load(f, map_location="cpu", weights_only=False)
+    L = len(z["nodes"])
+    return np.stack([z["nodes"][f"mlp_{l}"].double().numpy() for l in range(L)]), z
+
+
+def topk(x, k):
+    return set(np.argsort(-np.abs(x.ravel()), kind="stable")[:k].tolist())
+
+
+def node_rows(model):
+    out = []
+    for method in ("relp", "relp_released", "ig", "ig_fixed"):
+      for task in TASKS:
+        t, z = theirs(model, task, method)
+        if t is None:
+            continue
+        o, n = ours_mean(model, task)
+        meta = json.loads((ROOT / f"results/relp_xcheck/{model}/{task}/nodes_{method}_meta.json").read_text())
+        x, y = o.ravel(), t.ravel()
+        r = dict(their_method=method, task=task, pairs=meta["n"], ours_pairs=n, tokenization_mismatches=meta["tokenization_mismatches"],
+                 pearson=float(np.corrcoef(x, y)[0, 1]), slope_theirs_on_ours=float(np.polyfit(x, y, 1)[0]),
+                 rel_l2=float(np.linalg.norm(y - x) / np.linalg.norm(x)))
+        top = np.argsort(-np.abs(x))[:100]
+        r["sign_agree_top100"] = float(np.mean(np.sign(x[top]) == np.sign(y[top])))
+        for k in (10, 100, 1000):
+            r[f"top{k}_overlap"] = len(topk(o, k) & topk(t, k)) / k
+        r["top1_same"] = topk(o, 1) == topk(t, 1)
+        fc = meta.get("forward_check")
+        if fc:   # clean margins of their scoring model vs our engine (score cases, endpoint A) on the same rows
+            cs = pd.read_parquet(ROOT / f"results/relp_sva_moe/{model}/paper/{task}/score_zero/cases.parquet").set_index("row_id")
+            d = np.array(fc["margins"]) - cs.loc[fc["rows"], "margin_A"].values
+            r["fwd_max_abs_margin_diff"] = float(np.abs(d).max())
+            r["fwd_mean_margin"] = float(np.mean(fc["margins"]))
+        out.append(r)
+    return pd.DataFrame(out)
+
+
+def fc_rows(model, split="test"):
+    out = []
+    for method, task in ((m, t) for m in ("relp", "relp_released", "ig", "ig_fixed") for t in TASKS):
+        f = ROOT / f"results/relp_xcheck/{model}/{task}/fc_{method}_{split}.json"
+        if not f.exists():
+            continue
+        their = {d["budget"]: d for d in json.loads(f.read_text())["data"]}
+        ours = {}
+        for base in ("mean_q_routed", "zero"):
+            s = ROOT / f"results/relp_sva_moe/{model}/paper/{task}/{split}/{split}_neuron_{base}/summary.json"
+            if s.exists():
+                for d in json.loads(s.read_text()):
+                    if d["ranking"] == "relp" and d["intervention"] in ("keep", "remove"):
+                        ours[(base, d["budget"], d["intervention"])] = d["normalized"]
+        for k, d in their.items():
+            if not isinstance(k, int):
+                continue
+            out.append(dict(their_method=method, task=task, K=k, n_nodes=d["n_nodes"], their_faithfulness=d["faithfulness"], ours_keep_mean=ours.get(("mean_q_routed", k, "keep")),
+                            their_completeness=d["completeness"], ours_remove_mean=ours.get(("mean_q_routed", k, "remove")),
+                            ours_keep_zero=ours.get(("zero", k, "keep")), ours_remove_zero=ours.get(("zero", k, "remove")),
+                            their_fm=d["fm"], their_fempty=d["fempty"]))
+    return pd.DataFrame(out)
+
+
+def main():
+    model = sys.argv[1] if len(sys.argv) > 1 else "qwen3_4b"
+    A = node_rows(model)
+    B = fc_rows(model)
+    lines = ["# Our RelP vs the authors' code (TransluceAI/circuits @ 2d215d4)", "",
+             f"Generated by scripts/relp_xcheck_compare.py ({model}). See docs/relp_transluce_check.md.", "",
+             "## A. Node scores on the same discovery pairs (authors' NAP vs our protocol RelP, endpoint A)", "",
+             "relp = their RelP with the causal mask restored; relp_released = as released (no causal mask under transformers 4.57.3);",
+             "ig = their IG baseline (IG over MLP activations, 10 steps, true gradient) - a different method, shown for its agreement with RelP.", "",
+             md(A.set_index(["their_method", "task"]).round(4)) if len(A) else "(not run)", "",
+             "## B. Faithfulness (keep) / completeness (remove) on the same 40 test pairs, same top-K", "",
+             "their_* = the authors' eval (mean over the PATCH inputs of the 40 test pairs); ours_*_mean = our protocol with the calibration",
+             "CLEAN mean; ours_*_zero = zero baseline. Rankings: each side its own RelP scores.", "",
+             md(B.set_index(["their_method", "task", "K"]).round(3)) if len(B) else "(not run)", ""]
+    (ROOT / "results/tables/relp_xcheck_transluce.md").write_text("\n".join(lines) + "\n")
+    od = ROOT / f"results/relp_xcheck/{model}"
+    od.mkdir(parents=True, exist_ok=True)
+    (od / "compare.json").write_text(json.dumps(dict(nodes=A.to_dict("records"), fc=B.to_dict("records")), indent=1, default=float))
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

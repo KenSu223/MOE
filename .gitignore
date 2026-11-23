@@ -47,3 +47,14 @@ results/relp_p8/**/*_part_[0-9]*.npz
 results/relp_p8/**/routes_T*.pt
 results/relp_moe_dev/p8_smoke*/**/*_part_[0-9]*.npz
 results/relp_moe_dev/p8_smoke*/**/router_logits.npy
+
+# Phase 9 (IG baseline, more models, 16-task map) and the authors'-code cross-check: kept on the root disk only -
+#  step-4 routing records (input of the GPU steps only), resumable chunks merged row for row into the parquet beside them,
+#  partial runs superseded by their reruns (*_incomplete_<time>), dense dev scores, neuron-level node tensors of the cross-check
+results/relp_p9/**/routes_T*.pt
+results/relp_p9/**/*_part_[0-9]*.npz
+results/relp_p9/**/*_incomplete_*/
+results/relp_moe_dev/p9_smoke*/**/*_part_[0-9]*.npz
+results/relp_dense_dev/**/aggregate*.pt
+results/relp_dense_dev/**/interventions.jsonl
+results/relp_xcheck/**/nodes_*.pt

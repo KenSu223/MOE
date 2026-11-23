@@ -1,0 +1,436 @@
+2026-11-18T08:12:03Z START relp-p9-mixtral22-simple-verify (waited 56s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --output-dir results/relp_sva_moe/mixtral22/paper/simple/verify
+{"passed": true, "n_checks": 2500, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.05992335081100464, "metric_functional_batched_vs_single_max_abs": 0.05992335081100464, "metric_abs_mean": 5.399901390075684, "route_sets_native_batched_vs_single_changed": 29}}
+2026-11-18T08:21:17Z END   relp-p9-mixtral22-simple-verify rc=0 (554s)
+2026-11-18T08:24:55Z START relp-p9-mixtral22-simple-score_zero (waited 218s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/mixtral22/paper/simple/score_zero
+scored 236/236
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-18T08:34:06Z END   relp-p9-mixtral22-simple-score_zero rc=0 (551s)
+2026-11-18T08:38:33Z START relp-p9-mixtral22-simple-score_mean (waited 267s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mixtral22/paper/simple/score_zero --output-dir results/relp_sva_moe/mixtral22/paper/simple/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-18T08:43:39Z END   relp-p9-mixtral22-simple-score_mean rc=0 (306s)
+2026-11-18T08:53:41Z START relp-p9-mixtral22-simple-validation (waited 602s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mixtral22/paper/simple/score_zero results/relp_sva_moe/mixtral22/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/simple/validation
+2026-11-18T08:59:05Z END   relp-p9-mixtral22-simple-validation rc=0 (324s)
+2026-11-18T09:06:40Z START relp-p9-mixtral22-simple-test (waited 455s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --split test --score-dirs results/relp_sva_moe/mixtral22/paper/simple/score_zero results/relp_sva_moe/mixtral22/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/simple/test
+2026-11-18T09:12:02Z END   relp-p9-mixtral22-simple-test rc=0 (322s)
+2026-11-18T09:22:38Z START relp-p9-mixtral22-simple-endpointB (waited 636s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/simple/score_endpointB
+endpointB done in 818s
+2026-11-18T09:36:45Z END   relp-p9-mixtral22-simple-endpointB rc=0 (847s)
+2026-11-18T09:56:27Z START relp-p9-mixtral22-simple-patch_full (waited 1182s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/simple/patch_full
+316 rows, 126120 units (1 positions), 1 passes (cap 162760 units)
+pass 1/1: 126120 units in 347s
+patch done in 627s
+2026-11-18T10:07:29Z END   relp-p9-mixtral22-simple-patch_full rc=0 (662s)
+2026-11-18T10:12:36Z START relp-p9-mixtral22-simple-noise (waited 307s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mixtral22/paper/simple/p8_noise
+40 rows, 15946 units (1 positions), 1 passes (cap 162760 units)
+pass 1/1: 15946 units in 282s
+patch done in 561s
+2026-11-18T10:22:37Z END   relp-p9-mixtral22-simple-noise rc=0 (601s)
+2026-11-18T10:35:44Z START relp-p9-mixtral22-simple-probe (waited 787s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/simple/p8_probe
+probe done in 279s
+2026-11-18T10:40:50Z END   relp-p9-mixtral22-simple-probe rc=0 (306s)
+2026-11-18T10:50:06Z START relp-p9-mixtral22-simple-rules (waited 556s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/simple/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.4280707836151123}
+endpoint B: 12 variants in 254s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.4280707836151123}
+endpoint A: 12 variants in 280s
+rules done in 813s
+2026-11-18T11:04:07Z END   relp-p9-mixtral22-simple-rules rc=0 (841s)
+2026-11-18T11:17:46Z START relp-p9-mixtral22-simple-path (waited 819s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --sub-rows 600 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/mixtral22/paper/simple/p8_path
+path pairs 50/236 (809s)
+path pairs 100/236 (1580s)
+path pairs 150/236 (2350s)
+path pairs 200/236 (3119s)
+path pairs 236/236 (3891s)
+path done in 3891s
+2026-11-18T12:23:12Z END   relp-p9-mixtral22-simple-path rc=0 (3926s)
+2026-11-18T12:56:52Z START relp-p9-mixtral22-simple-freeze (waited 2020s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py freeze --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --sub-rows 600 --freeze-rows 50 --output-dir results/relp_sva_moe/mixtral22/paper/simple/p8_freeze
+freeze: 50 rows, 9409 units x 8 variants, 1 passes
+freeze pass 1/1: 9409 units in 304s
+freeze done in 304s
+2026-11-18T13:02:29Z END   relp-p9-mixtral22-simple-freeze rc=0 (337s)
+2026-11-18T13:05:41Z START relp-p9-mixtral22-simple-addback (waited 192s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --output-dir results/relp_sva_moe/mixtral22/paper/simple/p9_addback
+25 rankings, 225 labels, 421 eligible units
+labels 46/225 (286s)
+labels 92/225 (567s)
+labels 138/225 (848s)
+labels 184/225 (1130s)
+labels 225/225 (1411s)
+addback done in 1415s
+2026-11-18T13:29:47Z END   relp-p9-mixtral22-simple-addback rc=0 (1446s)
+2026-11-18T13:34:51Z START relp-p9-mixtral22-nounpp-verify (waited 304s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/verify
+{"passed": true, "n_checks": 2500, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.08209729194641113, "metric_functional_batched_vs_single_max_abs": 0.08209729194641113, "metric_abs_mean": 3.850834608078003, "route_sets_native_batched_vs_single_changed": 29}}
+2026-11-18T13:44:27Z END   relp-p9-mixtral22-nounpp-verify rc=0 (576s)
+2026-11-18T13:49:16Z START relp-p9-mixtral22-nounpp-score_zero (waited 289s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-18T13:58:43Z END   relp-p9-mixtral22-nounpp-score_zero rc=0 (567s)
+2026-11-18T14:05:14Z START relp-p9-mixtral22-nounpp-score_mean (waited 391s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mixtral22/paper/nounpp/score_zero --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-18T14:10:38Z END   relp-p9-mixtral22-nounpp-score_mean rc=0 (324s)
+2026-11-18T14:21:04Z START relp-p9-mixtral22-nounpp-validation (waited 626s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mixtral22/paper/nounpp/score_zero results/relp_sva_moe/mixtral22/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/validation
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 471, in main
+    results = evaluate(m, rows, jobs, pools.pop(), a.eval_chunk)
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 289, in evaluate
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 237, in experts
+    qp[tok, pos] = (a * topw[tok, pos, None]).to(self.dtype).detach()
+                    ~~^~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 266.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 105.44 MiB is free. Including non-PyTorch memory, this process has 21.93 GiB memory in use. Of the allocated memory 20.68 GiB is allocated by PyTorch, and 965.01 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-18T14:22:30Z END   relp-p9-mixtral22-nounpp-validation rc=1 (86s)
+2026-11-18T14:25:18Z START relp-p9-mixtral22-nounpp-test (waited 168s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --split test --score-dirs results/relp_sva_moe/mixtral22/paper/nounpp/score_zero results/relp_sva_moe/mixtral22/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/test
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 471, in main
+    results = evaluate(m, rows, jobs, pools.pop(), a.eval_chunk)
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 289, in evaluate
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 231, in experts
+    a = self.act(g, u, relp)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 162, in act
+    return F.silu(g) * u
+           ~~~~~~~~~~^~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 120.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 97.44 MiB is free. Including non-PyTorch memory, this process has 21.93 GiB memory in use. Of the allocated memory 21.14 GiB is allocated by PyTorch, and 508.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-18T14:26:13Z END   relp-p9-mixtral22-nounpp-test rc=1 (55s)
+2026-11-18T14:32:32Z START relp-p9-mixtral22-nounpp-endpointB (waited 379s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/score_endpointB
+endpointB done in 820s
+2026-11-18T14:46:39Z END   relp-p9-mixtral22-nounpp-endpointB rc=0 (847s)
+2026-11-18T14:52:03Z START relp-p9-mixtral22-nounpp-patch_full (waited 323s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/patch_full
+380 rows, 573884 units (4 positions), 8 passes (cap 81380 units)
+pass 1/8: 80186 units in 403s
+pass 2/8: 80212 units in 395s
+pass 3/8: 80010 units in 395s
+pass 4/8: 79994 units in 394s
+pass 5/8: 79934 units in 395s
+pass 6/8: 79922 units in 401s
+pass 7/8: 80032 units in 398s
+pass 8/8: 13594 units in 281s
+patch done in 3342s
+2026-11-18T15:48:18Z END   relp-p9-mixtral22-nounpp-patch_full rc=0 (3375s)
+2026-11-18T15:56:32Z START relp-p9-mixtral22-nounpp-noise (waited 494s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p8_noise
+40 rows, 60548 units (4 positions), 1 passes (cap 81380 units)
+pass 1/1: 60548 units in 339s
+patch done in 618s
+2026-11-18T16:07:22Z END   relp-p9-mixtral22-nounpp-noise rc=0 (650s)
+2026-11-18T16:21:32Z START relp-p9-mixtral22-nounpp-probe (waited 850s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p8_probe
+probe done in 279s
+2026-11-18T16:26:44Z END   relp-p9-mixtral22-nounpp-probe rc=0 (312s)
+2026-11-18T16:29:54Z START relp-p9-mixtral22-nounpp-rules (waited 190s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.131371021270752}
+endpoint B: 12 variants in 264s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.095846652984619}
+endpoint A: 12 variants in 283s
+rules done in 826s
+2026-11-18T16:44:09Z END   relp-p9-mixtral22-nounpp-rules rc=0 (855s)
+2026-11-18T16:49:02Z START relp-p9-mixtral22-nounpp-path (waited 293s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --sub-rows 600 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p8_path
+path pairs 50/300 (810s)
+path pairs 100/300 (1588s)
+path pairs 150/300 (2362s)
+path pairs 200/300 (3141s)
+path pairs 250/300 (3916s)
+path pairs 300/300 (4693s)
+path done in 4693s
+2026-11-18T18:07:50Z END   relp-p9-mixtral22-nounpp-path rc=0 (4728s)
+2026-11-18T18:17:14Z START relp-p9-mixtral22-nounpp-freeze (waited 564s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py freeze --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --sub-rows 600 --freeze-rows 50 --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p8_freeze
+freeze: 50 rows, 22556 units x 8 variants, 3 passes
+freeze pass 1/3: 9919 units in 433s
+freeze pass 2/3: 9929 units in 436s
+freeze pass 3/3: 2708 units in 282s
+freeze done in 1157s
+2026-11-18T18:37:09Z END   relp-p9-mixtral22-nounpp-freeze rc=0 (1195s)
+2026-11-18T18:49:13Z START relp-p9-mixtral22-nounpp-addback (waited 724s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p9_addback
+25 rankings, 252 labels, 1368 eligible units
+labels 23/252 (291s)
+labels 46/252 (572s)
+labels 69/252 (853s)
+labels 92/252 (1134s)
+labels 115/252 (1415s)
+labels 138/252 (1696s)
+labels 161/252 (1977s)
+labels 184/252 (2258s)
+labels 207/252 (2539s)
+labels 230/252 (2820s)
+labels 252/252 (3101s)
+addback done in 3103s
+2026-11-18T19:41:31Z END   relp-p9-mixtral22-nounpp-addback rc=0 (3138s)
+2026-11-18T20:02:07Z START relp-p9-mixtral22-rc-verify (waited 1236s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --output-dir results/relp_sva_moe/mixtral22/paper/rc/verify
+{"passed": true, "n_checks": 2500, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.10424923896789551, "metric_functional_batched_vs_single_max_abs": 0.10424923896789551, "metric_abs_mean": 3.4188289642333984, "route_sets_native_batched_vs_single_changed": 34}}
+2026-11-18T20:12:02Z END   relp-p9-mixtral22-rc-verify rc=0 (595s)
+2026-11-18T20:16:47Z START relp-p9-mixtral22-rc-score_zero (waited 285s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/mixtral22/paper/rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-18T20:26:12Z END   relp-p9-mixtral22-rc-score_zero rc=0 (565s)
+2026-11-18T20:29:48Z START relp-p9-mixtral22-rc-score_mean (waited 215s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mixtral22/paper/rc/score_zero --output-dir results/relp_sva_moe/mixtral22/paper/rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-18T20:35:08Z END   relp-p9-mixtral22-rc-score_mean rc=0 (320s)
+2026-11-18T20:38:50Z START relp-p9-mixtral22-rc-validation (waited 222s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mixtral22/paper/rc/score_zero results/relp_sva_moe/mixtral22/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/rc/validation
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 471, in main
+    results = evaluate(m, rows, jobs, pools.pop(), a.eval_chunk)
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 289, in evaluate
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 237, in experts
+    qp[tok, pos] = (a * topw[tok, pos, None]).to(self.dtype).detach()
+                    ~~^~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 272.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 239.44 MiB is free. Including non-PyTorch memory, this process has 21.79 GiB memory in use. Of the allocated memory 21.06 GiB is allocated by PyTorch, and 445.03 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-18T20:39:57Z END   relp-p9-mixtral22-rc-validation rc=1 (67s)
+2026-11-18T20:45:17Z START relp-p9-mixtral22-rc-test (waited 320s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/mixtral22/paper/rc/score_zero results/relp_sva_moe/mixtral22/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/rc/test
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 471, in main
+    results = evaluate(m, rows, jobs, pools.pop(), a.eval_chunk)
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 289, in evaluate
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 237, in experts
+    qp[tok, pos] = (a * topw[tok, pos, None]).to(self.dtype).detach()
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 134.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 73.44 MiB is free. Including non-PyTorch memory, this process has 21.96 GiB memory in use. Of the allocated memory 21.30 GiB is allocated by PyTorch, and 362.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-18T20:46:24Z END   relp-p9-mixtral22-rc-test rc=1 (67s)
+2026-11-18T20:52:08Z START relp-p9-mixtral22-rc-endpointB (waited 344s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/rc/score_endpointB
+endpointB done in 819s
+2026-11-18T21:06:21Z END   relp-p9-mixtral22-rc-endpointB rc=0 (853s)
+2026-11-18T21:10:58Z START relp-p9-mixtral22-rc-patch_full (waited 277s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/rc/patch_full
+380 rows, 718594 units (5 positions), 11 passes (cap 69754 units)
+pass 1/11: 67838 units in 398s
+pass 2/11: 68192 units in 393s
+pass 3/11: 68270 units in 398s
+pass 4/11: 68132 units in 393s
+pass 5/11: 68006 units in 393s
+pass 6/11: 68164 units in 393s
+pass 7/11: 68186 units in 393s
+pass 8/11: 68310 units in 399s
+pass 9/11: 69624 units in 398s
+pass 10/11: 68120 units in 392s
+pass 11/11: 35752 units in 296s
+patch done in 4527s
+2026-11-18T22:26:55Z END   relp-p9-mixtral22-rc-patch_full rc=0 (4557s)
+2026-11-18T22:37:04Z START relp-p9-mixtral22-rc-noise (waited 609s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mixtral22/paper/rc/p8_noise
+40 rows, 75450 units (5 positions), 2 passes (cap 69754 units)
+pass 1/2: 67890 units in 391s
+pass 2/2: 7560 units in 280s
+patch done in 950s
+2026-11-18T22:53:23Z END   relp-p9-mixtral22-rc-noise rc=0 (979s)
+2026-11-18T23:00:57Z START relp-p9-mixtral22-rc-probe (waited 453s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/rc/p8_probe
+probe done in 279s
+2026-11-18T23:06:10Z END   relp-p9-mixtral22-rc-probe rc=0 (313s)
+2026-11-18T23:16:42Z START relp-p9-mixtral22-rc-rules (waited 632s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 1.5490291118621826}
+endpoint B: 12 variants in 268s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 1.7075358629226685}
+endpoint A: 12 variants in 283s
+rules done in 831s
+2026-11-18T23:31:07Z END   relp-p9-mixtral22-rc-rules rc=0 (865s)
+2026-11-18T23:52:32Z START relp-p9-mixtral22-rc-path (waited 1285s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --sub-rows 600 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/mixtral22/paper/rc/p8_path
+path pairs 50/300 (821s)
+path pairs 100/300 (1626s)
+path pairs 150/300 (2430s)
+path pairs 200/300 (3236s)
+path pairs 250/300 (4038s)
+path pairs 300/300 (4842s)
+path done in 4843s
+2026-11-19T01:13:48Z END   relp-p9-mixtral22-rc-path rc=0 (4876s)
+2026-11-19T01:22:30Z START relp-p9-mixtral22-rc-freeze (waited 522s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py freeze --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --sub-rows 600 --freeze-rows 50 --output-dir results/relp_sva_moe/mixtral22/paper/rc/p8_freeze
+freeze: 50 rows, 24726 units x 8 variants, 3 passes
+freeze pass 1/3: 8421 units in 427s
+freeze pass 2/3: 8401 units in 427s
+freeze pass 3/3: 7904 units in 407s
+freeze done in 1273s
+2026-11-19T01:44:18Z END   relp-p9-mixtral22-rc-freeze rc=0 (1308s)
+2026-11-19T01:55:45Z START relp-p9-mixtral22-rc-addback (waited 687s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --output-dir results/relp_sva_moe/mixtral22/paper/rc/p9_addback
+25 rankings, 252 labels, 1628 eligible units
+labels 19/252 (302s)
+labels 38/252 (582s)
+labels 57/252 (863s)
+labels 76/252 (1144s)
+labels 95/252 (1425s)
+labels 114/252 (1706s)
+labels 133/252 (1987s)
+labels 152/252 (2267s)
+labels 171/252 (2548s)
+labels 190/252 (2829s)
+labels 209/252 (3110s)
+labels 228/252 (3391s)
+labels 247/252 (3672s)
+labels 252/252 (3951s)
+addback done in 3959s
+2026-11-19T03:02:24Z END   relp-p9-mixtral22-rc-addback rc=0 (3999s)
+2026-11-19T03:15:48Z START relp-p9-mixtral22-within_rc-verify (waited 804s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py verify --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/verify
+{"passed": true, "n_checks": 2500, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.34358787536621094, "metric_functional_batched_vs_single_max_abs": 0.34358787536621094, "metric_abs_mean": 3.768423557281494, "route_sets_native_batched_vs_single_changed": 54}}
+2026-11-19T03:25:38Z END   relp-p9-mixtral22-within_rc-verify rc=0 (590s)
+2026-11-19T03:43:58Z START relp-p9-mixtral22-within_rc-score_zero (waited 1100s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T03:53:46Z END   relp-p9-mixtral22-within_rc-score_zero rc=0 (588s)
+2026-11-19T04:30:09Z START relp-p9-mixtral22-within_rc-score_mean (waited 2183s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py score --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/mixtral22/paper/within_rc/score_zero --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-19T04:35:35Z END   relp-p9-mixtral22-within_rc-score_mean rc=0 (326s)
+2026-11-19T04:53:59Z START relp-p9-mixtral22-within_rc-validation (waited 1104s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mixtral22/paper/within_rc/score_zero results/relp_sva_moe/mixtral22/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/validation
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 471, in main
+    results = evaluate(m, rows, jobs, pools.pop(), a.eval_chunk)
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 289, in evaluate
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 231, in experts
+    a = self.act(g, u, relp)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 162, in act
+    return F.silu(g) * u
+           ~~~~~~~~~~^~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 66.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 11.44 MiB is free. Including non-PyTorch memory, this process has 22.02 GiB memory in use. Of the allocated memory 20.91 GiB is allocated by PyTorch, and 821.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19T04:55:16Z END   relp-p9-mixtral22-within_rc-validation rc=1 (77s)
+2026-11-19T05:18:36Z START relp-p9-mixtral22-within_rc-test (waited 1400s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/mixtral22/paper/within_rc/score_zero results/relp_sva_moe/mixtral22/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/test
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 471, in main
+    results = evaluate(m, rows, jobs, pools.pop(), a.eval_chunk)
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 289, in evaluate
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 237, in experts
+    qp[tok, pos] = (a * topw[tok, pos, None]).to(self.dtype).detach()
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 31.44 MiB is free. Including non-PyTorch memory, this process has 22.00 GiB memory in use. Of the allocated memory 20.92 GiB is allocated by PyTorch, and 799.32 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19T05:19:41Z END   relp-p9-mixtral22-within_rc-test rc=1 (65s)
+2026-11-19T05:44:15Z START relp-p9-mixtral22-within_rc-endpointB (waited 1474s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py endpointB --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/score_endpointB
+endpointB done in 834s
+2026-11-19T05:58:45Z END   relp-p9-mixtral22-within_rc-endpointB rc=0 (870s)
+2026-11-19T06:12:02Z START relp-p9-mixtral22-within_rc-patch_full (waited 797s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/patch_full
+380 rows, 148592 units (1 positions), 2 passes (cap 81380 units)
+pass 1/2: 81278 units in 400s
+pass 2/2: 67314 units in 354s
+patch done in 1033s
+2026-11-19T06:29:45Z END   relp-p9-mixtral22-within_rc-patch_full rc=0 (1063s)
+2026-11-19T06:43:17Z START relp-p9-mixtral22-within_rc-noise (waited 812s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p8_noise
+40 rows, 15646 units (1 positions), 1 passes (cap 81380 units)
+pass 1/1: 15646 units in 290s
+patch done in 568s
+2026-11-19T06:53:19Z END   relp-p9-mixtral22-within_rc-noise rc=0 (602s)
+2026-11-19T07:16:47Z START relp-p9-mixtral22-within_rc-probe (waited 1408s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py probe --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p8_probe
+probe done in 279s
+2026-11-19T07:22:05Z END   relp-p9-mixtral22-within_rc-probe rc=0 (318s)
+2026-11-19T07:39:23Z START relp-p9-mixtral22-within_rc-rules (waited 1038s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --sub-rows 600 --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.997520923614502}
+endpoint B: 12 variants in 265s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 2.742011070251465}
+endpoint A: 12 variants in 282s
+rules done in 826s
+2026-11-19T07:53:37Z END   relp-p9-mixtral22-within_rc-rules rc=0 (854s)
+2026-11-19T08:13:39Z START relp-p9-mixtral22-within_rc-path (waited 1202s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --sub-rows 600 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p8_path
+path pairs 50/300 (810s)
+path pairs 100/300 (1587s)
+path pairs 150/300 (2362s)
+path pairs 200/300 (3134s)
+path pairs 250/300 (3910s)
+path pairs 300/300 (4684s)
+path done in 4684s
+2026-11-19T09:32:11Z END   relp-p9-mixtral22-within_rc-path rc=0 (4712s)
+2026-11-19T10:08:39Z START relp-p9-mixtral22-within_rc-freeze (waited 2188s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py freeze --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --sub-rows 600 --freeze-rows 50 --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p8_freeze
+freeze: 50 rows, 9534 units x 8 variants, 1 passes
+freeze pass 1/1: 9534 units in 414s
+freeze done in 415s
+2026-11-19T10:16:07Z END   relp-p9-mixtral22-within_rc-freeze rc=0 (448s)
+2026-11-19T10:42:14Z START relp-p9-mixtral22-within_rc-addback (waited 1567s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p9_addback
+25 rankings, 252 labels, 1215 eligible units
+labels 23/252 (294s)
+labels 46/252 (575s)
+labels 69/252 (856s)
+labels 92/252 (1137s)
+labels 115/252 (1418s)
+labels 138/252 (1699s)
+labels 161/252 (1980s)
+labels 184/252 (2261s)
+labels 207/252 (2542s)
+labels 230/252 (2823s)
+labels 252/252 (3103s)
+addback done in 3105s
+2026-11-19T11:34:34Z END   relp-p9-mixtral22-within_rc-addback rc=0 (3140s)
+2026-11-19T12:17:24Z START relp-p9-mixtral22-nounpp-validation (waited 2551s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --split validation --score-dirs results/relp_sva_moe/mixtral22/paper/nounpp/score_zero results/relp_sva_moe/mixtral22/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --eval-chunk 260 --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/validation
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 471, in main
+    results = evaluate(m, rows, jobs, pools.pop(), a.eval_chunk)
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 289, in evaluate
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 237, in experts
+    qp[tok, pos] = (a * topw[tok, pos, None]).to(self.dtype).detach()
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 11.44 MiB is free. Including non-PyTorch memory, this process has 22.02 GiB memory in use. Of the allocated memory 20.50 GiB is allocated by PyTorch, and 1.22 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19T12:18:35Z END   relp-p9-mixtral22-nounpp-validation rc=1 (71s)

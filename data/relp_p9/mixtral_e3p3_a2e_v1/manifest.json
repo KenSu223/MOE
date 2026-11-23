@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "mistralai/Mixtral-8x7B-v0.1",
+    "revision": "fc7ac94680e38d7348cfa806e51218e6273104b0",
+    "tokenizer_files": [
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "tokenizer.model"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+      "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+      "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+      "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b",
+      "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+    "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+    "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+    "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+    "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b"
+  },
+  "source_revision": "data/dial/pairs_e3p3_a2e_mixtral_bos.parquet + data/dial/case_sets_e3p3_a2e_mixtral_bos.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "e3p3_a2e": {
+      "task": "e3p3_a2e",
+      "files_sha256": {
+        "discovery": "1046c652c66619fe101a4b068b1db268a9b3cdf7e9a701ac5e97e4d2ba81bced",
+        "calibration": "3295fc2323f4ab7027199de74a58bcd1c1125964b3d153e982d8db1f2f899177",
+        "validation": "506cd7ef8e287e6f8c40089bcabff907004f46081f25ebce8ce1114a7709f2d0",
+        "test": "8440178729ac198bf3bcaf376d8dc7a5d9d07fa5938ba3c5a54377a94b40536d"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 160,
+          "groups": 80,
+          "pairs": 80,
+          "lengths": {
+            "26": 4,
+            "27": 2,
+            "28": 20,
+            "29": 26,
+            "30": 28,
+            "31": 14,
+            "32": 22,
+            "33": 10,
+            "34": 6,
+            "35": 10,
+            "36": 4,
+            "37": 4,
+            "39": 4,
+            "40": 4,
+            "41": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 6.86,
+            "max": 7
+          },
+          "cases": {
+            "names|o1": 22,
+            "objects|o1": 96,
+            "objects|o2": 42
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 15,
+          "pairs": 15,
+          "lengths": {
+            "28": 2,
+            "29": 4,
+            "30": 2,
+            "31": 8,
+            "32": 6,
+            "33": 2,
+            "34": 2,
+            "37": 2,
+            "41": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 6.87,
+            "max": 7
+          },
+          "cases": {
+            "names|o1": 4,
+            "objects|o1": 14,
+            "objects|o2": 12
+          }
+        },
+        "validation": {
+          "rows": 64,
+          "groups": 32,
+          "pairs": 32,
+          "lengths": {
+            "27": 6,
+            "28": 16,
+            "29": 2,
+            "30": 12,
+            "31": 4,
+            "32": 8,
+            "33": 4,
+            "34": 4,
+            "35": 4,
+            "39": 2,
+            "40": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 6.81,
+            "max": 7
+          },
+          "cases": {
+            "names|o1": 12,
+            "objects|o1": 32,
+            "objects|o2": 20
+          }
+        },
+        "test": {
+          "rows": 66,
+          "groups": 33,
+          "pairs": 33,
+          "lengths": {
+            "27": 2,
+            "28": 8,
+            "29": 4,
+            "30": 12,
+            "31": 10,
+            "32": 6,
+            "33": 10,
+            "34": 2,
+            "35": 6,
+            "36": 2,
+            "38": 2,
+            "40": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 6.85,
+            "max": 7
+          },
+          "cases": {
+            "names|o1": 12,
+            "objects|o1": 26,
+            "objects|o2": 28
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/dial/pairs_e3p3_a2e_mixtral_bos.parquet",
+        "case_sets": "data/dial/case_sets_e3p3_a2e_mixtral_bos.json",
+        "source_sha256": {
+          "pairs_e3p3_a2e_mixtral_bos.parquet": "95368a0bede7929cef9f95ce796bbee50851bf6e037dfebbad1a72c7b48c5e12",
+          "case_sets_e3p3_a2e_mixtral_bos.json": "5141271b3811917de2c31db9ae122448769c5fa30319936e4079265787440eb7"
+        },
+        "case_set_pairs": {
+          "discovery": 80,
+          "validation": 80
+        }
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true
+    }
+  }
+}

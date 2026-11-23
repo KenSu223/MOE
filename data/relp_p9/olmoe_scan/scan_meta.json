@@ -1,0 +1,24 @@
+{
+ "utc": "2026-11-18T07:55:40Z",
+ "status": "complete",
+ "seconds": 79.2,
+ "model_dir": "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+ "dtype": "bfloat16",
+ "engine": "moetrace.relp_moe_stream.StreamRelP forward_pass",
+ "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+ "torch": "2.15.0+cu132",
+ "prompts": 43764,
+ "pairs": 15550,
+ "probes": 12664,
+ "passes": 3,
+ "max_tokens": 400000,
+ "chunk": 1024,
+ "candidates_sha256": "5c57378f891ea26d856f12899b92e65c5fcce2b8ea0de801e5d137ba73a928f6",
+ "probes_sha256": "0e52087c1eaa330b4dcd968f3740ed4b7952446212d555b11d4eeca694ee5b65",
+ "metric": "logit(trig_a) - logit(trig_b) at the final position (fp32 readout of the bf16 residual), top-1 over the vocabulary",
+ "command": [
+  "scripts/relp_moe_p9_prepare.py",
+  "olmoe-scan"
+ ],
+ "script_sha256": "40ab16ced861d1d9c85104b3ff815fa823c2285b64020a9b0b6b3b64d8100d7d"
+}

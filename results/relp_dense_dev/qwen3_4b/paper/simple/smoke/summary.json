@@ -1,0 +1,164 @@
+{
+  "model_dir": "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "task": "simple",
+  "rows": [
+    "simple:train:316",
+    "simple:train:480",
+    "simple:train:447",
+    "simple:train:437",
+    "simple:train:325",
+    "simple:train:399",
+    "simple:train:358",
+    "simple:train:176"
+  ],
+  "class": "DenseRuleRelP",
+  "family": "qwen3_moe",
+  "dense_family": "qwen3",
+  "L": 36,
+  "I": 9728,
+  "margin_A": [
+    4.406533718109131,
+    4.213569164276123,
+    3.6488735675811768,
+    4.332681655883789,
+    5.246426582336426,
+    4.105730056762695,
+    7.81406307220459,
+    8.17940902709961
+  ],
+  "margin_B": [
+    -4.170574188232422,
+    -4.2044525146484375,
+    -3.1277832984924316,
+    -6.610867023468018,
+    -7.057171821594238,
+    -4.4616804122924805,
+    -5.301504135131836,
+    -5.293039321899414
+  ],
+  "grad_rw_equals_grad": true,
+  "patch_p8_base_vs_engine_max_abs": 0.0,
+  "position_units": {
+    "n": 288,
+    "pearson_relpB_vs_exact": 0.4068466986452228,
+    "slope_exact_on_relp": 1.18447526865704,
+    "top5_relp_layer_pos": [
+      [
+        34,
+        1
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        32,
+        1
+      ],
+      [
+        29,
+        1
+      ]
+    ],
+    "top5_exact_layer_pos": [
+      [
+        0,
+        1
+      ],
+      [
+        34,
+        1
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        29,
+        1
+      ]
+    ],
+    "paired_difference_mean": 10.271795272827148
+  },
+  "neuron_units": {
+    "n": 240,
+    "pearson_relpB_vs_exact": 0.9382385697331826,
+    "top_neurons": [
+      [
+        34,
+        1,
+        305
+      ],
+      [
+        34,
+        1,
+        92
+      ],
+      [
+        28,
+        1,
+        1345
+      ],
+      [
+        30,
+        1,
+        138
+      ],
+      [
+        34,
+        1,
+        573
+      ],
+      [
+        30,
+        1,
+        450
+      ],
+      [
+        28,
+        1,
+        282
+      ],
+      [
+        26,
+        1,
+        2624
+      ],
+      [
+        29,
+        1,
+        1800
+      ],
+      [
+        29,
+        1,
+        783
+      ]
+    ]
+  },
+  "role_addback_rescue": {
+    "1": 0.2986370921134949,
+    "2": 0.2986370921134949,
+    "5": 0.5550591945648193,
+    "10": 0.6971251368522644
+  },
+  "lockstep_equals_alone": true,
+  "seconds": {
+    "forward": 6.29,
+    "multi_backward_AB": 3.01,
+    "patch_p8_positions": 1.24,
+    "patch_p8_neurons": 1.04,
+    "evaluate_roles": 1.04,
+    "lockstep": 3.06
+  },
+  "peak_gpu_gb": 1.0,
+  "total_seconds": 23.2
+}

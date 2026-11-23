@@ -16,7 +16,8 @@ DEFAULT = ROOT / 'data/relp_sva'
 TASKS = ('simple', 'rc', 'within_rc', 'nounpp')
 # RelP-MoE (2026-11-07): Qwen3-30B-A3B-Base and Mixtral-8x7B-v0.1 tokenizers are pinned in models.lock.json; the
 # OLMoE entry of sources.lock.json and every OLMoE output stay exactly as before (default --model olmoe).
-MODELS = ('olmoe', 'qwen3', 'mixtral')
+# Phase 9 (2026-11-18): every model registered in models.lock.json (scripts/relp_moe_p9_lock.py) is accepted.
+MODELS = ('olmoe',) + tuple(json.loads((Path(__file__).resolve().parents[1]/'data/relp_sva/models.lock.json').read_text())['models'])
 
 def model_lock(root, lock, key):
     if key == 'olmoe':

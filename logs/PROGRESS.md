@@ -1517,3 +1517,260 @@
 2026-11-16T18:04:39Z [relp-p8] chain mix DONE: SVA add-back under five patch semantics, 2 models x 4 tasks
 2026-11-16T18:08:10Z [relp-p8] patch-semantics follow-up analysed: scripts/relp_moe_p8_mix_analyze.py (rescue / disruption naming), table results/tables/relp_moe_p8mix.md, figures relp_moe_p8mix_{modes,rankings}_{qwen3,mixtral}.png, report section 2.1b (+ summary item 1, caveat, files), plan 8c, CLAUDE.md. No ranking comparison changes under any semantics; renorm = full; content-only lowers Qwen3 up to 0.15, Mixtral unchanged. Not committed.
 2026-11-18T07:27:23Z [relp-p8] 2026-11-16 follow-ups (rescue / disruption naming; five patch semantics, report section 2.1b) committed and pushed (user request).
+2026-11-18T07:28:23Z [relp-p9] Phase 9 approved by the user (steps 1-4: write-up, IG baseline, OLMoE + Mixtral-8x22B, specialization map incl. WinoGrande / IOI + neurons + dense); download of Mixtral-8x22B-v0.1@e1cd34f (281 GB) started (scripts/relp_moe_p9_download.sh).
+2026-11-18T07:39:05Z [relp-p9] chain A start (scripts/relp_moe_p9_chain_a.sh): OLMoE bf16 pipeline, OLMoE fp32 noise test, IG over the inputs for Qwen3 / Mixtral
+2026-11-18T07:45:30Z [relp-p9] 3a OLMoE bf16 pipeline done for simple
+2026-11-18T07:50:32Z [p9-dense] START: dense RelP stream module moetrace/relp_dense_stream.py (dense MLP = one always-routed expert of weight 1; DenseStreamRelP / DenseRuleRelP / load_engine), tests tests/test_relp_dense_stream.py, runner adapter scripts/relp_dense_verify.py; downloads of Qwen3-4B-Base / Mistral-7B-v0.1 wait for the Mixtral-8x22B DONE line
+2026-11-18T07:56:32Z [p9-data] READY qwen3/l_ioi rows d/c/v/t = 256/30/112/114
+2026-11-18T07:56:32Z [p9-data] READY qwen3/l_bind rows d/c/v/t = 256/32/112/112
+2026-11-18T07:56:32Z [p9-data] READY qwen3/l_ant rows d/c/v/t = 252/30/108/114
+2026-11-18T07:56:33Z [p9-data] READY qwen3/l_prop rows d/c/v/t = 256/30/110/114
+2026-11-18T07:56:33Z [p9-data] READY qwen3/l_ind rows d/c/v/t = 72/16/20/24
+2026-11-18T07:56:33Z [p9-data] READY qwen3/e3_e2a rows d/c/v/t = 256/30/112/114
+2026-11-18T07:56:33Z [p9-data] READY qwen3/e3_a2e rows d/c/v/t = 148/30/68/70
+2026-11-18T07:56:34Z [p9-data] READY qwen3/e1_e2a rows d/c/v/t = 256/32/112/112
+2026-11-18T07:56:34Z [p9-data] READY qwen3/e1_a2e rows d/c/v/t = 256/32/112/112
+2026-11-18T07:56:34Z [p9-data] READY qwen3/e3p3_a2e rows d/c/v/t = 116/30/54/56
+2026-11-18T07:56:34Z [p9-data] READY mixtral/l_ioi rows d/c/v/t = 256/30/112/114
+2026-11-18T07:56:35Z [p9-data] READY mixtral/l_bind rows d/c/v/t = 256/32/112/112
+2026-11-18T07:56:35Z [p9-data] READY mixtral/l_ant rows d/c/v/t = 252/30/108/114
+2026-11-18T07:56:35Z [p9-data] READY mixtral/l_prop rows d/c/v/t = 244/30/106/120
+2026-11-18T07:56:35Z [p9-data] READY mixtral/l_ind rows d/c/v/t = 256/32/112/112
+2026-11-18T07:56:36Z [p9-data] READY mixtral/e3_e2a rows d/c/v/t = 256/30/112/114
+2026-11-18T07:56:36Z [p9-data] READY mixtral/e3_a2e rows d/c/v/t = 126/24/38/38
+2026-11-18T07:56:36Z [p9-data] READY mixtral/e1_e2a rows d/c/v/t = 80/20/28/32
+2026-11-18T07:56:36Z [p9-data] READY mixtral/e1_a2e rows d/c/v/t = 212/32/72/76
+2026-11-18T07:56:36Z [p9-data] READY mixtral/e3p3_a2e rows d/c/v/t = 160/30/64/66
+2026-11-18T07:56:37Z [p9-data] READY olmoe/l_ioi rows d/c/v/t = 256/30/112/114
+2026-11-18T07:56:37Z [p9-data] READY olmoe/l_bind rows d/c/v/t = 240/32/112/112
+2026-11-18T07:56:37Z [p9-data] READY olmoe/l_ant rows d/c/v/t = 252/30/108/114
+2026-11-18T07:56:38Z [p9-data] READY olmoe/l_prop rows d/c/v/t = 256/30/116/110
+2026-11-18T07:56:38Z [p9-data] READY olmoe/l_ind rows d/c/v/t = 84/16/24/24
+2026-11-18T07:56:38Z [p9-data] READY olmoe/e3_e2a rows d/c/v/t = 244/30/104/106
+2026-11-18T07:56:38Z [p9-data] READY olmoe/e1_e2a rows d/c/v/t = 172/32/52/56
+2026-11-18T07:58:41Z [relp-p9] step 1 written (tables relp_moe_p9_{rc,l0,auc}.md, report section 1); IG (activations) implemented and tested (6/6); chains A (OLMoE + IG paths) and C (IG activations + Phase-9 add-back) launched; agents p9-data and p9-dense running.
+2026-11-18T08:01:32Z [p9-data] NOTE 45 manifests in data/relp_p9 (qwen3 10, mixtral 10, olmoe 7, qwen3_4b 10, mistral7b 8); skips in data/relp_p9/skips.json; dense READY lines pending: run scripts/relp_moe_p9_prepare.py check-dense --progress once Qwen3-4B-Base / Mistral-7B-v0.1 are on disk
+2026-11-18T08:01:32Z [p9-data] DONE
+2026-11-18T08:05:14Z [p9-dense] tests 28/28 pass on tiny Qwen3 / Mistral dense checkpoints (results/relp_dense_dev/pytest_run2.log); mutation check (fused gate_up GEMM, no q/k norm, no MLP rules, q x1.01, native q x1.001, attention rule off): all caught except the fused GEMM, which is bit-identical at tiny shapes; Mixtral-8x22B DONE seen -> downloading Qwen3-4B-Base@906bfd4 then Mistral-7B-v0.1@27d67f1 (logs/relp_dense_download.log)
+2026-11-18T08:06:48Z [p9-dense] Qwen3-4B-Base and Mistral-7B-v0.1 downloaded at the pinned revisions (19 s / 33 s, rc=0, no retries; NVMe 28 GB free), pinned in data/relp_sva/models.lock.json (scripts/relp_moe_p9_lock.py); manifests data/relp_sva/qwen3_4b_paper_v1 (no --short-discovery; split files identical to qwen3_paper_v1) and data/relp_sva/mistral7b_paper_v1 (--short-discovery needed: simple has 316 aligned train rows -> discovery 236, as Mixtral; split files identical to mixtral_paper_v1)
+2026-11-18T08:09:17Z [relp-p9] 3a OLMoE bf16 pipeline done for nounpp
+2026-11-18T08:11:07Z [relp-p9] chain B start (scripts/relp_moe_p9_chain_b.sh): Mixtral-8x22B on SVA (simple nounpp rc within_rc)
+2026-11-18T08:11:10Z [relp-p9] Mixtral-8x22B downloaded (281 GB, 36 min), pinned as mixtral22 (models.lock.json), SVA manifests data/relp_sva/mixtral22_paper_v1 = Mixtral-8x7B's token for token (same pairs); chain B launched.
+2026-11-18T08:25:54Z [relp-p9] chain D start (scripts/relp_moe_p9_chain_d.sh): step-4 tasks for [qwen3 mixtral olmoe]
+2026-11-18T08:32:45Z [p9-dense] verify gate (scripts/relp_sva_moe_run.py verify through scripts/relp_dense_verify.py, bf16, 4 calibration pairs): qwen3_4b simple/rc/within_rc/nounpp PASS (1620 checks each), mistral7b simple/rc/within_rc PASS (1444 checks each), every functional-vs-native HF check max_abs 0.0 (bit-exact, per sequence and batched), RelP forward = plain forward exactly; outputs results/relp_dense_dev/<key>/paper/<task>/verify (bound to relp_dense_stream.py sha256 a1ba8c1d...). mistral7b nounpp and smokes queued behind relp-p9-mixtral22 jobs
+2026-11-18T08:41:11Z [relp-p9] chain E start (scripts/relp_moe_p9_chain_e.sh): neuron-level RelP + single-neuron checks for the stage-3 / step-4 cells
+2026-11-18T09:24:52Z [p9-dense] mistral7b nounpp verify PASS (1444 checks, HF max_abs 0.0) -> 8/8 gates pass. Smokes (--smoke, 8 discovery rows; results/relp_dense_dev/<key>/paper/{simple,nounpp}/smoke/summary.json): all tools run on both real checkpoints (multi_backward relp/grad/grad_rw, patch_p8 positions + neurons, evaluate_roles, lockstep = alone bit for bit; peak GPU <= 1.7 GB, 23-40 s); exact single-neuron patches vs RelP Pearson 0.94 / 0.94 (qwen3_4b), 0.96 (mistral7b simple); patch_p8's own fused gate_up GEMM vs engine forward: up to 0.067 logit on margins (bf16 ulp, shape-dependent)
+2026-11-18T09:56:27Z [relp-p9] step 4 cell done: qwen3/l_ioi
+2026-11-18T09:57:47Z [relp-p9] first step-4 cell (qwen3/l_ioi): top-|exact| units are negative writers; signed rankings added to the add-back runners (plan section 10).
+2026-11-18T10:24:57Z [p9-dense] runner-level smoke on the full simple task through the adapter (results/relp_dense_dev/<key>/paper/simple/): relp_sva_moe_run score (zero; 300 / 236 discovery rows, 17 / 21 s), evaluate-multi validation (neuron, expert_position; RelP neuron denoise rescue K=50 0.80 / 0.77, K=200 0.98 / 0.99, random 0.00), relp_moe_compare_run endpointB and patch (--max-rows 4) all rc=0. Protocol notes for dense: expert_all_positions (= whole MLP layer, L units) needs --expert-budgets <= L (default 50 > 36 / 32 fails 'Budget exceeds eligible units'); random_matched matches counts per (layer, position), so for MLP units (one per slot) the matched-random control equals the RelP set (uninformative; neurons fine)
+2026-11-18T10:24:57Z [p9-dense] DONE: moetrace/relp_dense_stream.py (DenseStreamRelP / DenseRuleRelP / load_engine / gate_probe / identity_extra), tests/test_relp_dense_stream.py 28/28, scripts/relp_dense_verify.py (runner adapter + --smoke), manifests data/relp_sva/{qwen3_4b,mistral7b}_paper_v1, verify gate 8/8 PASS bit-exact; minimal changes for files owned by others in the p9-dense report; nothing committed
+2026-11-18T10:27:38Z [p9-data] READY qwen3_4b/l_ioi rows d/c/v/t = 256/30/112/114
+2026-11-18T10:27:38Z [p9-data] READY qwen3_4b/l_bind rows d/c/v/t = 256/32/112/112
+2026-11-18T10:27:38Z [p9-data] READY qwen3_4b/l_ant rows d/c/v/t = 252/30/108/114
+2026-11-18T10:27:38Z [p9-data] READY qwen3_4b/l_prop rows d/c/v/t = 256/30/110/116
+2026-11-18T10:27:38Z [p9-data] READY qwen3_4b/l_ind rows d/c/v/t = 248/32/112/112
+2026-11-18T10:27:38Z [p9-data] READY qwen3_4b/e3_e2a rows d/c/v/t = 256/30/112/114
+2026-11-18T10:27:39Z [p9-data] READY qwen3_4b/e3_a2e rows d/c/v/t = 180/30/62/64
+2026-11-18T10:27:39Z [p9-data] READY qwen3_4b/e1_e2a rows d/c/v/t = 220/32/112/112
+2026-11-18T10:27:39Z [p9-data] READY qwen3_4b/e1_a2e rows d/c/v/t = 256/32/112/112
+2026-11-18T10:27:39Z [p9-data] READY qwen3_4b/e3p3_a2e rows d/c/v/t = 166/30/60/62
+2026-11-18T10:27:39Z [p9-data] READY mistral7b/l_ioi rows d/c/v/t = 256/30/112/114
+2026-11-18T10:27:39Z [p9-data] READY mistral7b/l_bind rows d/c/v/t = 256/32/112/112
+2026-11-18T10:27:39Z [p9-data] READY mistral7b/l_ant rows d/c/v/t = 252/30/108/114
+2026-11-18T10:27:39Z [p9-data] READY mistral7b/l_prop rows d/c/v/t = 246/30/114/112
+2026-11-18T10:27:40Z [p9-data] READY mistral7b/l_ind rows d/c/v/t = 256/32/112/112
+2026-11-18T10:27:40Z [p9-data] READY mistral7b/e3_e2a rows d/c/v/t = 256/30/112/114
+2026-11-18T10:27:40Z [p9-data] READY mistral7b/e3_a2e rows d/c/v/t = 136/20/32/34
+2026-11-18T10:27:40Z [p9-data] READY mistral7b/e3p3_a2e rows d/c/v/t = 104/26/40/42
+2026-11-18T10:28:23Z [relp-p9] chain F start (scripts/relp_moe_p9_chain_f.sh): dense Qwen3-4B / Mistral-7B, SVA + step-4 tasks
+2026-11-18T10:28:26Z [relp-p9] dense step-4 manifests checked against the pinned dense tokenizers (18/18, 0 mismatches); dense adapter accepts the Phase-9 runners; chain F (dense Qwen3-4B / Mistral-7B) launched.
+2026-11-18T10:44:51Z [p9-dense] re-ran tests/test_relp_dense_stream.py against the coordinator's updated relp_moe_p8.py (agg_positions, 08:13Z): 28/28 pass (results/relp_dense_dev/pytest_run3.log)
+2026-11-18T10:45:51Z [relp-p9] p9-dense report received (engine, adapter, verify 8/8); caveats recorded in plan section 10.
+2026-11-18T11:06:19Z [relp-p9] 3a OLMoE bf16 pipeline done for rc
+2026-11-18T12:56:52Z [relp-p9] step 4 cell done: qwen3/e3_e2a
+2026-11-18T13:29:47Z [relp-p9] 3c Mixtral-8x22B done for simple
+2026-11-18T14:21:04Z [relp-p9] step 4 cell done: qwen3/l_ant
+2026-11-18T14:22:30Z [relp-p9] FAIL mixtral22-nounpp-validation rc=1 (logs/relp_moe_p9_jobs_mixtral22.log)
+2026-11-18T14:24:20Z [relp-p9] mixtral22/nounpp/validation OOM (evaluate with 1,040 rows per group); chain B2 (scripts/relp_moe_p9_chain_b2.sh) re-runs chain B's failed steps with --eval-chunk 260 after chain B exits.
+2026-11-18T14:26:13Z [relp-p9] FAIL mixtral22-nounpp-test rc=1 (logs/relp_moe_p9_jobs_mixtral22.log)
+2026-11-18T15:50:32Z [relp-p9] 4d dense SVA done: qwen3_4b/simple
+2026-11-18T16:21:32Z [relp-p9] step 4 cell done: qwen3/l_prop
+2026-11-18T18:09:46Z [relp-p9] 3a OLMoE bf16 pipeline done for within_rc
+2026-11-18T19:41:31Z [relp-p9] 3c Mixtral-8x22B done for nounpp
+2026-11-18T20:02:07Z [relp-p9] step 4 cell done: qwen3/l_bind
+2026-11-18T20:39:57Z [relp-p9] FAIL mixtral22-rc-validation rc=1 (logs/relp_moe_p9_jobs_mixtral22.log)
+2026-11-18T20:40:59Z [relp-p9] 3b OLMoE fp32 done for simple
+2026-11-18T20:46:24Z [relp-p9] FAIL mixtral22-rc-test rc=1 (logs/relp_moe_p9_jobs_mixtral22.log)
+2026-11-18T20:52:08Z [relp-p9] step 4 cell done: qwen3/l_ind
+2026-11-18T21:09:05Z [relp-p9] 4d dense SVA done: qwen3_4b/nounpp
+2026-11-18T23:32:38Z [relp-p9] 3b OLMoE fp32 done for nounpp
+2026-11-18T23:52:32Z [relp-p9] step 4 cell done: qwen3/e1_e2a
+2026-11-19T03:02:24Z [relp-p9] 3c Mixtral-8x22B done for rc
+2026-11-19T04:30:09Z [relp-p9] step 4 cell done: qwen3/e1_a2e
+2026-11-19T04:55:16Z [relp-p9] FAIL mixtral22-within_rc-validation rc=1 (logs/relp_moe_p9_jobs_mixtral22.log)
+2026-11-19T05:19:41Z [relp-p9] FAIL mixtral22-within_rc-test rc=1 (logs/relp_moe_p9_jobs_mixtral22.log)
+2026-11-19T05:36:11Z [relp-p9] 2a / 2b IG paths done for qwen3
+2026-11-19T05:38:38Z [relp-p9] 4d dense SVA done: qwen3_4b/rc
+2026-11-19T06:12:02Z [relp-p9] FAIL qwen3/e3_a2e/patch rc=1 (logs/relp_moe_p9_jobs_qwen3.log)
+2026-11-19T06:13:04Z [relp-p9] qwen3/e3_a2e/patch OOM (long WinoGrande prompts, many length buckets); chain D2 (scripts/relp_moe_p9_chain_d2.sh) re-runs chain D's failed steps with --buf-gb 3 and half the sub-rows after chain D exits.
+2026-11-19T08:13:39Z [relp-p9] FAIL qwen3/e3p3_a2e/patch rc=1 (logs/relp_moe_p9_jobs_qwen3.log)
+2026-11-19T11:34:34Z [relp-p9] 3c Mixtral-8x22B done for within_rc
+2026-11-19T11:34:34Z [relp-p9] chain B ended with failures (see logs/relp_moe_p9_chain.log)
+2026-11-19T11:34:53Z [relp-p9] chain B2 start (scripts/relp_moe_p9_chain_b2.sh; re-runs failed steps of chain B with --eval-chunk 260): Mixtral-8x22B on SVA (simple nounpp rc within_rc)
+2026-11-19T11:34:53Z [relp-p9] 3c Mixtral-8x22B done for simple
+2026-11-19T12:15:27Z [relp-p9] 2a / 2b IG paths done for mixtral
+2026-11-19T12:15:27Z [relp-p9] chain A DONE
+2026-11-19T12:17:24Z [relp-p9] FAIL mixtral/l_ioi/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T12:18:35Z [relp-p9] FAIL mixtral22-nounpp-validation rc=1 (logs/relp_moe_p9_jobs_mixtral22.log)
+2026-11-19T12:23:00Z [relp-p9] chain B2 stopped: relp_sva_moe_run evaluate keeps every label's per-layer records, so --eval-chunk does not bound memory and Mixtral-8x22B validation / test (protocol neuron / expert keep-remove) cannot run for nounpp / rc / within_rc on 24 GB; kept for simple; the Phase-9 add-back (rescue / disruption / keep / remove, label passes sized to memory) covers all 4 tasks. Stale launcher shells killed: their command lines contained the chain scripts' text and made chain C's wait loop (pgrep -f relp_moe_p9_chain_a.sh) wait forever.
+2026-11-19T12:23:28Z [relp-p9] chain C start (scripts/relp_moe_p9_chain_c.sh): IG (activations) and Phase-9 add-back
+2026-11-19T12:57:02Z [relp-p9] step 4 cell done: mixtral/l_ioi
+2026-11-19T13:04:38Z [relp-p9] 4d dense SVA done: qwen3_4b/within_rc
+2026-11-19T13:14:48Z [relp-p9] FAIL mixtral/e3_e2a/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T13:16:46Z [relp-p9] Mixtral step-4 path OOMs at --chunk 30 (l_ioi, e3_e2a); run3 addback --nominate now refuses (in seconds, before loading the model) when the cell's path is not complete, so chain D skips those add-backs and chain D2 runs path (chunk 15) + add-back; chain D3 re-runs the one add-back already computed without IG (mixtral/l_ioi).
+2026-11-19T13:24:51Z [relp-p9] FAIL qwen3_4b-l_ioi-path rc=1 (logs/relp_moe_p9_jobs_qwen3_4b.log)
+2026-11-19T13:26:11Z [relp-p9] FAIL mixtral/e3_e2a/addback rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T13:26:11Z [relp-p9] step 4 cell done: mixtral/e3_e2a
+2026-11-19T13:26:53Z [relp-p9] dense step-4 path OOM at --chunk 100 (length buckets run concurrently); chain F skips the rest of such cells; chain F2 (scripts/relp_moe_p9_chain_f2.sh) completes them with --chunk 25 after chain F exits.
+2026-11-19T13:49:56Z [relp-p9] FAIL qwen3_4b-e3_e2a-path rc=1 (logs/relp_moe_p9_jobs_qwen3_4b.log)
+2026-11-19T14:42:23Z [relp-p9] 2c IG (activations) done
+2026-11-19T15:11:26Z [relp-p9] step 4 cell done: mixtral/l_ant
+2026-11-19T15:51:17Z [relp-p9] 4d dense step-4 cell done: qwen3_4b/l_ant
+2026-11-19T16:25:24Z [relp-p9] step 4 cell done: mixtral/l_prop
+2026-11-19T18:53:46Z [relp-p9] step 4 cell done: mixtral/l_bind
+2026-11-19T19:05:24Z [relp-p9] 2d / 2e Phase-9 add-back done
+2026-11-19T19:05:24Z [relp-p9] chain C DONE
+2026-11-19T19:09:04Z [relp-p9] 4d dense step-4 cell done: qwen3_4b/l_prop
+2026-11-19T20:33:41Z [relp-p9] step 4 cell done: mixtral/l_ind
+2026-11-19T20:54:38Z [relp-p9] 4d dense step-4 cell done: qwen3_4b/l_bind
+2026-11-19T21:09:59Z [relp-p9] step 4 cell done: mixtral/e1_e2a
+2026-11-19T21:22:47Z [relp-p9] FAIL mixtral/e1_a2e/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T21:36:28Z [relp-p9] FAIL mixtral/e1_a2e/addback rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T21:36:28Z [relp-p9] step 4 cell done: mixtral/e1_a2e
+2026-11-19T21:36:44Z [relp-p9] 4d dense step-4 cell done: qwen3_4b/l_ind
+2026-11-19T21:47:23Z [relp-p9] FAIL mixtral/e3_a2e/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T21:48:22Z [relp-p9] FAIL qwen3_4b-e1_e2a-path rc=1 (logs/relp_moe_p9_jobs_qwen3_4b.log)
+2026-11-19T21:51:14Z [relp-p9] FAIL mixtral/e3_a2e/patch rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T22:01:36Z [relp-p9] FAIL qwen3_4b-e1_a2e-path rc=1 (logs/relp_moe_p9_jobs_qwen3_4b.log)
+2026-11-19T22:03:02Z [relp-p9] FAIL mixtral/e3p3_a2e/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T22:06:00Z [relp-p9] FAIL mixtral/e3p3_a2e/patch rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-19T22:08:11Z [relp-p9] FAIL qwen3_4b-e3_a2e-path rc=1 (logs/relp_moe_p9_jobs_qwen3_4b.log)
+2026-11-19T22:13:07Z [relp-p9] FAIL qwen3_4b-e3p3_a2e-path rc=1 (logs/relp_moe_p9_jobs_qwen3_4b.log)
+2026-11-19T22:20:07Z [relp-p9] step 4 cell done: olmoe/l_ioi
+2026-11-19T22:27:46Z [relp-p9] FAIL olmoe/e3_e2a/patch rc=1 (logs/relp_moe_p9_jobs_olmoe.log)
+2026-11-19T22:35:13Z [relp-p9] step 4 cell done: olmoe/l_ant
+2026-11-19T22:39:42Z [relp-p9] 4d dense SVA done: mistral7b/simple
+2026-11-19T22:45:45Z [relp-p9] step 4 cell done: olmoe/l_prop
+2026-11-19T23:01:20Z [relp-p9] step 4 cell done: olmoe/l_bind
+2026-11-19T23:09:12Z [relp-p9] 4d dense SVA done: mistral7b/nounpp
+2026-11-19T23:10:48Z [relp-p9] step 4 cell done: olmoe/l_ind
+2026-11-19T23:21:15Z [relp-p9] step 4 cell done: olmoe/e1_e2a
+2026-11-20T00:18:21Z [relp-p9] chain D ended with failures (see logs/relp_moe_p9_chain.log)
+2026-11-20T00:19:21Z [relp-p9] chain D2 start (scripts/relp_moe_p9_chain_d2.sh; re-runs failed chain-D steps with --buf-gb 3): step-4 tasks for [qwen3 mixtral olmoe]
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/l_ioi
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/e3_e2a
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/l_ant
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/l_prop
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/l_bind
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/l_ind
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/e1_e2a
+2026-11-20T00:40:26Z [relp-p9] step 4 cell done (D2): qwen3/e1_a2e
+2026-11-20T00:58:42Z [relp-p9] 4d dense SVA done: mistral7b/rc
+2026-11-20T01:24:13Z [relp-p9] step 4 cell done (D2): qwen3/e3_a2e
+2026-11-20T01:57:44Z [relp-p9] step 4 cell done (D2): qwen3/e3p3_a2e
+2026-11-20T02:12:03Z [relp-p9] step 4 cell done (D2): mixtral/l_ioi
+2026-11-20T02:15:01Z [relp-p9] FAIL mixtral/e3_e2a/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-20T02:16:32Z [relp-p9] FAIL mixtral/e3_e2a/addback rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-20T02:16:32Z [relp-p9] step 4 cell done (D2): mixtral/e3_e2a
+2026-11-20T02:16:32Z [relp-p9] step 4 cell done (D2): mixtral/l_ant
+2026-11-20T02:16:32Z [relp-p9] step 4 cell done (D2): mixtral/l_prop
+2026-11-20T02:16:32Z [relp-p9] step 4 cell done (D2): mixtral/l_bind
+2026-11-20T02:16:32Z [relp-p9] step 4 cell done (D2): mixtral/l_ind
+2026-11-20T02:16:32Z [relp-p9] step 4 cell done (D2): mixtral/e1_e2a
+2026-11-20T03:22:33Z [relp-p9] step 4 cell done (D2): mixtral/e1_a2e
+2026-11-20T03:24:35Z [relp-p9] FAIL mixtral/e3_a2e/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-20T03:33:40Z [relp-p9] FAIL mixtral/e3_a2e/addback rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-20T03:33:40Z [relp-p9] step 4 cell done (D2): mixtral/e3_a2e
+2026-11-20T03:36:44Z [relp-p9] FAIL mixtral/e3p3_a2e/path rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-20T03:39:42Z [relp-p9] 4d dense SVA done: mistral7b/within_rc
+2026-11-20T03:47:58Z [relp-p9] FAIL mixtral/e3p3_a2e/addback rc=1 (logs/relp_moe_p9_jobs_mixtral.log)
+2026-11-20T03:47:58Z [relp-p9] step 4 cell done (D2): mixtral/e3p3_a2e
+2026-11-20T03:47:58Z [relp-p9] step 4 cell done (D2): olmoe/l_ioi
+2026-11-20T03:51:35Z [relp-p9] FAIL mistral7b-l_ioi-path rc=1 (logs/relp_moe_p9_jobs_mistral7b.log)
+2026-11-20T04:01:19Z [relp-p9] step 4 cell done (D2): olmoe/e3_e2a
+2026-11-20T04:01:19Z [relp-p9] step 4 cell done (D2): olmoe/l_ant
+2026-11-20T04:01:19Z [relp-p9] step 4 cell done (D2): olmoe/l_prop
+2026-11-20T04:01:19Z [relp-p9] step 4 cell done (D2): olmoe/l_bind
+2026-11-20T04:01:19Z [relp-p9] step 4 cell done (D2): olmoe/l_ind
+2026-11-20T04:01:20Z [relp-p9] step 4 cell done (D2): olmoe/e1_e2a
+2026-11-20T04:01:20Z [relp-p9] chain D2 ended with failures (see logs/relp_moe_p9_chain.log)
+2026-11-20T04:55:03Z [relp-p9] chain D3 DONE
+2026-11-20T04:55:38Z [relp-p9] FAIL mistral7b-e3_e2a-path rc=1 (logs/relp_moe_p9_jobs_mistral7b.log)
+2026-11-20T05:03:19Z [relp-p9] FAIL mistral7b-l_ant-path rc=1 (logs/relp_moe_p9_jobs_mistral7b.log)
+2026-11-20T05:32:56Z [relp-p9] 4d dense step-4 cell done: mistral7b/l_prop
+2026-11-20T05:40:15Z [relp-p9] FAIL mistral7b-l_bind-path rc=1 (logs/relp_moe_p9_jobs_mistral7b.log)
+2026-11-20T05:48:42Z [relp-p9] FAIL mistral7b-l_ind-path rc=1 (logs/relp_moe_p9_jobs_mistral7b.log)
+2026-11-20T05:56:51Z [relp-p9] FAIL mistral7b-e3_a2e-path rc=1 (logs/relp_moe_p9_jobs_mistral7b.log)
+2026-11-20T06:11:06Z [relp-p9] FAIL mistral7b-e3p3_a2e-path rc=1 (logs/relp_moe_p9_jobs_mistral7b.log)
+2026-11-20T06:11:06Z [relp-p9] chain F ended with failures (see logs/relp_moe_p9_chain.log)
+2026-11-20T06:11:20Z [relp-p9] chain F2 start (scripts/relp_moe_p9_chain_f2.sh): dense step-4 cells with path --chunk 25
+2026-11-20T06:41:07Z [relp-p9] 4d dense step-4 cell done (F2): qwen3_4b/l_ioi
+2026-11-20T06:46:04Z [relp-p9] FAIL qwen3_4b-e3_e2a-path rc=1 (F2)
+2026-11-20T06:46:04Z [relp-p9] 4d dense step-4 cell done (F2): qwen3_4b/l_ant
+2026-11-20T06:46:04Z [relp-p9] 4d dense step-4 cell done (F2): qwen3_4b/l_prop
+2026-11-20T06:46:04Z [relp-p9] 4d dense step-4 cell done (F2): qwen3_4b/l_bind
+2026-11-20T06:46:04Z [relp-p9] 4d dense step-4 cell done (F2): qwen3_4b/l_ind
+2026-11-20T07:15:07Z [relp-p9] 4d dense step-4 cell done (F2): qwen3_4b/e1_e2a
+2026-11-20T07:43:18Z [relp-p9] 4d dense step-4 cell done (F2): qwen3_4b/e1_a2e
+2026-11-20T07:46:31Z [relp-p9] FAIL qwen3_4b-e3_a2e-path rc=1 (F2)
+2026-11-20T07:49:24Z [relp-p9] FAIL qwen3_4b-e3p3_a2e-path rc=1 (F2)
+2026-11-20T07:52:32Z [relp-p9] FAIL mistral7b-l_ioi-path rc=1 (F2)
+2026-11-20T07:55:32Z [relp-p9] FAIL mistral7b-e3_e2a-path rc=1 (F2)
+2026-11-20T08:30:53Z [relp-p9] 4d dense step-4 cell done (F2): mistral7b/l_ant
+2026-11-20T08:30:53Z [relp-p9] 4d dense step-4 cell done (F2): mistral7b/l_prop
+2026-11-20T08:52:24Z [relp-p9] 4d dense step-4 cell done (F2): mistral7b/l_bind
+2026-11-20T09:10:36Z [relp-p9] 4d dense step-4 cell done (F2): mistral7b/l_ind
+2026-11-20T09:11:12Z [relp-p9] FAIL mistral7b-e3_a2e-path rc=1 (F2)
+2026-11-20T09:11:45Z [relp-p9] FAIL mistral7b-e3p3_a2e-path rc=1 (F2)
+2026-11-20T09:11:45Z [relp-p9] chain F2 ended with failures (see logs/relp_moe_p9_chain.log)
+2026-11-20T09:12:40Z [relp-p9] chain E DONE
+2026-11-20T16:40:42Z [relp-p9] chain G start (scripts/relp_moe_p9_chain_g.sh): 10 step-4 cells whose IG path OOMed, path with --bucket-batch 2
+2026-11-20T16:40:45Z [relp-p9] all chains A-F2 ended by 2026-11-20 09:12Z (GPU idle until now: no session alive); 10 cells left with OOM'd IG paths; run3 gained --bucket-batch (identical scores up to 1e-6); chain G launched.
+2026-11-20T18:01:10Z [relp-p9] step 4 cell done (G): mixtral/e3_e2a
+2026-11-20T18:49:18Z [relp-p9] step 4 cell done (G): mixtral/e3_a2e
+2026-11-20T19:58:22Z [relp-p9] step 4 cell done (G): mixtral/e3p3_a2e
+2026-11-20T20:09:52Z [relp-p9] step 4 cell done (G): qwen3_4b/e3_e2a
+2026-11-20T20:20:25Z [relp-p9] step 4 cell done (G): qwen3_4b/e3_a2e
+2026-11-20T20:30:16Z [relp-p9] step 4 cell done (G): qwen3_4b/e3p3_a2e
+2026-11-20T20:45:16Z [relp-p9] step 4 cell done (G): mistral7b/l_ioi
+2026-11-20T21:03:02Z [relp-p9] FAIL mistral7b/e3_e2a/neuronpatch rc=1 (G)
+2026-11-20T21:03:02Z [relp-p9] step 4 cell done (G): mistral7b/e3_e2a
+2026-11-20T21:13:55Z [relp-p9] FAIL mistral7b/e3_a2e/neuronpatch rc=1 (G)
+2026-11-20T21:13:55Z [relp-p9] step 4 cell done (G): mistral7b/e3_a2e
+2026-11-20T21:25:28Z [relp-p9] FAIL mistral7b/e3p3_a2e/neuronpatch rc=1 (G)
+2026-11-20T21:25:28Z [relp-p9] step 4 cell done (G): mistral7b/e3p3_a2e
+2026-11-20T21:25:28Z [relp-p9] chain G ended with failures (see logs/relp_moe_p9_chain.log)
+2026-11-20T23:54:22Z [relp-p9] mistral7b e3_e2a / e3_a2e / e3p3_a2e neuronpatch re-run with --sub-rows 300 --buf-gb 2 (OOM in chain G).
+2026-11-20T23:58:39Z [relp-p9] Phase 9 COMPLETE: all GPU work done (54.3 GPU-h), analyses / figures / report results/sections/relp_moe_p9.md written; plan, CLAUDE.md updated; nothing committed.
+2026-11-22T20:35Z [relp-xcheck] Cloned TransluceAI/circuits (HEAD 2d215d4 = our data commit) to /home/ubuntu/ext/TransluceAI_circuits; step 1 code comparison done: RelP rules / node / score sign / aggregation / ranking identical; faithfulness baseline differs (their patch-batch mean vs our calibration clean mean); paper's node-level IG = IG over activations, not inputs. docs/relp_transluce_check.md
+2026-11-22T21:07Z [relp-xcheck] Step 2 env ready (authors' uv lock, /home/ubuntu/ext/TransluceAI_circuits/.venv). FOUND: their RelP replacement model has no causal mask under their locked transformers 4.57.3 (custom attn 'noqk' not registered for mask creation -> attention_mask=None); fix = register noqk->eager_mask in our driver. Chain scripts/relp_xcheck_chain.sh launched 21:04Z (relp fixed / as released / their IG; 4 SVA tasks; Qwen3-4B). simple: fixed RelP vs ours Pearson 1.000, top-100 overlap 0.99.
+2026-11-22T21:17Z [relp-xcheck] stage relp done (failures so far: 0)
+2026-11-22T21:30Z [relp-xcheck] stage relp_released done (failures so far: 0)
+2026-11-22T21:43Z [relp-xcheck] FAILED xcheck-ig-rc
+2026-11-22T21:43Z [relp-xcheck] FAILED xcheck-fc-ig-rc
+2026-11-22T21:50Z [relp-xcheck] stage ig done (failures so far: 2)
+2026-11-22T21:50Z [relp-xcheck] chain done (failures: 2)
+2026-11-22T22:02Z [relp-xcheck] ig rc rerun (batch 4, OOM at 10) done
+2026-11-22T22:03Z [relp-xcheck] Step 2 DONE (~1 GPU-h): mask-restored authors' RelP = ours on 4 SVA tasks (Pearson 1.000, top-100 overlap 0.99-1.00); as released Pearson 0.63-0.80, worse circuits; faithfulness baseline difference <= ~0.1 (completeness <= 0.01); their IG (activations) less faithful than RelP at equal K. docs/relp_transluce_check.md section 2c.
+2026-11-23T04:58Z [relp-xcheck] FOUND 2: authors' IG baseline (patching_effect_ig, 10 alphas as tracer.invoke blocks) does not interpolate under nnsight 0.3.7 (set_activation in multi-invoke traces ignored) -> = plain gradient; correct IG over activations recovers the layer-0 site (75-92% with 10 left points). Layer-0 subject MLP: rescue 0.97-0.99 alone, but mean-ablating it leaves 0.62-0.95 (redundant) -> faithfulness tests do not need it. Chain scripts/relp_xcheck_chain2.sh (ig_fixed, 4 tasks, ~2 h) started. docs/relp_transluce_check.md 2d.
+- 2026-11-23T06:59Z [relp-p9] Method-comparison figures (CPU, user request): scripts/relp_moe_p9_cmp_data.py -> results/relp_p9/analysis/cmp_{units,early,cost}.parquet; scripts/relp_moe_p9_cmp_figures.py -> results/figures/relp_moe_p9_cmp_{rescue,faithfulness,completeness}_curves, scoreboard, cost, frontier_{rescue,faithfulness,completeness}, early_site, early_rank, scatter, path_margin, ig_kinds .png + results/tables/relp_moe_p9_cmp.md. Findings: IG wins rescue (swap) but not the RelP paper's mean-baseline faithfulness / completeness (path methods tie there; at K=20 completeness one-point RelP / exact beat IG in Qwen3 0.27 vs 0.45); Qwen3 early site = only the whole layer matters (best single expert 1% of it; exact and RelP rank early units 26-31, IG rank 1 with 8 of its top 20 early). Not committed.
+2026-11-23T07:53Z [relp-xcheck] ig_fixed chain done (failures: 0)
+- 2026-11-23T17:30Z [relp-p9] Early-site caveat (CPU check, cmp_units/cmp_early): the 'early-site share' (method score summed over layers 0-2 at the changed word / sum of the three whole-layer patches; also the report's 'frozen-router path 0.68-1.50') mixes layers: at layers 1-2 the whole-layer patch is ~0 (0.07-0.70 logits) while IG puts 2.6-7.2 logits there (relayed flow, counted again per layer). Layer 0 alone, 4-task means, IG path-integral / whole-layer patch: Qwen3 0.72, Mixtral-8x7B 0.65, 8x22B 0.54, Qwen3-4B 0.92, Mistral-7B 1.82. Strongest early unit, IG / single patch: Mixtral L0E002 0.60 (4.60 vs 7.68), Qwen3 L2E115 ~30x (1.95 vs 0.06). So 'path-integral IG overshoots the early site' is not a general result; per-layer / per-unit comparison is the clean one.
+- 2026-11-23T17:52Z [relp-p9] Caveat on the route-switch count (route_changes, Phase 7 diagnose / Phase 8 freeze): it counts later (layer, position) top-k sets that differ from the unpatched run at ALL positions, including positions before the patched one, where only bf16 batch-shape differences can flip near-tied routers. Evidence: Qwen3 simple (T = 2, subject at position 1) whole-layer-0 patch median 55 switches > 47 possible at the subject position. Single layer-0 experts at the subject register 15-70 switches with effects 0.00-0.05. So the count cannot show whether a patch moves later routing toward the A run's; the freeze effects (natural vs later sets frozen: Qwen3 L0 5.84/4.90/3.82/5.38 -> 0.88/1.47/1.60/0.98; answer flips 0.56-0.65 -> 0.04-0.21; Mixtral unchanged) are unaffected.
+- 2026-11-23T18:43Z [relp-p9] Dense early-site check (CPU, first 3 layers, 40 SVA pairs, scratch script, no GPU): at the changed word Qwen3-4B's layer-0 MLP writes an A-B difference 7x the embedding's (6.2 vs 0.84; residual difference after L2 cos 0.87 with it) -> one unit restores 0.97-1.00; Mistral-7B's embedding / MLP0 / MLP1 / MLP2 differences are comparable (0.17 / 0.11 / 0.17 / 0.25) -> L0 alone 0.37-0.49, L0 + L1/L2 (IG's top 2) 0.85-0.96. Caveat noted: the early-site figure's reference (sum of single-layer patches) underestimates joint multi-layer effects (Mistral ratio 4.09).
+- 2026-11-23T18:49Z [relp-p9] Path-step check (CPU fp32, transformers, no GPU; scripts/relp_moe_p9_pathstep_{cpu,figure}.py -> results/relp_p9/analysis/pathstep_{qwen3_4b,mistral7b}.parquet, results/figures/relp_moe_p9_pathstep.png): 40 discovery pairs x 4 SVA tasks, 33 points on the B->A embedding line, residual / attention / MLP at the changed word and the final position. Endpoints match the bf16 engine (means within 0.01). F: 81-92 % of its change inside the steepest 1/8 of the path. Sharpness (steepest-1/8 share; straight line 0.125) of the residual at the changed word grows steadily with depth: embedding 0.13, layer 0 0.13-0.14, quarter depth ~0.25-0.35, last layer 0.74-0.79; largest single-layer rise 0.05-0.07 -> no single layer makes the step. Layer-0 MLP output is still linear (0.14). The step's position is set in the first ~4 layers (Qwen3-4B: halfway point 0.45-0.55 at layer 0 -> 0.37-0.65 at layer 4 = its final spread; corr with F's crossing 0.95 at layer 4). Stored 9-point path data: all six models flat at B (F progress at alpha = 0.25: 0.3-1.2 %, straight line 25 %), crossing at alpha 0.43-0.56 (Qwen3-4B 0.32-0.68).
+- 2026-11-23T21:50Z [relp-xcheck] ig_fixed results (chain2 done 07:53Z, 0 failures, ~2.9 GPU-h; compare/explain re-run): authors' IG over activations WITH interpolation beats RelP on the authors' own faithfulness test, mean of 4 SVA tasks K=50/100/200: 0.26/0.53/0.98 vs RelP 0.07/0.14/0.69 (4/4 tasks each K), tie from K=500; completeness worse at K=5-10 (0.85/0.61 vs 0.73/0.56), equal from 50. IG fixed top-1 = layer-0 subject neuron in 4/4, 18-23% of top 200 in L0-2, early recovery 0.91-0.995. Paper's node-level 'RelP > IG' = artefact of the non-interpolating IG. Amended 2d item 3 (early site useless alone, useful together with late writers). docs/relp_transluce_check.md 2d item 5.
+2026-11-23T21:48Z [relp-p10] Team meeting (week of 2026-11-23) recorded and planned: docs/relp_moe_phase10_plan.md (notes verbatim, note -> evidence -> gap table N1-N19, paper outline under Sarah's storyline (user: team inclines to it; target ICML / COLM), literature items L1-L8 with a seed scan, CPU analyses A1-A11, GPU experiments X1-X10 in tiers 0 / 1 / 2, decisions D1-D8). PLAN ONLY: nothing run, no GPU tier approved, nothing committed. CLAUDE.md sections 1 / 3 / 8 updated.
+- 2026-11-23T21:50Z [relp-p9] Chinese Phase-9 results summary written (user request, CPU only): docs/relp_moe_phase9_summary.md - conclusions, glossary, methods / cost, steps 1-4 (method, result, claim, table, figure), predictions, 11-23 checks (early site by layer, dense early site, path step, route-switch count), authors' code cross-check incl. ig_fixed, the 14 team questions, 20 figures embedded, 24 table files, caveats, pending decisions, corrections to earlier chat answers. Not committed.
+2026-11-23T21:50Z [relp-p10] Seed literature scan (3 sub-agents, web) folded into docs/relp_moe_phase10_plan.md section 5.1: IG variants and their provenance, RelP / half-rule origin, MoE interpretability incl. five close 2026 papers (arXiv 2611.26075, 2610.24521, 2605.23080, 2606.10703, 2604.02178), evaluation tests / circuit size, venue dates (ICML 2027 paper 2027-01-22; COLM 2027 unannounced). Timeline with a 2026-12-14 venue checkpoint in section 9. Full review = first to-do.
+- 2026-11-23T22:22Z [relp-p9] Pre-commit check (user request to commit and push): tests 139 (p8 / p9 / dense) + 42 (Phase 7 RelP) passed; secret / email scan clean; .gitignore 'Phase 9' block keeps ~1.08 GB of regenerable files on the root disk only (step-4 routes_T*.pt, *_part_NNN.npz chunks merged into their parquet, superseded *_incomplete_<time> runs, dense dev aggregates / interventions, cross-check nodes_*.pt); ~1.07 GB committed (largest file 16 MB). Phase 9 + authors'-code cross-check + Phase 10 plan (plan only) committed and pushed.

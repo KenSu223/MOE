@@ -1,0 +1,82 @@
+{
+  "utc": "2026-11-19T03:08:06.002668+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_compare_run.py",
+    "patch",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "--manifest-dir",
+    "data/relp_sva/qwen3_4b_paper_v1",
+    "--task",
+    "rc",
+    "--verification",
+    "results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json",
+    "--output-dir",
+    "results/relp_sva_moe/qwen3_4b/paper/rc/patch_full"
+  ],
+  "task": "rc",
+  "manifest_sha256": "3d4df7bd4dc6911d342e0c3cb3e7718b8ca6c82168cf09b3611534524f3a5d2c",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_dense_stream.DenseStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (Qwen3DecoderLayer / MistralDecoderLayer)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1"
+      },
+      "generation_config.json": {
+        "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      },
+      "model-00001-of-00003.safetensors": {
+        "size": 3957900840,
+        "mtime_ns": 1794989119045768751
+      },
+      "model-00002-of-00003.safetensors": {
+        "size": 3987450520,
+        "mtime_ns": 1794989119608739170
+      },
+      "model-00003-of-00003.safetensors": {
+        "size": 99630640,
+        "mtime_ns": 1794989115146973615
+      },
+      "model.safetensors.index.json": {
+        "sha256": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "tokenizer_config.json": {
+        "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416"
+  },
+  "verification_sha256": "189decf05ded593ab46914177f8a7913bde8657c334672f4e3ef4ce42907a0ad",
+  "script_sha256": "dd29a86a9ffc13afff58d432b99c1cd25464f48378560a42774e36b6b8f80af1",
+  "patch_module_sha256": "1db02d24d11ca84790bebd7dc982bf31b1ac0171dbf5eaa145afae13e3bd6a6d",
+  "status": "complete",
+  "seconds": 141.52806425094604,
+  "rows": 380,
+  "units": 273600,
+  "positions": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "passes": 2,
+  "effect": "denoise: F(B <- A) - F_B (Lu rescue); noise: F_A - F(A <- B) (drop)",
+  "unit_semantics": "complete replacement at one layer (position: MoE output; expert: w_e E_e(x)); later layers natural"
+}

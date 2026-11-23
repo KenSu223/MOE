@@ -1,0 +1,172 @@
+2026-11-18T08:53:04Z START relp-p9dense-smoke-qwen3_4b-nounpp (waited 871s): .venv-relp/bin/python scripts/relp_dense_verify.py --smoke --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --rows 8 --output-dir results/relp_dense_dev/qwen3_4b/paper/nounpp/smoke
+forward: 6.86 s
+multi_backward_AB: 3.2 s
+patch_p8_positions: 2.04 s
+patch_p8_neurons: 1.05 s
+evaluate_roles: 1.06 s
+lockstep: 3.0 s
+{
+ "model_dir": "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+ "task": "nounpp",
+ "rows": [
+  "nounpp:train:965",
+  "nounpp:train:282",
+  "nounpp:train:791",
+  "nounpp:train:212",
+  "nounpp:train:1692",
+  "nounpp:train:546",
+  "nounpp:train:26",
+  "nounpp:train:991"
+ ],
+ "class": "DenseRuleRelP",
+ "family": "qwen3_moe",
+ "dense_family": "qwen3",
+ "L": 36,
+ "I": 9728,
+ "margin_A": [
+  2.3806345462799072,
+  1.4217150211334229,
+  4.267599105834961,
+  3.5775787830352783,
+  3.686154365539551,
+  2.6240487098693848,
+  -2.1260735988616943,
+  4.547223091125488
+ ],
+ "margin_B": [
+  -4.942900657653809,
+  -2.809041976928711,
+  -2.624126672744751,
+  -3.1050631999969482,
+  -3.8469300270080566,
+  -1.9962549209594727,
+  -4.729270935058594,
+  -2.2081007957458496
+ ],
+ "grad_rw_equals_grad": true,
+ "patch_p8_base_vs_engine_max_abs": 0.0666036605834961,
+ "position_units": {
+  "n": 1152,
+  "pearson_relpB_vs_exact": 0.47483655757392224,
+  "slope_exact_on_relp": 1.1866987111574638,
+  "top5_relp_layer_pos": [
+   [
+    34,
+    4
+   ],
+   [
+    32,
+    4
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    29,
+    4
+   ],
+   [
+    33,
+    4
+   ]
+  ],
+  "top5_exact_layer_pos": [
+   [
+    0,
+    1
+   ],
+   [
+    34,
+    4
+   ],
+   [
+    32,
+    4
+   ],
+   [
+    29,
+    4
+   ],
+   [
+    22,
+    2
+   ]
+  ],
+  "paired_difference_mean": 5.8220062255859375
+ },
+ "neuron_units": {
+  "n": 240,
+  "pearson_relpB_vs_exact": 0.9382974058927135,
+  "top_neurons": [
+   [
+    34,
+    4,
+    92
+   ],
+   [
+    34,
+    4,
+    305
+   ],
+   [
+    34,
+    4,
+    573
+   ],
+   [
+    28,
+    4,
+    804
+   ],
+   [
+    30,
+    4,
+    450
+   ],
+   [
+    35,
+    4,
+    3397
+   ],
+   [
+    32,
+    4,
+    683
+   ],
+   [
+    26,
+    4,
+    2624
+   ],
+   [
+    32,
+    4,
+    232
+   ],
+   [
+    31,
+    4,
+    298
+   ]
+  ]
+ },
+ "role_addback_rescue": {
+  "1": 0.26014935970306396,
+  "2": 0.402764230966568,
+  "5": 0.465825617313385,
+  "10": 0.7499954700469971
+ },
+ "lockstep_equals_alone": true,
+ "seconds": {
+  "forward": 6.86,
+  "multi_backward_AB": 3.2,
+  "patch_p8_positions": 2.04,
+  "patch_p8_neurons": 1.05,
+  "evaluate_roles": 1.06,
+  "lockstep": 3.0
+ },
+ "peak_gpu_gb": 1.63,
+ "total_seconds": 25.2
+}
+2026-11-18T08:53:41Z END   relp-p9dense-smoke-qwen3_4b-nounpp rc=0 (37s)

@@ -197,7 +197,8 @@ def path_triples(n: int, steps: int) -> dict:
 
 
 def multi_backward(m: RuleRelP, g: Group, triples: dict, pool: torch.Tensor, variants: list,
-                   neuron_agg: tuple = (), tau: torch.Tensor | None = None, track: torch.Tensor | None = None) -> dict:
+                   neuron_agg: tuple = (), tau: torch.Tensor | None = None, track: torch.Tensor | None = None,
+                   agg_positions: list | None = None) -> dict:
     """g: forward-passed group with record_h_in (any rows). triples (see endpoint_triples): for triple r the score is
     weight_r * (q[hi_r] - q[lo_r]) . beta[coef_r], accumulated into pair pair_r. pool: bool [n_pairs, T].
     One reverse stream; for every variant its own coefficients (q and routing are those of the 'relp' recomputation of
@@ -206,7 +207,8 @@ def multi_backward(m: RuleRelP, g: Group, triples: dict, pool: torch.Tensor, var
     variants in neuron_agg)}, 'support': bool [L, T, E, I] (cpu)}.
     track: int64 [M, 4] neuron coordinates (layer, position, expert, neuron) whose per-pair scores are returned as
     'tracked' float32 [n_pairs, M] per variant.
-    With variants = ['relp'] and endpoint_triples this is relp_moe_patch.relp_backward_endpoint."""
+    With variants = ['relp'] and endpoint_triples this is relp_moe_patch.relp_backward_endpoint.
+    agg_positions (Phase 9): only these positions are aggregated in 'total', which then has shape [L, len(agg_positions), E, I]."""
     if variants[0] != "relp":
         raise ValueError("variants must start with 'relp' (its recomputation records q)")
     B, T = g.ids.shape
@@ -231,8 +233,13 @@ def multi_backward(m: RuleRelP, g: Group, triples: dict, pool: torch.Tensor, var
     cos, sin = m.rope(T, g.h)
     mask = m.causal_mask(B, T, g.h.dtype)
     out = {v: {"pair_expert": torch.zeros(P * T, m.L, E, dtype=torch.float32, device=dev)} for v in variants}
+    n_agg = T if agg_positions is None else len(agg_positions)
+    slot = torch.arange(T, device=dev)
+    if agg_positions is not None:
+        slot = torch.full((T,), -1, dtype=torch.long, device=dev)
+        slot[torch.as_tensor(agg_positions, device=dev)] = torch.arange(len(agg_positions), device=dev)
     for v in neuron_agg:
-        out[v]["total"] = torch.zeros(m.L, T, E, I, dtype=torch.float64, device=dev)
+        out[v]["total"] = torch.zeros(m.L, n_agg, E, I, dtype=torch.float64, device=dev)
     if track is not None:
         track = track.to(dev)
         for v in variants:
@@ -283,7 +290,11 @@ def multi_backward(m: RuleRelP, g: Group, triples: dict, pool: torch.Tensor, var
                     if not torch.isfinite(sc).all():
                         raise ValueError(f"Nonfinite attribution ({v}, layer {l}, expert {e})")
                     if "total" in out[v]:
-                        out[v]["total"][l, :, e].index_add_(0, tp, sc.double())
+                        if agg_positions is None:
+                            out[v]["total"][l, :, e].index_add_(0, tp, sc.double())
+                        else:
+                            ks = slot[tp] >= 0
+                            out[v]["total"][l, :, e].index_add_(0, slot[tp[ks]], sc[ks].double())
                     out[v]["pair_expert"][:, l, e].index_add_(0, flat, sc.sum(-1))
                     if track is not None and tsel.numel():
                         vals = sc[:, track[tsel, 3]] * tmatch                       # [m, M_le]

@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import relp_moe_p8_data as D  # noqa: E402
 
-P8 = ROOT / "results/relp_sva_moe/p8"
+import os as _os
+P8 = ROOT / _os.environ.get("P8_OUT", "results/relp_sva_moe/p8")      # Phase 9: P8_OUT / P8_TAG redirect
+TAG = _os.environ.get("P8_TAG", "p8")
 FIG = ROOT / "results/figures"
 BLUE, ORANGE, AQUA, VIOLET = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6"
 INK, INK2, GRID, SURF = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
@@ -43,7 +45,7 @@ def qlabel(r):
 
 
 def save(fig, name):
-    fig.savefig(FIG / f"relp_moe_p8_{name}.png", dpi=150, bbox_inches="tight")
+    fig.savefig(FIG / f"relp_moe_{TAG}_{name}.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
     print("wrote", name)
 
@@ -397,7 +399,7 @@ def fig_addback_tasks(models):
 
 
 def main():
-    models = [m for m in ("qwen3", "mixtral") if (P8 / f"units_{m}_simple.parquet").exists()]
+    models = [m for m in _os.environ.get("P8_MODELS", "qwen3 mixtral").split() if (P8 / f"units_{m}_simple.parquet").exists()]
     for f in (fig_layerdist, fig_rankscatter, fig_depth, fig_biasmap, fig_classes, fig_rules, fig_freeze, fig_neuron, fig_addback, fig_addback_tasks):
         f(models)
 

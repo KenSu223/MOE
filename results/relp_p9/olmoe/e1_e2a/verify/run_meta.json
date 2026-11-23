@@ -1,0 +1,80 @@
+{
+  "utc": "2026-11-19T23:11:06.020208+00:00",
+  "command": [
+    "scripts/relp_moe_p8_run3.py",
+    "verify",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "--manifest-dir",
+    "data/relp_p9/olmoe_e1_e2a_v1",
+    "--task",
+    "e1_e2a",
+    "--base-dir",
+    "results/relp_p9/olmoe/e1_e2a",
+    "--sub-rows",
+    "6000"
+  ],
+  "task": "e1_e2a",
+  "script_sha256": "b870ea00ba2f301257da1f9e05bcda80acac7ccd7e194962146ae8c0593ad530",
+  "p8_module_sha256": "d28a12caa9cd131f1f8ce57ab3d34c253b3c921bf9690033904292177385a8c5",
+  "status": "complete",
+  "manifest_sha256": "7a4b1122242870cf7043dd9f85ca6a4e05f19bd522d328e2338f4789ec03ceb4",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_stream.StreamRelP (layer streaming)",
+    "native_reference": "transformers eager attention + eager experts (HF reference loop)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "21dc57233d4664eccd9734f5d46563a3716ff88dea5be0d33483fc2df9ce1482"
+      },
+      "generation_config.json": {
+        "sha256": "b68343a5570728383de17e9177fc51c1315a118dde2b8a4053baeefd02f378ee"
+      },
+      "model-00001-of-00006.safetensors": {
+        "size": 4993992240,
+        "mtime_ns": 1794089034083096095
+      },
+      "model-00002-of-00006.safetensors": {
+        "size": 4992966080,
+        "mtime_ns": 1794089019568863973
+      },
+      "model-00003-of-00006.safetensors": {
+        "size": 4992966080,
+        "mtime_ns": 1794089008286460868
+      },
+      "model-00004-of-00006.safetensors": {
+        "size": 4992966416,
+        "mtime_ns": 1794089030744272736
+      },
+      "model-00005-of-00006.safetensors": {
+        "size": 4992966680,
+        "mtime_ns": 1794089024496603271
+      },
+      "model-00006-of-00006.safetensors": {
+        "size": 2711184968,
+        "mtime_ns": 1794088935600304786
+      },
+      "model.safetensors.index.json": {
+        "sha256": "0c1713a6cd423db918a95ec64e2145444d86b19b979075f8326129401ed1cb80"
+      },
+      "special_tokens_map.json": {
+        "sha256": "a6188c1e366f8ed715e60ff39c46a8c500fc33508e2affeb23e8c547c5853193"
+      },
+      "tokenizer.json": {
+        "sha256": "ff3f2a2fc3b88f6f8504650e2ebb8e018bc4206a90eb41f1a9ff351e02e44ff9"
+      },
+      "tokenizer_config.json": {
+        "sha256": "4054b570753cfb3a9fa6fe6f8fbcc0dd4e70d9b5976396ec9a28ebeeb682bf91"
+      }
+    }
+  },
+  "seconds": 22.82695460319519
+}

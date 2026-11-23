@@ -82,12 +82,20 @@ def main():
     p.add_argument("--path-variants", nargs="+", default=["relp", "relp_rw", "grad_rw"])
     p.add_argument("--path-steps", type=int, default=8)
     p.add_argument("--chunk", type=int, default=100, help="path: pairs per chunk inside a length bucket")
+    p.add_argument("--bucket-batch", type=int, default=0, help="Phase 9: length buckets per lockstep pass in rules / path (0 = all)")
     p.add_argument("--directions", nargs="+", default=["denoise", "noise"], choices=("denoise", "noise"))
+    p.add_argument("--patch-splits", nargs="+", default=["discovery", "validation", "test"],
+                   help="Phase 9: splits whose rows are patched (routes are still recorded for every split)")
+    p.add_argument("--patch-positions", choices=("all", "roles"), default="all",
+                   help="Phase 9: all = every position from the first changed token; roles = the two role positions only")
     p.add_argument("--freeze-rows", type=int, default=100)
     p.add_argument("--noise-rows", type=int, default=40)
     p.add_argument("--buf-gb", type=float, default=6.0)
     p.add_argument("--sub-rows", type=int, default=3000)
     p.add_argument("--max-rows", type=int, default=0, help="first N rows per split (smoke only)")
+    p.add_argument("--nominate", action="store_true",
+                   help="Phase 9 addback: add nominate-then-patch rankings (top N of RelP / IG / their union re-ranked by the grid's exact means)")
+    p.add_argument("--out-sub", default=None, help="Phase 9: output sub-directory of --base-dir (default: the command name)")
     a = p.parse_args()
     import numpy as np
     import pandas as pd
@@ -100,7 +108,11 @@ def main():
     import relp_sva_moe_run as R
     import relp_moe_p8_data as D
     import relp_moe_p8_run as P2
-    out = a.base_dir / a.command
+    out = a.base_dir / (a.out_sub or a.command)
+    if a.command == "addback" and a.nominate:   # Phase 9: nominate rankings need the IG path; refuse early instead of a long run without it
+        pm_ = a.base_dir / "path/run_meta.json"
+        if not (pm_.exists() and json.loads(pm_.read_text()).get("status") == "complete"):
+            raise SystemExit(f"addback --nominate needs a complete path run in {a.base_dir}/path (IG); refusing")
     if (out / "run_meta.json").exists() and json.loads((out / "run_meta.json").read_text()).get("status") == "complete":
         print("complete; nothing to do")
         return
@@ -180,11 +192,20 @@ def main():
     def tensors(rs):
         return (R.ids_tensor(rs), R.ids_tensor(rs, True), [r["target_id"] for r in rs], [r["foil_id"] for r in rs])
 
-    def run_buckets(rows, job):
-        """job(mp, rows_of_bucket, global indices) per length bucket, in lockstep; returns {T: (indices, result)}."""
-        bk = buckets_of(rows)
-        res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for idx in bk.values()])
-        return {T: (idx, r) for (T, idx), r in zip(bk.items(), res)}
+    def run_buckets(rows, job, batch=0):
+        """job(mp, rows_of_bucket, global indices) per length bucket, in lockstep; returns {T: (indices, result)}.
+        batch > 0 (Phase 9): at most `batch` buckets per lockstep pass (memory; identical results, more passes)."""
+        items = list(buckets_of(rows).items())
+        step = batch if batch and batch > 0 else len(items)
+        out_ = {}
+        for i0 in range(0, len(items), step):
+            part = items[i0:i0 + step]
+            res = lockstep(m, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+            out_.update({T: (idx, r) for (T, idx), r in zip(part, res)})
+            if step < len(items):
+                torch.cuda.empty_cache()
+                print(f"buckets {min(len(items), i0 + step)}/{len(items)} ({time.time() - t0:.0f}s)", flush=True)
+        return out_
 
     def scatter(n, parts, shape_of):
         """Assemble per-bucket arrays (first axis = bucket rows) into arrays over all rows."""
@@ -255,7 +276,7 @@ def main():
             del g
             torch.cuda.empty_cache()
             return o
-        res = run_buckets(disc, job)
+        res = run_buckets(disc, job, a.bucket_batch)
         for ep in ("B", "A") if a.command == "rules" else ("P",):
             arrays = {}
             for v_ in vs:
@@ -314,8 +335,10 @@ def main():
             pool = R.pool_mask([rows[idx[0]]], "non_special")[0]
             us = []
             for j, i in enumerate(idx):
-                first = meta_of(rows[i])[0]
-                for t in range(first, T):
+                if split_of[i] not in a.patch_splits:
+                    continue
+                first, s_role, f_role, _ = meta_of(rows[i])
+                for t in (range(first, T) if a.patch_positions == "all" else sorted({s_role, f_role})):
                     if not bool(pool[t]):
                         continue
                     for l in range(m.L):
@@ -347,7 +370,7 @@ def main():
                       "split": split_of, "case": [r.get("case") for r in rows], "T": [len(r["input_ids"]) for r in rows],
                       "subject_pos": [r["roles"]["subject"] for r in rows], "first_changed": [min(r["changed_positions"]) for r in rows]}
                      ).to_parquet(out / "rows.parquet", index=False)
-        done(rows=len(rows), units=int(len(df)), directions=a.directions,
+        done(rows=len(rows), units=int(len(df)), directions=a.directions, patch_splits=a.patch_splits, patch_positions=a.patch_positions,
              unit_semantics="complete replacement at one layer (position: MoE output; expert: w_e E_e(x)); later layers natural",
              columns="role: 0 subject, 1 final, -1 other; cls: " + ", ".join(f"{i} {c}" for i, c in enumerate(CLS)))
         return
@@ -492,6 +515,27 @@ def main():
     for unit, vals, elig, budgets in (("role", vals_r, elig_r, ROLE_BUDGETS), ("all", vals_w, elig_w, WHOLE_BUDGETS)):
         n_el = int(elig.sum())
         orders = {k_: S.rank_indices(v_, elig, n_el) for k_, v_ in vals.items()}
+        if a.nominate:                           # Phase 9: signed rankings (helpful units first; the protocol ranks by |value|)
+            for nm_, src_ in (("exact_signed", "exact"), ("relp_signed", "relp_B"), ("ig_signed", "path_grad_rw")):
+                if src_ in vals:
+                    cand_ = torch.where(elig.reshape(-1))[0]
+                    vv_ = vals[src_].reshape(-1)[cand_].double()
+                    orders[nm_] = cand_[torch.argsort(-vv_, stable=True)]
+        if a.nominate and unit == "role":       # Phase 9: nominate-then-patch (exact = the discovery grid, i.e. as if only nominees were patched)
+            ex_abs = xe.float().reshape(-1).abs()
+            src = {"relp": orders["relp_B"]}
+            if "path_grad_rw" in orders:
+                src["ig"] = orders["path_grad_rw"]
+            for meth, o_ in list(src.items()):
+                for N in (20, 50, 100, 200):
+                    top = o_[:N]
+                    orders[f"nom_{meth}_{N}"] = torch.cat([top[torch.argsort(ex_abs[top], descending=True, stable=True)], o_[N:]])
+            if "ig" in src:
+                for N in (20, 50, 100, 200):
+                    u_ = torch.tensor(list(dict.fromkeys(src["relp"][:N].tolist() + src["ig"][:N].tolist())), dtype=torch.long)
+                    taken = set(u_.tolist())
+                    rest = torch.tensor([i_ for i_ in src["relp"].tolist() if i_ not in taken], dtype=torch.long)
+                    orders[f"nom_union_{N}"] = torch.cat([u_[torch.argsort(ex_abs[u_], descending=True, stable=True)], rest])
         if unit == "role":
             orders["lu"] = torch.tensor([l * 2 * E + E + e for l, e in lu], dtype=torch.long)
         else:

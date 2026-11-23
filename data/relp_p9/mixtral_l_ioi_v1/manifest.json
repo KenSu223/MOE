@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "mistralai/Mixtral-8x7B-v0.1",
+    "revision": "fc7ac94680e38d7348cfa806e51218e6273104b0",
+    "tokenizer_files": [
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "tokenizer.model"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+      "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+      "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+      "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b",
+      "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+    "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+    "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+    "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+    "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b"
+  },
+  "source_revision": "data/ioi/pairs_s2io_mixtral_bos.parquet + data/ioi/case_sets_s2io.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "l_ioi": {
+      "task": "l_ioi",
+      "files_sha256": {
+        "discovery": "fcf6205c3f7af78b662ddefb4871c10ff40f8dcfe1b4c5be5f3a1b67dfaf7de9",
+        "calibration": "b82020a73fb39575586a647927901974587ac1cdfb408dd25fe5a1dd76aa1f7b",
+        "validation": "d9771d2a6f5e013212f4a9d8f97d298b6f7dfe1cead5676778103bb8b4020053",
+        "test": "c95aed312eb30ade336167f229d98faba92db51aff5752f58003c58fa6491481"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 256,
+          "groups": 128,
+          "pairs": 128,
+          "lengths": {
+            "15": 18,
+            "16": 86,
+            "17": 36,
+            "18": 40,
+            "19": 28,
+            "20": 18,
+            "21": 30
+          },
+          "positions_first_change_to_final": {
+            "mean": 5.2,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 134,
+            "BABA": 122
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 15,
+          "pairs": 15,
+          "lengths": {
+            "16": 20,
+            "18": 2,
+            "19": 8
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.93,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 10,
+            "BABA": 20
+          }
+        },
+        "validation": {
+          "rows": 112,
+          "groups": 56,
+          "pairs": 56,
+          "lengths": {
+            "15": 2,
+            "16": 62,
+            "17": 16,
+            "18": 8,
+            "19": 12,
+            "20": 6,
+            "21": 6
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.84,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 54,
+            "BABA": 58
+          }
+        },
+        "test": {
+          "rows": 114,
+          "groups": 57,
+          "pairs": 57,
+          "lengths": {
+            "15": 16,
+            "16": 44,
+            "17": 16,
+            "18": 8,
+            "19": 12,
+            "20": 8,
+            "21": 10
+          },
+          "positions_first_change_to_final": {
+            "mean": 5.0,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 52,
+            "BABA": 62
+          }
+        }
+      },
+      "source": {
+        "scan": "results/ioi_mixtral_bos/scan_pairs.parquet (d_clean, d_s2io)",
+        "pair_file": "data/ioi/pairs_s2io_mixtral_bos.parquet",
+        "case_sets": "data/ioi/case_sets_s2io.json",
+        "source_sha256": {
+          "pairs_s2io_mixtral_bos.parquet": "5e95494c738ab96f9a49f3907d5886b1ccb6ce0232a07d265424fd29decb6858",
+          "case_sets_s2io.json": "fc75312ff193568e925dff33c076a5a990dc77b9914bc43906fbd530108c64ef"
+        },
+        "case_set_pairs": {
+          "discovery": 128,
+          "validation": 128
+        }
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true
+    }
+  }
+}

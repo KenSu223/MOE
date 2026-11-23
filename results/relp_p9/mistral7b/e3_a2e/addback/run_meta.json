@@ -1,0 +1,100 @@
+{
+  "utc": "2026-11-20T21:06:50.188899+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py",
+    "addback",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "--manifest-dir",
+    "data/relp_p9/mistral7b_e3_a2e_v1",
+    "--task",
+    "e3_a2e",
+    "--base-dir",
+    "results/relp_p9/mistral7b/e3_a2e",
+    "--sub-rows",
+    "1500",
+    "--nominate",
+    "--buf-gb",
+    "3"
+  ],
+  "task": "e3_a2e",
+  "script_sha256": "b66f962be62f06226c70eda6b00bc55b58687631098d4c3c56b0d233fca098b6",
+  "p8_module_sha256": "d28a12caa9cd131f1f8ce57ab3d34c253b3c921bf9690033904292177385a8c5",
+  "status": "complete",
+  "manifest_sha256": "8a3c9ce38a3d476216d2f174fafa0680f31493f3e28075b41ac99c3ad6785189",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_dense_stream.DenseStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (Qwen3DecoderLayer / MistralDecoderLayer)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "cf25cdf4719f181d1d1d371973285d9afe9afde0d0c6a6fd48de857555ce1e0d"
+      },
+      "generation_config.json": {
+        "sha256": "afcf2a1da583dbeb66bb367a759713901e23ce19ed83ed8f5a21b0e877addd5b"
+      },
+      "model-00001-of-00002.safetensors": {
+        "size": 9942981696,
+        "mtime_ns": 1794989145876357698
+      },
+      "model-00002-of-00002.safetensors": {
+        "size": 4540516344,
+        "mtime_ns": 1794989141458590067
+      },
+      "model.safetensors.index.json": {
+        "sha256": "c94ab46aaf5fcca44720c10bcc498c1b0d9759d47534a396e3512edc451ebd06"
+      },
+      "pytorch_model.bin.index.json": {
+        "sha256": "f2d239108d89fb1568b9041e23f8526879c3fd500f65ac8d7c3204b270b648ef"
+      },
+      "special_tokens_map.json": {
+        "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+      },
+      "tokenizer.json": {
+        "sha256": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720"
+      },
+      "tokenizer.model": {
+        "size": 493443,
+        "mtime_ns": 1794089243472024529
+      },
+      "tokenizer_config.json": {
+        "sha256": "ddb008229511e51607002ffe28925001c4a9ca4177dc4de3a655d085cc610b99"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416"
+  },
+  "verification_sha256": "f25f468405bae6d45967f90a9ca62e8b9f1d0b4fdde27537835df1bb11939a25",
+  "seconds": 379.0673050880432,
+  "rows": 66,
+  "budgets": {
+    "role": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "all": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ]
+  },
+  "interventions": "denoise: input B, the units' q := A's; noise: input A, the units' q := B's (no mean-baseline keep / remove in stage 3)",
+  "exact_whole_expert": "sum over the grid positions of single expert-position exact means (additive approximation)"
+}

@@ -1,0 +1,55 @@
+2026-11-18T18:37:09Z START relp-p9-olmoe_fp32-simple-verify (waited 1643s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py verify --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --dtype float32 --output-dir results/relp_sva_moe/olmoe_fp32/paper/simple/verify
+{"passed": true, "n_checks": 740, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 1.9073486328125e-06, "metric_functional_batched_vs_single_max_abs": 1.9073486328125e-06, "metric_abs_mean": 5.221628665924072, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-18T18:37:58Z END   relp-p9-olmoe_fp32-simple-verify rc=0 (49s)
+2026-11-18T19:41:31Z START relp-p9-olmoe_fp32-simple-score_endpointB (waited 3813s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py endpointB --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/olmoe_fp32/paper/simple/score_endpointB
+endpointB done in 35s
+2026-11-18T19:42:25Z END   relp-p9-olmoe_fp32-simple-score_endpointB rc=0 (54s)
+2026-11-18T20:12:02Z START relp-p9-olmoe_fp32-simple-patch_full (waited 1777s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/olmoe_fp32/paper/simple/patch_full
+380 rows, 130158 units (1 positions), 1 passes (cap 366210 units)
+pass 1/1: 130158 units in 23s
+patch done in 49s
+2026-11-18T20:13:09Z END   relp-p9-olmoe_fp32-simple-patch_full rc=0 (67s)
+2026-11-18T20:26:12Z START relp-p9-olmoe_fp32-simple-p8_noise (waited 783s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/simple/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/olmoe_fp32/paper/simple/p8_noise
+40 rows, 13716 units (1 positions), 1 passes (cap 366210 units)
+pass 1/1: 13716 units in 5s
+patch done in 31s
+2026-11-18T20:27:02Z END   relp-p9-olmoe_fp32-simple-p8_noise rc=0 (50s)
+2026-11-18T20:35:08Z START relp-p9-olmoe_fp32-simple-p8_probe (waited 485s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py probe --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe_fp32/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/olmoe_fp32/paper/simple/p8_probe
+probe done in 26s
+2026-11-18T20:35:52Z END   relp-p9-olmoe_fp32-simple-p8_probe rc=0 (44s)
+2026-11-18T20:39:57Z START relp-p9-olmoe_fp32-simple-p8_rules (waited 244s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py rules --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe_fp32/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/olmoe_fp32/paper/simple/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.2187552452087402}
+endpoint B: 12 variants in 12s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.2187552452087402}
+endpoint A: 12 variants in 12s
+rules done in 50s
+2026-11-18T20:40:59Z END   relp-p9-olmoe_fp32-simple-p8_rules rc=0 (62s)
+2026-11-18T20:46:24Z START relp-p9-olmoe_fp32-nounpp-verify (waited 325s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_sva_moe_run.py verify --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task nounpp --dtype float32 --output-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp/verify
+{"passed": true, "n_checks": 740, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 9.5367431640625e-07, "metric_functional_batched_vs_single_max_abs": 9.5367431640625e-07, "metric_abs_mean": 4.061379909515381, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-18T20:47:08Z END   relp-p9-olmoe_fp32-nounpp-verify rc=0 (44s)
+2026-11-18T21:06:21Z START relp-p9-olmoe_fp32-nounpp-score_endpointB (waited 1153s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py endpointB --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task nounpp --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp/score_endpointB
+endpointB done in 37s
+2026-11-18T21:07:16Z END   relp-p9-olmoe_fp32-nounpp-score_endpointB rc=0 (55s)
+2026-11-18T22:26:55Z START relp-p9-olmoe_fp32-nounpp-patch_full (waited 4779s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task nounpp --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp/patch_full
+380 rows, 496520 units (4 positions), 4 passes (cap 146484 units)
+pass 1/4: 145374 units in 60s
+pass 2/4: 146332 units in 61s
+pass 3/4: 146056 units in 62s
+pass 4/4: 58758 units in 27s
+patch done in 237s
+2026-11-18T22:31:11Z END   relp-p9-olmoe_fp32-nounpp-patch_full rc=0 (256s)
+2026-11-18T22:53:23Z START relp-p9-olmoe_fp32-nounpp-p8_noise (waited 1332s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_compare_run.py patch --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task nounpp --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/nounpp/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp/p8_noise
+40 rows, 52208 units (4 positions), 1 passes (cap 146484 units)
+pass 1/1: 52208 units in 23s
+patch done in 49s
+2026-11-18T22:54:31Z END   relp-p9-olmoe_fp32-nounpp-p8_noise rc=0 (68s)
+2026-11-18T23:06:10Z START relp-p9-olmoe_fp32-nounpp-p8_probe (waited 699s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py probe --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task nounpp --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp/p8_probe
+probe done in 26s
+2026-11-18T23:06:55Z END   relp-p9-olmoe_fp32-nounpp-p8_probe rc=0 (45s)
+2026-11-18T23:31:07Z START relp-p9-olmoe_fp32-nounpp-p8_rules (waited 1452s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py rules --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task nounpp --dtype float32 --verification results/relp_sva_moe/olmoe_fp32/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/olmoe_fp32/paper/nounpp/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.028697967529297}
+endpoint B: 12 variants in 24s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 3.121116876602173}
+endpoint A: 12 variants in 23s
+rules done in 73s
+2026-11-18T23:32:38Z END   relp-p9-olmoe_fp32-nounpp-p8_rules rc=0 (91s)

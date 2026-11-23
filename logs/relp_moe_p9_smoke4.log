@@ -1,0 +1,29 @@
+2026-11-18T08:21:17Z START relp-p9s4-rules (waited 586s): .venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_moe_dev/p9_smoke4/olmoe/l_ioi --max-rows 12
+rules done in 82s
+2026-11-18T08:22:48Z END   relp-p9s4-rules rc=0 (91s)
+2026-11-18T08:34:06Z START relp-p9s4-path (waited 678s): .venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_moe_dev/p9_smoke4/olmoe/l_ioi --max-rows 12
+path done in 52s
+2026-11-18T08:35:08Z END   relp-p9s4-path rc=0 (62s)
+2026-11-18T08:43:39Z START relp-p9s4-patch (waited 511s): .venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_moe_dev/p9_smoke4/olmoe/l_ioi --max-rows 12 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 3746 units x 1 variants in 7 buckets, ~1 passes
+patch_T14: 4 rows, 636 units x 1 variants, 1 passes
+patch_T15: 12 rows, 1244 units x 1 variants, 1 passes
+patch_T16: 6 rows, 622 units x 1 variants, 1 passes
+patch_T19: 4 rows, 636 units x 1 variants, 1 passes
+patch_T20: 6 rows, 608 units x 1 variants, 1 passes
+patch_T14 pass 1/1: 636 units in 6s
+patch_T15 pass 1/1: 1244 units in 6s
+patch_T16 pass 1/1: 622 units in 6s
+patch_T19 pass 1/1: 636 units in 6s
+patch_T20 pass 1/1: 608 units in 6s
+patch done in 39s
+2026-11-18T08:44:28Z END   relp-p9s4-patch rc=0 (49s)
+2026-11-18T08:59:05Z START relp-p9s4-addback (waited 877s): .venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_moe_dev/p9_smoke4/olmoe/l_ioi --max-rows 12 --nominate --out-sub p9_addback
+role: 185 labels, 477 eligible units
+all: 78 labels, 607 eligible units
+role: labels 127/185 (51s)
+role: labels 185/185 (71s)
+all: labels 78/78 (93s)
+addback done in 94s
+2026-11-18T09:00:48Z END   relp-p9s4-addback rc=0 (103s)
+SMOKE4_END

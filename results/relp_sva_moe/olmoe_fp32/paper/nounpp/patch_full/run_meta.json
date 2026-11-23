@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-18T22:27:12.161122+00:00",
+  "command": [
+    "scripts/relp_moe_compare_run.py",
+    "patch",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "--manifest-dir",
+    "data/relp_sva/olmoe_paper_v1",
+    "--task",
+    "nounpp",
+    "--dtype",
+    "float32",
+    "--verification",
+    "results/relp_sva_moe/olmoe_fp32/paper/nounpp/verify/verification.json",
+    "--output-dir",
+    "results/relp_sva_moe/olmoe_fp32/paper/nounpp/patch_full"
+  ],
+  "task": "nounpp",
+  "manifest_sha256": "2fcbaae95d4d934c7c3e88335e6aaa9c83050a46e5c871a86381dd86b2b9effd",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "dtype": "torch.float32",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_stream.StreamRelP (layer streaming)",
+    "native_reference": "transformers eager attention + eager experts (HF reference loop)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "21dc57233d4664eccd9734f5d46563a3716ff88dea5be0d33483fc2df9ce1482"
+      },
+      "generation_config.json": {
+        "sha256": "b68343a5570728383de17e9177fc51c1315a118dde2b8a4053baeefd02f378ee"
+      },
+      "model-00001-of-00006.safetensors": {
+        "size": 4993992240,
+        "mtime_ns": 1794089034083096095
+      },
+      "model-00002-of-00006.safetensors": {
+        "size": 4992966080,
+        "mtime_ns": 1794089019568863973
+      },
+      "model-00003-of-00006.safetensors": {
+        "size": 4992966080,
+        "mtime_ns": 1794089008286460868
+      },
+      "model-00004-of-00006.safetensors": {
+        "size": 4992966416,
+        "mtime_ns": 1794089030744272736
+      },
+      "model-00005-of-00006.safetensors": {
+        "size": 4992966680,
+        "mtime_ns": 1794089024496603271
+      },
+      "model-00006-of-00006.safetensors": {
+        "size": 2711184968,
+        "mtime_ns": 1794088935600304786
+      },
+      "model.safetensors.index.json": {
+        "sha256": "0c1713a6cd423db918a95ec64e2145444d86b19b979075f8326129401ed1cb80"
+      },
+      "special_tokens_map.json": {
+        "sha256": "a6188c1e366f8ed715e60ff39c46a8c500fc33508e2affeb23e8c547c5853193"
+      },
+      "tokenizer.json": {
+        "sha256": "ff3f2a2fc3b88f6f8504650e2ebb8e018bc4206a90eb41f1a9ff351e02e44ff9"
+      },
+      "tokenizer_config.json": {
+        "sha256": "4054b570753cfb3a9fa6fe6f8fbcc0dd4e70d9b5976396ec9a28ebeeb682bf91"
+      }
+    }
+  },
+  "verification_sha256": "b09a0ab78bd1c093542545bdc80fbc26748784e126e8ea9c4f0b98f9686bdc1c",
+  "script_sha256": "dd29a86a9ffc13afff58d432b99c1cd25464f48378560a42774e36b6b8f80af1",
+  "patch_module_sha256": "1db02d24d11ca84790bebd7dc982bf31b1ac0171dbf5eaa145afae13e3bd6a6d",
+  "status": "complete",
+  "seconds": 236.90709614753723,
+  "rows": 380,
+  "units": 496520,
+  "positions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "passes": 4,
+  "effect": "denoise: F(B <- A) - F_B (Lu rescue); noise: F_A - F(A <- B) (drop)",
+  "unit_semantics": "complete replacement at one layer (position: MoE output; expert: w_e E_e(x)); later layers natural"
+}

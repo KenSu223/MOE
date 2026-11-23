@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "allenai/OLMoE-1B-7B-0125",
+    "revision": "9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "tokenizer_files": [
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "21dc57233d4664eccd9734f5d46563a3716ff88dea5be0d33483fc2df9ce1482",
+      "special_tokens_map.json": "a6188c1e366f8ed715e60ff39c46a8c500fc33508e2affeb23e8c547c5853193",
+      "tokenizer.json": "ff3f2a2fc3b88f6f8504650e2ebb8e018bc4206a90eb41f1a9ff351e02e44ff9",
+      "tokenizer_config.json": "4054b570753cfb3a9fa6fe6f8fbcc0dd4e70d9b5976396ec9a28ebeeb682bf91"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "21dc57233d4664eccd9734f5d46563a3716ff88dea5be0d33483fc2df9ce1482",
+    "special_tokens_map.json": "a6188c1e366f8ed715e60ff39c46a8c500fc33508e2affeb23e8c547c5853193",
+    "tokenizer.json": "ff3f2a2fc3b88f6f8504650e2ebb8e018bc4206a90eb41f1a9ff351e02e44ff9",
+    "tokenizer_config.json": "4054b570753cfb3a9fa6fe6f8fbcc0dd4e70d9b5976396ec9a28ebeeb682bf91"
+  },
+  "source_revision": "data/relp_p9/olmoe_scan/pairs_e1_e2a.parquet + data/relp_p9/olmoe_scan/case_sets_e1_e2a.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "e1_e2a": {
+      "task": "e1_e2a",
+      "files_sha256": {
+        "discovery": "1e953aadab91519f92459e5703ef0983712de1341514b98133128fd872b35826",
+        "calibration": "bca0b374d30eb8e201cbe71d2fe58f0b71986bcf442f8b75ddae4f58879aa0c8",
+        "validation": "df24ad6fd9a019c3829876b30ca4b5eca6694ae87b942ea5ed2c697316d513f3",
+        "test": "9a6430f0eb07c4efd380bc9862cd67032de5bddd3a5dbbb8683af9fb2f777ff4"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 172,
+          "groups": 43,
+          "pairs": 86,
+          "lengths": {
+            "11": 18,
+            "12": 20,
+            "13": 2,
+            "14": 52,
+            "15": 12,
+            "17": 58,
+            "18": 2,
+            "20": 6,
+            "21": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.58,
+            "max": 5
+          },
+          "cases": {
+            "names|o1": 32,
+            "names|o2": 32,
+            "objects|o1": 54,
+            "objects|o2": 54
+          }
+        },
+        "calibration": {
+          "rows": 32,
+          "groups": 8,
+          "pairs": 16,
+          "lengths": {
+            "12": 4,
+            "14": 12,
+            "17": 12,
+            "20": 2,
+            "21": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.88,
+            "max": 5
+          },
+          "cases": {
+            "names|o1": 6,
+            "names|o2": 6,
+            "objects|o1": 10,
+            "objects|o2": 10
+          }
+        },
+        "validation": {
+          "rows": 52,
+          "groups": 13,
+          "pairs": 26,
+          "lengths": {
+            "11": 2,
+            "12": 6,
+            "14": 8,
+            "15": 8,
+            "17": 24,
+            "20": 4
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.77,
+            "max": 4
+          },
+          "cases": {
+            "names|o1": 8,
+            "names|o2": 8,
+            "objects|o1": 18,
+            "objects|o2": 18
+          }
+        },
+        "test": {
+          "rows": 56,
+          "groups": 14,
+          "pairs": 28,
+          "lengths": {
+            "11": 10,
+            "12": 6,
+            "14": 16,
+            "17": 24
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.5,
+            "max": 3
+          },
+          "cases": {
+            "names|o1": 10,
+            "names|o2": 10,
+            "objects|o1": 18,
+            "objects|o2": 18
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/relp_p9/olmoe_scan/pairs_e1_e2a.parquet",
+        "case_sets": "data/relp_p9/olmoe_scan/case_sets_e1_e2a.json",
+        "source_sha256": {
+          "pairs_e1_e2a.parquet": "3b89259188f07a36028f1796a599970dc5dc1bf3284eb6f4857d150fd21ab0a3",
+          "case_sets_e1_e2a.json": "2dd7d38474eded5e242f071ff99247569a34f3d7e1f33410c9c177dcd3b71786"
+        },
+        "case_set_pairs": {
+          "discovery": 86,
+          "validation": 70
+        }
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true,
+      "olmoe_funnel": {
+        "pool_pairs": 3578,
+        "pool_items": 1789,
+        "structural_ok_pairs": 3094,
+        "structural_reasons": {
+          "ok": 3094,
+          "R2_length_mismatch": 306,
+          "R1_answer_multi_token": 168,
+          "R2_2_differing_tokens": 10
+        },
+        "margin_pairs": 598,
+        "items_pass_margin": 170,
+        "assoc_strata_items": {
+          "neutral": 669,
+          "reverse": 588,
+          "one-sided": 271,
+          "associative": 19
+        },
+        "items_pass_used": 78,
+        "selected_pairs": {
+          "discovery": 86,
+          "validation": 70
+        },
+        "selected_preferred_pairs": 22,
+        "margin_rate_pairs": 0.1933,
+        "top1_rate_selected": 0.2115,
+        "small_validation": false,
+        "priority": [
+          "preferred",
+          "is_core",
+          "n_pass_dialE",
+          "both_fams",
+          "rank"
+        ],
+        "probe_R": {
+          "R": [
+            "v1",
+            "v2"
+          ],
+          "frac_ge1": {
+            "v1": 0.20454545454545456,
+            "v2": 0.4090909090909091
+          },
+          "n_keys": 88,
+          "flag_none_responds": false
+        }
+      }
+    }
+  }
+}

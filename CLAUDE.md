@@ -66,6 +66,54 @@ the other sentence (denoise: share restored; noise: share lost); faithfulness / 
 Follow-up 2026-11-16 (committed 2026-11-18): five patch semantics at the patched MoE site (`MIX_MODES`, `evaluate_mix` in relp_moe_p8.py; runner
 `scripts/relp_moe_p8_mix.py`, chain `relp_moe_p8_chain_mix.sh`, analysis `relp_moe_p8_mix_analyze.py`; report section 2.1b).**
 
+**Phase 9 COMPLETE 2026-11-20, committed and pushed 2026-11-23 (plan + status + incidents `docs/relp_moe_phase9_plan.md`, report `results/sections/relp_moe_p9.md`;
+54.3 GPU-h): the team's feedback on Phase 8 - IG as a baseline (IG over the inputs, standard and path-integral forms, frozen-router path,
+8/16/32 steps, IG over the activations after Marks et al.), OLMoE (bf16 + fp32 noise test), Mixtral-8x22B (downloaded, SVA), a 16-task expert
+map (step-4 tasks from Phase 3/6 pair files: IOI, binding, antonym, property, induction, five WinoGrande cells) for Qwen3 / Mixtral / OLMoE,
+neurons, dense Qwen3-4B / Mistral-7B. User decisions 2026-11-18: run all four steps; main line and the criterion (grouped held-out rescue)
+provisional. Code: `moetrace/relp_moe_p9.py`, `moetrace/relp_dense_stream.py` (+ adapter `scripts/relp_dense_verify.py`),
+`scripts/relp_moe_p9_{run,run4,prepare,lock,step1,auc,ig_analyze,addback_analyze,map,step4_analyze,figures}.py`, chains
+`scripts/relp_moe_p9_chain_{a..g}.sh`; options added to relp_moe_p8_run.py / relp_moe_p8_run3.py (see plan); tests
+`tests/test_relp_moe_p9{,_prepare}.py`, `tests/test_relp_dense_stream.py`. Outputs `results/relp_p9/`, `results/relp_sva_moe/{olmoe,olmoe_fp32,
+mixtral22,qwen3_4b,mistral7b}/`, `results/relp_sva_moe/*/paper/*/p9_*`. Log tag `[relp-p9]`. NVMe now also holds Mixtral-8x22B (281 GB),
+Qwen3-4B-Base, Mistral-7B-v0.1 (pinned in data/relp_sva/models.lock.json).
+Method-comparison figures (2026-11-23, CPU, user request): `scripts/relp_moe_p9_cmp_{data,figures}.py` -> `results/figures/relp_moe_p9_cmp_*.png`
+(add-back curves for rescue / faithfulness / completeness, scoreboard, cost bars, cost-vs-quality frontiers, early-site share and ranks, unit scatter,
+margin along the input path, two IG kinds) + `results/tables/relp_moe_p9_cmp.md`.
+Path-step check (2026-11-23, CPU fp32, dense Qwen3-4B / Mistral-7B, `scripts/relp_moe_p9_pathstep_{cpu,figure}.py` -> `results/relp_p9/analysis/pathstep_*.parquet`,
+`results/figures/relp_moe_p9_pathstep.png`): the step of F along the input path builds up gradually over depth (no single layer; layer-0 MLP still linear); its position is set in the first ~4 layers.**
+Chinese results summary for the user (2026-11-23, user request): `docs/relp_moe_phase9_summary.md` (one-page conclusions, glossary, every experiment with result / claim / table / figure, the 14 team questions answered, all 20 figures embedded, table list, caveats, pending decisions, corrections to earlier chat answers).
+
+**Authors' code cross-check (2026-11-22, user request; `docs/relp_transluce_check.md`, table `results/tables/relp_xcheck_transluce.md`, log tag
+`[relp-xcheck]`, committed and pushed with Phase 9 2026-11-23):** github.com/TransluceAI/circuits (HEAD 2d215d4 = our SVA data commit) cloned to `/home/ubuntu/ext/TransluceAI_circuits`
+(outside the repo) with its locked env in `.venv` there (uv sync --frozen, vllm skipped). Before this only its SVA data were used. Code reading:
+RelP rules, node (down_proj input), score and sign, aggregation, ranking identical to ours; differences = faithfulness mean baseline (theirs: mean
+of the PATCH inputs of the evaluated batch; ours: calibration CLEAN mean, routed-conditioned) and the paper's node-level "IG" = IG over the
+ACTIVATIONS (Phase 9's winning IG is over the INPUTS). Found: under their locked transformers 4.57.3 their RelP replacement model has NO causal
+mask (custom attention "noqk" not registered for mask creation). Numerical check on Qwen3-4B-Base, our 300 discovery pairs per SVA task
+(`scripts/relp_xcheck_{transluce,compare}.py`, `relp_xcheck_chain.sh`, outputs `results/relp_xcheck/qwen3_4b/`): with the mask restored their
+RelP = ours (Pearson 1.000, top-100 overlap 0.99-1.00, faithfulness / completeness within ~0.1 / 0.01 = the baseline difference); as released Pearson 0.63-0.80 and worse circuits. Step 2 DONE 22:02Z (~1 GPU-h). Second bug (2026-11-23): their IG baseline puts the alphas in multiple nnsight invokes, which ignore set_activation under nnsight 0.3.7 -> it is the plain gradient (that is why it looked less faithful than RelP). With the interpolation applied (`--method ig_fixed`, `scripts/relp_xcheck_chain2.sh`, ~2.9 GPU-h) IG over the activations BEATS RelP on their own faithfulness test (mean of 4 tasks, K = 50 / 100 / 200: 0.26 / 0.53 / 0.98 vs 0.07 / 0.14 / 0.69; tie from K = 500; completeness worse at K = 5-10), top-1 = a layer-0 subject neuron. The layer-0 subject MLP is useless alone under keep (0.01-0.04) but helps together with the late writers.
+
+**Phase 10 = PLAN ONLY (2026-11-23; `docs/relp_moe_phase10_plan.md`; nothing run, no GPU tier approved; log tag `[relp-p10]`):** the team
+meeting of the week of 2026-11-23 on Phase 9 and the method-comparison figures. User: the team inclines to **Sarah's storyline** for the
+paper (test the state-of-the-art attribution methods on MoEs at expert / neuron granularity; what the router and expert specialisation do
+to them; why rescue / faithfulness / completeness differ; whether the findings match what routing papers know; a zero baseline without
+counterfactuals), target **ICML / COLM**. The plan holds the notes verbatim, a note -> evidence -> gap table, the paper's four questions,
+and three kinds of work items: L1-L8 literature (seed scan in its section 5.1), A1-A11 CPU analyses of results on disk (anatomy of the
+three tests, sparsity axis in %, combined score, rule table incl. the half rule, early-site concentration vs routing = the top-2
+confounder, Mixtral L0E002 dossier, position-free experts, routing statistics vs causal effect, zero-baseline runs, report hygiene),
+X1-X10 GPU experiments in tiers (tier 0: replication of the L0E002 patch outside our engines; tier 1 ~25-31 GPU-h: keep / remove on the
+12 non-SVA tasks, IG over the activations completed, neuron-level method comparison, a Shapley reference at the early site,
+Llama-3.1-8B; tier 2: another MoE family, behaviours from the routing literature, position-free add-back, a cheap repair for RelP), and
+the user's open decisions D1-D8 (which Llama, extra MoE family, tests / combined score, headline unit, commit, upstream bug report, venue,
+GPU tiers). Seed scan (sub-agents, 2026 preprints not yet read in full): ICML 2027 abstract 2027-01-14 / paper 2027-01-22, COLM 2027
+unannounced (2026: 03-31), the two are alternatives in one cycle; IG over inputs = Hanna et al. (EAP-IG), over activations = Marks et al.,
+names from MIB, our path-integral form = conductance; Arora et al. give no reason for IG over the activations and never test IG over the
+inputs for neuron selection; no systematic method comparison on MoE exists, closest preprints arXiv 2611.26075 (expert replacement
+switches later routing), 2610.24521 (RelP neuron graphs on Gemma 4), 2605.23080 (IG on OLMoE, frozen routing), 2606.10703 (routing
+statistics vs causal importance), 2604.02178 (neuron specificity in MoEs); Mixtral L0E002 not reported by others (the literature's
+"super expert" is layer 1 expert 3 at the first token); Phi-3.5-MoE is the only other top-2 model.
+
 ## 2. Results in one screen (base reproduction)
 
 | Model | Run | Layer | Layer rescue (val) | Expert | Expert rescue | Specificity |
@@ -354,6 +402,19 @@ Both waves done 2026-09-14 (wave 1: Directions 1 and 3; wave 2: Directions 2, 2b
     L8E032 but underestimates 5x. Held-out rescue at K = 20 (RelP / exact / 8-step path gradient / Lu): CounterFact 0.32 / 0.32 / 0.32 / 0.17
     (Qwen3), 0.43 / 0.55 / 0.57 / 0.26 (Mixtral); two-hop 0.97 / 0.98 / 0.99 / 0.73, 0.85 / 0.86 / 0.92 / 0.71. Old-engine cross-check
     (Direction 6 run): whole-layer rescues r 1.000, experts with >= 30 pairs r 0.977 / 0.994.
+- **Phase 9 (2026-11-18/20; report `results/sections/relp_moe_p9.md`)**:
+  - *IG is the best selector*: held-out rescue at K = 20 (SVA mean) IG over the inputs 0.96 / 0.99 / 0.99 / 0.94 vs RelP 0.79 / 0.94 / 0.64 / 0.89
+    (Qwen3 / Mixtral-8x7B / Mixtral-8x22B / OLMoE); on 31 other-task cells IG beats RelP in 24, loses in 3. The interpolation recovers the
+    early site (frozen-router path 0.68-1.50 of the exact layer 0-2 effect; RelP 3-6 %, also in dense Qwen3-4B); RelP's rules damp it.
+  - *Exhaustive single patches are a weak reference*: bf16 noise floor (Qwen3 0.20 logits, 3x its dense sibling; fp32 OLMoE x30,000 lower),
+    miss distributed early effects (Mixtral-8x22B layer 0 carries 4.7-9.1 logits, best single expert <= 1.35: E7 + a number-dependent second
+    slot); nominate-then-patch adds nothing. Rank by sign: |value| order puts negative writers first (RelP below 0 in 11 cells).
+  - *Models*: OLMoE has no early site (RelP = exact = IG); 8x22B late experts agree (last-8 Pearson 0.996).
+  - *Map*: RelP's task map = exact (r 0.992 Qwen3, 0.995 OLMoE; Mixtral 0.44, L0E002 token-type expert); Qwen3 experts by family (SVA
+    L41E036, facts L44E069, e->a L43E081 / L41E117, a->e L37E032, antonym L41E090, generalist L44E116) plus a family of experts writing
+    against the answer in retrieval tasks (L46E117, L47E086, L45E027, ...).
+  - *Dense vs MoE*: MoE needs more neurons per task (1.5-4.8x Qwen3-4B, 2.4-3.6x Mistral-7B on SVA) but its top neurons are more
+    task-specific (cross-task Jaccard 0.010-0.017 vs 0.027-0.041). Predictions: P2 partly, P3 / P5 held, P1 / D2 failed, D1 split, P4 untestable.
 - Open method questions raised by the agents, **not yet decided by the user**: (a) how strongly to state that the
   paper's Mixtral expert claim is a search-scope artefact (L18E001); (b) last-layer read-out vs localisation
   (interior-layer rule for code / chat?); (c) select layers by block (attention + MoE) rescue rather than MoE rescue?;
@@ -392,6 +453,13 @@ Extensions:
   subject tokens in CounterFact; neuron-level scores and mean-baseline keep / remove on the stage-3 tasks; vocabulary projection of what
   L44E069 writes on two-hop. Phase-8 results committed 2026-11-15 (~451 MB);
   gitignored and kept on the root disk only (~506 MB): resumable `*_part_NNN.npz` chunks (merged row for row into the parquet beside them), `p8_probe/router_logits.npy`, stage-3 `routes_T*.pt`.
+- Phase 9 not done (relp_moe_p9.md section 7): Mixtral-8x22B neuron patches, IG over the activations and protocol neuron-level validation /
+  test for nounpp / rc / within_rc (OOM on 24 GB); IG over the activations on Qwen3 / Mixtral only for SVA simple / nounpp (5 steps); step-4
+  neuron add-back curves (only SVA has neuron-level held-out curves); main line and criterion await the user's confirmation. Phase-9 results (incl. the authors'-code cross-check and the 11-23 figures / summary)
+  committed 2026-11-23 (~1.07 GB); gitignored and kept on the root disk only (~1.08 GB): step-4 `routes_T*.pt`, `*_part_NNN.npz` chunks (merged
+  into the parquet beside them), superseded `*_incomplete_<time>` runs, dense dev aggregates / interventions, cross-check `nodes_*.pt`.
+- Phase 10 (paper plan, 2026-11-23): everything; `docs/relp_moe_phase10_plan.md` sections 5-8 list the literature review, the CPU
+  analyses, the GPU experiments by tier and the user's decisions; section 10 there is the live status.
 - Phase 7 not done (relp_moe_sva.md caveats, docs/relp_moe_plan.md "Open follow-ups"): add-back curve ranked by exact patching
   (~1 h GPU); neuron-to-neuron edges; the RelP paper's ablation type for paired SVA (mean vs counterfactual; check its code);
   neuron-level patching (comparison is at expert level); OLMoE formal SVA run (the guide's
@@ -631,7 +699,7 @@ Recipes:
 - Parallel agents own disjoint files (base modules vs `ext*` modules, one script prefix per direction) and share the
   GPU only through `gpu_queue.sh`; never stop a running chain to edit it, append a new chain.
 - Commits: trailer `Co-Authored-By: Claude <model of the session> <noreply@anthropic.com>` (Fable 5.1 through Phase 6, Opus 5.5 for
-  Phase 7, Fable 5.2 for Phase 8). Pushing works from this shell (the
+  Phase 7, Fable 5.2 for Phase 8, Opus 5.5 for Phase 9). Pushing works from this shell (the
   user's GitHub credentials are configured); commit sub-agent outputs selectively with `git add <paths>`.
 
 ## 7. Unattended / headless workflow (see PLAYBOOK.md)
@@ -669,6 +737,10 @@ Three patterns were used and are documented in PLAYBOOK.md:
 - Phase 7: `docs/relp_moe_implementation_guide.md`, `docs/relp_sva_experiment_protocol.md` (user's RelP guide / protocol), `docs/relp_moe_plan.md`
   (plan + live status), `docs/relp_moe_stream_notes.md` (engine evidence, deviations), `results/sections/relp_moe_sva.md` (report).
 - Phase 8: `docs/relp_moe_phase8_plan.md` (meeting notes verbatim, work items, live status, analysis decisions), `results/sections/relp_moe_p8.md` (report, stages 1-2).
+- Authors' code cross-check: `docs/relp_transluce_check.md` (comparison table, the causal-mask finding, step-2 results).
+- Phase 9: `docs/relp_moe_phase9_plan.md` (feedback mapping, plan, live status, incidents and analysis decisions in section 10), `results/sections/relp_moe_p9.md` (report), `docs/relp_moe_phase9_summary.md` (Chinese results summary).
+- Phase 10 (paper plan): `docs/relp_moe_phase10_plan.md` (meeting notes of the week of 2026-11-23 verbatim, note -> evidence -> gap
+  table, paper outline under Sarah's storyline, literature seed scan, work items L / A / X, decisions, timeline, live status).
 - `results/REPORT.md` base deliverable: sections 1–8 plus 6b (Mixtral without BOS).
 - `results/EXTENSIONS_REPORT.md` extension deliverable, assembled from `results/sections/ext*.md`.
 - `docs/ext3_literature_review.md` attention sinks, BOS, MoE routing, tokenisation conventions (30 references).

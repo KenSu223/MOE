@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 212, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_dense_verify.py", line 208, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 464, in main
+    job, plan = load_job(S, torch, common, sd, unit)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py", line 515, in load_job
+    raise ValueError("Budget exceeds eligible units; revise discovery plan on development data")
+ValueError: Budget exceeds eligible units; revise discovery plan on development data

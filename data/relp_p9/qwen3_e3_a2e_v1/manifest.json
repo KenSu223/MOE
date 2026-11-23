@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "Qwen/Qwen3-30B-A3B-Base",
+    "revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+    "tokenizer_files": [
+      "config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "7e4142150e976c6b4796adf88fce0a2a23e581ed63bcede7e1d69a645e73b362",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "7e4142150e976c6b4796adf88fce0a2a23e581ed63bcede7e1d69a645e73b362",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+  },
+  "source_revision": "data/dial/pairs_e3_a2e_qwen3.parquet + data/dial/case_sets_e3_a2e_qwen3.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "e3_a2e": {
+      "task": "e3_a2e",
+      "files_sha256": {
+        "discovery": "790235d4d46cb3f15255f962e01c8b98a64d25bd1d0c652238d9e98aad7d91c6",
+        "calibration": "218800fbe3f145a61b607ede3f5eb8f70bbb2f4fcc2a3586d85d1b782ca10e3f",
+        "validation": "18fef3515c0c617c49a3af6cedfc07761802a01de5a2c6b186d29d5006a55a77",
+        "test": "e539491a7a1da44db085f387794acb01afe6942c21deb3822ff794cbcfb24202"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 148,
+          "groups": 74,
+          "pairs": 74,
+          "lengths": {
+            "23": 2,
+            "24": 4,
+            "25": 16,
+            "26": 24,
+            "27": 28,
+            "28": 20,
+            "29": 12,
+            "30": 10,
+            "31": 12,
+            "32": 2,
+            "33": 4,
+            "34": 2,
+            "37": 4,
+            "38": 2,
+            "39": 2,
+            "40": 2,
+            "41": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.86,
+            "max": 5
+          },
+          "cases": {
+            "names|o1": 20,
+            "objects|o1": 96,
+            "objects|o2": 32
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 15,
+          "pairs": 15,
+          "lengths": {
+            "24": 2,
+            "25": 6,
+            "26": 4,
+            "27": 10,
+            "28": 2,
+            "29": 6
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.67,
+            "max": 5
+          },
+          "cases": {
+            "names|o1": 10,
+            "objects|o1": 12,
+            "objects|o2": 8
+          }
+        },
+        "validation": {
+          "rows": 68,
+          "groups": 34,
+          "pairs": 34,
+          "lengths": {
+            "24": 4,
+            "25": 12,
+            "26": 10,
+            "27": 8,
+            "28": 12,
+            "29": 8,
+            "30": 4,
+            "31": 8,
+            "32": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.71,
+            "max": 5
+          },
+          "cases": {
+            "names|o1": 20,
+            "objects|o1": 32,
+            "objects|o2": 16
+          }
+        },
+        "test": {
+          "rows": 70,
+          "groups": 35,
+          "pairs": 35,
+          "lengths": {
+            "24": 4,
+            "25": 10,
+            "26": 8,
+            "27": 14,
+            "28": 10,
+            "29": 4,
+            "30": 10,
+            "31": 6,
+            "32": 2,
+            "34": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.89,
+            "max": 5
+          },
+          "cases": {
+            "names|o1": 8,
+            "objects|o1": 44,
+            "objects|o2": 18
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/dial/pairs_e3_a2e_qwen3.parquet",
+        "case_sets": "data/dial/case_sets_e3_a2e_qwen3.json",
+        "source_sha256": {
+          "pairs_e3_a2e_qwen3.parquet": "e692766306a1290d9bf8b6b43246c41019ffd0a0c43eb9e7dc53178e7c799643",
+          "case_sets_e3_a2e_qwen3.json": "4d24487914e462824f456c3586d4fb39892fc175a68c170fe0cbde2bd1706a0f"
+        },
+        "case_set_pairs": {
+          "discovery": 74,
+          "validation": 84
+        }
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true
+    }
+  }
+}

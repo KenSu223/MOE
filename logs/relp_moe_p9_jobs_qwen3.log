@@ -1,0 +1,1266 @@
+2026-11-18T08:36:12Z START relp-p9-qwen3-l_ioi-verify (waited 618s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-18T08:38:06Z END   relp-p9-qwen3-l_ioi-verify rc=0 (114s)
+2026-11-18T08:46:56Z START relp-p9-qwen3-l_ioi-rules (waited 529s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 3000
+rules done in 359s
+2026-11-18T08:53:03Z END   relp-p9-qwen3-l_ioi-rules rc=0 (367s)
+2026-11-18T09:01:32Z START relp-p9-qwen3-l_ioi-path (waited 508s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 3000 --chunk 50
+path done in 252s
+2026-11-18T09:05:54Z END   relp-p9-qwen3-l_ioi-path rc=0 (262s)
+2026-11-18T09:12:45Z START relp-p9-qwen3-l_ioi-patch (waited 411s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 243714 units x 1 variants in 7 buckets, ~3 passes
+patch_T14: 72 rows, 34188 units x 1 variants, 3 passes
+patch_T15: 192 rows, 79984 units x 1 variants, 3 passes
+patch_T16: 32 rows, 19098 units x 1 variants, 4 passes
+patch_T17: 56 rows, 38076 units x 1 variants, 4 passes
+patch_T18: 52 rows, 26954 units x 1 variants, 4 passes
+patch_T19: 32 rows, 17056 units x 1 variants, 3 passes
+patch_T20: 46 rows, 28358 units x 1 variants, 3 passes
+patch_T14 pass 1/3: 11466 units in 146s
+patch_T15 pass 1/3: 26760 units in 146s
+patch_T16 pass 1/4: 5718 units in 146s
+patch_T17 pass 1/4: 12327 units in 146s
+patch_T18 pass 1/4: 8595 units in 146s
+patch_T19 pass 1/3: 5716 units in 146s
+patch_T20 pass 1/3: 9492 units in 146s
+patch_T14 pass 2/3: 11336 units in 143s
+patch_T15 pass 2/3: 26590 units in 143s
+patch_T16 pass 2/4: 5706 units in 143s
+patch_T17 pass 2/4: 12405 units in 143s
+patch_T18 pass 2/4: 8749 units in 143s
+patch_T19 pass 2/3: 5610 units in 143s
+patch_T20 pass 2/3: 9470 units in 143s
+patch_T14 pass 3/3: 11386 units in 144s
+patch_T15 pass 3/3: 26634 units in 144s
+patch_T16 pass 3/4: 5782 units in 144s
+patch_T17 pass 3/4: 12380 units in 144s
+patch_T18 pass 3/4: 8658 units in 144s
+patch_T19 pass 3/3: 5730 units in 144s
+patch_T20 pass 3/3: 9396 units in 144s
+patch_T16 pass 4/4: 1892 units in 37s
+patch_T17 pass 4/4: 964 units in 37s
+patch_T18 pass 4/4: 952 units in 37s
+patch done in 535s
+2026-11-18T09:21:50Z END   relp-p9-qwen3-l_ioi-patch rc=0 (545s)
+2026-11-18T09:38:04Z START relp-p9-qwen3-l_ioi-addback (waited 974s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 3000 --nominate
+role: 185 labels, 2666 eligible units
+all: 78 labels, 2628 eligible units
+role: labels 15/185 (66s)
+role: labels 30/185 (129s)
+role: labels 45/185 (192s)
+role: labels 60/185 (252s)
+role: labels 75/185 (313s)
+role: labels 90/185 (372s)
+role: labels 105/185 (433s)
+role: labels 120/185 (494s)
+role: labels 135/185 (554s)
+role: labels 150/185 (615s)
+role: labels 165/185 (675s)
+role: labels 180/185 (735s)
+role: labels 185/185 (776s)
+all: labels 15/78 (825s)
+all: labels 30/78 (884s)
+all: labels 45/78 (940s)
+all: labels 60/78 (996s)
+all: labels 75/78 (1051s)
+all: labels 78/78 (1093s)
+addback done in 1094s
+2026-11-18T09:56:27Z END   relp-p9-qwen3-l_ioi-addback rc=0 (1103s)
+2026-11-18T10:10:43Z START relp-p9-qwen3-e3_e2a-verify (waited 856s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-18T10:12:36Z END   relp-p9-qwen3-e3_e2a-verify rc=0 (113s)
+2026-11-18T10:24:39Z START relp-p9-qwen3-e3_e2a-rules (waited 723s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --sub-rows 3000
+rules done in 659s
+2026-11-18T10:35:44Z END   relp-p9-qwen3-e3_e2a-rules rc=0 (665s)
+2026-11-18T10:44:56Z START relp-p9-qwen3-e3_e2a-path (waited 552s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --sub-rows 3000 --chunk 50
+path done in 302s
+2026-11-18T10:50:06Z END   relp-p9-qwen3-e3_e2a-path rc=0 (310s)
+2026-11-18T11:06:32Z START relp-p9-qwen3-e3_e2a-patch (waited 986s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 260022 units x 1 variants in 16 buckets, ~4 passes
+patch_T14: 26 rows, 8080 units x 1 variants, 5 passes
+patch_T15: 78 rows, 36456 units x 1 variants, 4 passes
+patch_T16: 72 rows, 40424 units x 1 variants, 5 passes
+patch_T17: 50 rows, 27958 units x 1 variants, 4 passes
+patch_T18: 66 rows, 42990 units x 1 variants, 5 passes
+patch_T19: 60 rows, 32286 units x 1 variants, 4 passes
+patch_T20: 54 rows, 32696 units x 1 variants, 4 passes
+patch_T21: 18 rows, 12240 units x 1 variants, 5 passes
+patch_T22: 16 rows, 12338 units x 1 variants, 4 passes
+patch_T23: 10 rows, 3964 units x 1 variants, 4 passes
+patch_T25: 8 rows, 2126 units x 1 variants, 3 passes
+patch_T26: 4 rows, 1970 units x 1 variants, 3 passes
+patch_T27: 6 rows, 4284 units x 1 variants, 5 passes
+patch_T28: 4 rows, 2210 units x 1 variants, 3 passes
+patch_T14 pass 1/5: 1054 units in 141s
+patch_T15 pass 1/4: 9215 units in 141s
+patch_T16 pass 1/5: 9369 units in 141s
+patch_T17 pass 1/4: 6950 units in 141s
+patch_T18 pass 1/5: 10046 units in 141s
+patch_T19 pass 1/4: 8140 units in 141s
+patch_T20 pass 1/4: 8218 units in 141s
+patch_T21 pass 1/5: 1972 units in 141s
+patch_T22 pass 1/4: 3034 units in 141s
+patch_T23 pass 1/4: 1005 units in 141s
+patch_T25 pass 1/3: 1063 units in 141s
+patch_T26 pass 1/3: 985 units in 141s
+patch_T27 pass 1/5: 1015 units in 141s
+patch_T28 pass 1/3: 1105 units in 141s
+patch_T14 pass 2/5: 2034 units in 145s
+patch_T15 pass 2/4: 9221 units in 145s
+patch_T16 pass 2/5: 9852 units in 145s
+patch_T17 pass 2/4: 6930 units in 145s
+patch_T18 pass 2/5: 10334 units in 145s
+patch_T19 pass 2/4: 8070 units in 145s
+patch_T20 pass 2/4: 8126 units in 145s
+patch_T21 pass 2/5: 2320 units in 145s
+patch_T22 pass 2/4: 3088 units in 145s
+patch_T23 pass 2/4: 1005 units in 145s
+patch_T25 pass 2/3: 1063 units in 145s
+patch_T26 pass 2/3: 985 units in 145s
+patch_T27 pass 2/5: 1015 units in 145s
+patch_T28 pass 2/3: 1105 units in 145s
+patch_T14 pass 3/5: 1974 units in 137s
+patch_T15 pass 3/4: 9163 units in 137s
+patch_T16 pass 3/5: 10223 units in 137s
+patch_T17 pass 3/4: 6985 units in 137s
+patch_T18 pass 3/5: 10210 units in 137s
+patch_T19 pass 3/4: 8040 units in 137s
+patch_T20 pass 3/4: 8108 units in 137s
+patch_T21 pass 3/5: 2970 units in 137s
+patch_T22 pass 3/4: 3143 units in 137s
+patch_T23 pass 3/4: 977 units in 137s
+patch_T25 pass 3/3: 0 units in 137s
+patch_T26 pass 3/3: 0 units in 137s
+patch_T27 pass 3/5: 1127 units in 137s
+patch_T28 pass 3/3: 0 units in 137s
+patch_T14 pass 4/5: 2006 units in 133s
+patch_T15 pass 4/4: 8857 units in 133s
+patch_T16 pass 4/5: 9983 units in 133s
+patch_T17 pass 4/4: 7093 units in 133s
+patch_T18 pass 4/5: 10380 units in 133s
+patch_T19 pass 4/4: 8036 units in 133s
+patch_T20 pass 4/4: 8244 units in 133s
+patch_T21 pass 4/5: 3014 units in 133s
+patch_T22 pass 4/4: 3073 units in 133s
+patch_T23 pass 4/4: 977 units in 133s
+patch_T27 pass 4/5: 1127 units in 133s
+patch_T14 pass 5/5: 1012 units in 40s
+patch_T16 pass 5/5: 997 units in 40s
+patch_T18 pass 5/5: 2020 units in 40s
+patch_T21 pass 5/5: 1964 units in 40s
+patch_T27 pass 5/5: 0 units in 40s
+patch done in 664s
+2026-11-18T11:17:46Z END   relp-p9-qwen3-e3_e2a-patch rc=0 (674s)
+2026-11-18T12:24:16Z START relp-p9-qwen3-e3_e2a-addback (waited 3990s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --sub-rows 3000 --nominate
+role: 209 labels, 4409 eligible units
+all: 99 labels, 2908 eligible units
+role: labels 13/209 (73s)
+role: labels 26/209 (153s)
+role: labels 39/209 (239s)
+role: labels 52/209 (316s)
+role: labels 65/209 (399s)
+role: labels 78/209 (479s)
+role: labels 91/209 (560s)
+role: labels 104/209 (643s)
+role: labels 117/209 (717s)
+role: labels 130/209 (794s)
+role: labels 143/209 (874s)
+role: labels 156/209 (958s)
+role: labels 169/209 (1043s)
+role: labels 182/209 (1121s)
+role: labels 195/209 (1202s)
+role: labels 208/209 (1280s)
+role: labels 209/209 (1339s)
+all: labels 13/99 (1407s)
+all: labels 26/99 (1488s)
+all: labels 39/99 (1564s)
+all: labels 52/99 (1642s)
+all: labels 65/99 (1722s)
+all: labels 78/99 (1801s)
+all: labels 91/99 (1880s)
+all: labels 99/99 (1945s)
+addback done in 1946s
+2026-11-18T12:56:52Z END   relp-p9-qwen3-e3_e2a-addback rc=0 (1956s)
+2026-11-18T13:04:01Z START relp-p9-qwen3-l_ant-verify (waited 429s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-18T13:05:41Z END   relp-p9-qwen3-l_ant-verify rc=0 (100s)
+2026-11-18T13:31:15Z START relp-p9-qwen3-l_ant-rules (waited 1534s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --sub-rows 3000
+rules done in 206s
+2026-11-18T13:34:51Z END   relp-p9-qwen3-l_ant-rules rc=0 (216s)
+2026-11-18T13:45:46Z START relp-p9-qwen3-l_ant-path (waited 655s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --sub-rows 3000 --chunk 50
+path done in 200s
+2026-11-18T13:49:16Z END   relp-p9-qwen3-l_ant-path rc=0 (210s)
+2026-11-18T14:00:11Z START relp-p9-qwen3-l_ant-patch (waited 655s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 255272 units x 1 variants in 3 buckets, ~2 passes
+patch_T5: 158 rows, 88090 units x 1 variants, 2 passes
+patch_T6: 158 rows, 84926 units x 1 variants, 2 passes
+patch_T11: 158 rows, 82256 units x 1 variants, 2 passes
+patch_T5 pass 1/2: 44276 units in 115s
+patch_T6 pass 1/2: 42276 units in 115s
+patch_T11 pass 1/2: 41937 units in 115s
+patch_T5 pass 2/2: 43814 units in 109s
+patch_T6 pass 2/2: 42650 units in 109s
+patch_T11 pass 2/2: 40319 units in 109s
+patch done in 293s
+2026-11-18T14:05:14Z END   relp-p9-qwen3-l_ant-patch rc=0 (303s)
+2026-11-18T14:11:43Z START relp-p9-qwen3-l_ant-addback (waited 389s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --sub-rows 3000 --nominate
+role: 209 labels, 4659 eligible units
+all: 99 labels, 3588 eligible units
+role: labels 34/209 (69s)
+role: labels 68/209 (125s)
+role: labels 102/209 (184s)
+role: labels 136/209 (241s)
+role: labels 170/209 (298s)
+role: labels 204/209 (353s)
+role: labels 209/209 (392s)
+all: labels 34/99 (443s)
+all: labels 68/99 (497s)
+all: labels 99/99 (549s)
+addback done in 551s
+2026-11-18T14:21:04Z END   relp-p9-qwen3-l_ant-addback rc=0 (561s)
+2026-11-18T14:23:45Z START relp-p9-qwen3-l_prop-verify (waited 161s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-18T14:25:18Z END   relp-p9-qwen3-l_prop-verify rc=0 (93s)
+2026-11-18T14:27:25Z START relp-p9-qwen3-l_prop-rules (waited 127s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --sub-rows 3000
+rules done in 298s
+2026-11-18T14:32:32Z END   relp-p9-qwen3-l_prop-rules rc=0 (307s)
+2026-11-18T14:47:58Z START relp-p9-qwen3-l_prop-path (waited 926s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --sub-rows 3000 --chunk 50
+path done in 235s
+2026-11-18T14:52:03Z END   relp-p9-qwen3-l_prop-path rc=0 (245s)
+2026-11-18T15:50:32Z START relp-p9-qwen3-l_prop-patch (waited 3509s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 276896 units x 1 variants in 8 buckets, ~2 passes
+patch_T5: 60 rows, 35436 units x 1 variants, 2 passes
+patch_T6: 126 rows, 59524 units x 1 variants, 2 passes
+patch_T7: 112 rows, 63316 units x 1 variants, 2 passes
+patch_T8: 20 rows, 17432 units x 1 variants, 2 passes
+patch_T9: 20 rows, 13444 units x 1 variants, 2 passes
+patch_T10: 44 rows, 20644 units x 1 variants, 2 passes
+patch_T15: 94 rows, 67100 units x 1 variants, 2 passes
+patch_T5 pass 1/2: 17600 units in 142s
+patch_T6 pass 1/2: 30008 units in 142s
+patch_T7 pass 1/2: 32252 units in 142s
+patch_T8 pass 1/2: 8712 units in 142s
+patch_T9 pass 1/2: 6702 units in 142s
+patch_T10 pass 1/2: 10394 units in 142s
+patch_T15 pass 1/2: 33805 units in 142s
+patch_T5 pass 2/2: 17836 units in 141s
+patch_T6 pass 2/2: 29516 units in 141s
+patch_T7 pass 2/2: 31064 units in 141s
+patch_T8 pass 2/2: 8720 units in 141s
+patch_T9 pass 2/2: 6742 units in 141s
+patch_T10 pass 2/2: 10250 units in 141s
+patch_T15 pass 2/2: 33295 units in 141s
+patch done in 350s
+2026-11-18T15:56:32Z END   relp-p9-qwen3-l_prop-patch rc=0 (360s)
+2026-11-18T16:09:11Z START relp-p9-qwen3-l_prop-addback (waited 759s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --sub-rows 3000 --nominate
+role: 209 labels, 5296 eligible units
+all: 99 labels, 4248 eligible units
+role: labels 31/209 (74s)
+role: labels 62/209 (144s)
+role: labels 93/209 (215s)
+role: labels 124/209 (288s)
+role: labels 155/209 (360s)
+role: labels 186/209 (433s)
+role: labels 209/209 (491s)
+all: labels 31/99 (554s)
+all: labels 62/99 (621s)
+all: labels 93/99 (688s)
+all: labels 99/99 (729s)
+addback done in 730s
+2026-11-18T16:21:32Z END   relp-p9-qwen3-l_prop-addback rc=0 (741s)
+2026-11-18T16:27:47Z START relp-p9-qwen3-l_bind-verify (waited 375s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-18T16:29:54Z END   relp-p9-qwen3-l_bind-verify rc=0 (127s)
+2026-11-18T16:45:54Z START relp-p9-qwen3-l_bind-rules (waited 960s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --sub-rows 3000
+rules done in 179s
+2026-11-18T16:49:02Z END   relp-p9-qwen3-l_bind-rules rc=0 (188s)
+2026-11-18T18:10:45Z START relp-p9-qwen3-l_bind-path (waited 4903s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --sub-rows 3000 --chunk 50
+path done in 380s
+2026-11-18T18:17:14Z END   relp-p9-qwen3-l_bind-path rc=0 (389s)
+2026-11-18T18:38:57Z START relp-p9-qwen3-l_bind-patch (waited 1303s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 248026 units x 1 variants in 1 buckets, ~4 passes
+patch_T21: 480 rows, 248026 units x 1 variants, 4 passes
+patch_T21 pass 1/4: 62958 units in 137s
+patch_T21 pass 2/4: 63164 units in 137s
+patch_T21 pass 3/4: 62969 units in 139s
+patch_T21 pass 4/4: 58935 units in 129s
+patch done in 606s
+2026-11-18T18:49:13Z END   relp-p9-qwen3-l_bind-patch rc=0 (616s)
+2026-11-18T19:42:41Z START relp-p9-qwen3-l_bind-addback (waited 3208s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --sub-rows 3000 --nominate
+role: 209 labels, 2324 eligible units
+all: 99 labels, 2095 eligible units
+role: labels 11/209 (70s)
+role: labels 22/209 (109s)
+role: labels 33/209 (152s)
+role: labels 44/209 (190s)
+role: labels 55/209 (231s)
+role: labels 66/209 (276s)
+role: labels 77/209 (318s)
+role: labels 88/209 (361s)
+role: labels 99/209 (400s)
+role: labels 110/209 (441s)
+role: labels 121/209 (479s)
+role: labels 132/209 (518s)
+role: labels 143/209 (561s)
+role: labels 154/209 (604s)
+role: labels 165/209 (646s)
+role: labels 176/209 (687s)
+role: labels 187/209 (726s)
+role: labels 198/209 (769s)
+role: labels 209/209 (808s)
+all: labels 11/99 (843s)
+all: labels 22/99 (880s)
+all: labels 33/99 (920s)
+all: labels 44/99 (958s)
+all: labels 55/99 (998s)
+all: labels 66/99 (1037s)
+all: labels 77/99 (1078s)
+all: labels 88/99 (1116s)
+all: labels 99/99 (1156s)
+addback done in 1156s
+2026-11-18T20:02:07Z END   relp-p9-qwen3-l_bind-addback rc=0 (1166s)
+2026-11-18T20:14:52Z START relp-p9-qwen3-l_ind-verify (waited 765s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-18T20:16:47Z END   relp-p9-qwen3-l_ind-verify rc=0 (115s)
+2026-11-18T20:27:25Z START relp-p9-qwen3-l_ind-rules (waited 638s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --sub-rows 3000
+rules done in 134s
+2026-11-18T20:29:48Z END   relp-p9-qwen3-l_ind-rules rc=0 (143s)
+2026-11-18T20:36:06Z START relp-p9-qwen3-l_ind-path (waited 378s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --sub-rows 3000 --chunk 50
+path done in 153s
+2026-11-18T20:38:50Z END   relp-p9-qwen3-l_ind-path rc=0 (164s)
+2026-11-18T20:41:41Z START relp-p9-qwen3-l_ind-patch (waited 171s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 75064 units x 1 variants in 1 buckets, ~1 passes
+patch_T19: 116 rows, 75064 units x 1 variants, 1 passes
+patch_T19 pass 1/1: 75064 units in 147s
+patch done in 207s
+2026-11-18T20:45:17Z END   relp-p9-qwen3-l_ind-patch rc=0 (216s)
+2026-11-18T20:48:08Z START relp-p9-qwen3-l_ind-addback (waited 171s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --sub-rows 3000 --nominate
+role: 209 labels, 2338 eligible units
+all: 99 labels, 1720 eligible units
+role: labels 66/209 (64s)
+role: labels 132/209 (107s)
+role: labels 198/209 (151s)
+role: labels 209/209 (166s)
+all: labels 66/99 (205s)
+all: labels 99/99 (230s)
+addback done in 230s
+2026-11-18T20:52:08Z END   relp-p9-qwen3-l_ind-addback rc=0 (240s)
+2026-11-18T21:09:05Z START relp-p9-qwen3-e1_e2a-verify (waited 1017s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-18T21:10:58Z END   relp-p9-qwen3-e1_e2a-verify rc=0 (113s)
+2026-11-18T22:31:25Z START relp-p9-qwen3-e1_e2a-rules (waited 4827s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --sub-rows 3000
+rules done in 330s
+2026-11-18T22:37:04Z END   relp-p9-qwen3-e1_e2a-rules rc=0 (339s)
+2026-11-18T22:54:46Z START relp-p9-qwen3-e1_e2a-path (waited 1062s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --sub-rows 3000 --chunk 50
+path done in 361s
+2026-11-18T23:00:57Z END   relp-p9-qwen3-e1_e2a-path rc=0 (371s)
+2026-11-18T23:07:08Z START relp-p9-qwen3-e1_e2a-patch (waited 371s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 261256 units x 1 variants in 7 buckets, ~3 passes
+patch_T11: 8 rows, 5808 units x 1 variants, 3 passes
+patch_T12: 8 rows, 5998 units x 1 variants, 3 passes
+patch_T14: 110 rows, 54134 units x 1 variants, 3 passes
+patch_T15: 6 rows, 5912 units x 1 variants, 3 passes
+patch_T17: 334 rows, 179526 units x 1 variants, 3 passes
+patch_T18: 2 rows, 1958 units x 1 variants, 2 passes
+patch_T20: 12 rows, 7920 units x 1 variants, 4 passes
+patch_T11 pass 1/3: 1908 units in 154s
+patch_T12 pass 1/3: 2026 units in 154s
+patch_T14 pass 1/3: 17672 units in 154s
+patch_T15 pass 1/3: 1942 units in 154s
+patch_T17 pass 1/3: 60506 units in 154s
+patch_T18 pass 1/2: 979 units in 154s
+patch_T20 pass 1/4: 1964 units in 154s
+patch_T11 pass 2/3: 1928 units in 155s
+patch_T12 pass 2/3: 2004 units in 155s
+patch_T14 pass 2/3: 18196 units in 155s
+patch_T15 pass 2/3: 1994 units in 155s
+patch_T17 pass 2/3: 60316 units in 155s
+patch_T18 pass 2/2: 979 units in 155s
+patch_T20 pass 2/4: 1990 units in 155s
+patch_T11 pass 3/3: 1972 units in 150s
+patch_T12 pass 3/3: 1968 units in 150s
+patch_T14 pass 3/3: 18266 units in 150s
+patch_T15 pass 3/3: 1976 units in 150s
+patch_T17 pass 3/3: 58704 units in 150s
+patch_T20 pass 3/4: 1988 units in 150s
+patch_T20 pass 4/4: 1978 units in 37s
+patch done in 564s
+2026-11-18T23:16:42Z END   relp-p9-qwen3-e1_e2a-patch rc=0 (574s)
+2026-11-18T23:33:42Z START relp-p9-qwen3-e1_e2a-addback (waited 1020s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --sub-rows 3000 --nominate
+role: 209 labels, 4014 eligible units
+all: 99 labels, 2793 eligible units
+role: labels 15/209 (70s)
+role: labels 30/209 (125s)
+role: labels 45/209 (178s)
+role: labels 60/209 (236s)
+role: labels 75/209 (293s)
+role: labels 90/209 (348s)
+role: labels 105/209 (402s)
+role: labels 120/209 (454s)
+role: labels 135/209 (504s)
+role: labels 150/209 (558s)
+role: labels 165/209 (613s)
+role: labels 180/209 (666s)
+role: labels 195/209 (720s)
+role: labels 209/209 (770s)
+all: labels 15/99 (815s)
+all: labels 30/99 (868s)
+all: labels 45/99 (918s)
+all: labels 60/99 (972s)
+all: labels 75/99 (1024s)
+all: labels 90/99 (1077s)
+all: labels 99/99 (1117s)
+addback done in 1119s
+2026-11-18T23:52:32Z END   relp-p9-qwen3-e1_e2a-addback rc=0 (1130s)
+2026-11-19T01:13:48Z START relp-p9-qwen3-simple-p9_path8 (waited 6070s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task simple --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/simple --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --path-steps 8 --output-dir results/relp_sva_moe/qwen3/paper/simple/p9_path8
+path pairs 100/300 (112s)
+path pairs 200/300 (171s)
+path pairs 300/300 (260s)
+path done in 260s
+2026-11-19T01:18:32Z END   relp-p9-qwen3-simple-p9_path8 rc=0 (284s)
+2026-11-19T01:19:46Z START relp-p9-qwen3-e1_a2e-verify (waited 5234s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-19T01:22:30Z END   relp-p9-qwen3-e1_a2e-verify rc=0 (164s)
+2026-11-19T01:44:18Z START relp-p9-qwen3-nounpp-p9_path8 (waited 1545s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task nounpp --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/nounpp --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --path-steps 8 --output-dir results/relp_sva_moe/qwen3/paper/nounpp/p9_path8
+path pairs 100/300 (125s)
+path pairs 200/300 (198s)
+path pairs 300/300 (281s)
+path done in 282s
+2026-11-19T01:49:24Z END   relp-p9-qwen3-nounpp-p9_path8 rc=0 (306s)
+2026-11-19T01:49:52Z START relp-p9-qwen3-e1_a2e-rules (waited 1642s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --sub-rows 3000
+rules done in 343s
+2026-11-19T01:55:45Z END   relp-p9-qwen3-e1_a2e-rules rc=0 (353s)
+2026-11-19T03:02:24Z START relp-p9-qwen3-rc-p9_path8 (waited 4379s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task rc --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --path-steps 8 --output-dir results/relp_sva_moe/qwen3/paper/rc/p9_path8
+path pairs 100/300 (129s)
+path pairs 200/300 (207s)
+path pairs 300/300 (301s)
+path done in 302s
+2026-11-19T03:07:51Z END   relp-p9-qwen3-rc-p9_path8 rc=0 (327s)
+2026-11-19T03:10:28Z START relp-p9-qwen3-e1_a2e-path (waited 4483s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --sub-rows 3000 --chunk 50
+path done in 309s
+2026-11-19T03:15:48Z END   relp-p9-qwen3-e1_a2e-path rc=0 (320s)
+2026-11-19T03:25:38Z START relp-p9-qwen3-within_rc-p9_path8 (waited 1067s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task within_rc --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/within_rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --path-steps 8 --output-dir results/relp_sva_moe/qwen3/paper/within_rc/p9_path8
+path pairs 100/300 (122s)
+path pairs 200/300 (203s)
+path pairs 300/300 (279s)
+path done in 281s
+2026-11-19T03:30:43Z END   relp-p9-qwen3-within_rc-p9_path8 rc=0 (305s)
+2026-11-19T03:31:20Z START relp-p9-qwen3-e1_a2e-patch (waited 932s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 246732 units x 1 variants in 6 buckets, ~5 passes
+patch_T19: 26 rows, 16980 units x 1 variants, 6 passes
+patch_T20: 6 rows, 1906 units x 1 variants, 3 passes
+patch_T22: 22 rows, 7514 units x 1 variants, 8 passes
+patch_T23: 154 rows, 80960 units x 1 variants, 5 passes
+patch_T25: 4 rows, 3860 units x 1 variants, 4 passes
+patch_T26: 268 rows, 135512 units x 1 variants, 5 passes
+patch_T19 pass 1/6: 2816 units in 129s
+patch_T20 pass 1/3: 953 units in 129s
+patch_T22 pass 1/8: 923 units in 129s
+patch_T23 pass 1/5: 16368 units in 129s
+patch_T25 pass 1/4: 951 units in 129s
+patch_T26 pass 1/5: 27058 units in 129s
+patch_T19 pass 2/6: 2834 units in 129s
+patch_T20 pass 2/3: 953 units in 129s
+patch_T22 pass 2/8: 923 units in 129s
+patch_T23 pass 2/5: 16388 units in 129s
+patch_T25 pass 2/4: 951 units in 129s
+patch_T26 pass 2/5: 26934 units in 129s
+patch_T19 pass 3/6: 2806 units in 127s
+patch_T20 pass 3/3: 0 units in 127s
+patch_T22 pass 3/8: 933 units in 127s
+patch_T23 pass 3/5: 16254 units in 127s
+patch_T25 pass 3/4: 979 units in 127s
+patch_T26 pass 3/5: 26926 units in 127s
+patch_T19 pass 4/6: 2804 units in 126s
+patch_T22 pass 4/8: 933 units in 126s
+patch_T23 pass 4/5: 16508 units in 126s
+patch_T25 pass 4/4: 979 units in 126s
+patch_T26 pass 4/5: 27118 units in 126s
+patch_T19 pass 5/6: 2850 units in 123s
+patch_T22 pass 5/8: 957 units in 123s
+patch_T23 pass 5/5: 15442 units in 123s
+patch_T26 pass 5/5: 27476 units in 123s
+patch_T19 pass 6/6: 2870 units in 28s
+patch_T22 pass 6/8: 957 units in 28s
+patch_T22 pass 7/8: 944 units in 25s
+patch_T22 pass 8/8: 944 units in 24s
+patch done in 747s
+2026-11-19T03:43:58Z END   relp-p9-qwen3-e1_a2e-patch rc=0 (758s)
+2026-11-19T03:53:46Z START relp-p9-qwen3-simple-p9_path16 (waited 1383s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task simple --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/simple --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --path-steps 16 --chunk 50 --output-dir results/relp_sva_moe/qwen3/paper/simple/p9_path16
+path pairs 50/300 (122s)
+path pairs 100/300 (196s)
+path pairs 150/300 (271s)
+path pairs 200/300 (336s)
+path pairs 250/300 (401s)
+path pairs 300/300 (467s)
+path done in 468s
+2026-11-19T04:01:59Z END   relp-p9-qwen3-simple-p9_path16 rc=0 (493s)
+2026-11-19T04:02:23Z START relp-p9-qwen3-e1_a2e-addback (waited 1105s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --sub-rows 3000 --nominate
+role: 209 labels, 2783 eligible units
+all: 99 labels, 2719 eligible units
+role: labels 10/209 (58s)
+role: labels 20/209 (105s)
+role: labels 30/209 (160s)
+role: labels 40/209 (215s)
+role: labels 50/209 (268s)
+role: labels 60/209 (320s)
+role: labels 70/209 (375s)
+role: labels 80/209 (434s)
+role: labels 90/209 (489s)
+role: labels 100/209 (546s)
+role: labels 110/209 (599s)
+role: labels 120/209 (653s)
+role: labels 130/209 (704s)
+role: labels 140/209 (758s)
+role: labels 150/209 (814s)
+role: labels 160/209 (875s)
+role: labels 170/209 (930s)
+role: labels 180/209 (983s)
+role: labels 190/209 (1036s)
+role: labels 200/209 (1095s)
+role: labels 209/209 (1144s)
+all: labels 10/99 (1192s)
+all: labels 20/99 (1241s)
+all: labels 30/99 (1291s)
+all: labels 40/99 (1340s)
+all: labels 50/99 (1392s)
+all: labels 60/99 (1443s)
+all: labels 70/99 (1496s)
+all: labels 80/99 (1547s)
+all: labels 90/99 (1599s)
+all: labels 99/99 (1650s)
+addback done in 1651s
+2026-11-19T04:30:09Z END   relp-p9-qwen3-e1_a2e-addback rc=0 (1666s)
+2026-11-19T04:35:35Z START relp-p9-qwen3-simple-p9_path32 (waited 2016s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task simple --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/simple --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --path-steps 32 --chunk 25 --output-dir results/relp_sva_moe/qwen3/paper/simple/p9_path32
+path pairs 25/300 (117s)
+path pairs 50/300 (184s)
+path pairs 75/300 (253s)
+path pairs 100/300 (316s)
+path pairs 125/300 (384s)
+path pairs 150/300 (446s)
+path pairs 175/300 (516s)
+path pairs 200/300 (584s)
+path pairs 225/300 (652s)
+path pairs 250/300 (718s)
+path pairs 275/300 (792s)
+path pairs 300/300 (860s)
+path done in 861s
+2026-11-19T04:50:20Z END   relp-p9-qwen3-simple-p9_path32 rc=0 (885s)
+2026-11-19T04:51:19Z START relp-p9-qwen3-e3_a2e-verify (waited 1270s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-19T04:53:59Z END   relp-p9-qwen3-e3_a2e-verify rc=0 (160s)
+2026-11-19T04:55:16Z START relp-p9-qwen3-nounpp-p9_path16 (waited 295s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task nounpp --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/nounpp --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --path-steps 16 --chunk 50 --output-dir results/relp_sva_moe/qwen3/paper/nounpp/p9_path16
+path pairs 50/300 (114s)
+path pairs 100/300 (192s)
+path pairs 150/300 (271s)
+path pairs 200/300 (350s)
+path pairs 250/300 (430s)
+path pairs 300/300 (509s)
+path done in 510s
+2026-11-19T05:04:05Z END   relp-p9-qwen3-nounpp-p9_path16 rc=0 (529s)
+2026-11-19T05:05:25Z START relp-p9-qwen3-e3_a2e-rules (waited 686s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 3000
+rules done in 777s
+2026-11-19T05:18:36Z END   relp-p9-qwen3-e3_a2e-rules rc=0 (791s)
+2026-11-19T05:19:41Z START relp-p9-qwen3-nounpp-p9_path32 (waited 936s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task nounpp --dtype bfloat16 --verification results/relp_sva_moe/qwen3/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/nounpp --sub-rows 3000 --path-variants relp grad_rw grad --path-form both --path-steps 32 --chunk 25 --output-dir results/relp_sva_moe/qwen3/paper/nounpp/p9_path32
+path pairs 25/300 (108s)
+path pairs 50/300 (188s)
+path pairs 75/300 (263s)
+path pairs 100/300 (342s)
+path pairs 125/300 (419s)
+path pairs 150/300 (499s)
+path pairs 175/300 (574s)
+path pairs 200/300 (653s)
+path pairs 225/300 (731s)
+path pairs 250/300 (807s)
+path pairs 275/300 (883s)
+path pairs 300/300 (964s)
+path done in 965s
+2026-11-19T05:36:11Z END   relp-p9-qwen3-nounpp-p9_path32 rc=0 (990s)
+2026-11-19T05:38:38Z START relp-p9-qwen3-e3_a2e-path (waited 1202s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 3000 --chunk 50
+path done in 327s
+2026-11-19T05:44:15Z END   relp-p9-qwen3-e3_a2e-path rc=0 (337s)
+2026-11-19T06:10:11Z START relp-p9-qwen3-e3_a2e-patch (waited 1556s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 145630 units x 1 variants in 17 buckets, ~3 passes
+patch_T23: 2 rows, 1954 units x 1 variants, 2 passes
+patch_T24: 12 rows, 3902 units x 1 variants, 4 passes
+patch_T25: 38 rows, 15904 units x 1 variants, 4 passes
+patch_T26: 42 rows, 23572 units x 1 variants, 3 passes
+patch_T27: 50 rows, 27692 units x 1 variants, 4 passes
+patch_T28: 42 rows, 19402 units x 1 variants, 4 passes
+patch_T29: 24 rows, 11732 units x 1 variants, 3 passes
+patch_T30: 24 rows, 9712 units x 1 variants, 4 passes
+patch_T31: 26 rows, 11940 units x 1 variants, 4 passes
+patch_T32: 6 rows, 1872 units x 1 variants, 3 passes
+patch_T33: 4 rows, 4086 units x 1 variants, 4 passes
+patch_T34: 4 rows, 2154 units x 1 variants, 3 passes
+patch_T37: 4 rows, 3832 units x 1 variants, 4 passes
+patch_T38: 2 rows, 1988 units x 1 variants, 2 passes
+patch_T39: 2 rows, 1904 units x 1 variants, 2 passes
+patch_T40: 2 rows, 2138 units x 1 variants, 2 passes
+patch_T41: 2 rows, 1846 units x 1 variants, 2 passes
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 584, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 339, in main
+    res = patch_buckets(rows, unit_sets, ("natural",), "patch")
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 301, in patch_buckets
+    res = lockstep(m, [lambda mp, T=T: job(mp, T) for T in Ts])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 118, in _to_device
+    gate_up=buf.gate_up.to(d, dt, non_blocking=True), down=buf.down.to(d, dt, non_blocking=True),
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 115.44 MiB is free. Including non-PyTorch memory, this process has 21.93 GiB memory in use. Of the allocated memory 20.24 GiB is allocated by PyTorch, and 1.26 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19T06:12:02Z END   relp-p9-qwen3-e3_a2e-patch rc=1 (111s)
+2026-11-19T06:40:46Z START relp-p9-qwen3-e3p3_a2e-verify (waited 1724s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py verify --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 3000
+{"passed": true, "n_checks": 2148, "failed_checks": []}
+2026-11-19T06:43:17Z END   relp-p9-qwen3-e3p3_a2e-verify rc=0 (151s)
+2026-11-19T07:04:34Z START relp-p9-qwen3-e3p3_a2e-rules (waited 1277s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 3000
+rules done in 724s
+2026-11-19T07:16:47Z END   relp-p9-qwen3-e3p3_a2e-rules rc=0 (733s)
+2026-11-19T07:34:00Z START relp-p9-qwen3-e3p3_a2e-path (waited 1033s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 3000 --chunk 50
+path done in 314s
+2026-11-19T07:39:23Z END   relp-p9-qwen3-e3p3_a2e-path rc=0 (323s)
+2026-11-19T08:11:38Z START relp-p9-qwen3-e3p3_a2e-patch (waited 1935s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 3000 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 113856 units x 1 variants in 15 buckets, ~3 passes
+patch_T23: 2 rows, 1942 units x 1 variants, 2 passes
+patch_T24: 12 rows, 5760 units x 1 variants, 3 passes
+patch_T25: 34 rows, 15572 units x 1 variants, 4 passes
+patch_T26: 20 rows, 11734 units x 1 variants, 4 passes
+patch_T27: 42 rows, 15868 units x 1 variants, 4 passes
+patch_T28: 36 rows, 19672 units x 1 variants, 4 passes
+patch_T29: 20 rows, 9810 units x 1 variants, 4 passes
+patch_T30: 16 rows, 11822 units x 1 variants, 4 passes
+patch_T31: 12 rows, 3924 units x 1 variants, 4 passes
+patch_T32: 6 rows, 1990 units x 1 variants, 3 passes
+patch_T33: 6 rows, 1958 units x 1 variants, 3 passes
+patch_T34: 6 rows, 2168 units x 1 variants, 3 passes
+patch_T35: 2 rows, 1992 units x 1 variants, 2 passes
+patch_T37: 10 rows, 7782 units x 1 variants, 4 passes
+patch_T41: 2 rows, 1862 units x 1 variants, 2 passes
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 584, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 339, in main
+    res = patch_buckets(rows, unit_sets, ("natural",), "patch")
+  File "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py", line 301, in patch_buckets
+    res = lockstep(m, [lambda mp, T=T: job(mp, T) for T in Ts])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 118, in _to_device
+    gate_up=buf.gate_up.to(d, dt, non_blocking=True), down=buf.down.to(d, dt, non_blocking=True),
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 109.44 MiB is free. Including non-PyTorch memory, this process has 21.94 GiB memory in use. Of the allocated memory 20.53 GiB is allocated by PyTorch, and 1020.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19T08:13:39Z END   relp-p9-qwen3-e3p3_a2e-patch rc=1 (121s)
+2026-11-19T13:26:27Z START relp-p9-qwen3-simple-p9_igact (waited 19s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py igact --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task simple --verification results/relp_sva_moe/qwen3/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/simple --output-dir results/relp_sva_moe/qwen3/paper/simple/p9_igact --pairs 60 --steps 5 --chunk 10
+ig_activations: endpoint records (59s)
+ig_activations: pairs 10/60 (128s)
+ig_activations: pairs 20/60 (177s)
+ig_activations: pairs 30/60 (227s)
+ig_activations: pairs 40/60 (275s)
+ig_activations: pairs 50/60 (317s)
+ig_activations: pairs 60/60 (367s)
+igact done in 367s; completeness r {'grad_rw': 0.5630768465143111, 'relp': 0.4729307291793643}
+2026-11-19T13:32:50Z END   relp-p9-qwen3-simple-p9_igact rc=0 (383s)
+2026-11-19T13:38:07Z START relp-p9-qwen3-nounpp-p9_igact (waited 317s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py igact --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/nounpp --output-dir results/relp_sva_moe/qwen3/paper/nounpp/p9_igact --pairs 60 --steps 5 --chunk 10
+ig_activations: endpoint records (59s)
+ig_activations: pairs 10/60 (129s)
+ig_activations: pairs 20/60 (189s)
+ig_activations: pairs 30/60 (241s)
+ig_activations: pairs 40/60 (288s)
+ig_activations: pairs 50/60 (342s)
+ig_activations: pairs 60/60 (389s)
+igact done in 389s; completeness r {'grad_rw': 0.7425658925220082, 'relp': 0.6811533412510922}
+2026-11-19T13:44:55Z END   relp-p9-qwen3-nounpp-p9_igact rc=0 (408s)
+2026-11-19T15:41:02Z START relp-p9-qwen3-simple-p9_addback (waited 558s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task simple --verification results/relp_sva_moe/qwen3/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/simple --output-dir results/relp_sva_moe/qwen3/paper/simple/p9_addback
+31 rankings, 307 labels, 1928 eligible units
+labels 138/307 (128s)
+labels 276/307 (259s)
+labels 307/307 (310s)
+addback done in 315s
+2026-11-19T15:46:31Z END   relp-p9-qwen3-simple-p9_addback rc=0 (329s)
+2026-11-19T15:51:17Z START relp-p9-qwen3-nounpp-p9_addback (waited 286s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/nounpp --output-dir results/relp_sva_moe/qwen3/paper/nounpp/p9_addback
+31 rankings, 307 labels, 6776 eligible units
+labels 55/307 (89s)
+labels 110/307 (177s)
+labels 165/307 (267s)
+labels 220/307 (356s)
+labels 275/307 (444s)
+labels 307/307 (500s)
+addback done in 501s
+2026-11-19T15:59:53Z END   relp-p9-qwen3-nounpp-p9_addback rc=0 (516s)
+2026-11-19T16:25:48Z START relp-p9-qwen3-rc-p9_addback (waited 1555s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task rc --verification results/relp_sva_moe/qwen3/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/rc --output-dir results/relp_sva_moe/qwen3/paper/rc/p9_addback
+25 rankings, 253 labels, 8148 eligible units
+labels 46/253 (87s)
+labels 92/253 (169s)
+labels 138/253 (251s)
+labels 184/253 (334s)
+labels 230/253 (413s)
+labels 253/253 (462s)
+addback done in 464s
+2026-11-19T16:33:46Z END   relp-p9-qwen3-rc-p9_addback rc=0 (478s)
+2026-11-19T16:37:58Z START relp-p9-qwen3-within_rc-p9_addback (waited 252s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/within_rc --output-dir results/relp_sva_moe/qwen3/paper/within_rc/p9_addback
+25 rankings, 253 labels, 6101 eligible units
+labels 55/253 (88s)
+labels 110/253 (172s)
+labels 165/253 (256s)
+labels 220/253 (342s)
+labels 253/253 (399s)
+addback done in 401s
+2026-11-19T16:44:53Z END   relp-p9-qwen3-within_rc-p9_addback rc=0 (415s)
+2026-11-19T23:21:32Z START relp-p9-qwen3-counterfact-p9_addback (waited 17s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_counterfact_v1 --task counterfact --base-dir results/relp_p8/qwen3/counterfact --sub-rows 3000 --nominate --out-sub p9_addback
+role: 209 labels, 6832 eligible units
+all: 99 labels, 5063 eligible units
+role: labels 40/209 (110s)
+role: labels 80/209 (207s)
+role: labels 120/209 (305s)
+role: labels 160/209 (400s)
+role: labels 200/209 (498s)
+role: labels 209/209 (546s)
+all: labels 40/99 (632s)
+all: labels 80/99 (721s)
+all: labels 99/99 (784s)
+addback done in 787s
+2026-11-19T23:34:49Z END   relp-p9-qwen3-counterfact-p9_addback rc=0 (797s)
+2026-11-19T23:38:58Z START relp-p9-qwen3-twohop-p9_addback (waited 249s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_twohop_v1 --task twohop --base-dir results/relp_p8/qwen3/twohop --sub-rows 3000 --nominate --out-sub p9_addback
+role: 209 labels, 1700 eligible units
+all: 99 labels, 1689 eligible units
+role: labels 67/209 (66s)
+role: labels 134/209 (121s)
+role: labels 201/209 (177s)
+role: labels 209/209 (215s)
+all: labels 67/99 (265s)
+all: labels 99/99 (302s)
+addback done in 304s
+2026-11-19T23:44:13Z END   relp-p9-qwen3-twohop-p9_addback rc=0 (315s)
+2026-11-20T00:19:50Z START relp-p9-qwen3-l_ioi-addback (waited 29s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 1500 --buf-gb 3 --nominate
+role: 209 labels, 2666 eligible units
+all: 99 labels, 2628 eligible units
+role: labels 15/209 (67s)
+role: labels 30/209 (131s)
+role: labels 45/209 (193s)
+role: labels 60/209 (253s)
+role: labels 75/209 (312s)
+role: labels 90/209 (371s)
+role: labels 105/209 (431s)
+role: labels 120/209 (490s)
+role: labels 135/209 (548s)
+role: labels 150/209 (607s)
+role: labels 165/209 (667s)
+role: labels 180/209 (729s)
+role: labels 195/209 (789s)
+role: labels 209/209 (845s)
+all: labels 15/99 (895s)
+all: labels 30/99 (954s)
+all: labels 45/99 (1011s)
+all: labels 60/99 (1068s)
+all: labels 75/99 (1124s)
+all: labels 90/99 (1181s)
+all: labels 99/99 (1225s)
+addback done in 1226s
+2026-11-20T00:40:26Z END   relp-p9-qwen3-l_ioi-addback rc=0 (1236s)
+2026-11-20T00:42:30Z START relp-p9-qwen3-e3_a2e-patch (waited 124s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 1500 --buf-gb 3 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 145630 units x 1 variants in 17 buckets, ~6 passes
+patch_T23: 2 rows, 1954 units x 1 variants, 2 passes
+patch_T24: 12 rows, 3902 units x 1 variants, 5 passes
+patch_T25: 38 rows, 15904 units x 1 variants, 8 passes
+patch_T26: 42 rows, 23572 units x 1 variants, 6 passes
+patch_T27: 50 rows, 27692 units x 1 variants, 7 passes
+patch_T28: 42 rows, 19402 units x 1 variants, 7 passes
+patch_T29: 24 rows, 11732 units x 1 variants, 6 passes
+patch_T30: 24 rows, 9712 units x 1 variants, 10 passes
+patch_T31: 26 rows, 11940 units x 1 variants, 8 passes
+patch_T32: 6 rows, 1872 units x 1 variants, 3 passes
+patch_T33: 4 rows, 4086 units x 1 variants, 4 passes
+patch_T34: 4 rows, 2154 units x 1 variants, 3 passes
+patch_T37: 4 rows, 3832 units x 1 variants, 4 passes
+patch_T38: 2 rows, 1988 units x 1 variants, 2 passes
+patch_T39: 2 rows, 1904 units x 1 variants, 2 passes
+patch_T40: 2 rows, 2138 units x 1 variants, 2 passes
+patch_T41: 2 rows, 1846 units x 1 variants, 2 passes
+patch_T23 pass 1/2: 977 units in 117s
+patch_T24 pass 1/5: 991 units in 117s
+patch_T25 pass 1/8: 2034 units in 117s
+patch_T26 pass 1/6: 3934 units in 117s
+patch_T27 pass 1/7: 3910 units in 117s
+patch_T28 pass 1/7: 2900 units in 117s
+patch_T29 pass 1/6: 1976 units in 117s
+patch_T30 pass 1/10: 1004 units in 117s
+patch_T31 pass 1/8: 1920 units in 117s
+patch_T32 pass 1/3: 936 units in 117s
+patch_T33 pass 1/4: 1003 units in 117s
+patch_T34 pass 1/3: 1077 units in 117s
+patch_T37 pass 1/4: 961 units in 117s
+patch_T38 pass 1/2: 994 units in 117s
+patch_T39 pass 1/2: 952 units in 117s
+patch_T40 pass 1/2: 1069 units in 117s
+patch_T41 pass 1/2: 923 units in 117s
+patch_T23 pass 2/2: 977 units in 119s
+patch_T24 pass 2/5: 991 units in 119s
+patch_T25 pass 2/8: 1966 units in 119s
+patch_T26 pass 2/6: 3980 units in 119s
+patch_T27 pass 2/7: 4170 units in 119s
+patch_T28 pass 2/7: 2900 units in 119s
+patch_T29 pass 2/6: 1948 units in 119s
+patch_T30 pass 2/10: 1004 units in 119s
+patch_T31 pass 2/8: 1874 units in 119s
+patch_T32 pass 2/3: 936 units in 119s
+patch_T33 pass 2/4: 1003 units in 119s
+patch_T34 pass 2/3: 1077 units in 119s
+patch_T37 pass 2/4: 961 units in 119s
+patch_T38 pass 2/2: 994 units in 119s
+patch_T39 pass 2/2: 952 units in 119s
+patch_T40 pass 2/2: 1069 units in 119s
+patch_T41 pass 2/2: 923 units in 119s
+patch_T24 pass 3/5: 960 units in 85s
+patch_T25 pass 3/8: 1896 units in 85s
+patch_T26 pass 3/6: 3922 units in 85s
+patch_T27 pass 3/7: 3974 units in 85s
+patch_T28 pass 3/7: 2890 units in 85s
+patch_T29 pass 3/6: 1962 units in 85s
+patch_T30 pass 3/10: 983 units in 85s
+patch_T31 pass 3/8: 1952 units in 85s
+patch_T32 pass 3/3: 0 units in 85s
+patch_T33 pass 3/4: 1040 units in 85s
+patch_T34 pass 3/3: 0 units in 85s
+patch_T37 pass 3/4: 955 units in 85s
+patch_T24 pass 4/5: 960 units in 79s
+patch_T25 pass 4/8: 1962 units in 79s
+patch_T26 pass 4/6: 3908 units in 79s
+patch_T27 pass 4/7: 3884 units in 79s
+patch_T28 pass 4/7: 2940 units in 79s
+patch_T29 pass 4/6: 1952 units in 79s
+patch_T30 pass 4/10: 983 units in 79s
+patch_T31 pass 4/8: 1019 units in 79s
+patch_T33 pass 4/4: 1040 units in 79s
+patch_T37 pass 4/4: 955 units in 79s
+patch_T24 pass 5/5: 0 units in 67s
+patch_T25 pass 5/8: 2074 units in 67s
+patch_T26 pass 5/6: 3978 units in 67s
+patch_T27 pass 5/7: 3892 units in 67s
+patch_T28 pass 5/7: 2912 units in 67s
+patch_T29 pass 5/6: 1930 units in 67s
+patch_T30 pass 5/10: 933 units in 67s
+patch_T31 pass 5/8: 1019 units in 67s
+patch_T25 pass 6/8: 1934 units in 65s
+patch_T26 pass 6/6: 3850 units in 65s
+patch_T27 pass 6/7: 3836 units in 65s
+patch_T28 pass 6/7: 2960 units in 65s
+patch_T29 pass 6/6: 1964 units in 65s
+patch_T30 pass 6/10: 933 units in 65s
+patch_T31 pass 6/8: 1089 units in 65s
+patch_T25 pass 7/8: 2010 units in 47s
+patch_T27 pass 7/7: 4026 units in 47s
+patch_T28 pass 7/7: 1900 units in 47s
+patch_T30 pass 7/10: 964 units in 47s
+patch_T31 pass 7/8: 1089 units in 47s
+patch_T25 pass 8/8: 2028 units in 38s
+patch_T30 pass 8/10: 964 units in 38s
+patch_T31 pass 8/8: 1978 units in 38s
+patch_T30 pass 9/10: 972 units in 38s
+patch_T30 pass 10/10: 972 units in 39s
+patch done in 761s
+2026-11-20T00:55:22Z END   relp-p9-qwen3-e3_a2e-patch rc=0 (772s)
+2026-11-20T00:58:42Z START relp-p9-qwen3-e3_a2e-addback (waited 200s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 1500 --buf-gb 3 --nominate
+role: 209 labels, 3453 eligible units
+all: 99 labels, 3117 eligible units
+role: labels 14/209 (65s)
+role: labels 28/209 (132s)
+role: labels 42/209 (201s)
+role: labels 56/209 (272s)
+role: labels 70/209 (339s)
+role: labels 84/209 (408s)
+role: labels 98/209 (478s)
+role: labels 112/209 (549s)
+role: labels 126/209 (614s)
+role: labels 140/209 (682s)
+role: labels 154/209 (754s)
+role: labels 168/209 (827s)
+role: labels 182/209 (892s)
+role: labels 196/209 (961s)
+role: labels 209/209 (1028s)
+all: labels 14/99 (1085s)
+all: labels 28/99 (1150s)
+all: labels 42/99 (1214s)
+all: labels 56/99 (1280s)
+all: labels 70/99 (1345s)
+all: labels 84/99 (1410s)
+all: labels 98/99 (1472s)
+all: labels 99/99 (1519s)
+addback done in 1520s
+2026-11-20T01:24:13Z END   relp-p9-qwen3-e3_a2e-addback rc=0 (1531s)
+2026-11-20T01:24:48Z START relp-p9-qwen3-e3p3_a2e-patch (waited 35s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py patch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 1500 --buf-gb 3 --patch-splits discovery --patch-positions roles --directions denoise
+patch: 113856 units x 1 variants in 15 buckets, ~5 passes
+patch_T23: 2 rows, 1942 units x 1 variants, 2 passes
+patch_T24: 12 rows, 5760 units x 1 variants, 6 passes
+patch_T25: 34 rows, 15572 units x 1 variants, 6 passes
+patch_T26: 20 rows, 11734 units x 1 variants, 6 passes
+patch_T27: 42 rows, 15868 units x 1 variants, 6 passes
+patch_T28: 36 rows, 19672 units x 1 variants, 5 passes
+patch_T29: 20 rows, 9810 units x 1 variants, 6 passes
+patch_T30: 16 rows, 11822 units x 1 variants, 6 passes
+patch_T31: 12 rows, 3924 units x 1 variants, 5 passes
+patch_T32: 6 rows, 1990 units x 1 variants, 3 passes
+patch_T33: 6 rows, 1958 units x 1 variants, 3 passes
+patch_T34: 6 rows, 2168 units x 1 variants, 3 passes
+patch_T35: 2 rows, 1992 units x 1 variants, 2 passes
+patch_T37: 10 rows, 7782 units x 1 variants, 8 passes
+patch_T41: 2 rows, 1862 units x 1 variants, 2 passes
+patch_T23 pass 1/2: 971 units in 103s
+patch_T24 pass 1/6: 966 units in 103s
+patch_T25 pass 1/6: 3012 units in 103s
+patch_T26 pass 1/6: 1958 units in 103s
+patch_T27 pass 1/6: 2950 units in 103s
+patch_T28 pass 1/5: 3916 units in 103s
+patch_T29 pass 1/6: 1976 units in 103s
+patch_T30 pass 1/6: 1988 units in 103s
+patch_T31 pass 1/5: 1012 units in 103s
+patch_T32 pass 1/3: 995 units in 103s
+patch_T33 pass 1/3: 979 units in 103s
+patch_T34 pass 1/3: 1084 units in 103s
+patch_T35 pass 1/2: 996 units in 103s
+patch_T37 pass 1/8: 1032 units in 103s
+patch_T41 pass 1/2: 931 units in 103s
+patch_T23 pass 2/2: 971 units in 102s
+patch_T24 pass 2/6: 966 units in 102s
+patch_T25 pass 2/6: 2852 units in 102s
+patch_T26 pass 2/6: 1942 units in 102s
+patch_T27 pass 2/6: 3038 units in 102s
+patch_T28 pass 2/5: 3914 units in 102s
+patch_T29 pass 2/6: 1918 units in 102s
+patch_T30 pass 2/6: 2052 units in 102s
+patch_T31 pass 2/5: 1012 units in 102s
+patch_T32 pass 2/3: 995 units in 102s
+patch_T33 pass 2/3: 979 units in 102s
+patch_T34 pass 2/3: 1084 units in 102s
+patch_T35 pass 2/2: 996 units in 102s
+patch_T37 pass 2/8: 1032 units in 102s
+patch_T41 pass 2/2: 931 units in 102s
+patch_T24 pass 3/6: 955 units in 78s
+patch_T25 pass 3/6: 2901 units in 78s
+patch_T26 pass 3/6: 1936 units in 78s
+patch_T27 pass 3/6: 2952 units in 78s
+patch_T28 pass 3/5: 3830 units in 78s
+patch_T29 pass 3/6: 1874 units in 78s
+patch_T30 pass 3/6: 1912 units in 78s
+patch_T31 pass 3/5: 950 units in 78s
+patch_T32 pass 3/3: 0 units in 78s
+patch_T33 pass 3/3: 0 units in 78s
+patch_T34 pass 3/3: 0 units in 78s
+patch_T37 pass 3/8: 956 units in 78s
+patch_T24 pass 4/6: 955 units in 75s
+patch_T25 pass 4/6: 2903 units in 75s
+patch_T26 pass 4/6: 1886 units in 75s
+patch_T27 pass 4/6: 2946 units in 75s
+patch_T28 pass 4/5: 4012 units in 75s
+patch_T29 pass 4/6: 1964 units in 75s
+patch_T30 pass 4/6: 1934 units in 75s
+patch_T31 pass 4/5: 950 units in 75s
+patch_T37 pass 4/8: 956 units in 75s
+patch_T24 pass 5/6: 959 units in 71s
+patch_T25 pass 5/6: 2935 units in 71s
+patch_T26 pass 5/6: 1958 units in 71s
+patch_T27 pass 5/6: 2995 units in 71s
+patch_T28 pass 5/5: 4000 units in 71s
+patch_T29 pass 5/6: 1039 units in 71s
+patch_T30 pass 5/6: 1946 units in 71s
+patch_T31 pass 5/5: 0 units in 71s
+patch_T37 pass 5/8: 962 units in 71s
+patch_T24 pass 6/6: 959 units in 53s
+patch_T25 pass 6/6: 969 units in 53s
+patch_T26 pass 6/6: 2054 units in 53s
+patch_T27 pass 6/6: 987 units in 53s
+patch_T29 pass 6/6: 1039 units in 53s
+patch_T30 pass 6/6: 1990 units in 53s
+patch_T37 pass 6/8: 962 units in 53s
+patch_T37 pass 7/8: 941 units in 26s
+patch_T37 pass 8/8: 941 units in 26s
+patch done in 601s
+2026-11-20T01:35:05Z END   relp-p9-qwen3-e3p3_a2e-patch rc=0 (617s)
+2026-11-20T01:35:41Z START relp-p9-qwen3-e3p3_a2e-addback (waited 36s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 1500 --buf-gb 3 --nominate
+role: 209 labels, 3154 eligible units
+all: 99 labels, 2942 eligible units
+role: labels 18/209 (72s)
+role: labels 36/209 (149s)
+role: labels 54/209 (223s)
+role: labels 72/209 (304s)
+role: labels 90/209 (378s)
+role: labels 108/209 (453s)
+role: labels 126/209 (526s)
+role: labels 144/209 (604s)
+role: labels 162/209 (682s)
+role: labels 180/209 (757s)
+role: labels 198/209 (836s)
+role: labels 209/209 (900s)
+all: labels 18/99 (964s)
+all: labels 36/99 (1033s)
+all: labels 54/99 (1103s)
+all: labels 72/99 (1176s)
+all: labels 90/99 (1248s)
+all: labels 99/99 (1306s)
+addback done in 1307s
+2026-11-20T01:57:43Z END   relp-p9-qwen3-e3p3_a2e-addback rc=0 (1322s)
+2026-11-20T04:01:33Z START relp-p9n-qwen3-counterfact-neurons (waited 156022s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_counterfact_v1 --task counterfact --base-dir results/relp_p8/qwen3/counterfact --sub-rows 3000
+neurons: groups 8/34 (114s)
+neurons: groups 16/34 (200s)
+neurons: groups 24/34 (284s)
+neurons: groups 32/34 (359s)
+neurons: groups 34/34 (404s)
+neurons done in 405s
+2026-11-20T04:08:29Z END   relp-p9n-qwen3-counterfact-neurons rc=0 (416s)
+2026-11-20T04:55:38Z START relp-p9n-qwen3-counterfact-neuronpatch (waited 2829s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_counterfact_v1 --task counterfact --base-dir results/relp_p8/qwen3/counterfact --sub-rows 3000
+np_T4: 2 rows, 320 units x 1 variants, 1 passes
+np_T5: 20 rows, 3326 units x 1 variants, 1 passes
+np_T6: 14 rows, 2272 units x 1 variants, 1 passes
+np_T7: 19 rows, 3118 units x 1 variants, 1 passes
+np_T8: 20 rows, 3016 units x 1 variants, 1 passes
+np_T9: 13 rows, 1934 units x 1 variants, 1 passes
+np_T10: 8 rows, 1256 units x 1 variants, 1 passes
+np_T11: 2 rows, 316 units x 1 variants, 1 passes
+np_T12: 2 rows, 316 units x 1 variants, 1 passes
+np_T4 pass 1/1: 320 units in 43s
+np_T5 pass 1/1: 3326 units in 43s
+np_T6 pass 1/1: 2272 units in 43s
+np_T7 pass 1/1: 3118 units in 43s
+np_T8 pass 1/1: 3016 units in 43s
+np_T9 pass 1/1: 1934 units in 43s
+np_T10 pass 1/1: 1256 units in 43s
+np_T11 pass 1/1: 316 units in 43s
+np_T12 pass 1/1: 316 units in 43s
+neuronpatch done in 116s
+2026-11-20T04:57:48Z END   relp-p9n-qwen3-counterfact-neuronpatch rc=0 (130s)
+2026-11-20T04:58:20Z START relp-p9n-qwen3-twohop-neurons (waited 32s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_twohop_v1 --task twohop --base-dir results/relp_p8/qwen3/twohop --sub-rows 3000
+neurons: groups 3/3 (91s)
+neurons done in 92s
+2026-11-20T05:00:02Z END   relp-p9n-qwen3-twohop-neurons rc=0 (102s)
+2026-11-20T05:01:00Z START relp-p9n-qwen3-twohop-neuronpatch (waited 58s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_twohop_v1 --task twohop --base-dir results/relp_p8/qwen3/twohop --sub-rows 3000
+np_T10: 48 rows, 9544 units x 1 variants, 1 passes
+np_T11: 52 rows, 10320 units x 1 variants, 1 passes
+np_T10 pass 1/1: 9544 units in 32s
+np_T11 pass 1/1: 10320 units in 32s
+neuronpatch done in 88s
+2026-11-20T05:02:36Z END   relp-p9n-qwen3-twohop-neuronpatch rc=0 (96s)
+2026-11-20T05:03:19Z START relp-p9n-qwen3-l_ioi-neurons (waited 43s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 3000
+neurons: groups 8/11 (119s)
+neurons: groups 11/11 (174s)
+neurons done in 175s
+2026-11-20T05:06:24Z END   relp-p9n-qwen3-l_ioi-neurons rc=0 (185s)
+2026-11-20T05:07:00Z START relp-p9n-qwen3-l_ioi-neuronpatch (waited 36s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --sub-rows 3000
+np_T14: 8 rows, 1596 units x 1 variants, 1 passes
+np_T15: 38 rows, 7568 units x 1 variants, 1 passes
+np_T16: 8 rows, 1596 units x 1 variants, 1 passes
+np_T17: 14 rows, 2788 units x 1 variants, 1 passes
+np_T18: 14 rows, 2780 units x 1 variants, 1 passes
+np_T19: 10 rows, 2000 units x 1 variants, 1 passes
+np_T20: 8 rows, 1596 units x 1 variants, 1 passes
+np_T14 pass 1/1: 1596 units in 32s
+np_T15 pass 1/1: 7568 units in 32s
+np_T16 pass 1/1: 1596 units in 32s
+np_T17 pass 1/1: 2788 units in 32s
+np_T18 pass 1/1: 2780 units in 32s
+np_T19 pass 1/1: 2000 units in 32s
+np_T20 pass 1/1: 1596 units in 32s
+neuronpatch done in 89s
+2026-11-20T05:08:41Z END   relp-p9n-qwen3-l_ioi-neuronpatch rc=0 (101s)
+2026-11-20T05:09:46Z START relp-p9n-qwen3-e3_e2a-neurons (waited 65s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --sub-rows 3000
+neurons: groups 8/26 (113s)
+neurons: groups 16/26 (202s)
+neurons: groups 24/26 (283s)
+neurons: groups 26/26 (330s)
+neurons done in 331s
+2026-11-20T05:15:31Z END   relp-p9n-qwen3-e3_e2a-neurons rc=0 (345s)
+2026-11-20T05:16:52Z START relp-p9n-qwen3-e3_e2a-neuronpatch (waited 81s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --sub-rows 3000
+np_T14: 2 rows, 360 units x 1 variants, 1 passes
+np_T15: 14 rows, 2464 units x 1 variants, 1 passes
+np_T16: 20 rows, 3484 units x 1 variants, 1 passes
+np_T17: 12 rows, 1888 units x 1 variants, 1 passes
+np_T18: 12 rows, 2096 units x 1 variants, 1 passes
+np_T19: 8 rows, 1440 units x 1 variants, 1 passes
+np_T20: 18 rows, 2928 units x 1 variants, 1 passes
+np_T21: 8 rows, 1356 units x 1 variants, 1 passes
+np_T22: 4 rows, 716 units x 1 variants, 1 passes
+np_T26: 2 rows, 376 units x 1 variants, 1 passes
+np_T14 pass 1/1: 360 units in 38s
+np_T15 pass 1/1: 2464 units in 38s
+np_T16 pass 1/1: 3484 units in 38s
+np_T17 pass 1/1: 1888 units in 38s
+np_T18 pass 1/1: 2096 units in 38s
+np_T19 pass 1/1: 1440 units in 38s
+np_T20 pass 1/1: 2928 units in 38s
+np_T21 pass 1/1: 1356 units in 38s
+np_T22 pass 1/1: 716 units in 38s
+np_T26 pass 1/1: 376 units in 38s
+neuronpatch done in 99s
+2026-11-20T05:18:44Z END   relp-p9n-qwen3-e3_e2a-neuronpatch rc=0 (112s)
+2026-11-20T05:19:52Z START relp-p9n-qwen3-l_ant-neurons (waited 68s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --sub-rows 3000
+neurons: groups 3/3 (83s)
+neurons done in 84s
+2026-11-20T05:21:26Z END   relp-p9n-qwen3-l_ant-neurons rc=0 (94s)
+2026-11-20T05:27:15Z START relp-p9n-qwen3-l_ant-neuronpatch (waited 349s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --sub-rows 3000
+np_T5: 30 rows, 3772 units x 1 variants, 1 passes
+np_T6: 38 rows, 5144 units x 1 variants, 1 passes
+np_T11: 32 rows, 3980 units x 1 variants, 1 passes
+np_T5 pass 1/1: 3772 units in 37s
+np_T6 pass 1/1: 5144 units in 36s
+np_T11 pass 1/1: 3980 units in 36s
+neuronpatch done in 82s
+2026-11-20T05:28:46Z END   relp-p9n-qwen3-l_ant-neuronpatch rc=0 (91s)
+2026-11-20T05:29:29Z START relp-p9n-qwen3-l_prop-neurons (waited 43s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --sub-rows 3000
+neurons: groups 8/10 (112s)
+neurons: groups 10/10 (155s)
+neurons done in 156s
+2026-11-20T05:32:16Z END   relp-p9n-qwen3-l_prop-neurons rc=0 (167s)
+2026-11-20T05:32:56Z START relp-p9n-qwen3-l_prop-neuronpatch (waited 40s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --sub-rows 3000
+np_T5: 6 rows, 984 units x 1 variants, 1 passes
+np_T6: 20 rows, 3364 units x 1 variants, 1 passes
+np_T7: 24 rows, 4064 units x 1 variants, 1 passes
+np_T8: 6 rows, 772 units x 1 variants, 1 passes
+np_T9: 10 rows, 580 units x 1 variants, 1 passes
+np_T10: 8 rows, 1176 units x 1 variants, 1 passes
+np_T15: 26 rows, 4228 units x 1 variants, 1 passes
+np_T5 pass 1/1: 984 units in 33s
+np_T6 pass 1/1: 3364 units in 33s
+np_T7 pass 1/1: 4064 units in 33s
+np_T8 pass 1/1: 772 units in 33s
+np_T9 pass 1/1: 580 units in 33s
+np_T10 pass 1/1: 1176 units in 33s
+np_T15 pass 1/1: 4228 units in 33s
+neuronpatch done in 93s
+2026-11-20T05:34:39Z END   relp-p9n-qwen3-l_prop-neuronpatch rc=0 (103s)
+2026-11-20T05:35:13Z START relp-p9n-qwen3-l_bind-neurons (waited 34s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --sub-rows 3000
+neurons: groups 1/1 (75s)
+neurons done in 75s
+2026-11-20T05:36:38Z END   relp-p9n-qwen3-l_bind-neurons rc=0 (85s)
+2026-11-20T05:38:13Z START relp-p9n-qwen3-l_bind-neuronpatch (waited 95s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --sub-rows 3000
+np_T21: 100 rows, 18476 units x 1 variants, 1 passes
+np_T21 pass 1/1: 18476 units in 30s
+neuronpatch done in 84s
+2026-11-20T05:39:47Z END   relp-p9n-qwen3-l_bind-neuronpatch rc=0 (94s)
+2026-11-20T05:40:15Z START relp-p9n-qwen3-l_ind-neurons (waited 28s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --sub-rows 3000
+neurons: groups 1/1 (73s)
+neurons done in 73s
+2026-11-20T05:41:37Z END   relp-p9n-qwen3-l_ind-neurons rc=0 (82s)
+2026-11-20T05:42:06Z START relp-p9n-qwen3-l_ind-neuronpatch (waited 29s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --sub-rows 3000
+np_T19: 72 rows, 13116 units x 1 variants, 1 passes
+np_T19 pass 1/1: 13116 units in 37s
+neuronpatch done in 97s
+2026-11-20T05:43:54Z END   relp-p9n-qwen3-l_ind-neuronpatch rc=0 (108s)
+2026-11-20T05:45:31Z START relp-p9n-qwen3-e1_e2a-neurons (waited 97s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --sub-rows 3000
+neurons: groups 8/9 (109s)
+neurons: groups 9/9 (151s)
+neurons done in 152s
+2026-11-20T05:48:12Z END   relp-p9n-qwen3-e1_e2a-neurons rc=0 (161s)
+2026-11-20T05:48:42Z START relp-p9n-qwen3-e1_e2a-neuronpatch (waited 30s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --sub-rows 3000
+np_T11: 4 rows, 608 units x 1 variants, 1 passes
+np_T14: 24 rows, 4048 units x 1 variants, 1 passes
+np_T15: 2 rows, 256 units x 1 variants, 1 passes
+np_T17: 68 rows, 12896 units x 1 variants, 1 passes
+np_T20: 2 rows, 388 units x 1 variants, 1 passes
+np_T11 pass 1/1: 608 units in 35s
+np_T14 pass 1/1: 4048 units in 35s
+np_T15 pass 1/1: 256 units in 35s
+np_T17 pass 1/1: 12896 units in 35s
+np_T20 pass 1/1: 388 units in 35s
+neuronpatch done in 92s
+2026-11-20T05:50:25Z END   relp-p9n-qwen3-e1_e2a-neuronpatch rc=0 (103s)
+2026-11-20T05:51:01Z START relp-p9n-qwen3-e1_a2e-neurons (waited 36s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --sub-rows 3000
+neurons: groups 8/8 (125s)
+neurons done in 126s
+2026-11-20T05:53:16Z END   relp-p9n-qwen3-e1_a2e-neurons rc=0 (135s)
+2026-11-20T05:54:45Z START relp-p9n-qwen3-e1_a2e-neuronpatch (waited 89s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --sub-rows 3000
+np_T19: 8 rows, 488 units x 1 variants, 1 passes
+np_T20: 2 rows, 132 units x 1 variants, 1 passes
+np_T22: 2 rows, 136 units x 1 variants, 1 passes
+np_T23: 32 rows, 4456 units x 1 variants, 1 passes
+np_T26: 56 rows, 7996 units x 1 variants, 1 passes
+np_T19 pass 1/1: 488 units in 34s
+np_T20 pass 1/1: 132 units in 34s
+np_T22 pass 1/1: 136 units in 34s
+np_T23 pass 1/1: 4456 units in 34s
+np_T26 pass 1/1: 7996 units in 34s
+neuronpatch done in 89s
+2026-11-20T05:56:23Z END   relp-p9n-qwen3-e1_a2e-neuronpatch rc=0 (98s)
+2026-11-20T05:56:51Z START relp-p9n-qwen3-e3_a2e-neurons (waited 28s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 3000
+neurons: groups 8/24 (116s)
+neurons: groups 16/24 (206s)
+neurons: groups 24/24 (294s)
+neurons done in 295s
+2026-11-20T06:01:56Z END   relp-p9n-qwen3-e3_a2e-neurons rc=0 (305s)
+2026-11-20T06:02:32Z START relp-p9n-qwen3-e3_a2e-neuronpatch (waited 36s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --sub-rows 3000
+np_T23: 2 rows, 124 units x 1 variants, 1 passes
+np_T24: 2 rows, 360 units x 1 variants, 1 passes
+np_T25: 12 rows, 2092 units x 1 variants, 1 passes
+np_T26: 20 rows, 3188 units x 1 variants, 1 passes
+np_T27: 10 rows, 1700 units x 1 variants, 1 passes
+np_T28: 16 rows, 2372 units x 1 variants, 1 passes
+np_T29: 10 rows, 1408 units x 1 variants, 1 passes
+np_T30: 8 rows, 1160 units x 1 variants, 1 passes
+np_T31: 8 rows, 1368 units x 1 variants, 1 passes
+np_T32: 2 rows, 328 units x 1 variants, 1 passes
+np_T37: 2 rows, 144 units x 1 variants, 1 passes
+np_T38: 2 rows, 316 units x 1 variants, 1 passes
+np_T39: 2 rows, 264 units x 1 variants, 1 passes
+np_T40: 2 rows, 196 units x 1 variants, 1 passes
+np_T41: 2 rows, 352 units x 1 variants, 1 passes
+np_T23 pass 1/1: 124 units in 37s
+np_T24 pass 1/1: 360 units in 37s
+np_T25 pass 1/1: 2092 units in 37s
+np_T26 pass 1/1: 3188 units in 37s
+np_T27 pass 1/1: 1700 units in 37s
+np_T28 pass 1/1: 2372 units in 37s
+np_T29 pass 1/1: 1408 units in 37s
+np_T30 pass 1/1: 1160 units in 37s
+np_T31 pass 1/1: 1368 units in 37s
+np_T32 pass 1/1: 328 units in 37s
+np_T37 pass 1/1: 144 units in 37s
+np_T38 pass 1/1: 316 units in 37s
+np_T39 pass 1/1: 264 units in 37s
+np_T40 pass 1/1: 196 units in 37s
+np_T41 pass 1/1: 352 units in 37s
+neuronpatch done in 95s
+2026-11-20T06:04:17Z END   relp-p9n-qwen3-e3_a2e-neuronpatch rc=0 (105s)
+2026-11-20T06:05:39Z START relp-p9n-qwen3-e3p3_a2e-neurons (waited 82s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 3000
+neurons: groups 8/22 (118s)
+neurons: groups 16/22 (207s)
+neurons: groups 22/22 (282s)
+neurons done in 282s
+2026-11-20T06:10:32Z END   relp-p9n-qwen3-e3p3_a2e-neurons rc=0 (293s)
+2026-11-20T06:11:06Z START relp-p9n-qwen3-e3p3_a2e-neuronpatch (waited 34s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --sub-rows 3000
+np_T23: 2 rows, 152 units x 1 variants, 1 passes
+np_T24: 6 rows, 424 units x 1 variants, 1 passes
+np_T25: 14 rows, 1736 units x 1 variants, 1 passes
+np_T26: 12 rows, 1372 units x 1 variants, 1 passes
+np_T27: 10 rows, 1304 units x 1 variants, 1 passes
+np_T28: 18 rows, 2436 units x 1 variants, 1 passes
+np_T29: 8 rows, 652 units x 1 variants, 1 passes
+np_T30: 10 rows, 1204 units x 1 variants, 1 passes
+np_T31: 4 rows, 604 units x 1 variants, 1 passes
+np_T33: 2 rows, 312 units x 1 variants, 1 passes
+np_T34: 2 rows, 288 units x 1 variants, 1 passes
+np_T35: 2 rows, 316 units x 1 variants, 1 passes
+np_T37: 8 rows, 1128 units x 1 variants, 1 passes
+np_T41: 2 rows, 300 units x 1 variants, 1 passes
+np_T23 pass 1/1: 152 units in 37s
+np_T24 pass 1/1: 424 units in 36s
+np_T25 pass 1/1: 1736 units in 36s
+np_T26 pass 1/1: 1372 units in 36s
+np_T27 pass 1/1: 1304 units in 36s
+np_T28 pass 1/1: 2436 units in 36s
+np_T29 pass 1/1: 652 units in 36s
+np_T30 pass 1/1: 1204 units in 36s
+np_T31 pass 1/1: 604 units in 36s
+np_T33 pass 1/1: 312 units in 36s
+np_T34 pass 1/1: 288 units in 36s
+np_T35 pass 1/1: 316 units in 36s
+np_T37 pass 1/1: 1128 units in 36s
+np_T41 pass 1/1: 300 units in 36s
+neuronpatch done in 83s
+2026-11-20T06:12:42Z END   relp-p9n-qwen3-e3p3_a2e-neuronpatch rc=0 (96s)

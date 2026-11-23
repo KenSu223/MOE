@@ -1,0 +1,24 @@
+2026-11-18T08:35:48Z START relp-p9s4-neurons (waited 594s): .venv-relp/bin/python scripts/relp_moe_p9_run4.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_moe_dev/p9_smoke4/olmoe/l_ioi --max-rows 12
+neurons done in 20s
+2026-11-18T08:36:12Z END   relp-p9s4-neurons rc=0 (24s)
+2026-11-18T08:46:49Z START relp-p9s4-neuronpatch (waited 637s): .venv-relp/bin/python scripts/relp_moe_p9_run4.py neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_moe_dev/p9_smoke4/olmoe/l_ioi --max-rows 12 --top 20 --rows 12
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 186, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 145, in main
+    S.write_json(out / "neurons.json", spec)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_sva.py", line 21, in write_json
+    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False)+'\n')
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.13/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+ValueError: Out of range float values are not JSON compliant: nan
+2026-11-18T08:46:56Z END   relp-p9s4-neuronpatch rc=1 (7s)
+NEURON_SMOKE_END

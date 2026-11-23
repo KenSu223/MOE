@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "mistralai/Mixtral-8x7B-v0.1",
+    "revision": "fc7ac94680e38d7348cfa806e51218e6273104b0",
+    "tokenizer_files": [
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "tokenizer.model"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+      "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+      "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+      "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b",
+      "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+    "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+    "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+    "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+    "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b"
+  },
+  "source_revision": "data/dial/pairs_l_ant_mixtral_bos.parquet + data/dial/case_sets_l_ant_mixtral_bos.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "l_ant": {
+      "task": "l_ant",
+      "files_sha256": {
+        "discovery": "bfc9c5effe2501863b1814b61360106624ad4697d8198f106ac7bbb6387be29b",
+        "calibration": "aa4cd3ec4ebb985bf6c0dba3ff33b9d9faa1ab121c484f6f7262cc138f0d2557",
+        "validation": "cfc585ba7e611b614d67153c7d539334cc0e8ab37987254b600661db07b7529f",
+        "test": "7ea8d3c839faa36c4dd9c7adab1cf236ea0bbcbf963fa80d7af18226b2e09bc2"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 252,
+          "groups": 42,
+          "pairs": 126,
+          "lengths": {
+            "6": 84,
+            "8": 84,
+            "13": 84
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 84,
+            "t1": 84,
+            "t2": 84
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 5,
+          "pairs": 15,
+          "lengths": {
+            "6": 10,
+            "8": 10,
+            "13": 10
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 10,
+            "t1": 10,
+            "t2": 10
+          }
+        },
+        "validation": {
+          "rows": 108,
+          "groups": 18,
+          "pairs": 54,
+          "lengths": {
+            "6": 36,
+            "8": 36,
+            "13": 36
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 36,
+            "t1": 36,
+            "t2": 36
+          }
+        },
+        "test": {
+          "rows": 114,
+          "groups": 19,
+          "pairs": 57,
+          "lengths": {
+            "6": 38,
+            "8": 38,
+            "13": 38
+          },
+          "positions_first_change_to_final": {
+            "mean": 3.0,
+            "max": 5
+          },
+          "cases": {
+            "t0": 38,
+            "t1": 38,
+            "t2": 38
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/dial/pairs_l_ant_mixtral_bos.parquet",
+        "case_sets": "data/dial/case_sets_l_ant_mixtral_bos.json",
+        "source_sha256": {
+          "pairs_l_ant_mixtral_bos.parquet": "c5ac91b47894ed470664545229b4696d4888f39425d83916e27f158e179cbe48",
+          "case_sets_l_ant_mixtral_bos.json": "7adbf1e4c6f1f1a75b8738b5259c2abcc9e01a089bfc24034a0f41d256138b65"
+        },
+        "case_set_pairs": {
+          "discovery": 126,
+          "validation": 126
+        }
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true
+    }
+  }
+}

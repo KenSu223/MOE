@@ -1,0 +1,164 @@
+{
+  "model_dir": "/opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+  "task": "nounpp",
+  "rows": [
+    "nounpp:train:1536",
+    "nounpp:train:1019",
+    "nounpp:train:1815",
+    "nounpp:train:1155",
+    "nounpp:train:676",
+    "nounpp:train:1737",
+    "nounpp:train:933",
+    "nounpp:train:1622"
+  ],
+  "class": "DenseRuleRelP",
+  "family": "mixtral",
+  "dense_family": "mistral",
+  "L": 32,
+  "I": 14336,
+  "margin_A": [
+    3.7419545650482178,
+    3.928405284881592,
+    3.8751440048217773,
+    2.9594168663024902,
+    6.980982780456543,
+    5.747123718261719,
+    3.027255058288574,
+    1.6392996311187744
+  ],
+  "margin_B": [
+    -3.2715840339660645,
+    -6.492982864379883,
+    -5.413005828857422,
+    -6.596489429473877,
+    -4.902453422546387,
+    -2.512169361114502,
+    -2.717700242996216,
+    -5.673839569091797
+  ],
+  "grad_rw_equals_grad": true,
+  "patch_p8_base_vs_engine_max_abs": 0.043609619140625,
+  "position_units": {
+    "n": 1024,
+    "pearson_relpB_vs_exact": 0.44490589089746513,
+    "slope_exact_on_relp": 1.1537914448748403,
+    "top5_relp_layer_pos": [
+      [
+        30,
+        5
+      ],
+      [
+        31,
+        5
+      ],
+      [
+        29,
+        5
+      ],
+      [
+        26,
+        5
+      ],
+      [
+        23,
+        5
+      ]
+    ],
+    "top5_exact_layer_pos": [
+      [
+        0,
+        2
+      ],
+      [
+        30,
+        5
+      ],
+      [
+        31,
+        5
+      ],
+      [
+        29,
+        5
+      ],
+      [
+        19,
+        2
+      ]
+    ],
+    "paired_difference_mean": 8.685189247131348
+  },
+  "neuron_units": {
+    "n": 240,
+    "pearson_relpB_vs_exact": 0.969089824913004,
+    "top_neurons": [
+      [
+        26,
+        5,
+        11621
+      ],
+      [
+        30,
+        5,
+        7361
+      ],
+      [
+        19,
+        2,
+        9981
+      ],
+      [
+        29,
+        5,
+        405
+      ],
+      [
+        31,
+        5,
+        4445
+      ],
+      [
+        20,
+        3,
+        4274
+      ],
+      [
+        31,
+        5,
+        5705
+      ],
+      [
+        27,
+        5,
+        3930
+      ],
+      [
+        31,
+        5,
+        9173
+      ],
+      [
+        30,
+        5,
+        5437
+      ]
+    ]
+  },
+  "role_addback_rescue": {
+    "1": 0.1770264208316803,
+    "2": 0.2571814954280853,
+    "5": 0.4192427396774292,
+    "10": 0.6748231649398804
+  },
+  "lockstep_equals_alone": true,
+  "seconds": {
+    "forward": 12.75,
+    "multi_backward_AB": 4.87,
+    "patch_p8_positions": 3.22,
+    "patch_p8_neurons": 1.89,
+    "evaluate_roles": 1.9,
+    "lockstep": 5.63
+  },
+  "peak_gpu_gb": 2.1,
+  "total_seconds": 39.5
+}

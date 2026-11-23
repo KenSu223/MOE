@@ -1,0 +1,602 @@
+2026-11-22T21:04:01Z START xcheck-relp-simple (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task simple --method relp --out-dir results/relp_xcheck/qwen3_4b/simple
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.90it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.69it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:06<02:56,  6.08s/it]Training:   7%|▋         | 2/30 [00:12<02:49,  6.06s/it]Training:  10%|█         | 3/30 [00:18<02:43,  6.06s/it]Training:  13%|█▎        | 4/30 [00:24<02:37,  6.06s/it]Training:  17%|█▋        | 5/30 [00:30<02:31,  6.06s/it]Training:  20%|██        | 6/30 [00:36<02:25,  6.06s/it]Training:  23%|██▎       | 7/30 [00:42<02:19,  6.06s/it]Training:  27%|██▋       | 8/30 [00:48<02:13,  6.05s/it]Training:  30%|███       | 9/30 [00:54<02:07,  6.06s/it]Training:  33%|███▎      | 10/30 [01:00<02:01,  6.06s/it]Training:  37%|███▋      | 11/30 [01:06<01:55,  6.06s/it]Training:  40%|████      | 12/30 [01:12<01:49,  6.06s/it]Training:  43%|████▎     | 13/30 [01:18<01:42,  6.05s/it]Training:  47%|████▋     | 14/30 [01:24<01:36,  6.05s/it]Training:  50%|█████     | 15/30 [01:30<01:30,  6.04s/it]Training:  53%|█████▎    | 16/30 [01:36<01:24,  6.04s/it]Training:  57%|█████▋    | 17/30 [01:42<01:18,  6.04s/it]Training:  60%|██████    | 18/30 [01:48<01:12,  6.04s/it]Training:  63%|██████▎   | 19/30 [01:54<01:06,  6.03s/it]Training:  67%|██████▋   | 20/30 [02:00<01:00,  6.03s/it]Training:  70%|███████   | 21/30 [02:06<00:54,  6.03s/it]Training:  73%|███████▎  | 22/30 [02:13<00:48,  6.04s/it]Training:  77%|███████▋  | 23/30 [02:19<00:42,  6.03s/it]Training:  80%|████████  | 24/30 [02:25<00:36,  6.03s/it]Training:  83%|████████▎ | 25/30 [02:31<00:30,  6.03s/it]Training:  87%|████████▋ | 26/30 [02:37<00:24,  6.03s/it]Training:  90%|█████████ | 27/30 [02:43<00:18,  6.03s/it]Training:  93%|█████████▎| 28/30 [02:49<00:12,  6.02s/it]Training:  97%|█████████▋| 29/30 [02:55<00:06,  6.02s/it]Training: 100%|██████████| 30/30 [03:01<00:00,  6.02s/it]Training: 100%|██████████| 30/30 [03:01<00:00,  6.04s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "simple", "--method", "relp", "--out-dir", "results/relp_xcheck/qwen3_4b/simple"], "task": "simple", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": false, "forward_check": {"rows": ["simple:train:316", "simple:train:480", "simple:train:447", "simple:train:437", "simple:train:325", "simple:train:399", "simple:train:358", "simple:train:176", "simple:train:44", "simple:train:117", "simple:train:402", "simple:train:260", "simple:train:452", "simple:train:405", "simple:train:329", "simple:train:428", "simple:train:30", "simple:train:187", "simple:train:262", "simple:train:60"], "margins": [4.4375, 4.25, 3.625, 4.375, 5.25, 4.0, 7.75, 8.1875, 5.25, 4.875, 4.4375, 7.5, 3.125, 5.1875, 5.4375, 5.625, 4.0, 5.125, 3.125, 3.625]}, "seconds": 181.2102975845337, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:07:11Z END   xcheck-relp-simple rc=0 (190s)
+2026-11-22T21:07:11Z START xcheck-fc-relp-simple (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task simple --method relp --split test --out-dir results/relp_xcheck/qwen3_4b/simple
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.94it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.75it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:02,  3.07it/s] 20%|██        | 2/10 [00:00<00:02,  3.13it/s] 30%|███       | 3/10 [00:00<00:02,  3.16it/s] 40%|████      | 4/10 [00:01<00:01,  3.17it/s] 50%|█████     | 5/10 [00:01<00:01,  3.18it/s] 60%|██████    | 6/10 [00:01<00:01,  3.18it/s] 70%|███████   | 7/10 [00:02<00:00,  3.16it/s] 80%|████████  | 8/10 [00:02<00:00,  3.15it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.16it/s]100%|██████████| 10/10 [00:03<00:00,  3.16it/s]100%|██████████| 10/10 [00:03<00:00,  3.16it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.79296875, 'n_nodes': 1, 'p': 1.4275762040177705e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 4.625, 'fc': 0.0966796875, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.0005859375, 'completeness': 0.90625}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.447265625, 'n_nodes': 5, 'p': 7.137881020088852e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.40625, 'fc': 0.130859375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.007421875, 'completeness': 0.6625}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.236328125, 'n_nodes': 10, 'p': 1.4275762040177704e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.53125, 'fc': 0.125, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.00625, 'completeness': 0.4875}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.0595703125, 'n_nodes': 50, 'p': 7.137881020088852e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.3359375, 'fc': 0.8203125, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.1453125, 'completeness': 0.2484375}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.034912109375, 'n_nodes': 99, 'p': 0.00014133004419775928, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.9609375, 'fc': 1.296875, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.240625, 'completeness': 0.1734375}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.0155029296875, 'n_nodes': 196, 'p': 0.00027980493598748303, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.416015625, 'fc': 5.71875, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.125, 'completeness': 0.064453125}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.00653076171875, 'n_nodes': 499, 'p': 0.0007123605258048675, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.1064453125, 'fc': 6.40625, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.2625, 'completeness': 0.0025390625}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.00390625, 'n_nodes': 1000, 'p': 0.0014275762040177704, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.12353515625, 'fc': 6.09375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.2, 'completeness': 0.00595703125}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 5.09375, 'fc': 0.09375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 700488, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.09375, 'fc': 5.09375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.0006, 0.9062], [5, 5, 0.0074, 0.6625], [10, 10, 0.0063, 0.4875], [50, 50, 0.1453, 0.2484], [100, 99, 0.2406, 0.1734], [200, 196, 1.125, 0.0645], [500, 499, 1.2625, 0.0025], [1000, 1000, 1.2, 0.006], ["none", 0, 0.0, 1.0], ["all", 700488, 1.0, 0.0]]
+2026-11-22T21:07:23Z END   xcheck-fc-relp-simple rc=0 (12s)
+2026-11-22T21:07:23Z START xcheck-relp-nounpp (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task nounpp --method relp --out-dir results/relp_xcheck/qwen3_4b/nounpp
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.87it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.69it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:06<02:58,  6.14s/it]Training:   7%|▋         | 2/30 [00:12<02:51,  6.13s/it]Training:  10%|█         | 3/30 [00:18<02:45,  6.13s/it]Training:  13%|█▎        | 4/30 [00:24<02:39,  6.13s/it]Training:  17%|█▋        | 5/30 [00:30<02:33,  6.12s/it]Training:  20%|██        | 6/30 [00:36<02:26,  6.11s/it]Training:  23%|██▎       | 7/30 [00:42<02:20,  6.10s/it]Training:  27%|██▋       | 8/30 [00:48<02:13,  6.08s/it]Training:  30%|███       | 9/30 [00:54<02:07,  6.08s/it]Training:  33%|███▎      | 10/30 [01:00<02:01,  6.08s/it]Training:  37%|███▋      | 11/30 [01:07<01:55,  6.08s/it]Training:  40%|████      | 12/30 [01:13<01:49,  6.08s/it]Training:  43%|████▎     | 13/30 [01:19<01:43,  6.08s/it]Training:  47%|████▋     | 14/30 [01:25<01:37,  6.08s/it]Training:  50%|█████     | 15/30 [01:31<01:31,  6.09s/it]Training:  53%|█████▎    | 16/30 [01:37<01:25,  6.08s/it]Training:  57%|█████▋    | 17/30 [01:43<01:18,  6.07s/it]Training:  60%|██████    | 18/30 [01:49<01:12,  6.06s/it]Training:  63%|██████▎   | 19/30 [01:55<01:06,  6.07s/it]Training:  67%|██████▋   | 20/30 [02:01<01:00,  6.06s/it]Training:  70%|███████   | 21/30 [02:07<00:54,  6.06s/it]Training:  73%|███████▎  | 22/30 [02:13<00:48,  6.06s/it]Training:  77%|███████▋  | 23/30 [02:19<00:42,  6.06s/it]Training:  80%|████████  | 24/30 [02:25<00:36,  6.06s/it]Training:  83%|████████▎ | 25/30 [02:31<00:30,  6.06s/it]Training:  87%|████████▋ | 26/30 [02:38<00:24,  6.06s/it]Training:  90%|█████████ | 27/30 [02:44<00:18,  6.06s/it]Training:  93%|█████████▎| 28/30 [02:50<00:12,  6.06s/it]Training:  97%|█████████▋| 29/30 [02:56<00:06,  6.06s/it]Training: 100%|██████████| 30/30 [03:02<00:00,  6.06s/it]Training: 100%|██████████| 30/30 [03:02<00:00,  6.08s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "nounpp", "--method", "relp", "--out-dir", "results/relp_xcheck/qwen3_4b/nounpp"], "task": "nounpp", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": false, "forward_check": {"rows": ["nounpp:train:965", "nounpp:train:282", "nounpp:train:791", "nounpp:train:212", "nounpp:train:1692", "nounpp:train:546", "nounpp:train:26", "nounpp:train:991", "nounpp:train:348", "nounpp:train:1914", "nounpp:train:434", "nounpp:train:1127", "nounpp:train:1487", "nounpp:train:924", "nounpp:train:829", "nounpp:train:1153", "nounpp:train:1815", "nounpp:train:1324", "nounpp:train:589", "nounpp:train:1391"], "margins": [2.4375, 1.4375, 4.25, 3.625, 3.625, 2.625, -2.1875, 4.5, 4.0625, 5.875, 3.625, 4.5625, 2.625, 3.5, 4.75, 3.9375, 3.9375, 2.5, 4.5, 4.375]}, "seconds": 182.2898552417755, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:10:34Z END   xcheck-relp-nounpp rc=0 (191s)
+2026-11-22T21:10:34Z START xcheck-fc-relp-nounpp (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task nounpp --method relp --split test --out-dir results/relp_xcheck/qwen3_4b/nounpp
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.92it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.73it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.95it/s] 20%|██        | 2/10 [00:00<00:02,  3.02it/s] 30%|███       | 3/10 [00:00<00:02,  3.05it/s] 40%|████      | 4/10 [00:01<00:01,  3.05it/s] 50%|█████     | 5/10 [00:01<00:01,  3.06it/s] 60%|██████    | 6/10 [00:01<00:01,  3.07it/s] 70%|███████   | 7/10 [00:02<00:00,  3.06it/s] 80%|████████  | 8/10 [00:02<00:00,  3.07it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.08it/s]100%|██████████| 10/10 [00:03<00:00,  3.08it/s]100%|██████████| 10/10 [00:03<00:00,  3.06it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.62890625, 'n_nodes': 1, 'p': 5.710304816071082e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.03125, 'fc': -0.83984375, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.013096351730589336, 'completeness': 0.9139382600561272}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.275390625, 'n_nodes': 5, 'p': 2.855152408035541e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.0625, 'fc': -1.015625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.05519176800748363, 'completeness': 0.6819457436856876}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.20703125, 'n_nodes': 10, 'p': 5.710304816071082e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.015625, 'fc': -0.9296875, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.03461178671655753, 'completeness': 0.6707202993451824}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.058349609375, 'n_nodes': 50, 'p': 2.855152408035541e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.359375, 'fc': -0.95703125, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.0411599625818522, 'completeness': 0.27408793264733394}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.02685546875, 'n_nodes': 100, 'p': 5.710304816071082e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.251953125, 'fc': -1.0625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.06641721234798878, 'completeness': 0.24836295603367634}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.0128173828125, 'n_nodes': 199, 'p': 0.00011363506583981454, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.1123046875, 'fc': -1.71875, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.2235734331150608, 'completeness': 0.16113189897100094}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.004852294921875, 'n_nodes': 499, 'p': 0.000284944210321947, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.49609375, 'fc': 4.59375, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 1.2881197380729654, 'completeness': 0.06922357343311505}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.00250244140625, 'n_nodes': 999, 'p': 0.000570459451125501, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.65234375, 'fc': 4.71875, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 1.3180542563143125, 'completeness': 0.031805425631431246}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.390625, 'fc': -0.78515625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 1751220, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.78515625, 'fc': 3.390625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, -0.0131, 0.9139], [5, 5, -0.0552, 0.6819], [10, 10, -0.0346, 0.6707], [50, 50, -0.0412, 0.2741], [100, 100, -0.0664, 0.2484], [200, 199, -0.2236, 0.1611], [500, 499, 1.2881, 0.0692], [1000, 999, 1.3181, 0.0318], ["none", 0, 0.0, 1.0], ["all", 1751220, 1.0, 0.0]]
+2026-11-22T21:10:47Z END   xcheck-fc-relp-nounpp rc=0 (13s)
+2026-11-22T21:10:47Z START xcheck-relp-rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task rc --method relp --out-dir results/relp_xcheck/qwen3_4b/rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.92it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.82it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.72it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:06<02:56,  6.07s/it]Training:   7%|▋         | 2/30 [00:12<02:49,  6.07s/it]Training:  10%|█         | 3/30 [00:18<02:43,  6.07s/it]Training:  13%|█▎        | 4/30 [00:24<02:37,  6.07s/it]Training:  17%|█▋        | 5/30 [00:30<02:31,  6.06s/it]Training:  20%|██        | 6/30 [00:36<02:25,  6.07s/it]Training:  23%|██▎       | 7/30 [00:42<02:19,  6.07s/it]Training:  27%|██▋       | 8/30 [00:48<02:13,  6.07s/it]Training:  30%|███       | 9/30 [00:54<02:07,  6.07s/it]Training:  33%|███▎      | 10/30 [01:00<02:01,  6.06s/it]Training:  37%|███▋      | 11/30 [01:06<01:55,  6.06s/it]Training:  40%|████      | 12/30 [01:12<01:49,  6.06s/it]Training:  43%|████▎     | 13/30 [01:18<01:43,  6.06s/it]Training:  47%|████▋     | 14/30 [01:24<01:36,  6.06s/it]Training:  50%|█████     | 15/30 [01:30<01:30,  6.06s/it]Training:  53%|█████▎    | 16/30 [01:36<01:24,  6.06s/it]Training:  57%|█████▋    | 17/30 [01:43<01:18,  6.06s/it]Training:  60%|██████    | 18/30 [01:49<01:12,  6.06s/it]Training:  63%|██████▎   | 19/30 [01:55<01:06,  6.06s/it]Training:  67%|██████▋   | 20/30 [02:01<01:00,  6.06s/it]Training:  70%|███████   | 21/30 [02:07<00:54,  6.06s/it]Training:  73%|███████▎  | 22/30 [02:13<00:48,  6.06s/it]Training:  77%|███████▋  | 23/30 [02:19<00:42,  6.06s/it]Training:  80%|████████  | 24/30 [02:25<00:36,  6.06s/it]Training:  83%|████████▎ | 25/30 [02:31<00:30,  6.06s/it]Training:  87%|████████▋ | 26/30 [02:37<00:24,  6.06s/it]Training:  90%|█████████ | 27/30 [02:43<00:18,  6.06s/it]Training:  93%|█████████▎| 28/30 [02:49<00:12,  6.06s/it]Training:  97%|█████████▋| 29/30 [02:55<00:06,  6.06s/it]Training: 100%|██████████| 30/30 [03:01<00:00,  6.06s/it]Training: 100%|██████████| 30/30 [03:01<00:00,  6.06s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "rc", "--method", "relp", "--out-dir", "results/relp_xcheck/qwen3_4b/rc"], "task": "rc", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": false, "forward_check": {"rows": ["rc:train:30305", "rc:train:6599", "rc:train:30709", "rc:train:40342", "rc:train:29055", "rc:train:94729", "rc:train:58423", "rc:train:49706", "rc:train:22887", "rc:train:3224", "rc:train:21482", "rc:train:1172", "rc:train:67653", "rc:train:46796", "rc:train:27422", "rc:train:22297", "rc:train:49851", "rc:train:54643", "rc:train:42719", "rc:train:76325"], "margins": [3.25, 2.3125, 2.0, 3.375, -0.25, 4.125, 2.125, 1.125, 2.9375, 3.6875, 5.5, 1.875, 5.125, -0.5, 3.3125, 2.1875, 1.5625, 2.75, 0.0625, 2.75]}, "seconds": 181.8070125579834, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:13:57Z END   xcheck-relp-rc rc=0 (190s)
+2026-11-22T21:13:57Z START xcheck-fc-relp-rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task rc --method relp --split test --out-dir results/relp_xcheck/qwen3_4b/rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.90it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.80it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.69it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.93it/s] 20%|██        | 2/10 [00:00<00:02,  3.02it/s] 30%|███       | 3/10 [00:00<00:02,  3.04it/s] 40%|████      | 4/10 [00:01<00:01,  3.05it/s] 50%|█████     | 5/10 [00:01<00:01,  3.05it/s] 60%|██████    | 6/10 [00:01<00:01,  3.04it/s] 70%|███████   | 7/10 [00:02<00:00,  3.04it/s] 80%|████████  | 8/10 [00:02<00:00,  3.04it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.05it/s]100%|██████████| 10/10 [00:03<00:00,  3.06it/s]100%|██████████| 10/10 [00:03<00:00,  3.04it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.55859375, 'n_nodes': 1, 'p': 4.7585873467259015e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.828125, 'fc': -0.1611328125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.02107142857142857, 'completeness': 1.1142857142857143}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.37109375, 'n_nodes': 5, 'p': 2.3792936733629507e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.8515625, 'fc': -0.2080078125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.003928571428571429, 'completeness': 0.7571428571428571}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.279296875, 'n_nodes': 10, 'p': 4.758587346725901e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.3203125, 'fc': -0.201171875, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.0064285714285714285, 'completeness': 0.5628571428571428}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.0517578125, 'n_nodes': 50, 'p': 2.379293673362951e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.76953125, 'fc': -0.01251220703125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.07542410714285715, 'completeness': 0.36142857142857143}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.0279541015625, 'n_nodes': 100, 'p': 4.758587346725902e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.48828125, 'fc': 0.07958984375, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.10910714285714286, 'completeness': 0.25857142857142856}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.0126953125, 'n_nodes': 200, 'p': 9.517174693451804e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.2138671875, 'fc': 2.265625, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.9085714285714286, 'completeness': 0.15821428571428572}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.005035400390625, 'n_nodes': 497, 'p': 0.0002365017911322773, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.09375, 'fc': 4.28125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 1.6457142857142857, 'completeness': 0.045714285714285714}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.002593994140625, 'n_nodes': 999, 'p': 0.0004753828759379176, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.236328125, 'fc': 4.28125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 1.6457142857142857, 'completeness': -0.0064285714285714285}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.515625, 'fc': -0.21875, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 2101464, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.21875, 'fc': 2.515625, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.0211, 1.1143], [5, 5, 0.0039, 0.7571], [10, 10, 0.0064, 0.5629], [50, 50, 0.0754, 0.3614], [100, 100, 0.1091, 0.2586], [200, 200, 0.9086, 0.1582], [500, 497, 1.6457, 0.0457], [1000, 999, 1.6457, -0.0064], ["none", 0, 0.0, 1.0], ["all", 2101464, 1.0, 0.0]]
+2026-11-22T21:14:10Z END   xcheck-fc-relp-rc rc=0 (13s)
+2026-11-22T21:14:10Z START xcheck-relp-within_rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task within_rc --method relp --out-dir results/relp_xcheck/qwen3_4b/within_rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.89it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.80it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.68it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:06<02:57,  6.13s/it]Training:   7%|▋         | 2/30 [00:12<02:51,  6.11s/it]Training:  10%|█         | 3/30 [00:18<02:44,  6.10s/it]Training:  13%|█▎        | 4/30 [00:24<02:38,  6.10s/it]Training:  17%|█▋        | 5/30 [00:30<02:32,  6.09s/it]Training:  20%|██        | 6/30 [00:36<02:26,  6.10s/it]Training:  23%|██▎       | 7/30 [00:42<02:20,  6.09s/it]Training:  27%|██▋       | 8/30 [00:48<02:14,  6.09s/it]Training:  30%|███       | 9/30 [00:54<02:07,  6.09s/it]Training:  33%|███▎      | 10/30 [01:00<02:01,  6.09s/it]Training:  37%|███▋      | 11/30 [01:07<01:55,  6.09s/it]Training:  40%|████      | 12/30 [01:13<01:49,  6.08s/it]Training:  43%|████▎     | 13/30 [01:19<01:43,  6.08s/it]Training:  47%|████▋     | 14/30 [01:25<01:37,  6.09s/it]Training:  50%|█████     | 15/30 [01:31<01:31,  6.08s/it]Training:  53%|█████▎    | 16/30 [01:37<01:25,  6.08s/it]Training:  57%|█████▋    | 17/30 [01:43<01:19,  6.08s/it]Training:  60%|██████    | 18/30 [01:49<01:12,  6.08s/it]Training:  63%|██████▎   | 19/30 [01:55<01:06,  6.08s/it]Training:  67%|██████▋   | 20/30 [02:01<01:00,  6.07s/it]Training:  70%|███████   | 21/30 [02:07<00:54,  6.07s/it]Training:  73%|███████▎  | 22/30 [02:13<00:48,  6.07s/it]Training:  77%|███████▋  | 23/30 [02:19<00:42,  6.07s/it]Training:  80%|████████  | 24/30 [02:26<00:36,  6.07s/it]Training:  83%|████████▎ | 25/30 [02:32<00:30,  6.07s/it]Training:  87%|████████▋ | 26/30 [02:38<00:24,  6.08s/it]Training:  90%|█████████ | 27/30 [02:44<00:18,  6.08s/it]Training:  93%|█████████▎| 28/30 [02:50<00:12,  6.09s/it]Training:  97%|█████████▋| 29/30 [02:56<00:06,  6.09s/it]Training: 100%|██████████| 30/30 [03:02<00:00,  6.09s/it]Training: 100%|██████████| 30/30 [03:02<00:00,  6.09s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "within_rc", "--method", "relp", "--out-dir", "results/relp_xcheck/qwen3_4b/within_rc"], "task": "within_rc", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": false, "forward_check": {"rows": ["within_rc:train:6796", "within_rc:train:8643", "within_rc:train:7370", "within_rc:train:5253", "within_rc:train:1536", "within_rc:train:4878", "within_rc:train:7412", "within_rc:train:7203", "within_rc:train:6284", "within_rc:train:884", "within_rc:train:164", "within_rc:train:6955", "within_rc:train:6717", "within_rc:train:1943", "within_rc:train:8707", "within_rc:train:4121", "within_rc:train:457", "within_rc:train:8356", "within_rc:train:2753", "within_rc:train:4978"], "margins": [5.3125, 5.5, 3.625, 2.875, 4.8125, 5.90625, 3.25, 4.3125, 3.25, 2.75, 2.4375, 4.25, 2.625, 4.3125, 3.5, 3.125, 5.3125, 4.8125, 5.625, 5.0625]}, "seconds": 182.57975363731384, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:17:21Z END   xcheck-relp-within_rc rc=0 (191s)
+2026-11-22T21:17:21Z START xcheck-fc-relp-within_rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task within_rc --method relp --split test --out-dir results/relp_xcheck/qwen3_4b/within_rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.89it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.80it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.68it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.94it/s] 20%|██        | 2/10 [00:00<00:02,  3.00it/s] 30%|███       | 3/10 [00:00<00:02,  3.02it/s] 40%|████      | 4/10 [00:01<00:01,  3.05it/s] 50%|█████     | 5/10 [00:01<00:01,  3.04it/s] 60%|██████    | 6/10 [00:01<00:01,  3.04it/s] 70%|███████   | 7/10 [00:02<00:00,  3.05it/s] 80%|████████  | 8/10 [00:02<00:00,  3.06it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.06it/s]100%|██████████| 10/10 [00:03<00:00,  3.07it/s]100%|██████████| 10/10 [00:03<00:00,  3.05it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.5234375, 'n_nodes': 1, 'p': 5.710304816071082e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.765625, 'fc': -0.059326171875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.0, 'completeness': 0.9073376961834714}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.392578125, 'n_nodes': 4, 'p': 2.2841219264284326e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.453125, 'fc': -0.0078125, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.012219841315804714, 'completeness': 0.8332078531302485}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.27734375, 'n_nodes': 10, 'p': 5.710304816071082e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.15625, 'fc': -0.01251220703125, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.011104997973012103, 'completeness': 0.5255690044593734}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.07177734375, 'n_nodes': 50, 'p': 2.855152408035541e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.9765625, 'fc': 0.3671875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.10117565297967221, 'completeness': 0.2457288469334569}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.033203125, 'n_nodes': 100, 'p': 5.710304816071082e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.5, 'fc': 1.0625, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.2661145537730932, 'completeness': 0.13268083627729194}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.01544189453125, 'n_nodes': 197, 'p': 0.00011249300487660031, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.193359375, 'fc': 3.96875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.9555220941680662, 'completeness': 0.05994092778131696}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.005462646484375, 'n_nodes': 500, 'p': 0.0002855152408035541, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.028076171875, 'fc': 5.0, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.200150576243702, 'completeness': 0.007412984305322291}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.0029754638671875, 'n_nodes': 990, 'p': 0.0005653201767910371, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.046875, 'fc': 4.9375, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.1853246076330572, 'completeness': 0.0029536109341518502}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 4.15625, 'fc': -0.059326171875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 1751220, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.059326171875, 'fc': 4.15625, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.0, 0.9073], [5, 4, 0.0122, 0.8332], [10, 10, 0.0111, 0.5256], [50, 50, 0.1012, 0.2457], [100, 100, 0.2661, 0.1327], [200, 197, 0.9555, 0.0599], [500, 500, 1.2002, 0.0074], [1000, 990, 1.1853, 0.003], ["none", 0, 0.0, 1.0], ["all", 1751220, 1.0, 0.0]]
+2026-11-22T21:17:34Z END   xcheck-fc-relp-within_rc rc=0 (13s)
+2026-11-22T21:17:34Z START xcheck-relp_released-simple (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task simple --method relp --as-released --out-dir results/relp_xcheck/qwen3_4b/simple
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.89it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.80it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.69it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:05<02:52,  5.94s/it]Training:   7%|▋         | 2/30 [00:11<02:45,  5.92s/it]Training:  10%|█         | 3/30 [00:17<02:39,  5.92s/it]Training:  13%|█▎        | 4/30 [00:23<02:33,  5.91s/it]Training:  17%|█▋        | 5/30 [00:29<02:27,  5.90s/it]Training:  20%|██        | 6/30 [00:35<02:21,  5.90s/it]Training:  23%|██▎       | 7/30 [00:41<02:15,  5.90s/it]Training:  27%|██▋       | 8/30 [00:47<02:09,  5.90s/it]Training:  30%|███       | 9/30 [00:53<02:03,  5.89s/it]Training:  33%|███▎      | 10/30 [00:58<01:57,  5.89s/it]Training:  37%|███▋      | 11/30 [01:04<01:51,  5.89s/it]Training:  40%|████      | 12/30 [01:10<01:45,  5.89s/it]Training:  43%|████▎     | 13/30 [01:16<01:40,  5.88s/it]Training:  47%|████▋     | 14/30 [01:22<01:34,  5.89s/it]Training:  50%|█████     | 15/30 [01:28<01:28,  5.90s/it]Training:  53%|█████▎    | 16/30 [01:34<01:22,  5.90s/it]Training:  57%|█████▋    | 17/30 [01:40<01:16,  5.91s/it]Training:  60%|██████    | 18/30 [01:46<01:10,  5.91s/it]Training:  63%|██████▎   | 19/30 [01:52<01:05,  5.91s/it]Training:  67%|██████▋   | 20/30 [01:58<00:59,  5.91s/it]Training:  70%|███████   | 21/30 [02:03<00:53,  5.90s/it]Training:  73%|███████▎  | 22/30 [02:09<00:47,  5.90s/it]Training:  77%|███████▋  | 23/30 [02:15<00:41,  5.90s/it]Training:  80%|████████  | 24/30 [02:21<00:35,  5.90s/it]Training:  83%|████████▎ | 25/30 [02:27<00:29,  5.90s/it]Training:  87%|████████▋ | 26/30 [02:33<00:23,  5.89s/it]Training:  90%|█████████ | 27/30 [02:39<00:17,  5.89s/it]Training:  93%|█████████▎| 28/30 [02:45<00:11,  5.89s/it]Training:  97%|█████████▋| 29/30 [02:51<00:05,  5.89s/it]Training: 100%|██████████| 30/30 [02:56<00:00,  5.89s/it]Training: 100%|██████████| 30/30 [02:56<00:00,  5.90s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "simple", "--method", "relp", "--as-released", "--out-dir", "results/relp_xcheck/qwen3_4b/simple"], "task": "simple", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": true, "forward_check": {"rows": ["simple:train:316", "simple:train:480", "simple:train:447", "simple:train:437", "simple:train:325", "simple:train:399", "simple:train:358", "simple:train:176", "simple:train:44", "simple:train:117", "simple:train:402", "simple:train:260", "simple:train:452", "simple:train:405", "simple:train:329", "simple:train:428", "simple:train:30", "simple:train:187", "simple:train:262", "simple:train:60"], "margins": [-1.1875, 4.0625, 0.125, 3.625, 3.4375, -1.9375, 2.375, -1.125, 1.1875, 1.3125, -0.5625, 2.8125, 1.5625, 1.4375, 1.125, 1.4375, -1.25, -2.4375, 1.9375, 0.5]}, "seconds": 176.9305169582367, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:20:39Z END   xcheck-relp_released-simple rc=0 (185s)
+2026-11-22T21:20:39Z START xcheck-fc-relp_released-simple (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task simple --method relp --as-released --split test --out-dir results/relp_xcheck/qwen3_4b/simple
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.94it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.73it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:02,  3.04it/s] 20%|██        | 2/10 [00:00<00:02,  3.13it/s] 30%|███       | 3/10 [00:00<00:02,  3.15it/s] 40%|████      | 4/10 [00:01<00:01,  3.18it/s] 50%|█████     | 5/10 [00:01<00:01,  3.18it/s] 60%|██████    | 6/10 [00:01<00:01,  3.18it/s] 70%|███████   | 7/10 [00:02<00:00,  3.18it/s] 80%|████████  | 8/10 [00:02<00:00,  3.17it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.18it/s]100%|██████████| 10/10 [00:03<00:00,  3.19it/s]100%|██████████| 10/10 [00:03<00:00,  3.17it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.326171875, 'n_nodes': 1, 'p': 1.4275762040177705e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 4.78125, 'fc': 0.1220703125, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.0056640625, 'completeness': 0.9375}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.2216796875, 'n_nodes': 5, 'p': 7.137881020088852e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.90625, 'fc': 0.171875, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.015625, 'completeness': 0.7625}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.1357421875, 'n_nodes': 10, 'p': 1.4275762040177704e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.921875, 'fc': 0.31640625, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.04453125, 'completeness': 0.565625}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.05419921875, 'n_nodes': 50, 'p': 7.137881020088852e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.03125, 'fc': 0.6640625, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.1140625, 'completeness': 0.3875}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.03125, 'n_nodes': 100, 'p': 0.00014275762040177705, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.2578125, 'fc': 1.2578125, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.2328125, 'completeness': 0.2328125}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.0159912109375, 'n_nodes': 200, 'p': 0.0002855152408035541, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.7578125, 'fc': 4.34375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.85, 'completeness': 0.1328125}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.00836181640625, 'n_nodes': 491, 'p': 0.0007009399161727253, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.3359375, 'fc': 4.9375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.96875, 'completeness': 0.0484375}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.0052490234375, 'n_nodes': 995, 'p': 0.0014204383229976815, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.234375, 'fc': 5.4375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.06875, 'completeness': 0.028125}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 5.09375, 'fc': 0.09375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 700488, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.09375, 'fc': 5.09375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.0057, 0.9375], [5, 5, 0.0156, 0.7625], [10, 10, 0.0445, 0.5656], [50, 50, 0.1141, 0.3875], [100, 100, 0.2328, 0.2328], [200, 200, 0.85, 0.1328], [500, 491, 0.9688, 0.0484], [1000, 995, 1.0688, 0.0281], ["none", 0, 0.0, 1.0], ["all", 700488, 1.0, 0.0]]
+2026-11-22T21:20:52Z END   xcheck-fc-relp_released-simple rc=0 (13s)
+2026-11-22T21:20:52Z START xcheck-relp_released-nounpp (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task nounpp --method relp --as-released --out-dir results/relp_xcheck/qwen3_4b/nounpp
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.93it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.75it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:05<02:53,  5.99s/it]Training:   7%|▋         | 2/30 [00:11<02:47,  5.98s/it]Training:  10%|█         | 3/30 [00:17<02:41,  5.97s/it]Training:  13%|█▎        | 4/30 [00:23<02:34,  5.96s/it]Training:  17%|█▋        | 5/30 [00:29<02:29,  5.96s/it]Training:  20%|██        | 6/30 [00:35<02:23,  5.96s/it]Training:  23%|██▎       | 7/30 [00:41<02:17,  5.96s/it]Training:  27%|██▋       | 8/30 [00:47<02:11,  5.96s/it]Training:  30%|███       | 9/30 [00:53<02:05,  5.96s/it]Training:  33%|███▎      | 10/30 [00:59<01:59,  5.96s/it]Training:  37%|███▋      | 11/30 [01:05<01:53,  5.96s/it]Training:  40%|████      | 12/30 [01:11<01:47,  5.96s/it]Training:  43%|████▎     | 13/30 [01:17<01:41,  5.95s/it]Training:  47%|████▋     | 14/30 [01:23<01:35,  5.95s/it]Training:  50%|█████     | 15/30 [01:29<01:29,  5.94s/it]Training:  53%|█████▎    | 16/30 [01:35<01:23,  5.94s/it]Training:  57%|█████▋    | 17/30 [01:41<01:17,  5.94s/it]Training:  60%|██████    | 18/30 [01:47<01:11,  5.94s/it]Training:  63%|██████▎   | 19/30 [01:53<01:05,  5.94s/it]Training:  67%|██████▋   | 20/30 [01:59<00:59,  5.93s/it]Training:  70%|███████   | 21/30 [02:04<00:53,  5.94s/it]Training:  73%|███████▎  | 22/30 [02:10<00:47,  5.94s/it]Training:  77%|███████▋  | 23/30 [02:16<00:41,  5.93s/it]Training:  80%|████████  | 24/30 [02:22<00:35,  5.94s/it]Training:  83%|████████▎ | 25/30 [02:28<00:29,  5.93s/it]Training:  87%|████████▋ | 26/30 [02:34<00:23,  5.93s/it]Training:  90%|█████████ | 27/30 [02:40<00:17,  5.94s/it]Training:  93%|█████████▎| 28/30 [02:46<00:11,  5.93s/it]Training:  97%|█████████▋| 29/30 [02:52<00:05,  5.93s/it]Training: 100%|██████████| 30/30 [02:58<00:00,  5.93s/it]Training: 100%|██████████| 30/30 [02:58<00:00,  5.94s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "nounpp", "--method", "relp", "--as-released", "--out-dir", "results/relp_xcheck/qwen3_4b/nounpp"], "task": "nounpp", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": true, "forward_check": {"rows": ["nounpp:train:965", "nounpp:train:282", "nounpp:train:791", "nounpp:train:212", "nounpp:train:1692", "nounpp:train:546", "nounpp:train:26", "nounpp:train:991", "nounpp:train:348", "nounpp:train:1914", "nounpp:train:434", "nounpp:train:1127", "nounpp:train:1487", "nounpp:train:924", "nounpp:train:829", "nounpp:train:1153", "nounpp:train:1815", "nounpp:train:1324", "nounpp:train:589", "nounpp:train:1391"], "margins": [-0.5625, 3.5, 3.5, 2.1875, -0.5, 1.375, -0.125, 3.25, 0.375, 0.125, 2.8125, 0.21875, -0.125, 2.125, 3.0, 3.75, 1.4375, 2.125, 1.1875, 5.0625]}, "seconds": 178.3483669757843, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:23:59Z END   xcheck-relp_released-nounpp rc=0 (187s)
+2026-11-22T21:23:59Z START xcheck-fc-relp_released-nounpp (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task nounpp --method relp --as-released --split test --out-dir results/relp_xcheck/qwen3_4b/nounpp
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.93it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.73it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.92it/s] 20%|██        | 2/10 [00:00<00:02,  2.97it/s] 30%|███       | 3/10 [00:01<00:02,  2.96it/s] 40%|████      | 4/10 [00:01<00:02,  2.98it/s] 50%|█████     | 5/10 [00:01<00:01,  3.00it/s] 60%|██████    | 6/10 [00:02<00:01,  3.02it/s] 70%|███████   | 7/10 [00:02<00:00,  3.03it/s] 80%|████████  | 8/10 [00:02<00:00,  3.03it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.04it/s]100%|██████████| 10/10 [00:03<00:00,  3.04it/s]100%|██████████| 10/10 [00:03<00:00,  3.02it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.267578125, 'n_nodes': 1, 'p': 5.710304816071082e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.03125, 'fc': -0.83984375, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.013096351730589336, 'completeness': 0.9139382600561272}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.138671875, 'n_nodes': 5, 'p': 2.855152408035541e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.265625, 'fc': -0.8125, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.006548175865294668, 'completeness': 0.7305893358278766}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.09375, 'n_nodes': 10, 'p': 5.710304816071082e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.84375, 'fc': -1.0390625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.0608044901777362, 'completeness': 0.6295603367633302}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.037353515625, 'n_nodes': 50, 'p': 2.855152408035541e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.75, 'fc': -1.25, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.11131898971000935, 'completeness': 0.3676333021515435}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.020751953125, 'n_nodes': 100, 'p': 5.710304816071082e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.453125, 'fc': -1.703125, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.21983161833489243, 'completeness': 0.29653882132834425}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.010498046875, 'n_nodes': 196, 'p': 0.0001119219743949932, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.2236328125, 'fc': -1.3671875, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.13938260056127222, 'completeness': 0.24158091674462115}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.005035400390625, 'n_nodes': 499, 'p': 0.000284944210321947, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.1796875, 'fc': 2.96875, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 0.8989710009354537, 'completeness': 0.1449953227315248}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.00299072265625, 'n_nodes': 1000, 'p': 0.0005710304816071082, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.51171875, 'fc': 4.53125, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 1.2731524789522919, 'completeness': 0.06548175865294668}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.390625, 'fc': -0.78515625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 1751220, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.78515625, 'fc': 3.390625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, -0.0131, 0.9139], [5, 5, -0.0065, 0.7306], [10, 10, -0.0608, 0.6296], [50, 50, -0.1113, 0.3676], [100, 100, -0.2198, 0.2965], [200, 196, -0.1394, 0.2416], [500, 499, 0.899, 0.145], [1000, 1000, 1.2732, 0.0655], ["none", 0, 0.0, 1.0], ["all", 1751220, 1.0, 0.0]]
+2026-11-22T21:24:11Z END   xcheck-fc-relp_released-nounpp rc=0 (12s)
+2026-11-22T21:24:11Z START xcheck-relp_released-rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task rc --method relp --as-released --out-dir results/relp_xcheck/qwen3_4b/rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.93it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.74it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:05<02:51,  5.90s/it]Training:   7%|▋         | 2/30 [00:11<02:45,  5.89s/it]Training:  10%|█         | 3/30 [00:17<02:38,  5.89s/it]Training:  13%|█▎        | 4/30 [00:23<02:33,  5.89s/it]Training:  17%|█▋        | 5/30 [00:29<02:27,  5.90s/it]Training:  20%|██        | 6/30 [00:35<02:21,  5.89s/it]Training:  23%|██▎       | 7/30 [00:41<02:15,  5.89s/it]Training:  27%|██▋       | 8/30 [00:47<02:09,  5.89s/it]Training:  30%|███       | 9/30 [00:53<02:03,  5.88s/it]Training:  33%|███▎      | 10/30 [00:58<01:57,  5.88s/it]Training:  37%|███▋      | 11/30 [01:04<01:51,  5.88s/it]Training:  40%|████      | 12/30 [01:10<01:45,  5.89s/it]Training:  43%|████▎     | 13/30 [01:16<01:40,  5.89s/it]Training:  47%|████▋     | 14/30 [01:22<01:34,  5.90s/it]Training:  50%|█████     | 15/30 [01:28<01:28,  5.89s/it]Training:  53%|█████▎    | 16/30 [01:34<01:22,  5.89s/it]Training:  57%|█████▋    | 17/30 [01:40<01:16,  5.88s/it]Training:  60%|██████    | 18/30 [01:45<01:10,  5.88s/it]Training:  63%|██████▎   | 19/30 [01:51<01:04,  5.87s/it]Training:  67%|██████▋   | 20/30 [01:57<00:58,  5.87s/it]Training:  70%|███████   | 21/30 [02:03<00:52,  5.87s/it]Training:  73%|███████▎  | 22/30 [02:09<00:46,  5.87s/it]Training:  77%|███████▋  | 23/30 [02:15<00:41,  5.87s/it]Training:  80%|████████  | 24/30 [02:21<00:35,  5.87s/it]Training:  83%|████████▎ | 25/30 [02:27<00:29,  5.87s/it]Training:  87%|████████▋ | 26/30 [02:32<00:23,  5.87s/it]Training:  90%|█████████ | 27/30 [02:38<00:17,  5.87s/it]Training:  93%|█████████▎| 28/30 [02:44<00:11,  5.87s/it]Training:  97%|█████████▋| 29/30 [02:50<00:05,  5.87s/it]Training: 100%|██████████| 30/30 [02:56<00:00,  5.87s/it]Training: 100%|██████████| 30/30 [02:56<00:00,  5.88s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "rc", "--method", "relp", "--as-released", "--out-dir", "results/relp_xcheck/qwen3_4b/rc"], "task": "rc", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": true, "forward_check": {"rows": ["rc:train:30305", "rc:train:6599", "rc:train:30709", "rc:train:40342", "rc:train:29055", "rc:train:94729", "rc:train:58423", "rc:train:49706", "rc:train:22887", "rc:train:3224", "rc:train:21482", "rc:train:1172", "rc:train:67653", "rc:train:46796", "rc:train:27422", "rc:train:22297", "rc:train:49851", "rc:train:54643", "rc:train:42719", "rc:train:76325"], "margins": [-3.3125, 0.375, 1.125, 4.125, -0.5, 3.75, 0.5, -0.375, 0.625, 2.6875, 5.6875, -2.0, 2.375, -1.0625, 0.25, -1.4375, -0.25, -1.4375, 0.625, -2.875]}, "seconds": 176.42210268974304, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:27:16Z END   xcheck-relp_released-rc rc=0 (185s)
+2026-11-22T21:27:16Z START xcheck-fc-relp_released-rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task rc --method relp --as-released --split test --out-dir results/relp_xcheck/qwen3_4b/rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.93it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.74it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.95it/s] 20%|██        | 2/10 [00:00<00:02,  3.02it/s] 30%|███       | 3/10 [00:00<00:02,  3.04it/s] 40%|████      | 4/10 [00:01<00:01,  3.05it/s] 50%|█████     | 5/10 [00:01<00:01,  3.05it/s] 60%|██████    | 6/10 [00:01<00:01,  3.06it/s] 70%|███████   | 7/10 [00:02<00:00,  3.06it/s] 80%|████████  | 8/10 [00:02<00:00,  3.05it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.06it/s]100%|██████████| 10/10 [00:03<00:00,  3.06it/s]100%|██████████| 10/10 [00:03<00:00,  3.05it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.1943359375, 'n_nodes': 1, 'p': 4.7585873467259015e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.3125, 'fc': -0.205078125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.005, 'completeness': 0.9257142857142857}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.1484375, 'n_nodes': 5, 'p': 2.3792936733629507e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.0, 'fc': -0.1533203125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.023928571428571428, 'completeness': 0.8114285714285714}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.078125, 'n_nodes': 10, 'p': 4.758587346725901e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.234375, 'fc': -0.2294921875, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': -0.003928571428571429, 'completeness': 0.5314285714285715}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.0308837890625, 'n_nodes': 49, 'p': 2.3317077998956917e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.69921875, 'fc': -0.1640625, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.02, 'completeness': 0.3357142857142857}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.0174560546875, 'n_nodes': 99, 'p': 4.711001473258642e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.408203125, 'fc': 0.58203125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.29285714285714287, 'completeness': 0.2292857142857143}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.01031494140625, 'n_nodes': 199, 'p': 9.469588819984545e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.2314453125, 'fc': 1.390625, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.5885714285714285, 'completeness': 0.16464285714285715}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.004364013671875, 'n_nodes': 493, 'p': 0.00023459835619358695, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.10302734375, 'fc': 3.125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 1.2228571428571429, 'completeness': 0.11767857142857142}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.0025177001953125, 'n_nodes': 993, 'p': 0.00047252772352988204, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.1171875, 'fc': 4.03125, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 1.5542857142857143, 'completeness': 0.037142857142857144}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.515625, 'fc': -0.21875, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 2101464, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.21875, 'fc': 2.515625, 'fempty': -0.21875, 'fm': 2.515625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.005, 0.9257], [5, 5, 0.0239, 0.8114], [10, 10, -0.0039, 0.5314], [50, 49, 0.02, 0.3357], [100, 99, 0.2929, 0.2293], [200, 199, 0.5886, 0.1646], [500, 493, 1.2229, 0.1177], [1000, 993, 1.5543, 0.0371], ["none", 0, 0.0, 1.0], ["all", 2101464, 1.0, 0.0]]
+2026-11-22T21:27:29Z END   xcheck-fc-relp_released-rc rc=0 (13s)
+2026-11-22T21:27:29Z START xcheck-relp_released-within_rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task within_rc --method relp --as-released --out-dir results/relp_xcheck/qwen3_4b/within_rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.94it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.74it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:05<02:53,  5.98s/it]Training:   7%|▋         | 2/30 [00:11<02:46,  5.96s/it]Training:  10%|█         | 3/30 [00:17<02:40,  5.94s/it]Training:  13%|█▎        | 4/30 [00:23<02:34,  5.94s/it]Training:  17%|█▋        | 5/30 [00:29<02:28,  5.95s/it]Training:  20%|██        | 6/30 [00:35<02:22,  5.95s/it]Training:  23%|██▎       | 7/30 [00:41<02:16,  5.95s/it]Training:  27%|██▋       | 8/30 [00:47<02:10,  5.95s/it]Training:  30%|███       | 9/30 [00:53<02:04,  5.95s/it]Training:  33%|███▎      | 10/30 [00:59<01:58,  5.94s/it]Training:  37%|███▋      | 11/30 [01:05<01:52,  5.94s/it]Training:  40%|████      | 12/30 [01:11<01:46,  5.93s/it]Training:  43%|████▎     | 13/30 [01:17<01:40,  5.93s/it]Training:  47%|████▋     | 14/30 [01:23<01:34,  5.93s/it]Training:  50%|█████     | 15/30 [01:29<01:28,  5.93s/it]Training:  53%|█████▎    | 16/30 [01:35<01:23,  5.93s/it]Training:  57%|█████▋    | 17/30 [01:40<01:17,  5.94s/it]Training:  60%|██████    | 18/30 [01:46<01:11,  5.94s/it]Training:  63%|██████▎   | 19/30 [01:52<01:05,  5.95s/it]Training:  67%|██████▋   | 20/30 [01:58<00:59,  5.94s/it]Training:  70%|███████   | 21/30 [02:04<00:53,  5.94s/it]Training:  73%|███████▎  | 22/30 [02:10<00:47,  5.93s/it]Training:  77%|███████▋  | 23/30 [02:16<00:41,  5.94s/it]Training:  80%|████████  | 24/30 [02:22<00:35,  5.93s/it]Training:  83%|████████▎ | 25/30 [02:28<00:29,  5.93s/it]Training:  87%|████████▋ | 26/30 [02:34<00:23,  5.93s/it]Training:  90%|█████████ | 27/30 [02:40<00:17,  5.93s/it]Training:  93%|█████████▎| 28/30 [02:46<00:11,  5.93s/it]Training:  97%|█████████▋| 29/30 [02:52<00:05,  5.94s/it]Training: 100%|██████████| 30/30 [02:58<00:00,  5.94s/it]Training: 100%|██████████| 30/30 [02:58<00:00,  5.94s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "within_rc", "--method", "relp", "--as-released", "--out-dir", "results/relp_xcheck/qwen3_4b/within_rc"], "task": "within_rc", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "relp", "steps": 1, "as_released": true, "forward_check": {"rows": ["within_rc:train:6796", "within_rc:train:8643", "within_rc:train:7370", "within_rc:train:5253", "within_rc:train:1536", "within_rc:train:4878", "within_rc:train:7412", "within_rc:train:7203", "within_rc:train:6284", "within_rc:train:884", "within_rc:train:164", "within_rc:train:6955", "within_rc:train:6717", "within_rc:train:1943", "within_rc:train:8707", "within_rc:train:4121", "within_rc:train:457", "within_rc:train:8356", "within_rc:train:2753", "within_rc:train:4978"], "margins": [-0.5, 3.75, 2.9375, 1.875, 1.3125, 4.6875, 2.125, 4.0625, 3.125, -0.375, -0.5, 2.75, 0.375, 3.125, -0.6875, 1.3125, 0.9375, 4.3125, 1.5, 0.9375]}, "seconds": 178.13269877433777, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:30:36Z END   xcheck-relp_released-within_rc rc=0 (187s)
+2026-11-22T21:30:36Z START xcheck-fc-relp_released-within_rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task within_rc --method relp --as-released --split test --out-dir results/relp_xcheck/qwen3_4b/within_rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.90it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.69it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.95it/s] 20%|██        | 2/10 [00:00<00:02,  3.01it/s] 30%|███       | 3/10 [00:01<00:02,  2.99it/s] 40%|████      | 4/10 [00:01<00:01,  3.01it/s] 50%|█████     | 5/10 [00:01<00:01,  3.03it/s] 60%|██████    | 6/10 [00:01<00:01,  3.04it/s] 70%|███████   | 7/10 [00:02<00:00,  3.04it/s] 80%|████████  | 8/10 [00:02<00:00,  3.05it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.05it/s]100%|██████████| 10/10 [00:03<00:00,  3.05it/s]100%|██████████| 10/10 [00:03<00:00,  3.03it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.271484375, 'n_nodes': 1, 'p': 5.710304816071082e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.765625, 'fc': -0.059326171875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.0, 'completeness': 0.9073376961834714}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.1640625, 'n_nodes': 5, 'p': 2.855152408035541e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.125, 'fc': -0.057861328125, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.0003474836393119824, 'completeness': 0.7553715179243644}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.1279296875, 'n_nodes': 10, 'p': 5.710304816071082e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.546875, 'fc': -0.0218505859375, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.008889789772398217, 'completeness': 0.618231308275902}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.04638671875, 'n_nodes': 50, 'p': 2.855152408035541e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.1171875, 'fc': 0.431640625, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.11646493310939943, 'completeness': 0.2790872763074072}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.0242919921875, 'n_nodes': 100, 'p': 5.710304816071082e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.55859375, 'fc': 1.3203125, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.3272716742920021, 'completeness': 0.14658018184977123}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.01043701171875, 'n_nodes': 199, 'p': 0.00011363506583981454, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.26171875, 'fc': 4.375, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.0518908901372561, 'completeness': 0.07615683094920947}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.0040283203125, 'n_nodes': 499, 'p': 0.000284944210321947, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.05322265625, 'fc': 5.03125, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.2075635605490243, 'completeness': 0.026698326287137315}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.002197265625, 'n_nodes': 992, 'p': 0.0005664622377542513, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.026611328125, 'fc': 4.9375, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.1853246076330572, 'completeness': 0.0203857068396363}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 4.15625, 'fc': -0.059326171875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 1751220, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.059326171875, 'fc': 4.15625, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.0, 0.9073], [5, 5, 0.0003, 0.7554], [10, 10, 0.0089, 0.6182], [50, 50, 0.1165, 0.2791], [100, 100, 0.3273, 0.1466], [200, 199, 1.0519, 0.0762], [500, 499, 1.2076, 0.0267], [1000, 992, 1.1853, 0.0204], ["none", 0, 0.0, 1.0], ["all", 1751220, 1.0, 0.0]]
+2026-11-22T21:30:48Z END   xcheck-fc-relp_released-within_rc rc=0 (12s)
+2026-11-22T21:30:48Z START xcheck-ig-simple (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task simple --method ig --out-dir results/relp_xcheck/qwen3_4b/simple
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.90it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.69it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:08<04:11,  8.67s/it]Training:   7%|▋         | 2/30 [00:17<04:01,  8.61s/it]Training:  10%|█         | 3/30 [00:25<03:52,  8.60s/it]Training:  13%|█▎        | 4/30 [00:34<03:43,  8.59s/it]Training:  17%|█▋        | 5/30 [00:42<03:34,  8.58s/it]Training:  20%|██        | 6/30 [00:51<03:25,  8.58s/it]Training:  23%|██▎       | 7/30 [01:00<03:17,  8.58s/it]Training:  27%|██▋       | 8/30 [01:08<03:08,  8.58s/it]Training:  30%|███       | 9/30 [01:17<03:00,  8.59s/it]Training:  33%|███▎      | 10/30 [01:25<02:51,  8.58s/it]Training:  37%|███▋      | 11/30 [01:34<02:43,  8.58s/it]Training:  40%|████      | 12/30 [01:43<02:34,  8.58s/it]Training:  43%|████▎     | 13/30 [01:51<02:25,  8.59s/it]Training:  47%|████▋     | 14/30 [02:00<02:17,  8.59s/it]Training:  50%|█████     | 15/30 [02:08<02:08,  8.59s/it]Training:  53%|█████▎    | 16/30 [02:17<02:00,  8.59s/it]Training:  57%|█████▋    | 17/30 [02:26<01:51,  8.59s/it]Training:  60%|██████    | 18/30 [02:34<01:43,  8.59s/it]Training:  63%|██████▎   | 19/30 [02:43<01:34,  8.60s/it]Training:  67%|██████▋   | 20/30 [02:51<01:25,  8.60s/it]Training:  70%|███████   | 21/30 [03:00<01:17,  8.59s/it]Training:  73%|███████▎  | 22/30 [03:08<01:08,  8.59s/it]Training:  77%|███████▋  | 23/30 [03:17<01:00,  8.59s/it]Training:  80%|████████  | 24/30 [03:26<00:51,  8.59s/it]Training:  83%|████████▎ | 25/30 [03:34<00:42,  8.59s/it]Training:  87%|████████▋ | 26/30 [03:43<00:34,  8.59s/it]Training:  90%|█████████ | 27/30 [03:51<00:25,  8.60s/it]Training:  93%|█████████▎| 28/30 [04:00<00:17,  8.60s/it]Training:  97%|█████████▋| 29/30 [04:09<00:08,  8.60s/it]Training: 100%|██████████| 30/30 [04:17<00:00,  8.59s/it]Training: 100%|██████████| 30/30 [04:17<00:00,  8.59s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "simple", "--method", "ig", "--out-dir", "results/relp_xcheck/qwen3_4b/simple"], "task": "simple", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "ig", "steps": 10, "as_released": false, "forward_check": {"rows": ["simple:train:316", "simple:train:480", "simple:train:447", "simple:train:437", "simple:train:325", "simple:train:399", "simple:train:358", "simple:train:176", "simple:train:44", "simple:train:117", "simple:train:402", "simple:train:260", "simple:train:452", "simple:train:405", "simple:train:329", "simple:train:428", "simple:train:30", "simple:train:187", "simple:train:262", "simple:train:60"], "margins": [4.375, 4.3125, 3.625, 4.375, 5.25, 4.0, 7.75, 8.125, 5.125, 4.875, 4.4375, 7.5, 3.125, 5.1875, 5.375, 5.625, 4.0, 5.1875, 3.125, 3.75]}, "seconds": 257.76461601257324, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:35:15Z END   xcheck-ig-simple rc=0 (267s)
+2026-11-22T21:35:15Z START xcheck-fc-ig-simple (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task simple --method ig --split test --out-dir results/relp_xcheck/qwen3_4b/simple
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.90it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.70it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:02,  3.06it/s] 20%|██        | 2/10 [00:00<00:02,  3.15it/s] 30%|███       | 3/10 [00:00<00:02,  3.16it/s] 40%|████      | 4/10 [00:01<00:01,  3.18it/s] 50%|█████     | 5/10 [00:01<00:01,  3.18it/s] 60%|██████    | 6/10 [00:01<00:01,  3.16it/s] 70%|███████   | 7/10 [00:02<00:00,  3.18it/s] 80%|████████  | 8/10 [00:02<00:00,  3.18it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.18it/s]100%|██████████| 10/10 [00:03<00:00,  3.19it/s]100%|██████████| 10/10 [00:03<00:00,  3.17it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.74609375, 'n_nodes': 1, 'p': 1.4275762040177705e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 4.625, 'fc': 0.0966796875, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.0005859375, 'completeness': 0.90625}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.400390625, 'n_nodes': 5, 'p': 7.137881020088852e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.5625, 'fc': 0.08740234375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': -0.00126953125, 'completeness': 0.69375}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.2314453125, 'n_nodes': 10, 'p': 1.4275762040177704e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.65625, 'fc': 0.15625, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.0125, 'completeness': 0.5125}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.0625, 'n_nodes': 50, 'p': 7.137881020088852e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.3125, 'fc': 0.7265625, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.1265625, 'completeness': 0.24375}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.033447265625, 'n_nodes': 100, 'p': 0.00014275762040177705, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.8359375, 'fc': 1.34375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.25, 'completeness': 0.1484375}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.016845703125, 'n_nodes': 200, 'p': 0.0002855152408035541, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.625, 'fc': 2.421875, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.465625, 'completeness': 0.10625}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.008544921875, 'n_nodes': 500, 'p': 0.0007137881020088852, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.248046875, 'fc': 6.0625, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.19375, 'completeness': 0.030859375}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.005645751953125, 'n_nodes': 998, 'p': 0.001424721051609735, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.1611328125, 'fc': 5.96875, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.175, 'completeness': 0.0134765625}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 5.09375, 'fc': 0.09375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 700488, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.09375, 'fc': 5.09375, 'fempty': 0.09375, 'fm': 5.09375, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.0006, 0.9062], [5, 5, -0.0013, 0.6937], [10, 10, 0.0125, 0.5125], [50, 50, 0.1266, 0.2437], [100, 100, 0.25, 0.1484], [200, 200, 0.4656, 0.1062], [500, 500, 1.1938, 0.0309], [1000, 998, 1.175, 0.0135], ["none", 0, 0.0, 1.0], ["all", 700488, 1.0, 0.0]]
+2026-11-22T21:35:27Z END   xcheck-fc-ig-simple rc=0 (12s)
+2026-11-22T21:35:27Z START xcheck-ig-nounpp (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task nounpp --method ig --out-dir results/relp_xcheck/qwen3_4b/nounpp
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.89it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.80it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.69it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:14<06:46, 14.01s/it]Training:   7%|▋         | 2/30 [00:27<06:31, 13.99s/it]Training:  10%|█         | 3/30 [00:41<06:17, 13.99s/it]Training:  13%|█▎        | 4/30 [00:55<06:03, 13.99s/it]Training:  17%|█▋        | 5/30 [01:09<05:49, 13.98s/it]Training:  20%|██        | 6/30 [01:23<05:35, 13.98s/it]Training:  23%|██▎       | 7/30 [01:37<05:21, 13.98s/it]Training:  27%|██▋       | 8/30 [01:51<05:07, 13.98s/it]Training:  30%|███       | 9/30 [02:05<04:53, 13.98s/it]Training:  33%|███▎      | 10/30 [02:19<04:39, 13.98s/it]Training:  37%|███▋      | 11/30 [02:33<04:25, 13.98s/it]Training:  40%|████      | 12/30 [02:47<04:11, 13.98s/it]Training:  43%|████▎     | 13/30 [03:01<03:57, 13.98s/it]Training:  47%|████▋     | 14/30 [03:15<03:43, 13.98s/it]Training:  50%|█████     | 15/30 [03:29<03:29, 13.98s/it]Training:  53%|█████▎    | 16/30 [03:43<03:15, 13.98s/it]Training:  57%|█████▋    | 17/30 [03:57<03:01, 13.98s/it]Training:  60%|██████    | 18/30 [04:11<02:47, 13.98s/it]Training:  63%|██████▎   | 19/30 [04:25<02:33, 13.98s/it]Training:  67%|██████▋   | 20/30 [04:39<02:19, 13.98s/it]Training:  70%|███████   | 21/30 [04:53<02:05, 13.98s/it]Training:  73%|███████▎  | 22/30 [05:07<01:51, 13.98s/it]Training:  77%|███████▋  | 23/30 [05:21<01:37, 13.98s/it]Training:  80%|████████  | 24/30 [05:35<01:23, 13.98s/it]Training:  83%|████████▎ | 25/30 [05:49<01:09, 13.98s/it]Training:  87%|████████▋ | 26/30 [06:03<00:55, 13.98s/it]Training:  90%|█████████ | 27/30 [06:17<00:41, 13.98s/it]Training:  93%|█████████▎| 28/30 [06:31<00:27, 13.98s/it]Training:  97%|█████████▋| 29/30 [06:45<00:13, 13.98s/it]Training: 100%|██████████| 30/30 [06:59<00:00, 13.98s/it]Training: 100%|██████████| 30/30 [06:59<00:00, 13.98s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "nounpp", "--method", "ig", "--out-dir", "results/relp_xcheck/qwen3_4b/nounpp"], "task": "nounpp", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "ig", "steps": 10, "as_released": false, "forward_check": {"rows": ["nounpp:train:965", "nounpp:train:282", "nounpp:train:791", "nounpp:train:212", "nounpp:train:1692", "nounpp:train:546", "nounpp:train:26", "nounpp:train:991", "nounpp:train:348", "nounpp:train:1914", "nounpp:train:434", "nounpp:train:1127", "nounpp:train:1487", "nounpp:train:924", "nounpp:train:829", "nounpp:train:1153", "nounpp:train:1815", "nounpp:train:1324", "nounpp:train:589", "nounpp:train:1391"], "margins": [2.375, 1.5625, 4.25, 3.625, 3.75, 2.625, -2.125, 4.375, 4.0625, 5.75, 3.5625, 4.625, 2.75, 3.4375, 4.75, 3.9375, 3.875, 2.375, 4.5625, 4.5]}, "seconds": 419.425496339798, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:42:36Z END   xcheck-ig-nounpp rc=0 (429s)
+2026-11-22T21:42:36Z START xcheck-fc-ig-nounpp (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task nounpp --method ig --split test --out-dir results/relp_xcheck/qwen3_4b/nounpp
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.93it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.73it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.95it/s] 20%|██        | 2/10 [00:00<00:02,  3.01it/s] 30%|███       | 3/10 [00:00<00:02,  3.02it/s] 40%|████      | 4/10 [00:01<00:01,  3.04it/s] 50%|█████     | 5/10 [00:01<00:01,  3.04it/s] 60%|██████    | 6/10 [00:01<00:01,  3.03it/s] 70%|███████   | 7/10 [00:02<00:00,  3.03it/s] 80%|████████  | 8/10 [00:02<00:00,  3.03it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.03it/s]100%|██████████| 10/10 [00:03<00:00,  3.04it/s]100%|██████████| 10/10 [00:03<00:00,  3.03it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.5859375, 'n_nodes': 1, 'p': 5.710304816071082e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.03125, 'fc': -0.83984375, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.013096351730589336, 'completeness': 0.9139382600561272}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.34765625, 'n_nodes': 5, 'p': 2.855152408035541e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.09375, 'fc': -0.984375, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.047708138447146865, 'completeness': 0.6894293732460243}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.236328125, 'n_nodes': 9, 'p': 5.139274334463974e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 1.8671875, 'fc': -0.9765625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.04583723105706267, 'completeness': 0.6351730589335828}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.0634765625, 'n_nodes': 50, 'p': 2.855152408035541e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.4921875, 'fc': -1.1796875, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.09448082319925163, 'completeness': 0.3058933582787652}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.0277099609375, 'n_nodes': 100, 'p': 5.710304816071082e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.40625, 'fc': -1.53125, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.17867165575304023, 'completeness': 0.2853133769878391}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.01300048828125, 'n_nodes': 200, 'p': 0.00011420609632142163, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.138671875, 'fc': -1.7421875, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.2291861552853134, 'completeness': 0.22123479887745556}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.0057373046875, 'n_nodes': 498, 'p': 0.00028437317984033987, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.357421875, 'fc': -1.6328125, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': -0.2029934518241347, 'completeness': 0.10243217960710944}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.0032196044921875, 'n_nodes': 997, 'p': 0.0005693173901622869, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.49609375, 'fc': 2.15625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 0.7043966323666978, 'completeness': 0.06922357343311505}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.390625, 'fc': -0.78515625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 1751220, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.78515625, 'fc': 3.390625, 'fempty': -0.78515625, 'fm': 3.390625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, -0.0131, 0.9139], [5, 5, -0.0477, 0.6894], [10, 9, -0.0458, 0.6352], [50, 50, -0.0945, 0.3059], [100, 100, -0.1787, 0.2853], [200, 200, -0.2292, 0.2212], [500, 498, -0.203, 0.1024], [1000, 997, 0.7044, 0.0692], ["none", 0, 0.0, 1.0], ["all", 1751220, 1.0, 0.0]]
+2026-11-22T21:42:48Z END   xcheck-fc-ig-nounpp rc=0 (12s)
+2026-11-22T21:42:48Z START xcheck-ig-rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task rc --method ig --out-dir results/relp_xcheck/qwen3_4b/rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.94it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.75it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   0%|          | 0/30 [00:07<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 380, in execute
+    output = self.target(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Proxy.py", line 33, in proxy_call
+    return callable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 625, in backward
+    torch.autograd.backward(
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 354, in backward
+    _engine_run_backward(
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 841, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 742.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 553.44 MiB is free. Including non-PyTorch memory, this process has 21.51 GiB memory in use. Of the allocated memory 17.10 GiB is allocated by PyTorch, and 4.10 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'proxy_call_21' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'fetch_attr_31' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'proxy_call_20' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'fetch_attr_30' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'add_9' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'sub_9' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'proxy_call_19' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'fetch_attr_29' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'gather_19' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 383, in execute
+    self.set_value(output)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'getitem_29' in Graph: '137196101866448'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_xcheck_transluce.py", line 196, in <module>
+    main()
+  File "/home/ubuntu/MOE/scripts/relp_xcheck_transluce.py", line 192, in main
+    {"nodes": cmd_nodes, "fc": cmd_fc, "select": cmd_select}[a.cmd](a)
+  File "/home/ubuntu/MOE/scripts/relp_xcheck_transluce.py", line 126, in cmd_nodes
+    m.train(examples_of(rows), steps=steps)
+  File "/home/ubuntu/ext/TransluceAI_circuits/circuits/evals/nap.py", line 543, in train
+    effects, _, _, total_effect = effect_fn(
+                                  ^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/circuits/evals/nap.py", line 70, in patching_effect_ig
+    with model.trace() as tracer:
+         ^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/contexts/Tracer.py", line 102, in __exit__
+    super().__exit__(exc_type, exc_val, exc_tb)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/contexts/GraphBasedContext.py", line 217, in __exit__
+    self.backend(self)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/contexts/backends/LocalBackend.py", line 27, in __call__
+    obj.local_backend_execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/contexts/Tracer.py", line 146, in local_backend_execute
+    self.model.interleave(
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/models/NNsightModel.py", line 469, in interleave
+    with HookHandler(
+         ^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/intervention.py", line 581, in __exit__
+    raise exc_val
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/models/NNsightModel.py", line 480, in interleave
+    fn(*inputs, **kwargs)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/models/mixins/Generation.py", line 20, in _execute
+    return self._execute_forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/models/LanguageModel.py", line 327, in _execute_forward
+    return self._model(
+           ^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1881, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1842, in inner
+    hook_result = hook(self, args, result)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/intervention.py", line 566, in output_hook
+    return self.output_hook(output, module_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/models/NNsightModel.py", line 475, in <lambda>
+    output_hook=lambda activations, module_path: InterventionProtocol.intervene(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/intervention.py", line 456, in intervene
+    node.set_value(value)
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 410, in set_value
+    listener.execute()
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/nnsight/tracing/Node.py", line 387, in execute
+    raise type(e)(
+torch.OutOfMemoryError: Above exception when execution Node: 'fetch_attr_27' in Graph: '137196101866448'
+2026-11-22T21:43:05Z END   xcheck-ig-rc rc=1 (17s)
+2026-11-22T21:43:05Z START xcheck-fc-ig-rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task rc --method ig --split test --out-dir results/relp_xcheck/qwen3_4b/rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.92it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.73it/s]
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_xcheck_transluce.py", line 196, in <module>
+    main()
+  File "/home/ubuntu/MOE/scripts/relp_xcheck_transluce.py", line 192, in main
+    {"nodes": cmd_nodes, "fc": cmd_fc, "select": cmd_select}[a.cmd](a)
+  File "/home/ubuntu/MOE/scripts/relp_xcheck_transluce.py", line 147, in cmd_fc
+    z = torch.load(Path(a.out_dir) / f"nodes_{tag(a)}.pt", weights_only=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/serialization.py", line 1484, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/serialization.py", line 759, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/TransluceAI_circuits/.venv/lib/python3.12/site-packages/torch/serialization.py", line 740, in __init__
+    super().__init__(open(name, mode))
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/relp_xcheck/qwen3_4b/rc/nodes_ig.pt'
+2026-11-22T21:43:13Z END   xcheck-fc-ig-rc rc=1 (8s)
+2026-11-22T21:43:13Z START xcheck-ig-within_rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py nodes --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task within_rc --method ig --out-dir results/relp_xcheck/qwen3_4b/within_rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.93it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.74it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+Training:   0%|          | 0/30 [00:00<?, ?it/s]Training:   3%|▎         | 1/30 [00:14<06:46, 14.01s/it]Training:   7%|▋         | 2/30 [00:27<06:31, 13.99s/it]Training:  10%|█         | 3/30 [00:41<06:17, 13.99s/it]Training:  13%|█▎        | 4/30 [00:55<06:03, 13.98s/it]Training:  17%|█▋        | 5/30 [01:09<05:49, 13.98s/it]Training:  20%|██        | 6/30 [01:23<05:35, 13.98s/it]Training:  23%|██▎       | 7/30 [01:37<05:21, 13.98s/it]Training:  27%|██▋       | 8/30 [01:51<05:07, 13.98s/it]Training:  30%|███       | 9/30 [02:05<04:53, 13.98s/it]Training:  33%|███▎      | 10/30 [02:19<04:39, 13.98s/it]Training:  37%|███▋      | 11/30 [02:33<04:25, 13.98s/it]Training:  40%|████      | 12/30 [02:47<04:11, 13.98s/it]Training:  43%|████▎     | 13/30 [03:01<03:57, 13.98s/it]Training:  47%|████▋     | 14/30 [03:15<03:43, 13.98s/it]Training:  50%|█████     | 15/30 [03:29<03:29, 13.98s/it]Training:  53%|█████▎    | 16/30 [03:43<03:15, 13.98s/it]Training:  57%|█████▋    | 17/30 [03:57<03:01, 13.98s/it]Training:  60%|██████    | 18/30 [04:11<02:47, 13.98s/it]Training:  63%|██████▎   | 19/30 [04:25<02:33, 13.98s/it]Training:  67%|██████▋   | 20/30 [04:39<02:19, 13.98s/it]Training:  70%|███████   | 21/30 [04:53<02:05, 13.98s/it]Training:  73%|███████▎  | 22/30 [05:07<01:51, 13.98s/it]Training:  77%|███████▋  | 23/30 [05:21<01:37, 13.98s/it]Training:  80%|████████  | 24/30 [05:35<01:23, 13.98s/it]Training:  83%|████████▎ | 25/30 [05:49<01:09, 13.98s/it]Training:  87%|████████▋ | 26/30 [06:03<00:55, 13.98s/it]Training:  90%|█████████ | 27/30 [06:17<00:41, 13.98s/it]Training:  93%|█████████▎| 28/30 [06:31<00:27, 13.98s/it]Training:  97%|█████████▋| 29/30 [06:45<00:13, 13.98s/it]Training: 100%|██████████| 30/30 [06:59<00:00, 13.98s/it]Training: 100%|██████████| 30/30 [06:59<00:00, 13.98s/it]
+{"command": ["scripts/relp_xcheck_transluce.py", "nodes", "--model-dir", "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539", "--task", "within_rc", "--method", "ig", "--out-dir", "results/relp_xcheck/qwen3_4b/within_rc"], "task": "within_rc", "split": "discovery", "n": 300, "tokenization_mismatches": 0, "method": "ig", "steps": 10, "as_released": false, "forward_check": {"rows": ["within_rc:train:6796", "within_rc:train:8643", "within_rc:train:7370", "within_rc:train:5253", "within_rc:train:1536", "within_rc:train:4878", "within_rc:train:7412", "within_rc:train:7203", "within_rc:train:6284", "within_rc:train:884", "within_rc:train:164", "within_rc:train:6955", "within_rc:train:6717", "within_rc:train:1943", "within_rc:train:8707", "within_rc:train:4121", "within_rc:train:457", "within_rc:train:8356", "within_rc:train:2753", "within_rc:train:4978"], "margins": [5.25, 5.5625, 3.625, 2.75, 4.875, 5.9375, 3.25, 4.375, 3.1875, 2.8125, 2.3125, 4.125, 2.625, 4.4375, 3.5625, 3.125, 5.3125, 4.8125, 5.625, 4.9375]}, "seconds": 419.467898607254, "torch": "2.9.0+cu128", "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7", "adapter": "neuron_submodules (= their Llama neuron / MLP-acts loader)"}
+2026-11-22T21:50:22Z END   xcheck-ig-within_rc rc=0 (429s)
+2026-11-22T21:50:22Z START xcheck-fc-ig-within_rc (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_xcheck_transluce.py fc --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --task within_rc --method ig --split test --out-dir results/relp_xcheck/qwen3_4b/within_rc
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.94it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.75it/s]
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:03,  2.88it/s] 20%|██        | 2/10 [00:00<00:02,  2.96it/s] 30%|███       | 3/10 [00:01<00:02,  2.98it/s] 40%|████      | 4/10 [00:01<00:02,  2.99it/s] 50%|█████     | 5/10 [00:01<00:01,  3.00it/s] 60%|██████    | 6/10 [00:02<00:01,  3.02it/s] 70%|███████   | 7/10 [00:02<00:00,  3.02it/s] 80%|████████  | 8/10 [00:02<00:00,  3.02it/s] 90%|█████████ | 9/10 [00:03<00:00,  3.00it/s]100%|██████████| 10/10 [00:03<00:00,  3.00it/s]100%|██████████| 10/10 [00:03<00:00,  3.00it/s]
+{'threshold': 0.0, 'absolute_threshold': 0.546875, 'n_nodes': 1, 'p': 5.710304816071082e-07, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.765625, 'fc': -0.059326171875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.0, 'completeness': 0.9073376961834714}
+==================================================
+{'threshold': 0.2, 'absolute_threshold': 0.412109375, 'n_nodes': 5, 'p': 2.855152408035541e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 3.171875, 'fc': 0.006256103515625, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.015557132101696878, 'completeness': 0.7664909943823478}
+==================================================
+{'threshold': 0.5, 'absolute_threshold': 0.3359375, 'n_nodes': 10, 'p': 5.710304816071082e-06, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 2.3125, 'fc': -0.018798828125, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.009613714020964847, 'completeness': 0.5626339259859848}
+==================================================
+{'threshold': 1.0, 'absolute_threshold': 0.07568359375, 'n_nodes': 50, 'p': 2.855152408035541e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.90234375, 'fc': 0.25, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.07337696183471362, 'completeness': 0.22812300920831644}
+==================================================
+{'threshold': 2.0, 'absolute_threshold': 0.03759765625, 'n_nodes': 99, 'p': 5.653201767910371e-05, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.61328125, 'fc': 0.71875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.18457172641454797, 'completeness': 0.15955290438408526}
+==================================================
+{'threshold': 5.0, 'absolute_threshold': 0.0169677734375, 'n_nodes': 200, 'p': 0.00011420609632142163, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.365234375, 'fc': 1.6875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.41437423987953903, 'completeness': 0.10071234146058956}
+==================================================
+{'threshold': 10.0, 'absolute_threshold': 0.00640869140625, 'n_nodes': 498, 'p': 0.00028437317984033987, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 0.08447265625, 'fc': 4.46875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.074129843053223, 'completeness': 0.03411131059245961}
+==================================================
+{'threshold': 20.0, 'absolute_threshold': 0.0035400390625, 'n_nodes': 993, 'p': 0.0005670332682358584, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.0140380859375, 'fc': 4.9375, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.1853246076330572, 'completeness': 0.010743035848728788}
+==================================================
+{'threshold': 50.0, 'absolute_threshold': inf, 'n_nodes': 0, 'p': 0.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': 4.15625, 'fc': -0.059326171875, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 0.0, 'completeness': 1.0}
+==================================================
+{'threshold': 70.0, 'absolute_threshold': -1.0, 'n_nodes': 1751220, 'p': 1.0, 'n_edges': 0, 'p_edges': 0, 'total_edges': 0, 'fccomp': -0.059326171875, 'fc': 4.15625, 'fempty': -0.059326171875, 'fm': 4.15625, 'faithfulness': 1.0, 'completeness': 0.0}
+==================================================
+[[1, 1, 0.0, 0.9073], [5, 5, 0.0156, 0.7665], [10, 10, 0.0096, 0.5626], [50, 50, 0.0734, 0.2281], [100, 99, 0.1846, 0.1596], [200, 200, 0.4144, 0.1007], [500, 498, 1.0741, 0.0341], [1000, 993, 1.1853, 0.0107], ["none", 0, 0.0, 1.0], ["all", 1751220, 1.0, 0.0]]
+2026-11-22T21:50:34Z END   xcheck-fc-ig-within_rc rc=0 (12s)
