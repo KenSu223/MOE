@@ -66,7 +66,7 @@ the other sentence (denoise: share restored; noise: share lost); faithfulness / 
 Follow-up 2026-11-16 (committed 2026-11-18): five patch semantics at the patched MoE site (`MIX_MODES`, `evaluate_mix` in relp_moe_p8.py; runner
 `scripts/relp_moe_p8_mix.py`, chain `relp_moe_p8_chain_mix.sh`, analysis `relp_moe_p8_mix_analyze.py`; report section 2.1b).**
 
-**Phase 9 COMPLETE 2026-11-20, committed and pushed 2026-11-23 (plan + status + incidents `docs/relp_moe_phase9_plan.md`, report `results/sections/relp_moe_p9.md`;
+**Phase 9 COMPLETE 2026-11-20, committed and pushed 2026-11-23 as c62a401 (plan + status + incidents `docs/relp_moe_phase9_plan.md`, report `results/sections/relp_moe_p9.md`;
 54.3 GPU-h): the team's feedback on Phase 8 - IG as a baseline (IG over the inputs, standard and path-integral forms, frozen-router path,
 8/16/32 steps, IG over the activations after Marks et al.), OLMoE (bf16 + fp32 noise test), Mixtral-8x22B (downloaded, SVA), a 16-task expert
 map (step-4 tasks from Phase 3/6 pair files: IOI, binding, antonym, property, induction, five WinoGrande cells) for Qwen3 / Mixtral / OLMoE,

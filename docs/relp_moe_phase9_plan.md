@@ -163,7 +163,7 @@ committed unless the user asks.
   analysis / figure scripts accept `P8_OUT` / `P8_TAG` / `P8_MODELS` so OLMoE and Mixtral-8x22B get their own tables.
 
 - [x] Chinese results summary (2026-11-23, user request): `docs/relp_moe_phase9_summary.md` (includes the 11-22/23 CPU checks and the authors' code cross-check).
-- [x] Committed and pushed 2026-11-23 (user request; ~1.07 GB; large regenerable files gitignored, see .gitignore "Phase 9").
+- [x] Committed and pushed 2026-11-23 as c62a401 (user request; ~1.07 GB; large regenerable files gitignored, see .gitignore "Phase 9").
 
 ## 10. Analysis decisions during the run
 
