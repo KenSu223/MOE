@@ -24,6 +24,11 @@ results are told. Decisions for the team are collected in section 9.
 - **Cut hard.** Main text: 6 figures + 2 tables, 4 findings. The RelP-paper reproduction, LLaMA-MoE details, position-free units,
   neurons, IG over the activations, unpaired behaviours and most of the Mixtral layer-0 dossier go to the appendix with one sentence each in
   the main text.
+- **The published papers agree.** Four exemplar studies (51 papers dissected, section 7) independently recommend the same shape: Sarah's
+  questions as the section skeleton, ONE named thesis carrying the title, abstract and Figure 1, the test disagreement as one section.
+  Accepted method comparisons that read best put a "why" section after the scoreboard (Hanna et al.'s "Why does EAP-IG work?", AxBench,
+  Pando); accepted MoE papers sell the MoE as a lens or instrument and correct folklore, and none frames the MoE as "breaking" a method;
+  a list of observations without a thesis (Lo et al.) ended in Findings of NAACL.
 
 ## 1. Where we stand (what the paper can claim)
 
@@ -107,6 +112,27 @@ Keep Sarah's order of questions, but insert the explanation right after the tran
    made by upcycling), task-family experts matching Herbst et al., and a practitioner checklist (which method at which cost, which test for
    which claim, which size axis).
 
+Three framing devices from the exemplar studies (section 7) make S+B concrete:
+
+- **Name the folklore and its alternative** (RouterInterp, ICML 2026, boxes its hypotheses). In the introduction, one box:
+  *Router hypothesis*: attribution fails on MoEs because top-k routing is discrete and frozen in the backward pass.
+  *Coalition hypothesis*: attribution fails where an effect needs several units at once, in any architecture.
+  The data separate them: dense siblings fail at the same early sites; in Mixtral and LLaMA-MoE the router plays no part in RelP's miss; in
+  Qwen3 the routing channel carries 60-87 % of the early-site error. So the router hypothesis is right where it applies and is not the main
+  obstacle.
+- **Dense siblings as the skyline** (Wang et al., ICLR 2025, report cross-architecture numbers between a floor and a within-architecture
+  ceiling). Random sets are the floor, the exhaustive / Shapley references the target, the dense sibling the skyline; the MoE-specific part
+  is the gap to the sibling. Our pairs are literal parents (Mistral-7B -> Mixtral; Llama-3-8B-Instruct -> LLaMA-MoE v2), which is stronger
+  than the active-parameter matching accepted MoE papers used; put them in one table in § 2.
+- **Name the phenomenon once** (Sun et al. "massive activations", Su et al. "super experts", Makelov et al. "illusion"): e.g. *coalition
+  blindness* for the failure of single patches and single-point methods at sites with joint effects, then use the two words in every
+  section title.
+
+Order of § 3 and § 4. Two orders work. Results first (scoreboard, then "why"; Hanna, AxBench, Pando) keeps Sarah's frame visible and is
+recommended. Theory first (lens, ground truth, scoreboard as a consequence; Vaidyanathan et al. NeurIPS 2026, Li & Janson NeurIPS 2024)
+makes B the frame. Either way, define the site game in § 2 so that every method and test is described in its terms from the start (which
+corner or path of the game each method samples), and the § 4 proposition only has to be stated.
+
 ### 3.3 Title candidates
 
 - **Coalitions, Not Routers: What Attribution Methods Miss in Mixture-of-Experts Language Models** (claim title; recommended if the team
@@ -114,6 +140,13 @@ Keep Sarah's order of questions, but insert the explanation right after the tran
 - Do Circuit-Discovery Methods Transfer to Mixture-of-Experts Language Models? (question title; safest match to Sarah's frame)
 - Attributing to Experts: A Causal Evaluation of Circuit Discovery in Mixture-of-Experts LLMs
 - Sparse Experts, Joint Effects: Evaluating Attribution Methods on Mixture-of-Experts Language Models
+- Experts as Ground Truth: Evaluating Circuit Discovery on Mixture-of-Experts Language Models (testbed framing in the title)
+- Do Attribution Methods Transfer to Mixture-of-Experts LLMs? Yes for Experts that Write, No for Experts that Act Together (question plus
+  answer, the AxBench pattern)
+
+Every accepted comparison paper in the exemplar set carries one verdict in its title or in the first results sentence of its abstract
+("Even Simple Baselines Outperform Sparse Autoencoders"); a light title is accepted at ICML if the abstract is precise ("The Expert Strikes
+Back", ICML 2026).
 
 ### 3.4 Draft abstract (S+B, ~190 words)
 
@@ -148,13 +181,32 @@ Keep Sarah's order of questions, but insert the explanation right after the tran
 | § | content | pages | figures / tables | source |
 |---|---|---|---|---|
 | 1 | Introduction: MoEs are where models are going; attribution validated on dense only; the obvious worry (a discrete router breaks gradient-based attribution) and what we find instead; testbed argument; contributions | 1.0 | Fig. 1 | this file 3.4-3.5 |
-| 2 | Setup: units (expert, expert-position, neuron); methods as selectors; the methods (router treatment, cost); tests as a 2 x 2; models, tasks, held-out protocol, numerics (bit-exact engines, bf16 noise floor) | 1.25 | Table 1 (methods x granularity x cost x router treatment), small 2 x 2 inset | `relp_moe_p10_tradeoff.md` 3, `relp_moe_p10_metrics.md` 1 |
+| 2 | Setup: units (expert, expert-position, neuron; one word "unit" for an expert or a dense MLP, Herbst-style); **Definition 1, the site game** v(S); methods as selectors, each described by the corner or path of the game it samples; tests as the same game seen from different corners (2 x 2); models with the MoE <-> dense-parent table; tasks; held-out protocol; numerics (bit-exact engines, bf16 noise floor, no quantisation, unlike Herbst et al.'s 8-bit Mixtral); one sentence on the representative-model policy | 1.25 | Table 1 (method x what it samples x frozen vs recomputed x router treatment x granularity x cost), small 2 x 2 inset | `relp_moe_p10_tradeoff.md` 3, `relp_moe_p10_metrics.md` 1 |
 | 3 | Finding 1 - methods agree on writers, diverge at early sites; IG over the inputs best; single patches weak | 1.25 | Fig. 2 scoreboard (aggregated over tasks, MoE vs dense), Fig. 3 where the effect sits (layer profile: exact vs RelP vs IG) | `relp_moe_p9_cmp_*`, `relp_moe_p10_tests_nonsva.md` |
-| 4 | Finding 2 - early sites are coalition games (the spine): definitions (game v(S), Shapley, Banzhaf), Proposition (Owen: Shapley = diagonal path integral; single patch = empty-coalition marginal), measured threshold profiles in three model kinds, agreement with Shapley, top-3 sets | 1.25 | Fig. 4 (a) threshold profile, (b) Shapley vs method scores, (c) top-3 set value | `relp_moe_p10_methods.md` 1, 1b |
+| 4 | Finding 2 - early sites are coalition games (the spine): **Proposition 1** (labelled classical: Owen 1972; Shapley = gradient of the multilinear extension integrated along the diagonal; a single patch integrates along one axis from the empty corner, an endpoint gradient is the derivative at that corner) + **Corollary** (threshold / unanimity games: single patch and endpoint gradient give 0 to every member, Shapley 1/n); predictions P1-P5 stated before the data; the measured games (additive / threshold / near-pure AND / none) with the additive sites as the negative control the lens predicts; agreement with Shapley; top-3 sets; a short "why the all-subset reference is a ground truth" paragraph (few routed experts per token, every subset patched, replicated outside our engines); dense models show the same, so the cause is the coalition, not the router | 1.25 | Fig. 4 (a) threshold profile, (b) Shapley vs method scores, (c) top-3 set value | `relp_moe_p10_methods.md` 1, 1b |
 | 5 | Finding 3 - what the router adds: decomposition of RelP's early-site error (routing channel vs linearisation) across Qwen3, Mixtral, LLaMA-MoE, dense; routing statistics vs causal effect; zero baseline -> super experts | 1.0 | Fig. 5 (a) error decomposition bars, (b) routing-frequency vs exact effect | `relp_moe_p8.md` 2.8, `relp_moe_p10_mech.md` 5-6, `relp_moe_p10_gran.md` 3-4 |
-| 6 | Finding 4 - the tests disagree by design: 2 x 2, AND / OR, freezing; units needed per test; recommendations (H, active-unit size) | 1.0 | Fig. 6 (a) single-unit anatomy (swap vs mean ablation), (b) units for 50 % per test, (c) rescue vs keep_cf | `relp_moe_p10_metrics.md` 2, 6.2; `relp_moe_p10_x1.md` 5 |
-| 7 | Implications: practitioner checklist; cheap options (2-step IG, RelP-cf); box: the Mixtral layer-0 expert (coalition of one, upcycling) | 0.5 | Table 2 (cost vs quality of the cheap options) | `relp_moe_p10_methods.md` 4, `relp_moe_p10_mech.md` 1-2 |
+| 6 | Finding 4 - the tests disagree by design: **Observation 2** (labelled as a restatement of Chen et al. 2025 Cor. 1 in the Harsanyi form of v: an AND term counts toward rescue / keep only when all its members are in the set and toward removal as soon as one is, an OR term the other way round) plus our freezing term (keep_cf < rescue in 72 / 77 cells); one worked example scored by every test; units needed per test; recommendations (H, active-unit size) | 1.0 | Fig. 6 (a) single-unit anatomy (swap vs mean ablation), (b) units for 50 % per test, (c) rescue vs keep_cf | `relp_moe_p10_metrics.md` 2, 6.2; `relp_moe_p10_x1.md` 5 |
+| 7 | Implications: practitioner checklist (method by cost, test by claim, size axis); cheap options: 2-step IG, and **Remark 3**: RelP-cf's split Δa·(b+b')/2 + Δb·(a+a')/2 is exactly the two-player Shapley split of the gate x up product (checked algebraically 2026-12-07), so the repair is the same lens applied locally: exact for the bilinear gate, partial because the rest of the network is not bilinear; box: the Mixtral layer-0 expert (a coalition of one, made by upcycling; Super-Experts-style named object tied to a dense mechanism) | 0.5 | Table 2 (cost vs quality of the cheap options) | `relp_moe_p10_methods.md` 4, `relp_moe_p10_mech.md` 1-2 |
 | 8 | Related work (compact; extended version in the appendix) + limitations + conclusion | 0.75 | - | `docs/lit/moe_attribution_novelty.md` 1.4 |
+
+Writing conventions for every section (from the exemplars, section 7):
+- section titles state the finding (Arditi et al.); a bold one-sentence takeaway opens each results subsection (SAEBench) or a two-line
+  takeaway box closes it (Gu et al.);
+- caption titles state the finding; every formal statement is followed within half a page by the figure or number that checks it
+  (Vaidyanathan et al.);
+- contributions are bold findings with section pointers, "(§ 4)" (Herbst et al., Tigges et al.); the introduction ends with "Findings" and
+  "Recommendations for practice" paragraphs, mirrored by § 7 (Zhang & Nanda);
+- breadth: aggregate over all 10 models in the figure, depth on one MoE <-> dense pair in the text, the grid in the appendix, with one
+  sentence saying so (Stolfo et al.'s footnote, Arditi et al.'s "largest model per family");
+- every layer profile on a relative-depth axis with layer 0 as its own tick (Skean et al.; our models have 16-56 layers);
+- scoreboards: methods as rows plus Random and routing-statistics rows, MoE | dense column groups, bold = best, underline = not significantly
+  worse than the best, "-" for intractable cells, a wins / cells column (MIB, AxBench);
+- exhaustive single patching is one contestant, not the referee, with the reason it can lose (MIB 3.3), and the moral in one line, in the
+  form of Hanna et al.'s "overlap is no substitute for faithfulness": *agreeing with single patches is no substitute for recovering the
+  joint effect*;
+- reconcile with Arora et al. in a "why the conclusions differ" paragraph in a non-polemical register (Kantamneni et al., ICML 2025);
+- related work late and short (0.5 page), organised by debates ("Does the router break attribution?", "Are routing statistics
+  attributions?", "What counts as ground truth?"; Herbst et al.), extended version in the appendix.
 
 Appendix plan: A engines and verification (bit-exact checks, bf16 noise floor, patch semantics at an MoE site); B tasks, pairs, competence
 filters; C method details (quadrature, endpoints, router treatment along the path, RelP rules, the RelP-cf derivation); D full scoreboards
@@ -171,7 +223,7 @@ parquet sources (one script per figure under `paper/figures/`, sharing a style f
 
 | fig | message (one sentence = caption title) | redesign from |
 |---|---|---|
-| 1 | "Methods agree on the experts that write the answer and disagree where effects need coalitions" - left: an MoE layer with the unit types; middle: late writer (all methods agree) vs early coalition (threshold curve); right: one-line scoreboard | new schematic + numbers from Fig. 2 / 4 |
+| 1 | "Methods agree on the experts that write the answer and disagree where effects need coalitions". Recommended: concept + result side by side (Hanna et al., Makelov et al.): (a) a two-unit smooth threshold game on [0,1]^2 as a heatmap with the two axis paths (single patches, nearly flat), the endpoint-gradient arrows (nearly zero) and the diagonal (Shapley / input IG, crosses the steep band); (b) the same per-method bars for one real all-subset site (Mixtral-8x22B threshold game: singles 2-19 % of the joint effect, Shapley, EAP-IG, RelP); optional strip of all 10 models (best method per model). Alternative (Herbst et al., OLMoE): the headline result itself, the error decomposition MoE vs dense, plus the scoreboard | new; numbers from Fig. 2 / 4 |
 | 2 | "Input-path IG is the best selector across 10 models and 16 tasks" - dots per method per model (area over log K) for rescue / faithfulness / completeness, MoE vs dense panels, random baseline line | `relp_moe_p9_cmp_scoreboard.png`, `relp_moe_p10_tests_nonsva.md` |
 | 3 | "Single-point methods miss early sites" - share of the effect by layer: exact vs RelP vs IG, three models | `relp_moe_p9_cmp_early_site.png`, `relp_moe_p9_cmp_early_rank.png` |
 | 4 | "Early sites are coalition games" - threshold profiles (dense, Mixtral-8x7B, 8x22B, Qwen3), agreement with Shapley, top-3 sets | `relp_moe_p10_shapley_{profile,scatter,sets}.png`, `..._qwen3sub8_*` |
@@ -195,8 +247,84 @@ parquet sources (one script per figure under `paper/figures/`, sharing a style f
 
 ## 7. What published papers teach (exemplar and reviewer studies)
 
-_To be filled from the five agent reports:_ `docs/lit/paper_exemplars_benchmarks.md`, `docs/lit/paper_exemplars_moe.md`,
-`docs/lit/paper_exemplars_theory.md`, `docs/lit/paper_exemplars_findings.md`, `docs/lit/paper_reviewer_expectations.md`.
+Five research agents, 2026-12-07. Full reports (per paper: citation, read status, thesis and title framing, section list with page
+budget, figure / table counts, what Figure 1 shows, breadth handling, borrowable devices):
+
+| report | slice | papers |
+|---|---|---|
+| `docs/lit/paper_exemplars_benchmarks.md` | method comparisons and benchmarks for interpretability methods | 18 |
+| `docs/lit/paper_exemplars_moe.md` | MoE interpretability and routing analysis | 14 + 4 for positioning |
+| `docs/lit/paper_exemplars_theory.md` | a theoretical lens plus an empirical evaluation (patching, ablation, Shapley, circuit tests) | 12 + 10 short |
+| `docs/lit/paper_exemplars_findings.md` | multi-model findings papers; "does a dense technique transfer to a new architecture" | 12 + 4 short |
+| `docs/lit/paper_reviewer_expectations.md` | ICML 2027 rules; public reviews of analogous papers | (section 7.4) |
+
+Limits: no paper was read end to end (arXiv HTML: abstract, introduction, headings, captions, key sections; three ICML 2026 / 2025 papers
+in full from the PMLR camera-ready); OpenReview answered the exemplar agents with a bot check, so the four exemplar reports contain venues
+and presentation types but no review scores. Every entry carries its read status; check it there before quoting.
+
+### 7.1 The exemplars to keep open while writing
+
+| paper | venue | why we copy it |
+|---|---|---|
+| Hanna, Pezzelle, Belinkov, "Have Faith in Faithfulness" (EAP-IG) | COLM 2024 | the closest shape to S+B: Figure 1 = concept (flat gradient at the point, IG along the path) + headline result; a "Why does EAP-IG work?" section; a one-line moral in the abstract |
+| Mueller et al., MIB | ICML 2025 | scoreboard conventions (Random row, "-" for intractable); exact patching as a contestant that can lose, with the reason |
+| Wu et al., AxBench | ICML 2025 spotlight | question-plus-answer title answered in the conclusion's first sentence; page-1 figure with every method on two axes; underline = not significantly worse than the best |
+| Herbst, Wermter, Lee, "The Expert Strikes Back" | ICML 2026 | the closest MoE analogue: expert as the unit of analysis, an introduction that resolves a named debate, MoE background in one paragraph, contribution bullets ending "(cf. Section N)", MoE vs dense colour-coded headline figure, routing sparsity as a cross-model axis, breadth for cheap measures and depth for causal ones |
+| Lasy, Cai, Ayonrinde, RouterInterp | ICML 2026 | boxed, named hypotheses (folklore vs replacement); "A common objection to this picture is ..." paragraph; lean main text (3 figures, 2 tables) |
+| Vaidyanathan et al., "The Curse of Multiple Mediators" | NeurIPS 2026 | nearest theory + evaluation paper and most likely "this is known" citation (interaction terms in patching); model for how much theory fits (2 definitions, 2 propositions, 1 theorem, each checked at once), findings (a)-(e) with pointers, a ground-truth defence subsection; it calls exact control of interactions intractable and uses exact patching only, which is the gap our tractable MoE sites and cheap selectors fill |
+| Chen, Zhu, Yang, Wang, AND / OR / ADDER gates | NeurIPS 2025 | one definition, one corollary, a toy schematic and a ✓ / ○ / × table classifying method families before any experiment |
+| Sen Sharma, Atkinson, Bau, "Locating and Editing Factual Associations in Mamba" | COLM 2024 | the transfer template: a field-level question answered "a qualified yes", one section per transferred tool, the half-failing tool gets a question title ("Attention Knock-out in Mamba?"), the cause moved from the architecture to the task |
+| Arditi et al., "Refusal ... Single Direction" | NeurIPS 2024 | claim title; Figure 1 covers all 13 models; findings as section titles; "largest model per family" in tables |
+| Skean et al., "Layer by Layer" / Gu et al., "When Attention Sink Emerges" | ICML 2025 oral / ICLR 2025 spotlight | ICML two-column density (6 figures, no tables); takeaway boxes; relative-depth axis; related work in the appendix |
+| Su et al., "Super Experts" | ICLR 2026 | a named MoE object with one vivid number and a matched-random control, tied to a dense mechanism: the model for the Mixtral layer-0 box |
+
+### 7.2 Positioning sentences the exemplar studies propose
+
+- *Vaidyanathan et al. (NeurIPS 2026)*: agree and cite; they prove that patching contains interaction terms and study exact patching only,
+  calling full control intractable; we give a setting where the full game is computable and show which cheap selector recovers the
+  interaction-aware allocation.
+- *Owen / Sundararajan & Najmi / Lundstrom & Razaviyayn*: the identity is classical; say so in the proposition header. Ours: the
+  consequence for unit selection, the boundary condition, the 10-model test.
+- *Hanna et al., AtP\* (gradient saturation)*: separate coalition blindness from saturation. Saturation is a flat region in ONE unit's
+  response, cured by interpolating that unit; coalition blindness is a property of several units together: the exact single patch, with no
+  gradient involved, is blind too, and a per-unit path with the others held fixed converges to the single patch.
+- *Chen et al. (NeurIPS 2025), Heimersheim & Nanda*: present the AND / OR account of the tests as a restatement ("Observation") and claim
+  only the freezing term and the evidence.
+- *Zhang & Wang, "When Attribution Patching Lies" (NeurIPS 2026, arXiv 2606.09899)*: dense, five families, attribution-patching error from
+  the downstream network, largest at layer 0; ours extends the miss to RelP's rules and to MoEs, sizes it, and explains it as a coalition
+  effect that exact single patches share.
+- *Xu et al. 2611.26075*: concurrent; the routing channel is theirs as a mechanism; we locate and size it at the sites where attribution
+  fails, across four MoE families, and show it is not the main source of error.
+- *Herbst et al. (ICML 2026)*: they take the expert as the unit and support labels with direct logit attribution; we ask which attribution
+  methods find the experts that causally carry a behaviour under held-out patching.
+- *Engmann et al. 2606.10703* (non-archival workshop paper): confirm "routing statistics do not predict causal importance" for paired
+  counterfactuals, and add that attribution methods recover the causally important experts where routing statistics do not (top-20 overlap
+  0.86-0.96 vs 0.01-0.34).
+
+### 7.3 New analyses the studies suggest (CPU, on data already on disk)
+
+1. **Boundary of Proposition 1.** Input interpolation moves a site's units along a network-determined path, not exactly the diagonal; if
+   units switch on at different points of the path, IG favours early switchers. Prediction: agreement of input IG with Shapley falls as the
+   spread of switching points grows. Would explain 8x22B (EAP-IG vs Shapley r 0.93) vs Qwen3's AND game (0.56) and turn a weakness into a
+   tested boundary (the Vaidyanathan et al. Prop. 3.2 -> Fig. 2 move).
+2. **Which units each IG variant moves jointly.** IG over the activations interpolates one layer at a time; the early coalitions span layers
+   0-2 (8x22B: layer-1/2 relays with single patches of ~0). If per-layer interpolation captures within-layer coalitions only, that explains
+   why it trails input IG and recovers 0.08-0.10 of the layer-0 effect in the hybrid. Check before writing the saturation-vs-coalition
+   paragraph.
+3. **Routing channel vs an MoE design axis** (Herbst et al.'s N_A / N): the routing-channel share of RelP's early-site error against routing
+   sparsity (Mixtral 0.25, LLaMA-MoE 0.25 / top-1 + shared, OLMoE 0.125, Qwen3 0.0625) and upcycled vs from scratch. A predictor would be a
+   stronger statement than "small in some models"; no predictor is a result too.
+4. **A capability matrix** (Chen et al.): method family x site type (additive / threshold-AND / OR / routing channel) x test, filled from
+   the lens, then checked against our data.
+5. **"Everyone evaluates differently"** (Miller et al. Table 2): how prior MoE-attribution and circuit papers chose unit, direction,
+   reference, frozen rest and test; motivates our 2 x 2.
+
+### 7.4 Reviewer expectations and venue rules
+
+_Pending the fifth report (`docs/lit/paper_reviewer_expectations.md`)._ What the exemplar studies inferred from what accepted papers
+pre-empt (not from reviews): several MoE families plus a sentence on scale; dense controls matched by family for every MoE-vs-dense claim;
+interventional evidence beyond routing statistics; a matched-random row in every causal claim; a practical pay-off; one named thesis; no
+quantised weights; Shapley baselines (Vaidyanathan et al.'s "Slaying the Hydra" v2 was revised after review to add sampled Shapley values).
 
 ## 8. Before writing: logistics
 
@@ -213,8 +341,13 @@ _To be filled from the five agent reports:_ `docs/lit/paper_exemplars_benchmarks
 
 ## 9. Decisions for the team
 
-1. Storyline: S+B (recommended), S as is, or another option of section 3.1.
-2. Title shape: claim ("Coalitions, Not Routers ...") or question ("Do circuit-discovery methods transfer ...").
+1. Storyline: S+B (recommended), S as is, or another option of section 3.1; within S+B, results first (scoreboard, then "why";
+   recommended) or theory first.
+2. Title shape: claim ("Coalitions, Not Routers ..."), testbed ("Experts as Ground Truth ..."), or question ("Do attribution methods
+   transfer ...").
+2b. Figure 1: concept + real site (recommended) or the headline result (error decomposition MoE vs dense + scoreboard).
+2c. Whether to run the five CPU analyses of section 7.3 (all on disk; 7.3.1 and 7.3.2 matter most, because they decide how strongly § 4 can
+   state the boundary of the IG-Shapley link).
 3. D3 (tests and summary score) and D4 (headline unit) from the Phase 10 report section 10.
 4. Venue: ICML 2027 vs COLM 2027 (the 2026-12-14 checkpoint in the Phase 10 plan).
 5. Whether to run the two optional gap experiments.
