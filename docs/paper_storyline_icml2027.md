@@ -98,7 +98,7 @@ effects.
 | **S+B** (recommended) Sarah's frame with a threshold / coalition spine and the MoE-as-testbed argument | "Attribution methods agree on the experts that write the answer and disagree at early sites that later layers read through a threshold: single-point methods miss all of them, one-at-a-time patches the coalition ones; the router adds a channel but is not the main obstacle. Input-path IG integrates through the threshold and approximates Shapley shares." | one explanation ties Q1-Q3 together (C2, C3, C5); turns the MoE "non-result" into a finding; uses what only MoEs give (discrete sparse units -> exact references); keeps every Sarah element | the Shapley evidence is SVA / early site only; coalitions in 3 of 7 models (must be reported as a prevalence, not as universal); must avoid sounding like "IG beats gradients, known" |
 | **B** insight-first, MoE as instrument | "Single-point attribution misses coalitions; MoE experts make the coalition game exactly computable" | strongest conceptual hook; general relevance beyond MoE | MoE becomes incidental, against the team's choice; a general claim invites "show it on many dense models / edges", which we have only partly |
 | **C** evaluation methodology | "Rescue, faithfulness and completeness are three experiments in a 2 x 2; small-circuit faithfulness is low because the rest is frozen" | clean, useful | closest prior work is dense and recent (MIB, Miller et al., Chen et al. NeurIPS 2025); MoE incidental; increment |
-| **R** RelP-centric (storyline 1 of the meeting) | "RelP's half rule fails on MoE; our fix matches IG" | simple | the failure is not MoE-specific and not mainly the half rule; RelP-cf is partial and 2-step IG is better (plan 4.3) |
+| **R** RelP-centric / methods paper with RelP-cf as the main contribution (storyline 1 of the meeting; asked again 2026-12-07) | "RelP's half rule fails on MoE; our fix matches IG" | simple; RelP-cf is single-pass and closes the whole RelP-to-IG gap in some cells | dominated by 2-step IG on quality, ties "no half rule" on average, fails on binding, uncalibrated, thin novelty, not MoE-specific (section 3.6) |
 | **K** MoE mechanisms via causal attribution | "Routing statistics mislead; experts are upcycled copies; super experts dominate unpaired attribution" | vivid findings | methods become a tool; overlaps Herbst / Engmann / Su; layer-0 story is one model |
 
 ### 3.2 Recommendation: S+B
@@ -189,6 +189,48 @@ Back", ICML 2026).
 4. The router's share: one MoE-specific channel (effects through later routing changes) that frozen-router methods hide; routing
    statistics do not rank causal importance.
 5. Why rescue, faithfulness and completeness disagree, and how to report them (2 x 2, H on log K, size as a share of active units).
+
+### 3.6 A methods paper with RelP-cf as the main contribution? (assessed 2026-12-07)
+
+Not for ICML 2027, on the data we have (`results/sections/relp_moe_p10_methods.md` 4, `results/tables/relp_moe_p10_repair.md`; 23 model x
+task-group cells, held-out rescue, signed rankings):
+
+| ranking | cost (RelP passes) | rescue K = 5 / 20 | cells within 0.05 of the best, K = 5 / 20 |
+|---|---|---|---|
+| RelP | 1 | 0.39 / 0.74 | 8 / 9 |
+| no half rule (control) | 1 | 0.54 / 0.78 | 12 / 14 |
+| **RelP-cf** | 1 | 0.54 / 0.77 | 13 / 15 |
+| exact single patches | 90-1,300 FE | 0.65 / 0.80 | 15 / 15 |
+| IG over the inputs, 2 steps | ~3 | 0.70 / 0.88 | 19 / 22 |
+
+1. **It is not the best method at any cost but one pass.** 2-step IG beats it by 0.16 / 0.11 at three times RelP's cost; the first reviewer
+   question of a methods paper ("why not 2-step IG?") has only the factor 3 as an answer.
+2. **On average it equals simply dropping the half rule.** It beats "no half rule" clearly only in the Qwen family (Qwen3 SVA K = 20: gap
+   closed 1.07 vs 0.08; Qwen3-4B: no half rule closes 0.20); in Mixtral, Mistral-7B and Llama dropping the half rule does most of the work.
+3. **Failure cells:** binding closes 0.00 of the gap in 5 / 5 models (the loss sits in frozen attention / normalisation, not in the gate
+   product); OLMoE l_ioi K = 20 is worse than RelP (-0.79 of the gap); Qwen3 SVA K = 5 rescue 0.39 vs RelP 0.45 and worse completeness.
+4. **Uncalibrated:** summed layer-0 scores 1.3-15.4x the exact effect, so it gives up RelP's conservation property, the reason to use an
+   LRP-type method at all; it is a ranking only.
+5. **Thin novelty:** the split is the two-player Shapley value, i.e. IG on a bilinear term, exact for any quadratic map (classical; the same
+   midpoint weighting is the Bennet indicator of index-number theory, from memory, to be checked before citing); Hanna et al. 2024 App. D
+   report that averaging the clean and corrupted endpoint gradients is "quite strong"; GIM (Edin et al.) corrects products by a factor and
+   names the factor "too coarse". DeepLIFT's main text has no product rule (checked 2026-12-07; its supplement not read). What is new is using
+   the split inside RelP for a counterfactual difference: a rule change.
+6. **Not MoE-specific**, so a methods paper would be judged on dense benchmarks (MIB) against recent corrections of attribution patching
+   (Zhang & Wang's second-order correction, NeurIPS 2026; Guided-AP 2610.27393; EAP-GP; AtP*), none of which we have run; and RelP itself is
+   a workshop paper.
+
+**Where RelP-cf belongs instead:** one contribution bullet of S+B (§ 7, Remark 3), framed as a prediction of the lens that holds and fails
+where the lens says: the counterfactual split is exact for the bilinear gate, so it repairs sites lost in the gate product (Qwen family SVA,
+Mixtral IOI) and cannot repair sites lost in attention or normalisation (binding). Best keep at K = 20 on SVA in Qwen3 (0.47) and
+Mixtral-8x7B (0.20) is a second point in its favour.
+
+**What a real methods paper would need** (a later venue, e.g. NeurIPS 2027): counterfactual (two-endpoint) rules for every nonlinear
+operation, not only the gate product - secant factors for elementwise nonlinearities (DeepLIFT Rescale), midpoint splits for the QK and
+attention x V products and for the normalisation - so that a single pass is exact for every quadratic piece and calibrated in sum; then
+binding is the test (attention / norms are the suspected loss), and the comparison is against 2-step IG, Zhang & Wang, Guided-AP, EAP-GP
+and AtP* on MIB and our MoE cells. A pilot (attention-product split on binding, Qwen3 and Mixtral) costs a few GPU-h and would also
+strengthen § 7 of the ICML paper if it works.
 
 ## 4. Recommended main-text outline (8 pages)
 
