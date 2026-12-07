@@ -1,7 +1,7 @@
 # Phase 10: attribution methods on mixture-of-experts language models (synthesis)
 
 Plan, decisions, agents and live status: `docs/relp_moe_phase10_plan.md`. Literature: `docs/relp_moe_literature_review.md`.
-Runs 2026-11-23 to 2026-11-26, write-ups 2026-11-29; about 66 GPU-h in total (sum of the agents' reports), nothing committed yet.
+Runs 2026-11-23 to 2026-11-26, write-ups 2026-11-29; about 66 GPU-h in total (sum of the agents' reports); committed and pushed 2026-12-07 as b8ef937.
 Builds on Phases 7-9 (`results/sections/relp_moe_sva.md`, `relp_moe_p8.md`, `relp_moe_p9.md`).
 
 This report follows the storyline the team chose on 2026-11-23 (Sarah's): test the state-of-the-art attribution methods on MoE models at
@@ -217,7 +217,7 @@ neuron specificity in MoEs (Herbst et al.), the dense early-site miss (Marks et 
   not run; binding's resistance to every RelP variant attributed to frozen attention / norms by elimination only.
 - On the non-SVA tasks RelP + input interpolation and the plain gradient exist only in |value| order.
 - Literature: a manual OpenReview pass (ICLR 2026 cross-layer routing paper, ICLR 2027 submissions) is still owed.
-- Nothing from Phase 10 is committed.
+- Large regenerable files (unpaired-RelP aggregates, routing records, chunks, six X10 path-score files) are kept on the root disk only (.gitignore).
 
 ## 10. Decisions for the user
 
@@ -225,4 +225,4 @@ neuron specificity in MoEs (Herbst et al.), the dense early-site miss (Marks et 
 2. Headline unit (D4): expert at a position for the method comparison, position-free experts for cross-task statements, neurons for the
    dense comparison?
 3. Venue (D7): ICML 2027 (paper 2027-01-22) or COLM 2027 (expected ~2027-03-31).
-4. Whether to fill the open items of section 9 (each 1-3 GPU-h), and whether to commit Phase 10 now.
+4. Whether to fill the open items of section 9 (each 1-3 GPU-h).

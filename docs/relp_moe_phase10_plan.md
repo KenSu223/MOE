@@ -1,6 +1,6 @@
 # Phase 10 plan: from the team meeting of the week of 2026-11-23 to a paper (attribution methods on MoE language models)
 
-**Status: COMPLETE 2026-11-29 (runs 2026-11-23 to 11-26, ~66 GPU-h; write-ups 11-29). Synthesis `results/sections/relp_moe_p10.md`, Chinese summary `docs/relp_moe_phase10_summary.md`. Nothing committed. Open decisions: tests / score (D3), headline unit (D4), venue (D7), optional gap-filling runs, commit.** (Was: EXECUTING since 2026-11-23 ~22:45Z; user decisions and execution plan in section 11.) Plan written 2026-11-23 and
+**Status: COMPLETE 2026-11-29 (runs 2026-11-23 to 11-26, ~66 GPU-h; write-ups 11-29). Synthesis `results/sections/relp_moe_p10.md`, Chinese summary `docs/relp_moe_phase10_summary.md`. Committed and pushed 2026-12-07 as b8ef937. Open decisions: tests / score (D3), headline unit (D4), venue (D7), optional gap-filling runs, commit.** (Was: EXECUTING since 2026-11-23 ~22:45Z; user decisions and execution plan in section 11.) Plan written 2026-11-23 and
 committed by another session (c62a4017). Builds on Phase 7 (`results/sections/relp_moe_sva.md`), Phase 8 (`results/sections/relp_moe_p8.md`), Phase 9
 (`results/sections/relp_moe_p9.md`), the method-comparison figures of 2026-11-23 (`results/tables/relp_moe_p9_cmp.md`,
 `results/figures/relp_moe_p9_cmp_*.png`) and the cross-check against the authors' code (`docs/relp_transluce_check.md`).
