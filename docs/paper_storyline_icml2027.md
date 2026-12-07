@@ -11,11 +11,16 @@ results are told. Decisions for the team are collected in section 9.
   specialisation do; why the three tests disagree; whether causal findings match what routing studies say). Our data answer all of its
   questions, and the comparison itself is the part no one has published.
 - **Give it one spine.** Told as four parallel research questions, the paper reads like our phase reports: each answer is a careful "mostly,
-  except". The results already contain one explanation that ties the answers together: methods agree on the late experts that write the
-  answer and disagree where an effect needs a **coalition** of units (early sites); single patches, RelP and the plain gradient see one
-  corner of the coalition game, input-path IG integrates along it (Shapley via Owen's multilinear extension); the router adds one channel
-  but is not the main obstacle; and the same AND / OR structure explains why the tests disagree. Working title: **"Coalitions, Not Routers:
-  What Attribution Methods Miss in Mixture-of-Experts Language Models"** (alternatives in section 3.3).
+  except". The results already contain one explanation that ties the answers together. Methods agree on the late experts that write the
+  answer and disagree at **early sites, where a layer writes a difference that later layers read through a threshold**. A threshold defeats
+  every method that looks at one corner of it: methods that linearise at one point (RelP, attribution patching) give such sites 2-8 % of
+  their effect wherever they exist, even when one unit carries the site; patching one unit at a time is exact when one unit carries it but
+  recovers 2-19 % when the threshold needs a **coalition** of units (3 of the 7 models with all-subset references; 3 others have a
+  one-unit site, OLMoE none). Input-path IG moves along the whole
+  path through the threshold and approximates each unit's Shapley share (Owen's multilinear extension). The router adds one channel but is
+  not the main obstacle, and the same AND / OR structure explains why the tests disagree. A short name for the failure: **corner bias**.
+  Working title: **"Thresholds, Not Routers: What Attribution Methods Miss in Mixture-of-Experts Language Models"** (alternatives in
+  section 3.3; "Coalitions, Not Routers" if the paper leads with the Shapley part).
 - **Use the MoE as a testbed, not as the villain.** "MoE breaks attribution" is not what the data say (the early-site miss happens in dense
   models too; in Mixtral and LLaMA-MoE the router plays no part in RelP's miss). What the MoE gives us is a unit that is discrete, routed
   and sparse per token, so exhaustive single-expert patching and exact all-subset (Shapley) references are tractable; that is what makes
@@ -42,7 +47,7 @@ bit-identical to the reference implementations; ~66 GPU-h in Phase 10 alone.
 |---|---|---|---|
 | C1 | Every method finds the late final-position experts that write the answer | strong | last-8-layer Pearson 0.96-0.997 between methods and exhaustive patching (Phases 7-9) |
 | C2 | Single-point methods (RelP, gradient) miss early sites; IG over the inputs is the best selector | strong | 31 MoE non-SVA cells: best on rescue 26, faithfulness 25, H 25, completeness 14; SVA K = 20 rescue 0.94-0.99 in every MoE; dense 14-16 / 18 |
-| C3 | Early sites are coalition / threshold games; single patches are not a gold standard | strong, novel | all-subset patching: singles sum to 0.02-0.19 of the joint effect (8x22B), near-pure AND in Qwen3 (singles 0.02-0.04); Shapley agreement EAP-IG 0.93 vs single patches 0.38, RelP 0.19-0.35; Owen's multilinear extension; bf16 noise floor amplified by routing near-ties |
+| C3 | Early sites are read through a threshold; single-point methods miss every early site, single patches miss the coalition ones; single patches are not a gold standard | strong, novel, with a stated prevalence | all-subset patching at layers 0-2 of the changed token: **additive, one unit** in Mixtral-8x7B (L0E002 0.95-0.99 of the joint effect), Qwen3-4B, Llama-3.1-8B (single patches = Shapley, r 1.00); **threshold / AND** in Mixtral-8x22B (singles sum 0.02-0.19), Mistral-7B (0.14-0.50), Qwen3-30B-A3B (near-pure AND of ~8 experts, singles 0.02-0.04); **none** in OLMoE. RelP's summed scores are 0.02-0.08 of the joint effect at every early site, additive ones included (linearisation through the step; Phase 9 path check: 81-92 % of the margin changes in the steepest 1/8 of the input path). Shapley agreement EAP-IG 0.93 vs single patches 0.38, RelP 0.19-0.35 (8x22B); what predicts the class: the share of the residual A-B difference one unit writes (E002 0.53-0.66, 8x22B <= 0.36); bf16 noise floor amplified by routing near-ties |
 | C4 | The router adds one channel, not the failure itself | medium-strong | Qwen3 early site: later top-k switches 60-87 % + weights 7-28 % of RelP's error; Mixtral / LLaMA-MoE: linearisation (72-80 %), dense: 71-72 % half rule; Llama-3.1-8B: RelP ranks the decisive layer-0 MLP 11.5th; neuron level: RelP's top 50 hold no subject-token neuron in 5 / 5 models (IG 33-48) |
 | C5 | The tests are three experiments in a 2 x 2 and disagree by design; small-set faithfulness is low because the rest is frozen | strong | rescue = disruption (r >= 0.997); interaction 1 - F - C 0.08-0.69 (AND); units for 50 %: rescue 1-7.5, completeness 2-17, faithfulness 14-72; rescue > keep_cf in 72 / 77 cells; routing switches do not explain the collapse |
 | C6 | Routing statistics do not rank causal importance; routing-labelled experts can be causally inert | medium (agrees with Engmann et al.) | routing top-20 overlap with exhaustive patching 0.01-0.34 (RelP 0.86-0.96); routing-chosen sets restore 0.02-0.36; Qwen3 L30E076 "arithmetic", L30E113 "Python" no effect |
@@ -77,7 +82,7 @@ effects.
 1. *No thesis.* Six parallel elements give six "mostly, except" answers. ICML reviewers ask "what is the take-away?" of exactly this kind of
    paper (section 7 summarises the reviews the agents found).
 2. *The MoE question answers against the motivation.* If the paper promises "what the router does to attribution", the honest answer is
-   "less than expected; the main failure is general". Stated as a disappointment that sinks the paper; stated as the finding ("coalitions,
+   "less than expected; the main failure is general". Stated as a disappointment that sinks the paper; stated as the finding ("thresholds,
    not routers") it is its most quotable result.
 3. *The MoE-knowledge part is a grab bag* (layer-0 expert, super experts, labelled experts, German experts, task map). Each item is
    interesting; together they compete with the method story for space.
@@ -90,7 +95,7 @@ effects.
 | option | thesis | for | against |
 |---|---|---|---|
 | **S** Sarah's, as is | "We test SOTA attribution methods on MoEs and report what transfers, what the router does, why the tests differ, and what matches MoE folklore" | team choice; novelty sits in the comparison; covers every meeting question | no single take-away; MoE answer undercuts the motivation; space |
-| **S+B** (recommended) Sarah's frame with a coalition spine and the MoE-as-testbed argument | "Attribution methods agree on the experts that write the answer and disagree where effects need coalitions of experts; the router adds a channel but is not the main obstacle. Input-path IG approximates coalition shares; single patches and single-point methods cannot." | one explanation ties Q1-Q3 together (C2, C3, C5); turns the MoE "non-result" into a finding; uses what only MoEs give (discrete sparse units -> exact references); keeps every Sarah element | the coalition evidence (Shapley) is SVA / early site only; must avoid sounding like "IG beats gradients, known" |
+| **S+B** (recommended) Sarah's frame with a threshold / coalition spine and the MoE-as-testbed argument | "Attribution methods agree on the experts that write the answer and disagree at early sites that later layers read through a threshold: single-point methods miss all of them, one-at-a-time patches the coalition ones; the router adds a channel but is not the main obstacle. Input-path IG integrates through the threshold and approximates Shapley shares." | one explanation ties Q1-Q3 together (C2, C3, C5); turns the MoE "non-result" into a finding; uses what only MoEs give (discrete sparse units -> exact references); keeps every Sarah element | the Shapley evidence is SVA / early site only; coalitions in 3 of 7 models (must be reported as a prevalence, not as universal); must avoid sounding like "IG beats gradients, known" |
 | **B** insight-first, MoE as instrument | "Single-point attribution misses coalitions; MoE experts make the coalition game exactly computable" | strongest conceptual hook; general relevance beyond MoE | MoE becomes incidental, against the team's choice; a general claim invites "show it on many dense models / edges", which we have only partly |
 | **C** evaluation methodology | "Rescue, faithfulness and completeness are three experiments in a 2 x 2; small-circuit faithfulness is low because the rest is frozen" | clean, useful | closest prior work is dense and recent (MIB, Miller et al., Chen et al. NeurIPS 2025); MoE incidental; increment |
 | **R** RelP-centric (storyline 1 of the meeting) | "RelP's half rule fails on MoE; our fix matches IG" | simple | the failure is not MoE-specific and not mainly the half rule; RelP-cf is partial and 2-step IG is better (plan 4.3) |
@@ -102,13 +107,15 @@ Keep Sarah's order of questions, but insert the explanation right after the tran
 
 1. **Transfer** (Sarah's first element): methods agree on late writers, diverge at early sites; IG over the inputs is the best selector;
    single patches are a weak reference.
-2. **Why** (the spine): early sites are coalition games; Shapley = path integral along the diagonal; who tracks it and who does not.
+2. **Why** (the spine): early sites are read through a threshold; two faces of corner bias (linearising at one point misses every
+   early site; patching one unit at a time misses the coalition sites); the taxonomy of early sites across models (additive / threshold /
+   AND / none) and what predicts it; Shapley = path integral along the diagonal; who tracks it and who does not.
 3. **The router** (Sarah's second element): one channel (later routing switches), hidden by a frozen router; present in Qwen3, absent in
    Mixtral / LLaMA-MoE; and routing statistics are not attributions (C6; Sarah's "routing-paper behaviours" and "zero baseline" fold in
    here: unpaired attribution ranks the first-token super experts).
 4. **The tests** (Sarah's third element): three experiments in a 2 x 2; the AND / OR reading follows from the same coalition structure;
    what to report.
-5. **What it means for MoE interpretability** (Sarah's fourth element, short): a box with the Mixtral layer-0 expert (a coalition of one,
+5. **What it means for MoE interpretability** (Sarah's fourth element, short): a box with the Mixtral layer-0 expert (a one-unit early site,
    made by upcycling), task-family experts matching Herbst et al., and a practitioner checklist (which method at which cost, which test for
    which claim, which size axis).
 
@@ -116,7 +123,8 @@ Three framing devices from the exemplar studies (section 7) make S+B concrete:
 
 - **Name the folklore and its alternative** (RouterInterp, ICML 2026, boxes its hypotheses). In the introduction, one box:
   *Router hypothesis*: attribution fails on MoEs because top-k routing is discrete and frozen in the backward pass.
-  *Coalition hypothesis*: attribution fails where an effect needs several units at once, in any architecture.
+  *Threshold hypothesis*: attribution fails where later layers read an early write through a threshold - one unit's large write, or a
+  coalition of units that matter only together - in any architecture.
   The data separate them: dense siblings fail at the same early sites; in Mixtral and LLaMA-MoE the router plays no part in RelP's miss; in
   Qwen3 the routing channel carries 60-87 % of the early-site error. So the router hypothesis is right where it applies and is not the main
   obstacle.
@@ -124,9 +132,9 @@ Three framing devices from the exemplar studies (section 7) make S+B concrete:
   ceiling). Random sets are the floor, the exhaustive / Shapley references the target, the dense sibling the skyline; the MoE-specific part
   is the gap to the sibling. Our pairs are literal parents (Mistral-7B -> Mixtral; Llama-3-8B-Instruct -> LLaMA-MoE v2), which is stronger
   than the active-parameter matching accepted MoE papers used; put them in one table in § 2.
-- **Name the phenomenon once** (Sun et al. "massive activations", Su et al. "super experts", Makelov et al. "illusion"): e.g. *coalition
-  blindness* for the failure of single patches and single-point methods at sites with joint effects, then use the two words in every
-  section title.
+- **Name the phenomenon once** (Sun et al. "massive activations", Su et al. "super experts", Makelov et al. "illusion"): e.g. *corner
+  bias* for evaluating at a corner of the path from the corrupted to the clean run - the derivative at the corrupted end (attribution
+  patching, RelP) or one unit's edge from that end (a single patch) - instead of along it; then use the two words in every section title.
 
 Order of § 3 and § 4. Two orders work. Results first (scoreboard, then "why"; Hanna, AxBench, Pando) keeps Sarah's frame visible and is
 recommended. Theory first (lens, ground truth, scoreboard as a consequence; Vaidyanathan et al. NeurIPS 2026, Li & Janson NeurIPS 2024)
@@ -135,8 +143,10 @@ corner or path of the game each method samples), and the § 4 proposition only h
 
 ### 3.3 Title candidates
 
-- **Coalitions, Not Routers: What Attribution Methods Miss in Mixture-of-Experts Language Models** (claim title; recommended if the team
-  accepts the spine)
+- **Thresholds, Not Routers: What Attribution Methods Miss in Mixture-of-Experts Language Models** (claim title; recommended if the team
+  accepts the spine: "threshold" covers both faces of corner bias, the one-unit step and the coalition)
+- Coalitions, Not Routers: What Attribution Methods Miss in Mixture-of-Experts Language Models (if the paper leads with the Shapley part;
+  less accurate, since three of the six early-site models are additive)
 - Do Circuit-Discovery Methods Transfer to Mixture-of-Experts Language Models? (question title; safest match to Sarah's frame)
 - Attributing to Experts: A Causal Evaluation of Circuit Discovery in Mixture-of-Experts LLMs
 - Sparse Experts, Joint Effects: Evaluating Attribution Methods on Mixture-of-Experts Language Models
@@ -155,11 +165,13 @@ Back", ICML 2026).
 > patching, relevance patching (RelP) and integrated gradients (IG) - on six mixture-of-experts (MoE) models and four dense counterparts,
 > 16 tasks, and three unit granularities (experts, experts at a position, neurons), measuring every selected set by held-out patching under
 > three circuit tests. Expert sparsity lets us compute references that are out of reach in dense models: exhaustive single-expert patches
-> and exact all-subset Shapley values. All methods agree on the late experts that write the answer. They disagree at early sites, where
-> the effect is a coalition game: single patches recover 2-19 % of the joint effect, and single-point methods inherit this blind spot,
-> while input-path IG tracks the Shapley values (r = 0.93) and is the best selector in 25 of 31 MoE settings. The router adds one
-> channel - effects carried by later expert switches - but the coalition failure appears in dense models too. The same structure explains
-> why the circuit tests disagree. We give practical recommendations and a two-step IG that costs three RelP passes.
+> and exact all-subset Shapley values. All methods agree on the late experts that write the answer. They disagree at early sites, where a
+> layer writes a difference that later layers read through a threshold. Methods that linearise at one point credit such sites with 2-8 %
+> of their effect; patching one unit at a time is exact where a single unit carries the site but recovers only 2-19 % where the threshold
+> needs a coalition of units. Input-path IG integrates through the threshold, tracks the Shapley values, and is the best selector in 25 of
+> 31 MoE settings. The router adds one channel - effects carried by later expert switches, large in one model family and absent in two -
+> but the threshold failure appears in dense models too. The same structure explains why the circuit tests disagree. We give practical
+> recommendations, including a two-step IG that costs three RelP passes.
 
 (Numbers to be re-derived from the frozen paper tables before submission; section 8.)
 
@@ -169,9 +181,11 @@ Back", ICML 2026).
    the twin-reference cell, with exhaustive single-expert patching and all-subset references as ground truth.
 2. Methods transfer for late answer-writing experts; single-point methods (RelP, attribution patching) miss early sites; input-path IG is
    the best selector, and two steps suffice.
-3. An explanation: early sites are coalition (threshold / AND) games; by Owen's multilinear extension the Shapley value is the gradient
-   integrated along the joint path that input interpolation samples; single patches measure the empty-coalition corner, so exhaustive
-   single patching is not a gold standard.
+3. An explanation: early sites are read through a threshold. Linearising at one point misses every such site; patching one unit at a
+   time misses the sites where the threshold needs a coalition (additive in 3 of our 6 early-site models, threshold / AND in 3, predicted by
+   the share of the difference one unit writes). By Owen's multilinear extension the Shapley value is the gradient integrated along the
+   joint path that input interpolation samples; single patches measure the empty-coalition corner, so exhaustive single patching is not a
+   gold standard.
 4. The router's share: one MoE-specific channel (effects through later routing changes) that frozen-router methods hide; routing
    statistics do not rank causal importance.
 5. Why rescue, faithfulness and completeness disagree, and how to report them (2 x 2, H on log K, size as a share of active units).
@@ -183,10 +197,10 @@ Back", ICML 2026).
 | 1 | Introduction: MoEs are where models are going; attribution validated on dense only; the obvious worry (a discrete router breaks gradient-based attribution) and what we find instead; testbed argument; contributions | 1.0 | Fig. 1 | this file 3.4-3.5 |
 | 2 | Setup: units (expert, expert-position, neuron; one word "unit" for an expert or a dense MLP, Herbst-style); **Definition 1, the site game** v(S); methods as selectors, each described by the corner or path of the game it samples; tests as the same game seen from different corners (2 x 2); models with the MoE <-> dense-parent table; tasks; held-out protocol; numerics (bit-exact engines, bf16 noise floor, no quantisation, unlike Herbst et al.'s 8-bit Mixtral); one sentence on the representative-model policy | 1.25 | Table 1 (method x what it samples x frozen vs recomputed x router treatment x granularity x cost), small 2 x 2 inset | `relp_moe_p10_tradeoff.md` 3, `relp_moe_p10_metrics.md` 1 |
 | 3 | Finding 1 - methods agree on writers, diverge at early sites; IG over the inputs best; single patches weak | 1.25 | Fig. 2 scoreboard (aggregated over tasks, MoE vs dense), Fig. 3 where the effect sits (layer profile: exact vs RelP vs IG) | `relp_moe_p9_cmp_*`, `relp_moe_p10_tests_nonsva.md` |
-| 4 | Finding 2 - early sites are coalition games (the spine): **Proposition 1** (labelled classical: Owen 1972; Shapley = gradient of the multilinear extension integrated along the diagonal; a single patch integrates along one axis from the empty corner, an endpoint gradient is the derivative at that corner) + **Corollary** (threshold / unanimity games: single patch and endpoint gradient give 0 to every member, Shapley 1/n); predictions P1-P5 stated before the data; the measured games (additive / threshold / near-pure AND / none) with the additive sites as the negative control the lens predicts; agreement with Shapley; top-3 sets; a short "why the all-subset reference is a ground truth" paragraph (few routed experts per token, every subset patched, replicated outside our engines); dense models show the same, so the cause is the coalition, not the router | 1.25 | Fig. 4 (a) threshold profile, (b) Shapley vs method scores, (c) top-3 set value | `relp_moe_p10_methods.md` 1, 1b |
+| 4 | Finding 2 - early sites are read through a threshold (the spine): first face, one unit (single-point methods credit 2-8 % even where one unit carries the site, while single patches are exact; the path-step check); second face, coalitions (below); the taxonomy additive / threshold / AND / none with its predictor (share of the residual difference one unit writes); **Proposition 1** (labelled classical: Owen 1972; Shapley = gradient of the multilinear extension integrated along the diagonal; a single patch integrates along one axis from the empty corner, an endpoint gradient is the derivative at that corner) + **Corollary** (threshold / unanimity games: single patch and endpoint gradient give 0 to every member, Shapley 1/n); predictions P1-P5 stated before the data; the measured games (additive / threshold / near-pure AND / none) with the additive sites as the negative control the lens predicts; agreement with Shapley; top-3 sets; a short "why the all-subset reference is a ground truth" paragraph (few routed experts per token, every subset patched, replicated outside our engines); dense models show the same, so the cause is the threshold, not the router | 1.25 | Fig. 4 (a) threshold profile, (b) Shapley vs method scores, (c) top-3 set value | `relp_moe_p10_methods.md` 1, 1b |
 | 5 | Finding 3 - what the router adds: decomposition of RelP's early-site error (routing channel vs linearisation) across Qwen3, Mixtral, LLaMA-MoE, dense; routing statistics vs causal effect; zero baseline -> super experts | 1.0 | Fig. 5 (a) error decomposition bars, (b) routing-frequency vs exact effect | `relp_moe_p8.md` 2.8, `relp_moe_p10_mech.md` 5-6, `relp_moe_p10_gran.md` 3-4 |
 | 6 | Finding 4 - the tests disagree by design: **Observation 2** (labelled as a restatement of Chen et al. 2025 Cor. 1 in the Harsanyi form of v: an AND term counts toward rescue / keep only when all its members are in the set and toward removal as soon as one is, an OR term the other way round) plus our freezing term (keep_cf < rescue in 72 / 77 cells); one worked example scored by every test; units needed per test; recommendations (H, active-unit size) | 1.0 | Fig. 6 (a) single-unit anatomy (swap vs mean ablation), (b) units for 50 % per test, (c) rescue vs keep_cf | `relp_moe_p10_metrics.md` 2, 6.2; `relp_moe_p10_x1.md` 5 |
-| 7 | Implications: practitioner checklist (method by cost, test by claim, size axis); cheap options: 2-step IG, and **Remark 3**: RelP-cf's split Δa·(b+b')/2 + Δb·(a+a')/2 is exactly the two-player Shapley split of the gate x up product (checked algebraically 2026-12-07), so the repair is the same lens applied locally: exact for the bilinear gate, partial because the rest of the network is not bilinear; box: the Mixtral layer-0 expert (a coalition of one, made by upcycling; Super-Experts-style named object tied to a dense mechanism) | 0.5 | Table 2 (cost vs quality of the cheap options) | `relp_moe_p10_methods.md` 4, `relp_moe_p10_mech.md` 1-2 |
+| 7 | Implications: practitioner checklist (method by cost, test by claim, size axis); cheap options: 2-step IG, and **Remark 3**: RelP-cf's split Δa·(b+b')/2 + Δb·(a+a')/2 is exactly the two-player Shapley split of the gate x up product (checked algebraically 2026-12-07), so the repair is the same lens applied locally: exact for the bilinear gate, partial because the rest of the network is not bilinear; box: the Mixtral layer-0 expert (a one-unit early site, made by upcycling; Super-Experts-style named object tied to a dense mechanism) | 0.5 | Table 2 (cost vs quality of the cheap options) | `relp_moe_p10_methods.md` 4, `relp_moe_p10_mech.md` 1-2 |
 | 8 | Related work (compact; extended version in the appendix) + limitations + conclusion | 0.75 | - | `docs/lit/moe_attribution_novelty.md` 1.4 |
 
 Writing conventions for every section (from the exemplars, section 7):
@@ -223,10 +237,10 @@ parquet sources (one script per figure under `paper/figures/`, sharing a style f
 
 | fig | message (one sentence = caption title) | redesign from |
 |---|---|---|
-| 1 | "Methods agree on the experts that write the answer and disagree where effects need coalitions". Recommended: concept + result side by side (Hanna et al., Makelov et al.): (a) a two-unit smooth threshold game on [0,1]^2 as a heatmap with the two axis paths (single patches, nearly flat), the endpoint-gradient arrows (nearly zero) and the diagonal (Shapley / input IG, crosses the steep band); (b) the same per-method bars for one real all-subset site (Mixtral-8x22B threshold game: singles 2-19 % of the joint effect, Shapley, EAP-IG, RelP); optional strip of all 10 models (best method per model). Alternative (Herbst et al., OLMoE): the headline result itself, the error decomposition MoE vs dense, plus the scoreboard | new; numbers from Fig. 2 / 4 |
+| 1 | "Methods agree on the experts that write the answer and disagree where later layers read an early write through a threshold". Recommended: concept + result side by side (Hanna et al., Makelov et al.): (a0) the margin along the path from the corrupted to the clean run as a step, with the tangent at the corrupted end (single-point methods; the one-unit face); (a) a two-unit smooth threshold game on [0,1]^2 as a heatmap with the two axis paths (single patches, nearly flat), the endpoint-gradient arrows (nearly zero) and the diagonal (Shapley / input IG, crosses the steep band); (b) the same per-method bars for one real all-subset site (Mixtral-8x22B threshold game: singles 2-19 % of the joint effect, Shapley, EAP-IG, RelP); optional strip of all 10 models (best method per model). Alternative (Herbst et al., OLMoE): the headline result itself, the error decomposition MoE vs dense, plus the scoreboard | new; numbers from Fig. 2 / 4 |
 | 2 | "Input-path IG is the best selector across 10 models and 16 tasks" - dots per method per model (area over log K) for rescue / faithfulness / completeness, MoE vs dense panels, random baseline line | `relp_moe_p9_cmp_scoreboard.png`, `relp_moe_p10_tests_nonsva.md` |
 | 3 | "Single-point methods miss early sites" - share of the effect by layer: exact vs RelP vs IG, three models | `relp_moe_p9_cmp_early_site.png`, `relp_moe_p9_cmp_early_rank.png` |
-| 4 | "Early sites are coalition games" - threshold profiles (dense, Mixtral-8x7B, 8x22B, Qwen3), agreement with Shapley, top-3 sets | `relp_moe_p10_shapley_{profile,scatter,sets}.png`, `..._qwen3sub8_*` |
+| 4 | "Early sites are read through a threshold: by one unit or by a coalition" - the taxonomy across models, threshold profiles (dense, Mixtral-8x7B, 8x22B, Qwen3), agreement with Shapley, top-3 sets | `relp_moe_p10_shapley_{profile,scatter,sets}.png`, `..._qwen3sub8_*` |
 | 5 | "The router adds one channel" - decomposition of RelP's early-site error by model; routing statistics vs exact effect | `relp_moe_p10_rules.png`, Phase 8 decomposition table, `relp_moe_p10_routing.png` |
 | 6 | "The tests reward different units" - single-unit anatomy, units for 50 %, rescue vs keep_cf | `relp_moe_p10_tests_{anatomy,interaction,curves}.png` |
 
@@ -319,12 +333,53 @@ and presentation types but no review scores. Every entry carries its read status
 5. **"Everyone evaluates differently"** (Miller et al. Table 2): how prior MoE-attribution and circuit papers chose unit, direction,
    reference, frozen rest and test; motivates our 2 x 2.
 
-### 7.4 Reviewer expectations and venue rules
+### 7.4 Reviewer expectations and venue rules (`docs/lit/paper_reviewer_expectations.md`)
 
-_Pending the fifth report (`docs/lit/paper_reviewer_expectations.md`)._ What the exemplar studies inferred from what accepted papers
-pre-empt (not from reviews): several MoE families plus a sentence on scale; dense controls matched by family for every MoE-vs-dense claim;
-interventional evidence beyond routing statistics; a matched-random row in every causal claim; a practical pay-off; one named thesis; no
-quantised weights; Shapley baselines (Vaidyanathan et al.'s "Slaying the Hydra" v2 was revised after review to add sampled Shapley values).
+**ICML 2027 rules** (read on icml.cc by the agent, 2026-12-07; re-check after **2026-12-15**, when the call says submission-process updates
+will be announced):
+- abstract 2027-01-14, paper 2027-01-22, both 23:59 AoE, strict; the author list is fixed at the abstract deadline; first-stage rejections
+  by 02-23, decisions 05-03;
+- 8 pages; references, impact statement and appendix unlimited; camera-ready 9 pages; **Impact Statement and a mandatory AI Disclosure
+  Statement** (how AI was used and how results were checked: this project used agents for code, analyses, literature and drafting, so
+  state the verification - bit-identical engines, the outside-engine replication, the cross-check with the authors' code, the noise floor);
+- arXiv allowed; code as an anonymised zip or a frozen anonymous branch, never a link to the project repository; reproducibility "will be
+  taken into account";
+- **rebuttal: three rounds of at most 5,000 characters, no revised PDF** -> every control a reviewer may ask for must be in the submitted
+  appendix;
+- work public less than two months before 01-22 (after about 2026-11-22) is concurrent and need not be discussed; Xu et al. 2611.26075
+  (2026-11-19 per the literature review), Tigges et al. (Goodfire, 2026-11-10), Shabalin & Piotrowski 2610.24521 and Nguyen 2605.23080 are
+  older and must be discussed;
+- reviews of accepted papers become public (tone of the Arora et al. part matters beyond the decision);
+- **contribution types (new):** authors choose General, Theory, Application-driven, Concept and Feasibility, Negative Results, **Datasets,
+  Evaluations and Benchmarks (DEB)** or Position. DEB covers "auditing or stress testing machine learning systems", "identifying ...
+  failure modes in widely used benchmarks or evaluations" and "evaluation focused empirical analyses that lead to new scientific
+  understanding", needs no new method, and asks authors to "clearly state what scientific claims the ... evaluation supports and explain
+  the assumptions and limitations". Reviewers are told not to ask for evidence that would turn a paper into another type. **S+B fits DEB:**
+  the comparison is the evaluation, the threshold explanation is the "new scientific understanding", the 2 x 2 of tests and the failure of
+  single-patch references are "failure modes of evaluations". It removes the objection that hurt evaluation papers most ("no new method",
+  "workshop paper"). B alone would be General.
+- COLM 2027 and NeurIPS 2027 dates not announced; ICML and COLM in parallel break the dual-submission rule; a first-stage ICML rejection
+  (02-23) still leaves COLM; ICML -> NeurIPS is the natural chain. Do not split the work into two ICML submissions.
+
+**Objections to expect** (15 digests of public reviews from Hugging Face mirrors of OpenReview with papercopilot scores; ranked for S+B):
+
+| # | objection (where it recurs) | covered? | pre-emption |
+|---|---|---|---|
+| O1 | "The MoE framing is incidental; the findings mirror dense models" (SAFEx: "whether the MoE-specific framing is essential or incidental"; Monet; cross-layer routing) - our own dense result feeds it | partly | pose the question in the paper and answer it: practitioners attribute at expert level and read routing statistics as attributions; we test whether that is safe. Dense-vs-MoE column in the main table; say which findings are general and which MoE-specific (routing channel, routing statistics, expert units, E / k size illusion) |
+| O2 | "A leaderboard without insight" (EAP-GP) | yes | the threshold / coalition section in the main text, not the appendix |
+| O3 | "Too much; fragmented; the main contribution is hard to find" (Optimal ablation: "trying to do so much in nine pages"; cross-layer routing: "Fragmented Narrative"; Scaling SFC) | partly | one thesis, 3-4 claims, one figure each, fixed vocabulary; main text on 4 MoE + 3 dense models |
+| O4 | missing baselines (AtP*, learned masks, MIB, random / bottom-K rows) | partly | AtP* reduces to AtP + GradDrop for expert / neuron units (its QK fix concerns attention nodes): run GradDrop or argue it in the methods table; add bottom-K and random rows; position against MIB |
+| O5 | "No ground truth; your reference is unreliable" (Optimal ablation: "Importance is not well-defined"; Have Faith) | yes | define the estimand (held-out effect of the top-K set under three interventions) in § 2; say in one paragraph why single-patch agreement is not the criterion (noise floor figure, coalitions); avoid the word "importance" |
+| O6 | metric validity; novelty vs MIB / Zhang & Nanda / Miller et al. | partly | formal definitions; **prove the AND / OR statements ourselves**: reviewers of Chen et al. (NeurIPS 2025, scores 2-5) called its corollaries "not quite rigorous", so do not lean on its Cor. 1; map our names to MIB's (CPR / CMD); novelty table |
+| O7 | generality: does the coalition structure generalise? (it holds in 3 of 7 models); SVA-only Shapley; top-2 confound | partly | report the prevalence (additive / threshold / AND / none) and its predictor as the finding; routing-design table; state the single-token-task limit |
+| O8 | Shapley design choices (player set = units at the changed token in layers 0-2; denoising game) | partly | sensitivity of the class to the player set and the game direction (CPU from the all-subset data where possible) |
+| O9 | tone of the Arora et al. reproduction (ICML 2026 spotlight; its authors are a likely reviewer pool) | yes | lead with what reproduces; "as released"; no "bug" in the abstract; an upstream bug report under a personal account during review could de-anonymise us (D6) |
+| O10 | statistics and cost | yes | CIs, significance-aware cell counts ("best or not significantly worse"), cost in forward-equivalents with the implementation caveat (in our streamed engine exhaustive patching is cheaper than 8-step IG on Mixtral) |
+| O11 | reusability (a DEB presentation criterion) | partly | release the harness: tasks, pairs, unit definitions, scripts, per-cell results, the all-subset values |
+
+Also inferred by the exemplar studies from what accepted papers pre-empt: several MoE families plus a sentence on scale; matched-random
+rows in every causal claim; a practical pay-off; no quantised weights; Shapley baselines (Vaidyanathan et al.'s "Slaying the Hydra" v2 was
+revised after review to add sampled Shapley values).
 
 ## 8. Before writing: logistics
 
@@ -333,22 +388,34 @@ quantised weights; Shapley baselines (Vaidyanathan et al.'s "Slaying the Hydra" 
 - **Decide the units and tests first** (D3, D4 below): every figure depends on them.
 - **Optional gap runs** (each 1-3 GPU-h, only if the outline uses them): signed RelP + input interpolation and gradient on the non-SVA tasks;
   keep with routing held at the unablated run (would make § 5's "routing switches do not explain the keep collapse" a direct test).
-- **Double-blind:** the GitHub repository KenSu223/MOE is public and contains these results and notes; the submission must not link to it,
-  and the team may want to make it private or prepare an anonymised code release (decision for the user).
-- **Timeline to ICML 2027** (abstract 2027-01-14, paper 2027-01-22; re-check the call): storyline and outline frozen by 12-11; paper
-  figures and `numbers.json` by 12-18; draft v0 of §§ 2-7 by 12-24; introduction, related work, appendix by 01-05; internal review 01-05 to
-  01-12; abstract 01-14; submission 01-22.
+- **Controls reviewers will ask for, frozen in the appendix before 01-22** (no revised PDF in the rebuttal; section 7.4): AtP* for
+  expert / neuron units (= AtP + GradDrop; run it, ~1-2 GPU-h, or argue it in Table 1); bottom-K rows next to the matched-random rows;
+  bootstrap CIs and "best or not significantly worse" cell counts; sensitivity of the early-site class and of the Shapley agreement to
+  the player set and the game direction (CPU where the all-subset data allow); method orders under H, G, CMD and the per-test areas; a
+  routing-design table (experts, k, shared experts, upcycled or not, per model); cost in forward-equivalents with the implementation
+  caveat.
+- **Proofs.** State and prove the game-form statements ourselves (Proposition 1 with its corollary, Observation 2), proofs in the appendix;
+  reviewers called Chen et al.'s corollaries informal.
+- **Double-blind:** the GitHub repository KenSu223/MOE is public, contains these results and notes, and a web search for Lu et al. already
+  returns it. The submission must not link to it; code goes in as an anonymised zip or a frozen anonymous branch. Whether to make the
+  repository private before submission is the user's decision. An upstream bug report to the RelP authors under a personal account would
+  also reveal us (D6).
+- **AI disclosure** (mandatory): draft it early, with the verification chain.
+- **Timeline to ICML 2027** (abstract 2027-01-14, paper 2027-01-22; re-check icml.cc after 12-15): storyline, contribution type and outline
+  frozen by 12-11; paper figures, `numbers.json` and the reviewer controls by 12-18; draft v0 of §§ 2-7 by 12-24; introduction, related
+  work, appendix, proofs, impact and AI statements by 01-05; internal review 01-05 to 01-12; abstract 01-14; submission 01-22.
 
 ## 9. Decisions for the team
 
 1. Storyline: S+B (recommended), S as is, or another option of section 3.1; within S+B, results first (scoreboard, then "why";
    recommended) or theory first.
-2. Title shape: claim ("Coalitions, Not Routers ..."), testbed ("Experts as Ground Truth ..."), or question ("Do attribution methods
-   transfer ...").
+2. Title shape: claim ("Thresholds, Not Routers ..." / "Coalitions, Not Routers ..."), testbed ("Experts as Ground Truth ..."), or question
+   ("Do attribution methods transfer ...").
+2a. ICML contribution type: Datasets, Evaluations and Benchmarks (recommended for S+B, section 7.4) or General.
 2b. Figure 1: concept + real site (recommended) or the headline result (error decomposition MoE vs dense + scoreboard).
 2c. Whether to run the five CPU analyses of section 7.3 (all on disk; 7.3.1 and 7.3.2 matter most, because they decide how strongly § 4 can
    state the boundary of the IG-Shapley link).
 3. D3 (tests and summary score) and D4 (headline unit) from the Phase 10 report section 10.
 4. Venue: ICML 2027 vs COLM 2027 (the 2026-12-14 checkpoint in the Phase 10 plan).
-5. Whether to run the two optional gap experiments.
-6. Repository visibility / anonymised code release.
+5. Whether to run the two optional gap experiments and the reviewer controls of section 8 (AtP* / GradDrop, bottom-K rows).
+6. Repository visibility before submission / anonymised code release; no upstream bug report during review (D6).

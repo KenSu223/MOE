@@ -742,6 +742,9 @@ Three patterns were used and are documented in PLAYBOOK.md:
 - Phase 10 literature: `docs/relp_moe_literature_review.md` (synthesis by paper question, novelty table, corrections), topic reviews
   `docs/lit/{moe_attribution_novelty,ig_methods,relp_rules,circuit_evaluation,moe_specialisation,early_experts,llama_moe_candidates}.md`,
   merged BibTeX `docs/lit/references.bib`.
+- Paper plan for ICML 2027 (2026-12-07): `docs/paper_storyline_icml2027.md` (storyline options, recommended S+B outline, figures, cut list,
+  positioning, reviewer controls, ICML 2027 rules, decisions); exemplar / reviewer studies `docs/lit/paper_exemplars_{benchmarks,moe,theory,findings}.md`,
+  `docs/lit/paper_reviewer_expectations.md`.
 - Phase 10 (paper plan): `docs/relp_moe_phase10_plan.md` (meeting notes of the week of 2026-11-23 verbatim, note -> evidence -> gap
   table, paper outline under Sarah's storyline, literature seed scan, work items L / A / X, decisions, timeline, live status).
 - `results/REPORT.md` base deliverable: sections 1–8 plus 6b (Mixtral without BOS).
