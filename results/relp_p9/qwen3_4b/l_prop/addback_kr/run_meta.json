@@ -1,0 +1,154 @@
+{
+  "utc": "2026-11-24T22:04:27.249292+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py",
+    "addback",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "--manifest-dir",
+    "data/relp_p9/qwen3_4b_l_prop_v1",
+    "--task",
+    "l_prop",
+    "--base-dir",
+    "results/relp_p9/qwen3_4b/l_prop",
+    "--nominate",
+    "--keep-remove",
+    "--kr-patch-rankings",
+    "exact_signed",
+    "relp_signed",
+    "ig_signed",
+    "random",
+    "--kr-gb",
+    "8"
+  ],
+  "task": "l_prop",
+  "script_sha256": "23269e9a4812d1ff82fc07432d8df1914a9b9de44e5b3dbe8b0f6d7e9a78cd4c",
+  "p8_module_sha256": "d28a12caa9cd131f1f8ce57ab3d34c253b3c921bf9690033904292177385a8c5",
+  "status": "complete",
+  "manifest_sha256": "fe7022611904d083ddc64c31de4b8e4ea8ee6aa0782089756e42b29ae3d062b9",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_dense_stream.DenseStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (Qwen3DecoderLayer / MistralDecoderLayer)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1"
+      },
+      "generation_config.json": {
+        "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      },
+      "model-00001-of-00003.safetensors": {
+        "size": 3957900840,
+        "mtime_ns": 1794989119045768751
+      },
+      "model-00002-of-00003.safetensors": {
+        "size": 3987450520,
+        "mtime_ns": 1794989119608739170
+      },
+      "model-00003-of-00003.safetensors": {
+        "size": 99630640,
+        "mtime_ns": 1794989115146973615
+      },
+      "model.safetensors.index.json": {
+        "sha256": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "tokenizer_config.json": {
+        "sha256": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416"
+  },
+  "verification_sha256": "d053373d63cd2cbec8d5aeb86aba0239a3c51d5931c8185854b4d62ffbfa1d91",
+  "seconds": 128.13013339042664,
+  "rows": 226,
+  "budgets": {
+    "role": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "all": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ]
+  },
+  "p10_module_sha256": "ed76041574a406402036b2d5bb92f75c281a09fb5a30419c9127a8362078e0c3",
+  "interventions": "keep: input A, every MoE unit at every non-special position except the selected ones := class mean of q (routed experts only); remove: input A, only the selected units := class mean; empty: all units := class mean",
+  "mean_classes": "0 subject role (last changed token), 1 final token, 2 first non-special position, 3 other non-special positions (pooled)",
+  "baseline_defs": {
+    "cal_clean": "calibration split, clean inputs A (SVA mean_q_routed by position class)",
+    "patch_batch": "evaluated rows (validation + test), patch inputs B (Arora et al.'s variant, by position class)"
+  },
+  "normalization": "(m - m_empty) / (m_A - m_empty), ratio of means; keep = faithfulness, remove = completeness (remaining)",
+  "baselines": [
+    "cal_clean",
+    "patch_batch"
+  ],
+  "patch_batch_rankings": [
+    "exact_signed",
+    "ig_signed",
+    "random",
+    "relp_signed"
+  ],
+  "classes": [
+    "subject",
+    "final",
+    "first",
+    "other"
+  ],
+  "mean_coverage": {
+    "cal_clean": {
+      "subject": 1.0,
+      "final": 1.0,
+      "first": 1.0,
+      "other": 1.0
+    },
+    "patch_batch": {
+      "subject": 1.0,
+      "final": 1.0,
+      "first": 1.0,
+      "other": 1.0
+    }
+  },
+  "evaluated": {
+    "role": {
+      "labels": 156,
+      "unique_masks": 52,
+      "mask_baseline_pairs": 74
+    },
+    "all": {
+      "labels": 71,
+      "unique_masks": 39,
+      "mask_baseline_pairs": 57
+    }
+  },
+  "pairs_per_pass": 87,
+  "kr_gb": 8.0,
+  "calibration_rows": 30,
+  "heldout_rows": 226,
+  "kr_seconds": 125.17199206352234
+}

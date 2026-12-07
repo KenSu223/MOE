@@ -1,0 +1,71 @@
+{
+  "utc": "2026-11-24T22:41:38.122532+00:00",
+  "command": [
+    "scripts/relp_moe_p10_x1_kcf.py",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f",
+    "--manifest-dir",
+    "data/relp_sva/llama31_8b_paper_v1",
+    "--task",
+    "rc",
+    "--verification",
+    "results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json",
+    "--phase7-dir",
+    "results/relp_sva_moe/llama31_8b/paper/rc",
+    "--output-dir",
+    "results/relp_sva_moe/llama31_8b/paper/rc/p10_kcf",
+    "--gb",
+    "7",
+    "--kinds",
+    "keep_cf"
+  ],
+  "task": "rc",
+  "status": "complete",
+  "script_sha256": "58a151c31a9b0e8ee57ec6e9ae1ae15537d809067d79b0c98b581bb9dfa93fee",
+  "p10_module_sha256": "ed76041574a406402036b2d5bb92f75c281a09fb5a30419c9127a8362078e0c3",
+  "p9_run_sha256": "be1969e5b18cc1bf360ed01b43457ce26790eb103f206096b84404a1cd40f1c2",
+  "seconds": 20.95043134689331,
+  "rows": 80,
+  "labels": 188,
+  "unique_masks": 48,
+  "masks_per_pass": 339,
+  "kinds": [
+    "keep_cf"
+  ],
+  "definitions": {
+    "keep_cf": "input A; every MoE unit outside the set := its value in the unintervened twin run B (frozen, full semantics incl. routing at the replaced site); the set runs live",
+    "remove_cf": "input A; the set := B's values (frozen), the rest live (= the add-back's noise)",
+    "empty_cf": "every unit at every non-special position := B's value"
+  },
+  "normalization": "(m - m_empty_cf) / (m_A - m_empty_cf), ratio of means",
+  "labels_from": "scripts/relp_moe_p9_run.py addback with a recording evaluate() (same rows, rankings, budgets, seeds)",
+  "diag": {
+    "budgets": [
+      20,
+      50,
+      200
+    ],
+    "rankings": [
+      "exact_signed",
+      "relp_signed",
+      "ig_signed",
+      "relp",
+      "ig_inputs",
+      "random"
+    ],
+    "random_seed": 101,
+    "splits": [
+      "validation"
+    ],
+    "rows": 40,
+    "labels": 12,
+    "kinds": [
+      "keep",
+      "remove",
+      "keep_cf"
+    ],
+    "mean": "SVA mean_q_routed per position (score_mean/aggregate.pt qmean)",
+    "switch_def": "top-k set differs from the unablated A run, counted at (layer, position) with position >= p0 (first position the intervention can change: first ablated position; twin kinds also >= the first position where A and B differ)",
+    "lost_mass_def": "sum over counted sites of sum_{e routed in the unablated run} (w_unablated(e) - w_live(e)) (w_live = 0 if not routed)"
+  }
+}

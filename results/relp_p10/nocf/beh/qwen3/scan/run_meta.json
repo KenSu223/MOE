@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-25T17:24:20.754251+00:00",
+  "command": [
+    "scripts/relp_moe_p10_nocf_run.py",
+    "scan",
+    "--model",
+    "qwen3",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+    "--chunk",
+    "50"
+  ],
+  "script_sha256": "e86ab740273453901f1d9e915cd301e3de6690c3f5d515d77984b4f41fc68b71",
+  "status": "complete",
+  "seconds": 251.00974321365356,
+  "rows": 3000,
+  "selection": {
+    "code": {
+      "candidates": 1000,
+      "top1": 596,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    },
+    "en": {
+      "candidates": 1000,
+      "top1": 385,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    },
+    "de": {
+      "candidates": 1000,
+      "top1": 495,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    }
+  },
+  "metric": "centred logit: logit(target) - mean_v logit(v), final position"
+}

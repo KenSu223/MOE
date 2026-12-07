@@ -1,0 +1,95 @@
+{
+  "utc": "2026-11-25T10:22:42.603473+00:00",
+  "command": [
+    "scripts/relp_moe_p10_methods_run3.py",
+    "neurons",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "--manifest-dir",
+    "data/relp_p9/olmoe_l_bind_v1",
+    "--task",
+    "l_bind",
+    "--base-dir",
+    "results/relp_p9/olmoe/l_bind",
+    "--chunk",
+    "30",
+    "--group-batch",
+    "4"
+  ],
+  "task": "l_bind",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_stream.StreamRelP (layer streaming)",
+    "native_reference": "transformers eager attention + eager experts (HF reference loop)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "21dc57233d4664eccd9734f5d46563a3716ff88dea5be0d33483fc2df9ce1482"
+      },
+      "generation_config.json": {
+        "sha256": "b68343a5570728383de17e9177fc51c1315a118dde2b8a4053baeefd02f378ee"
+      },
+      "model-00001-of-00006.safetensors": {
+        "size": 4993992240,
+        "mtime_ns": 1794089034083096095
+      },
+      "model-00002-of-00006.safetensors": {
+        "size": 4992966080,
+        "mtime_ns": 1794089019568863973
+      },
+      "model-00003-of-00006.safetensors": {
+        "size": 4992966080,
+        "mtime_ns": 1794089008286460868
+      },
+      "model-00004-of-00006.safetensors": {
+        "size": 4992966416,
+        "mtime_ns": 1794089030744272736
+      },
+      "model-00005-of-00006.safetensors": {
+        "size": 4992966680,
+        "mtime_ns": 1794089024496603271
+      },
+      "model-00006-of-00006.safetensors": {
+        "size": 2711184968,
+        "mtime_ns": 1794088935600304786
+      },
+      "model.safetensors.index.json": {
+        "sha256": "0c1713a6cd423db918a95ec64e2145444d86b19b979075f8326129401ed1cb80"
+      },
+      "special_tokens_map.json": {
+        "sha256": "a6188c1e366f8ed715e60ff39c46a8c500fc33508e2affeb23e8c547c5853193"
+      },
+      "tokenizer.json": {
+        "sha256": "ff3f2a2fc3b88f6f8504650e2ebb8e018bc4206a90eb41f1a9ff351e02e44ff9"
+      },
+      "tokenizer_config.json": {
+        "sha256": "4054b570753cfb3a9fa6fe6f8fbcc0dd4e70d9b5976396ec9a28ebeeb682bf91"
+      }
+    }
+  },
+  "manifest_sha256": "051c9415a7d9ade3924296710a5d9be09a036462e810c68416ac6280d0a69a29",
+  "verification_sha256": "2c1c2b3511e0aba6d11a16a3ea13ff1d6d0f5ebeda28ce926fb80a5249cd0c14",
+  "script_sha256": "d5c48e9da8e1e7f98e9a59486e368c9bbf15b4972489eb424391bd813fd24639",
+  "p10_module_sha256": "dec6e62e59c6d7fcbf63984475616ed6e9b2c6d7f94b4c344298b2235c15bdad",
+  "status": "complete",
+  "seconds": 153.0548062324524,
+  "rows": 240,
+  "groups": 1,
+  "path_steps": 8,
+  "methods": [
+    "relp_B",
+    "grad_B",
+    "relp_path",
+    "ig_path",
+    "ig_std"
+  ],
+  "shape": "[L, 2 (subject, final), E, I]",
+  "score": "mean over discovery pairs of the per-neuron score at the role positions"
+}

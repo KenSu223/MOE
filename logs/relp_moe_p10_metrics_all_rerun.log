@@ -1,0 +1,24 @@
+== relp_moe_p10_metrics_data.py
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_metrics_data.py", line 262, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_metrics_data.py", line 183, in main
+    fr = fractions(model, task, held, rk, {k_: v for k_, v in bb.items() if k_ != "all"}, n_el)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_metrics_data.py", line 74, in fractions
+    flags = C.flags_of([order[:b] for b in bs], model, task)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_metrics_common.py", line 323, in flags_of
+    out[j, np.asarray(s, dtype=np.int64)] = True
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 9165932 is out of bounds for axis 1 with size 12288
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_metrics_all.py", line 54, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_metrics_all.py", line 46, in main
+    subprocess.run([py, str(C.ROOT / "scripts" / s)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/ubuntu/MOE/.venv-analysis/bin/python', '/home/ubuntu/MOE/scripts/relp_moe_p10_metrics_data.py']' returned non-zero exit status 1.

@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-25T17:42:43.136252+00:00",
+  "command": [
+    "scripts/relp_moe_p10_nocf_run.py",
+    "attr",
+    "--model",
+    "qwen3",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+    "--chunk",
+    "50"
+  ],
+  "script_sha256": "e86ab740273453901f1d9e915cd301e3de6690c3f5d515d77984b4f41fc68b71",
+  "status": "complete",
+  "seconds": 444.88954520225525,
+  "rows": {
+    "code": 100,
+    "en": 100,
+    "de": 100
+  },
+  "steps": 4,
+  "variants": [
+    "relp",
+    "grad",
+    "grad_rw"
+  ],
+  "arrays": "<variant>__<baseline>__{pf [n, L, E] sum over positions, final [n, L, E], pos [L, T, E] summed over rows}; F [n, K + 3] = metric at rows (mean-emb path 0..K, zero input, resample)",
+  "baselines": "path = mean-embedding input -> prompt (K steps, trapezoid); zero = all-zero embedding input (q = 0 exactly); resample = another random discovery prompt (its q estimates the dataset mean)"
+}

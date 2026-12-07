@@ -1,0 +1,579 @@
+2026-11-24T09:27:39Z START p10-methods-igact02-mistral7b-simple (waited 7s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (19s)
+igact done in 19s; completeness {'grad_rw_B': {'pearson': 0.6895629915106235, 'sum_ratio': 0.46506133675575256}, 'grad_rw_A': {'pearson': 0.8057372458017131, 'sum_ratio': 0.961175799369812}, 'relp_B': {'pearson': 0.6534786415424186, 'sum_ratio': 0.13043071329593658}, 'relp_A': {'pearson': 0.7729703080945887, 'sum_ratio': 0.16527697443962097}}
+2026-11-24T09:28:03Z END   p10-methods-igact02-mistral7b-simple rc=0 (24s)
+2026-11-24T09:28:33Z START p10-methods-x8-mistral7b-simple (waited 30s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:28:41Z END   p10-methods-x8-mistral7b-simple rc=0 (8s)
+2026-11-24T09:29:13Z START p10-methods-igact02-mistral7b-nounpp (waited 32s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (15s)
+igact done in 16s; completeness {'grad_rw_B': {'pearson': 0.8739716782502801, 'sum_ratio': 0.7401466965675354}, 'grad_rw_A': {'pearson': 0.9178712089283837, 'sum_ratio': 1.3919310569763184}, 'relp_B': {'pearson': 0.7894419491077255, 'sum_ratio': 0.2184266895055771}, 'relp_A': {'pearson': 0.8675777958193917, 'sum_ratio': 0.2806187570095062}}
+2026-11-24T09:29:34Z END   p10-methods-igact02-mistral7b-nounpp rc=0 (21s)
+2026-11-24T09:30:32Z START p10-methods-x8-mistral7b-nounpp (waited 58s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:30:40Z END   p10-methods-x8-mistral7b-nounpp rc=0 (8s)
+2026-11-24T09:31:37Z START p10-methods-igact02-mistral7b-rc (waited 57s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (18s)
+igact done in 18s; completeness {'grad_rw_B': {'pearson': 0.8887026768881329, 'sum_ratio': 0.6926292181015015}, 'grad_rw_A': {'pearson': 0.8727828447948317, 'sum_ratio': 1.2423332929611206}, 'relp_B': {'pearson': 0.637375833911705, 'sum_ratio': 0.2686077058315277}, 'relp_A': {'pearson': 0.7095414256030411, 'sum_ratio': 0.3320595920085907}}
+2026-11-24T09:32:01Z END   p10-methods-igact02-mistral7b-rc rc=0 (24s)
+2026-11-24T09:32:44Z START p10-methods-x8-mistral7b-rc (waited 43s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 3s (320 rows, route mismatches 0)
+2026-11-24T09:32:53Z END   p10-methods-x8-mistral7b-rc rc=0 (9s)
+2026-11-24T09:33:45Z START p10-methods-igact02-mistral7b-within_rc (waited 52s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (15s)
+igact done in 16s; completeness {'grad_rw_B': {'pearson': 0.9633882295954708, 'sum_ratio': 0.7890228033065796}, 'grad_rw_A': {'pearson': 0.9681692315262739, 'sum_ratio': 1.2747985124588013}, 'relp_B': {'pearson': -0.034542195317473524, 'sum_ratio': 0.5763867497444153}, 'relp_A': {'pearson': 0.1820491828747423, 'sum_ratio': 0.6647463440895081}}
+2026-11-24T09:34:07Z END   p10-methods-igact02-mistral7b-within_rc rc=0 (22s)
+2026-11-24T09:34:15Z START p10-methods-x8-mistral7b-within_rc (waited 8s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:34:24Z END   p10-methods-x8-mistral7b-within_rc rc=0 (9s)
+2026-11-24T12:53:06Z START p10-methods-igact10-mistral7b-simple (waited 898s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_igact10
+ig_activations_sel: endpoint records (13s)
+ig_activations_sel: pairs 20/100 (34s)
+ig_activations_sel: pairs 40/100 (56s)
+ig_activations_sel: pairs 60/100 (77s)
+ig_activations_sel: pairs 80/100 (98s)
+ig_activations_sel: pairs 100/100 (119s)
+igact done in 120s; completeness {'grad_rw_B': {'pearson': 0.8186269010734822, 'sum_ratio': 0.8483676910400391}, 'grad_rw_A': {'pearson': 0.7939632963190245, 'sum_ratio': 1.0465868711471558}, 'relp_B': {'pearson': 0.4807601696634274, 'sum_ratio': 0.7704797387123108}, 'relp_A': {'pearson': 0.5181501479505145, 'sum_ratio': 0.8052828311920166}}
+2026-11-24T12:55:22Z END   p10-methods-igact10-mistral7b-simple rc=0 (136s)
+2026-11-24T13:01:41Z START p10-methods-igact10-mistral7b-nounpp (waited 379s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_igact10
+ig_activations_sel: endpoint records (13s)
+ig_activations_sel: pairs 20/100 (50s)
+ig_activations_sel: pairs 40/100 (88s)
+ig_activations_sel: pairs 60/100 (126s)
+ig_activations_sel: pairs 80/100 (164s)
+ig_activations_sel: pairs 100/100 (202s)
+igact done in 203s; completeness {'grad_rw_B': {'pearson': 0.8937739293814593, 'sum_ratio': 0.8878163695335388}, 'grad_rw_A': {'pearson': 0.9521745935642418, 'sum_ratio': 1.1075592041015625}, 'relp_B': {'pearson': 0.5477697412918333, 'sum_ratio': 0.8574828505516052}, 'relp_A': {'pearson': 0.6057593575531287, 'sum_ratio': 0.9018909931182861}}
+2026-11-24T13:05:20Z END   p10-methods-igact10-mistral7b-nounpp rc=0 (219s)
+2026-11-24T13:06:38Z START p10-methods-igact10-mistral7b-rc (waited 78s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_igact10
+ig_activations_sel: endpoint records (3s)
+ig_activations_sel: pairs 20/100 (46s)
+ig_activations_sel: pairs 40/100 (90s)
+ig_activations_sel: pairs 60/100 (134s)
+ig_activations_sel: pairs 80/100 (178s)
+ig_activations_sel: pairs 100/100 (221s)
+igact done in 223s; completeness {'grad_rw_B': {'pearson': 0.9324022177131424, 'sum_ratio': 0.9076666831970215}, 'grad_rw_A': {'pearson': 0.9417394422324532, 'sum_ratio': 1.06626296043396}, 'relp_B': {'pearson': 0.5907575025400429, 'sum_ratio': 0.7867351174354553}, 'relp_A': {'pearson': 0.6305603245653759, 'sum_ratio': 0.8225511908531189}}
+2026-11-24T13:10:27Z END   p10-methods-igact10-mistral7b-rc rc=0 (229s)
+2026-11-24T13:46:30Z START p10-methods-igact10-mistral7b-within_rc (waited 2163s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_igact10
+ig_activations_sel: endpoint records (13s)
+ig_activations_sel: pairs 20/100 (53s)
+ig_activations_sel: pairs 40/100 (91s)
+ig_activations_sel: pairs 60/100 (129s)
+ig_activations_sel: pairs 80/100 (166s)
+ig_activations_sel: pairs 100/100 (204s)
+igact done in 205s; completeness {'grad_rw_B': {'pearson': 0.9812247770796538, 'sum_ratio': 0.9566357135772705}, 'grad_rw_A': {'pearson': 0.9710186979565162, 'sum_ratio': 1.059127688407898}, 'relp_B': {'pearson': 0.8433699528311607, 'sum_ratio': 0.904464602470398}, 'relp_A': {'pearson': 0.8559740432068526, 'sum_ratio': 0.9353816509246826}}
+2026-11-24T13:50:14Z END   p10-methods-igact10-mistral7b-within_rc rc=0 (224s)
+2026-11-24T17:18:58Z START p10-methods-addback-mistral7b-simple (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_addback
+13 rankings, 97 labels, 64 eligible units
+labels 97/97 (51s)
+addback done in 51s
+2026-11-24T17:19:55Z END   p10-methods-addback-mistral7b-simple rc=0 (57s)
+2026-11-24T17:19:55Z START p10-methods-addback-mistral7b-nounpp (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_addback
+13 rankings, 113 labels, 160 eligible units
+labels 56/113 (48s)
+labels 112/113 (94s)
+labels 113/113 (97s)
+addback done in 98s
+2026-11-24T17:21:38Z END   p10-methods-addback-mistral7b-nounpp rc=0 (103s)
+2026-11-24T17:21:38Z START p10-methods-addback-mistral7b-rc (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_addback
+13 rankings, 113 labels, 192 eligible units
+labels 48/113 (47s)
+labels 96/113 (93s)
+labels 113/113 (110s)
+addback done in 111s
+2026-11-24T17:23:35Z END   p10-methods-addback-mistral7b-rc rc=0 (117s)
+2026-11-24T17:23:35Z START p10-methods-addback-mistral7b-within_rc (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_addback
+13 rankings, 113 labels, 160 eligible units
+labels 56/113 (47s)
+labels 112/113 (94s)
+labels 113/113 (97s)
+addback done in 97s
+2026-11-24T17:25:18Z END   p10-methods-addback-mistral7b-within_rc rc=0 (103s)
+2026-11-24T23:07:29Z START p10-methods-neurons-mistral7b-simple (waited 379s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_neurons
+neurons: pairs 100/236 (28s)
+neurons: pairs 200/236 (44s)
+neurons: pairs 236/236 (56s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999966179356307, 'max_abs_diff': 0.0013945996761322021, 'ref_max_abs': 0.5346637964248657}
+2026-11-24T23:08:37Z END   p10-methods-neurons-mistral7b-simple rc=0 (68s)
+2026-11-24T23:14:21Z START p10-methods-naddback-mistral7b-simple (waited 344s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_naddback
+naddback: 10 rankings, 130 labels, 917504 eligible neurons, 80 held-out rows
+labels 113/130 (65s)
+labels 130/130 (76s)
+2026-11-24T23:15:54Z END   p10-methods-naddback-mistral7b-simple rc=0 (93s)
+2026-11-24T23:25:38Z START p10-methods-neurons-mistral7b-nounpp (waited 584s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_neurons
+neurons: pairs 100/300 (37s)
+neurons: pairs 200/300 (64s)
+neurons: pairs 300/300 (90s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999977245071013, 'max_abs_diff': 0.000720977783203125, 'ref_max_abs': 0.41586294770240784}
+2026-11-24T23:27:21Z END   p10-methods-neurons-mistral7b-nounpp rc=0 (103s)
+2026-11-24T23:31:37Z START p10-methods-naddback-mistral7b-nounpp (waited 256s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_naddback
+naddback: 10 rankings, 130 labels, 2293760 eligible neurons, 80 held-out rows
+labels 56/130 (54s)
+labels 112/130 (104s)
+labels 130/130 (121s)
+2026-11-24T23:33:55Z END   p10-methods-naddback-mistral7b-nounpp rc=0 (138s)
+2026-11-24T23:43:32Z START p10-methods-neurons-mistral7b-rc (waited 577s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_neurons
+neurons: pairs 100/300 (40s)
+neurons: pairs 200/300 (70s)
+neurons: pairs 300/300 (99s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999979004511182, 'max_abs_diff': 0.0005104541778564453, 'ref_max_abs': 0.4435923099517822}
+2026-11-24T23:45:21Z END   p10-methods-neurons-mistral7b-rc rc=0 (109s)
+2026-11-24T23:48:59Z START p10-methods-naddback-mistral7b-rc (waited 218s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_naddback
+naddback: 10 rankings, 130 labels, 2752512 eligible neurons, 80 held-out rows
+labels 48/130 (52s)
+labels 96/130 (101s)
+labels 130/130 (137s)
+2026-11-24T23:51:32Z END   p10-methods-naddback-mistral7b-rc rc=0 (153s)
+2026-11-24T23:59:22Z START p10-methods-neurons-mistral7b-within_rc (waited 470s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_neurons
+neurons: pairs 100/300 (38s)
+neurons: pairs 200/300 (64s)
+neurons: pairs 300/300 (90s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999985887156484, 'max_abs_diff': 0.0009150803089141846, 'ref_max_abs': 0.39158278703689575}
+2026-11-25T00:01:03Z END   p10-methods-neurons-mistral7b-within_rc rc=0 (101s)
+2026-11-25T00:04:15Z START p10-methods-naddback-mistral7b-within_rc (waited 192s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_naddback
+naddback: 10 rankings, 130 labels, 2293760 eligible neurons, 80 held-out rows
+labels 56/130 (53s)
+labels 112/130 (102s)
+labels 130/130 (119s)
+2026-11-25T00:06:23Z END   p10-methods-naddback-mistral7b-within_rc rc=0 (128s)
+2026-11-25T13:54:32Z START p10-methods-r3neurons-mistral7b-l_bind (waited 4058s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --chunk 30 --group-batch 4
+neurons: groups 1/1 (235s)
+neurons done (235s)
+2026-11-25T13:58:36Z END   p10-methods-r3neurons-mistral7b-l_bind rc=0 (244s)
+2026-11-25T14:04:22Z START p10-methods-r3naddback-mistral7b-l_bind (waited 346s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py naddback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --bucket-batch 4
+naddback: 6 rankings, 90 labels, 917504 eligible neurons (7s)
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 270, in main
+    collect(run_buckets(m, rows, job, a.bucket_batch), "neuron_role")
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in run_buckets
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in <lambda>
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 269, in job
+    return M.evaluate_roles_n(mp, A, Bb, tg, fo, rolepos, sub)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p10_methods.py", line 719, in evaluate_roles_n
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 142, in experts
+    q = (a * wt).to(self.dtype).detach()[:, None]
+         ~~^~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 22.06 GiB of which 775.44 MiB is free. Including non-PyTorch memory, this process has 21.29 GiB memory in use. Of the allocated memory 17.19 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-25T14:05:51Z END   p10-methods-r3naddback-mistral7b-l_bind rc=1 (89s)
+2026-11-25T14:10:27Z START p10-methods-r3naddback-mistral7b-l_bind (waited 276s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py naddback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --bucket-batch 1
+naddback: 6 rankings, 90 labels, 917504 eligible neurons (7s)
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 270, in main
+    collect(run_buckets(m, rows, job, a.bucket_batch), "neuron_role")
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in run_buckets
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in <lambda>
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 269, in job
+    return M.evaluate_roles_n(mp, A, Bb, tg, fo, rolepos, sub)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p10_methods.py", line 719, in evaluate_roles_n
+    forward_pass(m, [base] + groups)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 483, in forward_pass
+    g.h, rec = m.layer(g.h, w, g._cos, g._sin, g._mask, relp=g.relp,
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       pairs=g.pairs or g.record_dense_q, override=ov, out_patch=op)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_moe_stream.py", line 251, in layer
+    o, qp, cp = self.experts(xf, topi, topw, w, relp, pairs or bool(ovs))
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 142, in experts
+    q = (a * wt).to(self.dtype).detach()[:, None]
+         ~~^~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 22.06 GiB of which 775.44 MiB is free. Including non-PyTorch memory, this process has 21.29 GiB memory in use. Of the allocated memory 17.19 GiB is allocated by PyTorch, and 3.81 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-25T14:11:56Z END   p10-methods-r3naddback-mistral7b-l_bind rc=1 (89s)
+2026-11-25T14:17:08Z START p10-methods-fix-naddback-mistral7b-l_bind (waited 287s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3b.py naddback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --out-sub p10_naddback --pass-gb 4.0
+naddback: 6 rankings, 90 labels, 917504 eligible neurons (8s)
+plan: 3 label chunks x 1 buckets -> 9 clients in 9 passes (cap 108506 token-rows = 4.0 GB at 36864 B per token-row) (8s)
+passes 1/9 (40s)
+passes 2/9 (73s)
+passes 3/9 (106s)
+passes 4/9 (141s)
+passes 5/9 (176s)
+passes 6/9 (209s)
+passes 7/9 (244s)
+passes 8/9 (279s)
+passes 9/9 (311s)
+naddback done (312s)
+2026-11-25T14:22:29Z END   p10-methods-fix-naddback-mistral7b-l_bind rc=0 (321s)
+2026-11-26T00:29:44Z START p10lo-methods-cfrules-mistral7b-simple (waited 10s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_cfrules
+cfrules: pairs 236/236 (28s)
+2026-11-26T00:30:18Z END   p10lo-methods-cfrules-mistral7b-simple rc=0 (34s)
+2026-11-26T00:30:34Z START p10lo-methods-path-mistral7b-simple (waited 16s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_path
+path: pairs 100/236 (8s)
+path: pairs 200/236 (16s)
+path: pairs 236/236 (21s)
+2026-11-26T00:31:01Z END   p10lo-methods-path-mistral7b-simple rc=0 (27s)
+2026-11-26T00:31:17Z START p10lo-methods-repair-mistral7b-simple (waited 16s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_repair
+21 rankings, 145 labels, 64 eligible units
+labels 113/145 (55s)
+labels 145/145 (72s)
+addback done in 73s
+2026-11-26T00:32:36Z END   p10lo-methods-repair-mistral7b-simple rc=0 (79s)
+2026-11-26T00:33:15Z START p10lo-methods-cfrules-mistral7b-nounpp (waited 39s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_cfrules
+cfrules: pairs 300/300 (33s)
+2026-11-26T00:33:54Z END   p10lo-methods-cfrules-mistral7b-nounpp rc=0 (39s)
+2026-11-26T00:34:54Z START p10lo-methods-path-mistral7b-nounpp (waited 60s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_path
+path: pairs 100/300 (14s)
+path: pairs 200/300 (28s)
+path: pairs 300/300 (42s)
+2026-11-26T00:35:43Z END   p10lo-methods-path-mistral7b-nounpp rc=0 (49s)
+2026-11-26T00:36:30Z START p10lo-methods-repair-mistral7b-nounpp (waited 47s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_repair
+21 rankings, 169 labels, 160 eligible units
+labels 56/169 (48s)
+labels 112/169 (94s)
+labels 168/169 (141s)
+labels 169/169 (144s)
+addback done in 144s
+2026-11-26T00:39:00Z END   p10lo-methods-repair-mistral7b-nounpp rc=0 (150s)
+2026-11-26T00:44:13Z START p10lo-methods-cfrules-mistral7b-rc (waited 313s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_cfrules
+cfrules: pairs 300/300 (38s)
+2026-11-26T00:44:57Z END   p10lo-methods-cfrules-mistral7b-rc rc=0 (44s)
+2026-11-26T00:45:15Z START p10lo-methods-path-mistral7b-rc (waited 18s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_path
+path: pairs 100/300 (16s)
+path: pairs 200/300 (33s)
+path: pairs 300/300 (49s)
+2026-11-26T00:46:10Z END   p10lo-methods-path-mistral7b-rc rc=0 (56s)
+2026-11-26T00:46:29Z START p10lo-methods-repair-mistral7b-rc (waited 18s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_repair
+21 rankings, 169 labels, 192 eligible units
+labels 48/169 (47s)
+labels 96/169 (93s)
+labels 144/169 (138s)
+labels 169/169 (163s)
+addback done in 164s
+2026-11-26T00:49:19Z END   p10lo-methods-repair-mistral7b-rc rc=0 (170s)
+2026-11-26T00:49:36Z START p10lo-methods-cfrules-mistral7b-within_rc (waited 17s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_cfrules
+cfrules: pairs 300/300 (33s)
+2026-11-26T00:50:15Z END   p10lo-methods-cfrules-mistral7b-within_rc rc=0 (39s)
+2026-11-26T00:50:58Z START p10lo-methods-path-mistral7b-within_rc (waited 43s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_path
+path: pairs 100/300 (14s)
+path: pairs 200/300 (28s)
+path: pairs 300/300 (42s)
+2026-11-26T00:51:46Z END   p10lo-methods-path-mistral7b-within_rc rc=0 (48s)
+2026-11-26T00:53:24Z START p10lo-methods-repair-mistral7b-within_rc (waited 98s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_repair
+21 rankings, 169 labels, 160 eligible units
+labels 56/169 (47s)
+labels 112/169 (94s)
+labels 168/169 (140s)
+labels 169/169 (143s)
+addback done in 144s
+2026-11-26T00:55:53Z END   p10lo-methods-repair-mistral7b-within_rc rc=0 (149s)
+2026-11-26T17:37:30Z START p10lo-methods-r3rules-mistral7b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --bucket-batch 4
+buckets 4/7 (70s)
+buckets 7/7 (100s)
+rules done (101s)
+2026-11-26T17:39:15Z END   p10lo-methods-r3rules-mistral7b-l_ioi rc=0 (105s)
+2026-11-26T17:39:15Z START p10lo-methods-r3path-mistral7b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --chunk 40 --bucket-batch 4
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 159, in main
+    res = run_buckets(mv, disc, job, a.bucket_batch)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in run_buckets
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in <lambda>
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 149, in job
+    res = multi_backward(mp, gp, tri, pm[c0:c1].repeat(len(names), 1), ["relp", "grad_rw"])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 276, in multi_backward
+    dq = q_a.float() - q_b.float()
+         ~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 718.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 635.44 MiB is free. Including non-PyTorch memory, this process has 21.43 GiB memory in use. Of the allocated memory 20.15 GiB is allocated by PyTorch, and 967.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26T17:39:41Z END   p10lo-methods-r3path-mistral7b-l_ioi rc=1 (26s)
+2026-11-26T17:39:41Z START p10lo-methods-r3path-mistral7b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --chunk 15 --bucket-batch 1
+buckets 1/7 (15s)
+buckets 2/7 (62s)
+buckets 3/7 (84s)
+buckets 4/7 (108s)
+buckets 5/7 (125s)
+buckets 6/7 (139s)
+buckets 7/7 (158s)
+path done (158s)
+2026-11-26T17:42:23Z END   p10lo-methods-r3path-mistral7b-l_ioi rc=0 (162s)
+2026-11-26T17:42:23Z START p10lo-methods-r3addback-mistral7b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --bucket-batch 4
+addback: 24 rankings, 162 labels, 64 eligible role units (3s)
+buckets 4/7 (35s)
+buckets 7/7 (49s)
+rescue / disruption: labels 17/162 (49s)
+buckets 4/7 (82s)
+buckets 7/7 (97s)
+rescue / disruption: labels 34/162 (97s)
+buckets 4/7 (130s)
+buckets 7/7 (144s)
+rescue / disruption: labels 51/162 (145s)
+buckets 4/7 (178s)
+buckets 7/7 (192s)
+rescue / disruption: labels 68/162 (192s)
+buckets 4/7 (226s)
+buckets 7/7 (240s)
+rescue / disruption: labels 85/162 (240s)
+buckets 4/7 (274s)
+buckets 7/7 (288s)
+rescue / disruption: labels 102/162 (288s)
+buckets 4/7 (321s)
+buckets 7/7 (335s)
+rescue / disruption: labels 119/162 (335s)
+buckets 4/7 (368s)
+buckets 7/7 (382s)
+rescue / disruption: labels 136/162 (383s)
+buckets 4/7 (416s)
+buckets 7/7 (430s)
+rescue / disruption: labels 153/162 (430s)
+buckets 4/7 (450s)
+buckets 7/7 (459s)
+rescue / disruption: labels 162/162 (459s)
+class means: buckets 3/3 (461s)
+class means done (2s); share of (layer, expert) with >= 1 routed token per class: {'cal_clean': {'subject': 1.0, 'final': 1.0, 'first': 1.0, 'other': 1.0}} (461s)
+role: 162 labels -> 52 unique masks, 52 (mask, baseline) pairs, 17 per pass (461s)
+buckets 4/7 (493s)
+buckets 7/7 (507s)
+role: pairs 17/52 (49s, peak 8.5 GiB) (508s)
+buckets 4/7 (540s)
+buckets 7/7 (554s)
+role: pairs 34/52 (96s, peak 8.4 GiB) (554s)
+buckets 4/7 (586s)
+buckets 7/7 (601s)
+role: pairs 51/52 (142s, peak 8.4 GiB) (601s)
+buckets 4/7 (606s)
+buckets 7/7 (608s)
+role: pairs 52/52 (150s, peak 1.8 GiB) (608s)
+addback done (609s)
+2026-11-26T17:52:35Z END   p10lo-methods-r3addback-mistral7b-l_ioi rc=0 (612s)
+2026-11-26T17:52:35Z START p10lo-methods-r3rules-mistral7b-l_bind (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --bucket-batch 4
+rules done (98s)
+2026-11-26T17:54:16Z END   p10lo-methods-r3rules-mistral7b-l_bind rc=0 (101s)
+2026-11-26T17:54:16Z START p10lo-methods-r3path-mistral7b-l_bind (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --chunk 40 --bucket-batch 4
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 159, in main
+    res = run_buckets(mv, disc, job, a.bucket_batch)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in run_buckets
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in <lambda>
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 149, in job
+    res = multi_backward(mp, gp, tri, pm[c0:c1].repeat(len(names), 1), ["relp", "grad_rw"])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 276, in multi_backward
+    dq = q_a.float() - q_b.float()
+         ~~~~~~~~~~~~^~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.33 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.31 GiB is free. Including non-PyTorch memory, this process has 20.74 GiB memory in use. Of the allocated memory 18.28 GiB is allocated by PyTorch, and 2.15 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26T17:54:27Z END   p10lo-methods-r3path-mistral7b-l_bind rc=1 (11s)
+2026-11-26T17:54:27Z START p10lo-methods-r3path-mistral7b-l_bind (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --chunk 15 --bucket-batch 1
+path done (175s)
+2026-11-26T17:57:25Z END   p10lo-methods-r3path-mistral7b-l_bind rc=0 (178s)
+2026-11-26T17:57:25Z START p10lo-methods-r3addback-mistral7b-l_bind (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --bucket-batch 4
+addback: 24 rankings, 162 labels, 64 eligible role units (3s)
+rescue / disruption: labels 13/162 (44s)
+rescue / disruption: labels 26/162 (82s)
+rescue / disruption: labels 39/162 (125s)
+rescue / disruption: labels 52/162 (166s)
+rescue / disruption: labels 65/162 (207s)
+rescue / disruption: labels 78/162 (249s)
+rescue / disruption: labels 91/162 (290s)
+rescue / disruption: labels 104/162 (330s)
+rescue / disruption: labels 117/162 (371s)
+rescue / disruption: labels 130/162 (412s)
+rescue / disruption: labels 143/162 (453s)
+rescue / disruption: labels 156/162 (495s)
+rescue / disruption: labels 162/162 (516s)
+class means: buckets 1/1 (518s)
+class means done (2s); share of (layer, expert) with >= 1 routed token per class: {'cal_clean': {'subject': 1.0, 'final': 1.0, 'first': 1.0, 'other': 1.0}} (518s)
+role: 162 labels -> 45 unique masks, 45 (mask, baseline) pairs, 13 per pass (518s)
+role: pairs 13/45 (43s, peak 10.1 GiB) (559s)
+role: pairs 26/45 (82s, peak 10.1 GiB) (599s)
+role: pairs 39/45 (122s, peak 10.1 GiB) (638s)
+role: pairs 45/45 (142s, peak 7.1 GiB) (659s)
+addback done (659s)
+2026-11-26T18:08:28Z END   p10lo-methods-r3addback-mistral7b-l_bind rc=0 (663s)
+2026-11-26T18:08:28Z START p10lo-methods-r3rules-mistral7b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --bucket-batch 4
+buckets 4/16 (33s)
+buckets 8/16 (80s)
+buckets 12/16 (99s)
+buckets 16/16 (114s)
+rules done (114s)
+2026-11-26T18:10:25Z END   p10lo-methods-r3rules-mistral7b-e3_e2a rc=0 (117s)
+2026-11-26T18:10:25Z START p10lo-methods-r3path-mistral7b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --chunk 40 --bucket-batch 4
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 159, in main
+    res = run_buckets(mv, disc, job, a.bucket_batch)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in run_buckets
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in <lambda>
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 149, in job
+    res = multi_backward(mp, gp, tri, pm[c0:c1].repeat(len(names), 1), ["relp", "grad_rw"])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 276, in multi_backward
+    dq = q_a.float() - q_b.float()
+                       ~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.67 GiB. GPU 0 has a total capacity of 22.06 GiB of which 935.44 MiB is free. Including non-PyTorch memory, this process has 21.14 GiB memory in use. Of the allocated memory 18.63 GiB is allocated by PyTorch, and 2.17 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26T18:10:41Z END   p10lo-methods-r3path-mistral7b-e3_e2a rc=1 (16s)
+2026-11-26T18:10:41Z START p10lo-methods-r3path-mistral7b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --chunk 15 --bucket-batch 1
+buckets 1/16 (8s)
+buckets 2/16 (14s)
+buckets 3/16 (36s)
+buckets 4/16 (52s)
+buckets 5/16 (75s)
+buckets 6/16 (92s)
+buckets 7/16 (108s)
+buckets 8/16 (134s)
+buckets 9/16 (149s)
+buckets 10/16 (157s)
+buckets 11/16 (161s)
+buckets 12/16 (166s)
+buckets 13/16 (171s)
+buckets 14/16 (179s)
+buckets 15/16 (183s)
+buckets 16/16 (188s)
+path done (188s)
+2026-11-26T18:13:52Z END   p10lo-methods-r3path-mistral7b-e3_e2a rc=0 (191s)
+2026-11-26T18:13:52Z START p10lo-methods-r3addback-mistral7b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --bucket-batch 4
+addback: 24 rankings, 162 labels, 64 eligible role units (3s)
+buckets 4/14 (21s)
+buckets 8/14 (41s)
+buckets 12/14 (51s)
+buckets 14/14 (55s)
+rescue / disruption: labels 15/162 (55s)
+buckets 4/14 (72s)
+buckets 8/14 (91s)
+buckets 12/14 (100s)
+buckets 14/14 (104s)
+rescue / disruption: labels 30/162 (104s)
+buckets 4/14 (123s)
+buckets 8/14 (145s)
+buckets 12/14 (156s)
+buckets 14/14 (160s)
+rescue / disruption: labels 45/162 (160s)
+buckets 4/14 (179s)
+buckets 8/14 (200s)
+buckets 12/14 (210s)
+buckets 14/14 (215s)
+rescue / disruption: labels 60/162 (215s)
+buckets 4/14 (232s)
+buckets 8/14 (253s)
+buckets 12/14 (262s)
+buckets 14/14 (266s)
+rescue / disruption: labels 75/162 (266s)
+buckets 4/14 (285s)
+buckets 8/14 (306s)
+buckets 12/14 (316s)
+buckets 14/14 (320s)
+rescue / disruption: labels 90/162 (320s)
+buckets 4/14 (338s)
+buckets 8/14 (358s)
+buckets 12/14 (368s)
+buckets 14/14 (372s)
+rescue / disruption: labels 105/162 (372s)
+buckets 4/14 (391s)
+buckets 8/14 (412s)
+buckets 12/14 (422s)
+buckets 14/14 (427s)
+rescue / disruption: labels 120/162 (427s)
+buckets 4/14 (444s)
+buckets 8/14 (465s)
+buckets 12/14 (475s)
+buckets 14/14 (479s)
+rescue / disruption: labels 135/162 (479s)
+buckets 4/14 (498s)
+buckets 8/14 (519s)
+buckets 12/14 (529s)
+buckets 14/14 (533s)
+rescue / disruption: labels 150/162 (533s)
+buckets 4/14 (548s)
+buckets 8/14 (566s)
+buckets 12/14 (574s)
+buckets 14/14 (577s)
+rescue / disruption: labels 162/162 (577s)
+class means: buckets 4/8 (579s)
+class means: buckets 8/8 (581s)
+class means done (4s); share of (layer, expert) with >= 1 routed token per class: {'cal_clean': {'subject': 1.0, 'final': 1.0, 'first': 1.0, 'other': 1.0}} (581s)
+role: 162 labels -> 39 unique masks, 39 (mask, baseline) pairs, 15 per pass (581s)
+buckets 4/14 (600s)
+buckets 8/14 (621s)
+buckets 12/14 (631s)
+buckets 14/14 (635s)
+role: pairs 15/39 (58s, peak 6.8 GiB) (635s)
+buckets 4/14 (653s)
+buckets 8/14 (674s)
+buckets 12/14 (684s)
+buckets 14/14 (688s)
+role: pairs 30/39 (111s, peak 6.7 GiB) (688s)
+buckets 4/14 (700s)
+buckets 8/14 (713s)
+buckets 12/14 (720s)
+buckets 14/14 (723s)
+role: pairs 39/39 (145s, peak 4.6 GiB) (723s)
+addback done (723s)
+2026-11-26T18:25:58Z END   p10lo-methods-r3addback-mistral7b-e3_e2a rc=0 (726s)

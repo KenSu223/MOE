@@ -51,7 +51,7 @@ This phase follows up Phase 7 (`results/sections/relp_moe_sva.md`) with the ques
    | late experts | the half rule |
 
    - Per unit, agreement collapses with the number of later top-k sets a patch switches (Pearson 0.85-0.91 when it switches
-     0-5 sets, 0.06-0.26 when it switches more than about 10).
+     0-5 sets, 0.06-0.26 when it switches more than about 10). *[Count caveat (Phase 10 A11): see the note in 2.8.]*
    - Splitting pairs by how much the gates differ between the two runs does not isolate unreliable pairs. Unreliability is a
      property of units (early, subject-site, routing-switching), not of pairs or grammatical categories.
 6. **Router-aware attribution.**
@@ -289,7 +289,7 @@ The data show the opposite: going down the list, it is exact patching that becom
   - bf16 GEMM results depend on the batch shape, and a patched row runs the later layers in other shapes than the unpatched
     row.
   - Qwen3's top-8-of-128 router has near-ties that turn these rounding differences into switched experts. Qwen3 patches that
-    switch no later top-k set have SD 0.05-0.07; patches that do, 0.08-0.26.
+    switch no later top-k set have SD 0.05-0.07; patches that do, 0.08-0.26. *[Count caveat (Phase 10 A11): see the note in 2.8.]*
   - Single early-layer expert patches in Qwen3 are therefore mostly noise. Their 300-pair means are still usable down to
     about ±0.015.
 - **Common offset.**
@@ -402,6 +402,16 @@ many later top-k sets the exact patch switches (`results/tables/relp_moe_p8_swit
 | next (Qwen3 3-10, Mixtral 1-3) | 0.51-0.75 | 0.42-0.66 |
 | more (Qwen3 > 6-16, Mixtral > 2-3) | 0.06-0.26 | 0.09-0.49 |
 
+> **Caveat (added 2026-11-24, Phase 10 A11; logged 2026-11-23 17:52Z).** The switch count (`route_changes`) counts later (layer, position)
+> top-k sets that differ from the unpatched input run at ALL positions, including positions before the patched one. Those positions
+> receive identical inputs; they can only flip through bf16 differences between batch shapes at near-tied routers. Example: Qwen3 simple,
+> whole-layer-0 patch at the subject, median 55 switches although only 47 later top-k sets exist at the subject position; single layer-0
+> experts at the subject register 15-70 switches with effects of 0.00-0.05. An outside-engine replication on Mixtral (plain transformers,
+> `results/tables/relp_moe_p10_l0e002_hf.md` section 4) shows the same artefact: 0-2.1 flips per patched row before the patch position
+> against 13-35 at and after it for the L0E002 swap. So the bins above mix patch-caused switches with numerical flips (which also make
+> the exact value noisy, section 2.4); the count cannot show whether a patch moves later routing toward the source run's. The freeze
+> decomposition below (S2.3: natural vs later sets frozen) does not use the count and is unaffected.
+
 **Which frozen quantity causes the gap (S2.3).**
 - Each exact patch was re-run with later quantities held at the corrupted run's values (denoise; unit means over the first
   100 discovery pairs).
@@ -468,7 +478,7 @@ many later top-k sets the exact patch switches (`results/tables/relp_moe_p8_swit
   - units whose patch switches later experts;
   - strong late experts amplified by later layers.
 - **A usable rule:** trust RelP's scores for units whose patch switches no more than ~3 later top-k sets (in practice, late
-  layers and the final position); treat early subject-site scores as a lower bound.
+  layers and the final position); treat early subject-site scores as a lower bound. *[Count caveat (Phase 10 A11): see the note in 2.8.]*
 
 ### 2.9 Router-aware attribution (S2.6)
 
@@ -676,7 +686,7 @@ Rescue (share of the paired difference restored when only the K units carry the 
 
 - Every stage-2 finding about noise and reliability repeats: RelP's list is at least as reproducible as exact patching's; single
   early patches are of the size of their own repeat noise; agreement falls with later route switches; experts routed in one run
-  only agree less.
+  only agree less. *[Count caveat (Phase 10 A11): see the note in 2.8.]*
 - **RelP vs the plain gradient** (role units, Pearson with exact): 0.96 vs 0.94, 0.79 vs 0.69, 0.93 vs 0.91, 0.97 vs 0.97. At the
   final token in the last 8 layers the plain gradient also underestimates more (0.26-0.77 of exact vs RelP 0.78-1.00).
 
@@ -719,7 +729,7 @@ Rescue (share of the paired difference restored when only the K units carry the 
      unit one by one. This is the opposite of the usual assumption that patching is the ground truth and attribution its
      approximation.
 3. **Reliability lives in units, not in pairs.**
-   - The number of later top-k sets a patch switches predicts per-unit agreement (Pearson 0.85-0.91 vs 0.06-0.26).
+   - The number of later top-k sets a patch switches predicts per-unit agreement (Pearson 0.85-0.91 vs 0.06-0.26). *[Count caveat (Phase 10 A11): see the note in 2.8.]*
    - Forward-only gate differences do not separate reliable from unreliable pairs or categories.
    - Practical rule: trust late / final-position units; treat early subject-site scores as lower bounds.
 4. **Calibration of the half rule depends on perturbation size.** It is correct for small perturbations and underestimates large

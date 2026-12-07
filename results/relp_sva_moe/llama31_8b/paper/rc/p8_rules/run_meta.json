@@ -1,0 +1,127 @@
+{
+  "utc": "2026-11-24T02:01:29.962873+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p8_run.py",
+    "rules",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f",
+    "--manifest-dir",
+    "data/relp_sva/llama31_8b_paper_v1",
+    "--task",
+    "rc",
+    "--verification",
+    "results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json",
+    "--phase7-dir",
+    "results/relp_sva_moe/llama31_8b/paper/rc",
+    "--sub-rows",
+    "3000",
+    "--output-dir",
+    "results/relp_sva_moe/llama31_8b/paper/rc/p8_rules"
+  ],
+  "task": "rc",
+  "manifest_sha256": "91ee06eaa473f3528c0a851017244e0b7009af3f42fb66cdf695d178b1dbbf31",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_p10_llama_engine.LlamaStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (LlamaDecoderLayer, llama3 RoPE from LlamaRotaryEmbedding)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "54acfad3cffe057640904ca8a1e83525e6551c70c7a04c641f5a9eda0bbf64bd"
+      },
+      "generation_config.json": {
+        "sha256": "e645194d2dd27c86ed34a5a23f306c1a0fd79a42123c26551b7251c700a3379d"
+      },
+      "model-00001-of-00004.safetensors": {
+        "size": 4976698672,
+        "mtime_ns": 1795473826660863027
+      },
+      "model-00002-of-00004.safetensors": {
+        "size": 4999802720,
+        "mtime_ns": 1795473826599866153
+      },
+      "model-00003-of-00004.safetensors": {
+        "size": 4915916176,
+        "mtime_ns": 1795473820717167694
+      },
+      "model-00004-of-00004.safetensors": {
+        "size": 1168138808,
+        "mtime_ns": 1795473815466436840
+      },
+      "model.safetensors.index.json": {
+        "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b"
+      },
+      "special_tokens_map.json": {
+        "sha256": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc"
+      },
+      "tokenizer.json": {
+        "sha256": "76e48799b099d43365bd24ccd8ecc5aedac831718da780552f03b0a6eb4412aa"
+      },
+      "tokenizer_config.json": {
+        "sha256": "8004530facf809ac432114de2a4dcc65fcb632da5ec16d666091aeb6a2ee444a"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416",
+    "llama_engine_sha256": "0961e648320e18b8b24a85aa7c1e0239f123272f7bba0bf906fd3a82b4e128e8"
+  },
+  "verification_sha256": "94c9033a12c3f27f5ab64cd93041e8970eb1cf82f21d80cead045bd7f0925a3c",
+  "script_sha256": "475423e1ac42c8af4a53dd9d5f9f3649fae9f44b3ab13f3b7e17b1ba84a3abe6",
+  "p8_module_sha256": "d28a12caa9cd131f1f8ce57ab3d34c253b3c921bf9690033904292177385a8c5",
+  "patch_module_sha256": "1db02d24d11ca84790bebd7dc982bf31b1ac0171dbf5eaa145afae13e3bd6a6d",
+  "status": "complete",
+  "seconds": 67.57622838020325,
+  "rows": 300,
+  "tau_per_layer": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "seconds_B": 32.51397466659546,
+  "D1_B": {
+    "bit_identical": true,
+    "max_abs": 0.0,
+    "ref_max_abs": 4.532463073730469
+  },
+  "seconds_A": 32.428306102752686,
+  "D1_A": {
+    "bit_identical": true,
+    "max_abs": 0.0,
+    "ref_max_abs": 4.375626087188721
+  }
+}

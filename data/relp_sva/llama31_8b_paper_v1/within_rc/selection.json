@@ -1,0 +1,103 @@
+{
+  "task": "within_rc",
+  "signature": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "funnel": {
+    "raw": {
+      "train": 9600,
+      "test": 2400
+    },
+    "rejected_checks": {},
+    "eligible_signature": {
+      "train": 7777,
+      "test": 1943
+    },
+    "other_signature": 2280
+  },
+  "audit": {
+    "splits": {
+      "discovery": {
+        "rows": 300,
+        "unique_content": 284,
+        "unique_groups": 192,
+        "case_counts": {
+          "singular_singular": 79,
+          "singular_plural": 77,
+          "plural_singular": 72,
+          "plural_plural": 72
+        }
+      },
+      "calibration": {
+        "rows": 40,
+        "unique_content": 40,
+        "unique_groups": 38,
+        "case_counts": {
+          "singular_plural": 13,
+          "singular_singular": 12,
+          "plural_plural": 12,
+          "plural_singular": 3
+        }
+      },
+      "validation": {
+        "rows": 40,
+        "unique_content": 40,
+        "unique_groups": 39,
+        "case_counts": {
+          "plural_plural": 13,
+          "singular_plural": 12,
+          "singular_singular": 5,
+          "plural_singular": 10
+        }
+      },
+      "test": {
+        "rows": 40,
+        "unique_content": 40,
+        "unique_groups": 40,
+        "case_counts": {
+          "plural_plural": 8,
+          "singular_singular": 10,
+          "plural_singular": 11,
+          "singular_plural": 11
+        }
+      }
+    },
+    "overlaps": {
+      "discovery|calibration": {
+        "content_id": 4,
+        "group_id": 24
+      },
+      "discovery|validation": {
+        "content_id": 6,
+        "group_id": 26
+      },
+      "discovery|test": {
+        "content_id": 2,
+        "group_id": 20
+      },
+      "calibration|validation": {
+        "content_id": 1,
+        "group_id": 7
+      },
+      "calibration|test": {
+        "content_id": 2,
+        "group_id": 8
+      },
+      "validation|test": {
+        "content_id": 1,
+        "group_id": 3
+      }
+    }
+  },
+  "files_sha256": {
+    "discovery": "b9326d55b47bc683ea9824eaa94b58a2b56651209b82af100b505821e1e77a66",
+    "calibration": "c0a40387e3798f1f745240f7c754b1d31bf854e30bd17b0fcf3cd273626de88b",
+    "validation": "7c8fd0ed5f611cca1b8984e61b3ff69f2f4269bdbbd47860bd292b309a90c7dc",
+    "test": "0a903ff15cef2b68447b3aa846b2c308e2a419290865912eb1286afe364c1571"
+  }
+}

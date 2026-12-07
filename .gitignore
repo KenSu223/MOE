@@ -58,3 +58,18 @@ results/relp_moe_dev/p9_smoke*/**/*_part_[0-9]*.npz
 results/relp_dense_dev/**/aggregate*.pt
 results/relp_dense_dev/**/interventions.jsonl
 results/relp_xcheck/**/nodes_*.pt
+
+# Phase 10 (paper experiments): kept on the root disk only -
+#  neuron-level aggregates of the unpaired / no-counterfactual RelP runs (45 files, 6.2 GB), routing records (inputs of the GPU
+#  steps only), resumable chunk files merged row for row into the parquet beside them, the six largest X10 path-score files
+#  (77-111 MB; the add-back and analysis outputs beside them are committed) and a duplicate run3b check folder
+results/relp_p10/**/aggregate*.pt
+results/relp_p10/**/routes*.pt
+results/relp_p10/**/*_part_[0-9]*.npz
+results/relp_p8/qwen3/counterfact/p10_path/scores_path.npz
+results/relp_p9/qwen3/e3_e2a/p10_path/scores_path.npz
+results/relp_p9/qwen3/l_bind/p10_path/scores_path.npz
+results/relp_p9/qwen3/l_ioi/p10_path/scores_path.npz
+results/relp_sva_moe/qwen3/paper/nounpp/p10_path/scores_path.npz
+results/relp_sva_moe/qwen3/paper/rc/p10_path/scores_path.npz
+results/relp_p8/qwen3/counterfact/p10_naddback_check3b/

@@ -1,0 +1,234 @@
+2026-11-24T09:34:31Z START p10-methods-igact02-llama31_8b-simple (waited 7s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (19s)
+igact done in 19s; completeness {'grad_rw_B': {'pearson': 0.933469017735688, 'sum_ratio': 0.8886465430259705}, 'grad_rw_A': {'pearson': 0.9371333828125062, 'sum_ratio': 0.922400712966919}, 'relp_B': {'pearson': 0.9430365411605555, 'sum_ratio': 0.17930743098258972}, 'relp_A': {'pearson': 0.9398840525491627, 'sum_ratio': 0.18681636452674866}}
+2026-11-24T09:34:57Z END   p10-methods-igact02-llama31_8b-simple rc=0 (26s)
+2026-11-24T09:35:59Z START p10-methods-x8-llama31_8b-simple (waited 62s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:36:07Z END   p10-methods-x8-llama31_8b-simple rc=0 (8s)
+2026-11-24T09:37:09Z START p10-methods-igact02-llama31_8b-nounpp (waited 62s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (15s)
+igact done in 16s; completeness {'grad_rw_B': {'pearson': 0.9783547066403209, 'sum_ratio': 0.925626814365387}, 'grad_rw_A': {'pearson': 0.9808644283831726, 'sum_ratio': 1.0188276767730713}, 'relp_B': {'pearson': 0.9189793157641509, 'sum_ratio': 0.297221302986145}, 'relp_A': {'pearson': 0.922358396120316, 'sum_ratio': 0.32343539595603943}}
+2026-11-24T09:37:30Z END   p10-methods-igact02-llama31_8b-nounpp rc=0 (21s)
+2026-11-24T09:41:50Z START p10-methods-x8-llama31_8b-nounpp (waited 260s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 14s (320 rows, route mismatches 0)
+2026-11-24T09:42:12Z END   p10-methods-x8-llama31_8b-nounpp rc=0 (22s)
+2026-11-24T09:42:46Z START p10-methods-igact02-llama31_8b-rc (waited 34s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (18s)
+igact done in 18s; completeness {'grad_rw_B': {'pearson': 0.9657391429223134, 'sum_ratio': 0.885036289691925}, 'grad_rw_A': {'pearson': 0.9908595254587566, 'sum_ratio': 1.039543628692627}, 'relp_B': {'pearson': 0.9127342024515801, 'sum_ratio': 0.28270062804222107}, 'relp_A': {'pearson': 0.9172594035248716, 'sum_ratio': 0.30780237913131714}}
+2026-11-24T09:43:10Z END   p10-methods-igact02-llama31_8b-rc rc=0 (24s)
+2026-11-24T09:44:02Z START p10-methods-x8-llama31_8b-rc (waited 52s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 3s (320 rows, route mismatches 0)
+2026-11-24T09:44:11Z END   p10-methods-x8-llama31_8b-rc rc=0 (9s)
+2026-11-24T09:45:03Z START p10-methods-igact02-llama31_8b-within_rc (waited 52s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_igact_l02
+ig_activations_sel: endpoint records (0s)
+ig_activations_sel: pairs 40/40 (15s)
+igact done in 16s; completeness {'grad_rw_B': {'pearson': 0.9597425982512775, 'sum_ratio': 1.0144550800323486}, 'grad_rw_A': {'pearson': 0.9618282458822612, 'sum_ratio': 1.0461469888687134}, 'relp_B': {'pearson': 0.9594884734490091, 'sum_ratio': 0.22630900144577026}, 'relp_A': {'pearson': 0.9616703175323591, 'sum_ratio': 0.2358885109424591}}
+2026-11-24T09:45:24Z END   p10-methods-igact02-llama31_8b-within_rc rc=0 (21s)
+2026-11-24T09:45:36Z START p10-methods-x8-llama31_8b-within_rc (waited 12s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:45:45Z END   p10-methods-x8-llama31_8b-within_rc rc=0 (9s)
+2026-11-24T13:53:37Z START p10-methods-igact10-llama31_8b-simple (waited 203s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_igact10
+ig_activations_sel: endpoint records (13s)
+ig_activations_sel: pairs 20/100 (34s)
+ig_activations_sel: pairs 40/100 (56s)
+ig_activations_sel: pairs 60/100 (77s)
+ig_activations_sel: pairs 80/100 (98s)
+ig_activations_sel: pairs 100/100 (119s)
+igact done in 119s; completeness {'grad_rw_B': {'pearson': 0.9542070258406687, 'sum_ratio': 0.9505420923233032}, 'grad_rw_A': {'pearson': 0.9677714877693737, 'sum_ratio': 1.0085361003875732}, 'relp_B': {'pearson': 0.6340078896394161, 'sum_ratio': 0.6230071783065796}, 'relp_A': {'pearson': 0.6430009074170963, 'sum_ratio': 0.6410639882087708}}
+2026-11-24T13:55:54Z END   p10-methods-igact10-llama31_8b-simple rc=0 (137s)
+2026-11-24T14:00:16Z START p10-methods-igact10-llama31_8b-nounpp (waited 262s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_igact10
+ig_activations_sel: endpoint records (13s)
+ig_activations_sel: pairs 20/100 (50s)
+ig_activations_sel: pairs 40/100 (89s)
+ig_activations_sel: pairs 60/100 (127s)
+ig_activations_sel: pairs 80/100 (165s)
+ig_activations_sel: pairs 100/100 (202s)
+igact done in 203s; completeness {'grad_rw_B': {'pearson': 0.9835044781897752, 'sum_ratio': 0.9496071934700012}, 'grad_rw_A': {'pearson': 0.9874099858783819, 'sum_ratio': 1.0137882232666016}, 'relp_B': {'pearson': 0.7582303449612129, 'sum_ratio': 0.6971762180328369}, 'relp_A': {'pearson': 0.7754682540509723, 'sum_ratio': 0.7219043374061584}}
+2026-11-24T14:03:56Z END   p10-methods-igact10-llama31_8b-nounpp rc=0 (220s)
+2026-11-24T14:13:22Z START p10-methods-igact10-llama31_8b-rc (waited 566s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_igact10
+ig_activations_sel: endpoint records (13s)
+ig_activations_sel: pairs 20/100 (57s)
+ig_activations_sel: pairs 40/100 (101s)
+ig_activations_sel: pairs 60/100 (145s)
+ig_activations_sel: pairs 80/100 (189s)
+ig_activations_sel: pairs 100/100 (232s)
+igact done in 233s; completeness {'grad_rw_B': {'pearson': 0.9870978581776253, 'sum_ratio': 0.9533042907714844}, 'grad_rw_A': {'pearson': 0.9930883578723185, 'sum_ratio': 1.0310014486312866}, 'relp_B': {'pearson': 0.7317188932304433, 'sum_ratio': 0.67302405834198}, 'relp_A': {'pearson': 0.7490328206062931, 'sum_ratio': 0.695684552192688}}
+2026-11-24T14:17:32Z END   p10-methods-igact10-llama31_8b-rc rc=0 (250s)
+2026-11-24T14:23:31Z START p10-methods-igact10-llama31_8b-within_rc (waited 359s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_igact10
+ig_activations_sel: endpoint records (13s)
+ig_activations_sel: pairs 20/100 (51s)
+ig_activations_sel: pairs 40/100 (89s)
+ig_activations_sel: pairs 60/100 (127s)
+ig_activations_sel: pairs 80/100 (165s)
+ig_activations_sel: pairs 100/100 (203s)
+igact done in 204s; completeness {'grad_rw_B': {'pearson': 0.9769569149625005, 'sum_ratio': 0.9826862215995789}, 'grad_rw_A': {'pearson': 0.9793982561004816, 'sum_ratio': 1.023171305656433}, 'relp_B': {'pearson': 0.6675159757577648, 'sum_ratio': 0.6411613821983337}, 'relp_A': {'pearson': 0.6757823387519414, 'sum_ratio': 0.6559650897979736}}
+2026-11-24T14:27:12Z END   p10-methods-igact10-llama31_8b-within_rc rc=0 (221s)
+2026-11-24T17:25:18Z START p10-methods-addback-llama31_8b-simple (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_addback
+13 rankings, 97 labels, 64 eligible units
+labels 97/97 (49s)
+addback done in 50s
+2026-11-24T17:26:15Z END   p10-methods-addback-llama31_8b-simple rc=0 (57s)
+2026-11-24T17:26:15Z START p10-methods-addback-llama31_8b-nounpp (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_addback
+13 rankings, 113 labels, 160 eligible units
+labels 56/113 (47s)
+labels 112/113 (94s)
+labels 113/113 (97s)
+addback done in 97s
+2026-11-24T17:27:58Z END   p10-methods-addback-llama31_8b-nounpp rc=0 (103s)
+2026-11-24T17:27:58Z START p10-methods-addback-llama31_8b-rc (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_addback
+13 rankings, 113 labels, 192 eligible units
+labels 48/113 (47s)
+labels 96/113 (92s)
+labels 113/113 (110s)
+addback done in 110s
+2026-11-24T17:29:55Z END   p10-methods-addback-llama31_8b-rc rc=0 (117s)
+2026-11-24T17:29:55Z START p10-methods-addback-llama31_8b-within_rc (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_addback
+13 rankings, 113 labels, 160 eligible units
+labels 56/113 (47s)
+labels 112/113 (94s)
+labels 113/113 (97s)
+addback done in 97s
+2026-11-24T17:31:38Z END   p10-methods-addback-llama31_8b-within_rc rc=0 (103s)
+2026-11-25T00:13:02Z START p10-methods-neurons-llama31_8b-simple (waited 399s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_neurons
+neurons: pairs 100/300 (28s)
+neurons: pairs 200/300 (44s)
+neurons: pairs 300/300 (61s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999928982281346, 'max_abs_diff': 0.0020835697650909424, 'ref_max_abs': 0.6427663564682007}
+2026-11-25T00:14:12Z END   p10-methods-neurons-llama31_8b-simple rc=0 (70s)
+2026-11-25T00:28:09Z START p10-methods-naddback-llama31_8b-simple (waited 837s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_naddback
+naddback: 10 rankings, 130 labels, 917504 eligible neurons, 80 held-out rows
+labels 113/130 (66s)
+labels 130/130 (77s)
+2026-11-25T00:29:37Z END   p10-methods-naddback-llama31_8b-simple rc=0 (88s)
+2026-11-25T00:36:27Z START p10-methods-neurons-llama31_8b-nounpp (waited 410s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_neurons
+neurons: pairs 100/300 (38s)
+neurons: pairs 200/300 (64s)
+neurons: pairs 300/300 (90s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999940206289756, 'max_abs_diff': 0.0021135136485099792, 'ref_max_abs': 0.47374847531318665}
+2026-11-25T00:38:11Z END   p10-methods-neurons-llama31_8b-nounpp rc=0 (104s)
+2026-11-25T00:57:05Z START p10-methods-naddback-llama31_8b-nounpp (waited 1134s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_naddback
+naddback: 10 rankings, 130 labels, 2293760 eligible neurons, 80 held-out rows
+labels 56/130 (55s)
+labels 112/130 (105s)
+labels 130/130 (122s)
+2026-11-25T00:59:18Z END   p10-methods-naddback-llama31_8b-nounpp rc=0 (133s)
+2026-11-25T01:19:57Z START p10-methods-neurons-llama31_8b-rc (waited 1239s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_neurons
+neurons: pairs 100/300 (41s)
+neurons: pairs 200/300 (70s)
+neurons: pairs 300/300 (99s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999965310493082, 'max_abs_diff': 0.0007049739360809326, 'ref_max_abs': 0.5746837258338928}
+2026-11-25T01:21:51Z END   p10-methods-neurons-llama31_8b-rc rc=0 (114s)
+2026-11-25T01:32:29Z START p10-methods-naddback-llama31_8b-rc (waited 638s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_naddback
+naddback: 10 rankings, 130 labels, 2752512 eligible neurons, 80 held-out rows
+labels 48/130 (52s)
+labels 96/130 (102s)
+labels 130/130 (137s)
+2026-11-25T01:34:58Z END   p10-methods-naddback-llama31_8b-rc rc=0 (149s)
+2026-11-25T01:47:53Z START p10-methods-neurons-llama31_8b-within_rc (waited 775s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_neurons
+neurons: pairs 100/300 (37s)
+neurons: pairs 200/300 (64s)
+neurons: pairs 300/300 (90s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999981091870436, 'max_abs_diff': 0.0015392228960990906, 'ref_max_abs': 0.6263434886932373}
+2026-11-25T01:49:36Z END   p10-methods-neurons-llama31_8b-within_rc rc=0 (103s)
+2026-11-25T01:57:37Z START p10-methods-naddback-llama31_8b-within_rc (waited 481s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_naddback
+naddback: 10 rankings, 130 labels, 2293760 eligible neurons, 80 held-out rows
+labels 56/130 (53s)
+labels 112/130 (102s)
+labels 130/130 (119s)
+2026-11-25T01:59:47Z END   p10-methods-naddback-llama31_8b-within_rc rc=0 (130s)
+2026-11-26T00:57:24Z START p10lo-methods-cfrules-llama31_8b-simple (waited 91s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_cfrules
+cfrules: pairs 300/300 (30s)
+2026-11-26T00:58:01Z END   p10lo-methods-cfrules-llama31_8b-simple rc=0 (37s)
+2026-11-26T01:06:35Z START p10lo-methods-path-llama31_8b-simple (waited 514s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_path
+path: pairs 100/300 (8s)
+path: pairs 200/300 (16s)
+path: pairs 300/300 (24s)
+2026-11-26T01:07:06Z END   p10lo-methods-path-llama31_8b-simple rc=0 (31s)
+2026-11-26T01:07:18Z START p10lo-methods-repair-llama31_8b-simple (waited 12s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_repair
+21 rankings, 145 labels, 64 eligible units
+labels 113/145 (55s)
+labels 145/145 (72s)
+addback done in 73s
+2026-11-26T01:08:37Z END   p10lo-methods-repair-llama31_8b-simple rc=0 (79s)
+2026-11-26T01:08:50Z START p10lo-methods-cfrules-llama31_8b-nounpp (waited 13s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_cfrules
+cfrules: pairs 300/300 (33s)
+2026-11-26T01:09:30Z END   p10lo-methods-cfrules-llama31_8b-nounpp rc=0 (40s)
+2026-11-26T01:14:02Z START p10lo-methods-path-llama31_8b-nounpp (waited 272s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_path
+path: pairs 100/300 (14s)
+path: pairs 200/300 (28s)
+path: pairs 300/300 (42s)
+2026-11-26T01:14:50Z END   p10lo-methods-path-llama31_8b-nounpp rc=0 (48s)
+2026-11-26T01:15:04Z START p10lo-methods-repair-llama31_8b-nounpp (waited 14s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_repair
+21 rankings, 169 labels, 160 eligible units
+labels 56/169 (48s)
+labels 112/169 (94s)
+labels 168/169 (141s)
+labels 169/169 (144s)
+addback done in 145s
+2026-11-26T01:17:35Z END   p10lo-methods-repair-llama31_8b-nounpp rc=0 (151s)
+2026-11-26T01:18:47Z START p10lo-methods-cfrules-llama31_8b-rc (waited 72s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_cfrules
+cfrules: pairs 300/300 (38s)
+2026-11-26T01:19:32Z END   p10lo-methods-cfrules-llama31_8b-rc rc=0 (45s)
+2026-11-26T01:21:50Z START p10lo-methods-path-llama31_8b-rc (waited 138s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_path
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run.py", line 555, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run.py", line 353, in main
+    r = multi_backward(m, gp, tri, pm[c0:c1].repeat(len(names), 1), vs)
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 276, in multi_backward
+    dq = q_a.float() - q_b.float()
+         ~~~~~~~~~~~~^~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.67 GiB. GPU 0 has a total capacity of 22.06 GiB of which 395.44 MiB is free. Including non-PyTorch memory, this process has 21.67 GiB memory in use. Of the allocated memory 15.15 GiB is allocated by PyTorch, and 6.21 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26T01:22:03Z END   p10lo-methods-path-llama31_8b-rc rc=1 (13s)
+2026-11-26T01:23:37Z START p10lo-methods-path-llama31_8b-rc (waited 94s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 30 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_path
+path: pairs 30/300 (8s)
+path: pairs 60/300 (15s)
+path: pairs 90/300 (22s)
+path: pairs 120/300 (29s)
+path: pairs 150/300 (36s)
+path: pairs 180/300 (44s)
+path: pairs 210/300 (51s)
+path: pairs 240/300 (58s)
+path: pairs 270/300 (65s)
+path: pairs 300/300 (72s)
+2026-11-26T01:24:56Z END   p10lo-methods-path-llama31_8b-rc rc=0 (79s)
+2026-11-26T01:35:04Z START p10lo-methods-repair-llama31_8b-rc (waited 608s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_repair
+21 rankings, 169 labels, 192 eligible units
+labels 48/169 (47s)
+labels 96/169 (93s)
+labels 144/169 (139s)
+labels 169/169 (163s)
+addback done in 164s
+2026-11-26T01:37:54Z END   p10lo-methods-repair-llama31_8b-rc rc=0 (170s)
+2026-11-26T01:38:15Z START p10lo-methods-cfrules-llama31_8b-within_rc (waited 21s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_cfrules
+cfrules: pairs 300/300 (33s)
+2026-11-26T01:38:55Z END   p10lo-methods-cfrules-llama31_8b-within_rc rc=0 (40s)
+2026-11-26T01:39:14Z START p10lo-methods-path-llama31_8b-within_rc (waited 19s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_path
+path: pairs 100/300 (14s)
+path: pairs 200/300 (28s)
+path: pairs 300/300 (42s)
+2026-11-26T01:40:02Z END   p10lo-methods-path-llama31_8b-within_rc rc=0 (48s)
+2026-11-26T01:40:17Z START p10lo-methods-repair-llama31_8b-within_rc (waited 15s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_repair
+21 rankings, 169 labels, 160 eligible units
+labels 56/169 (48s)
+labels 112/169 (94s)
+labels 168/169 (140s)
+labels 169/169 (143s)
+addback done in 144s
+2026-11-26T01:42:47Z END   p10lo-methods-repair-llama31_8b-within_rc rc=0 (150s)

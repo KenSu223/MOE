@@ -1,0 +1,94 @@
+{
+  "task": "simple",
+  "signature": [
+    -1,
+    0,
+    1
+  ],
+  "funnel": {
+    "raw": {
+      "train": 480,
+      "test": 120
+    },
+    "rejected_checks": {
+      "pair_length_mismatch": 90
+    },
+    "eligible_signature": {
+      "train": 413,
+      "test": 97
+    },
+    "other_signature": 0
+  },
+  "audit": {
+    "splits": {
+      "discovery": {
+        "rows": 300,
+        "unique_content": 115,
+        "unique_groups": 17,
+        "case_counts": {
+          "plural": 150,
+          "singular": 150
+        }
+      },
+      "calibration": {
+        "rows": 40,
+        "unique_content": 37,
+        "unique_groups": 15,
+        "case_counts": {
+          "plural": 22,
+          "singular": 18
+        }
+      },
+      "validation": {
+        "rows": 40,
+        "unique_content": 32,
+        "unique_groups": 14,
+        "case_counts": {
+          "singular": 17,
+          "plural": 23
+        }
+      },
+      "test": {
+        "rows": 40,
+        "unique_content": 34,
+        "unique_groups": 17,
+        "case_counts": {
+          "plural": 19,
+          "singular": 21
+        }
+      }
+    },
+    "overlaps": {
+      "discovery|calibration": {
+        "content_id": 33,
+        "group_id": 15
+      },
+      "discovery|validation": {
+        "content_id": 28,
+        "group_id": 14
+      },
+      "discovery|test": {
+        "content_id": 27,
+        "group_id": 17
+      },
+      "calibration|validation": {
+        "content_id": 11,
+        "group_id": 13
+      },
+      "calibration|test": {
+        "content_id": 10,
+        "group_id": 15
+      },
+      "validation|test": {
+        "content_id": 7,
+        "group_id": 14
+      }
+    }
+  },
+  "files_sha256": {
+    "discovery": "6c0f0ac1a4ed29db9e7dad445b5969041358138c9366dba6cbf3fc9171cd8f50",
+    "calibration": "6c31919cc7af5cb3c4f5b156b70c815ec502568dc4d5a3cb35abdbf0058b4ef0",
+    "validation": "a272d863c44c674fdb47f7e1aba8457f1b0e260bd4ea521e108fbbf35e32607b",
+    "test": "4e7ab1ad7e4a77e17ef59629c48ba6c419db83ec21ae78f2787931ee948608c2"
+  }
+}

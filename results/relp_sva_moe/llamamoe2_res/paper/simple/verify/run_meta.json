@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-25T15:22:45.435769+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py",
+    "verify",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202",
+    "--manifest-dir",
+    "data/relp_sva/llamamoe2_res_paper_v1",
+    "--task",
+    "simple",
+    "--output-dir",
+    "results/relp_sva_moe/llamamoe2_res/paper/simple/verify"
+  ],
+  "task": "simple",
+  "manifest_sha256": "bdbd8f6ddaedea557486ea3d8540de5cc337c50bb84533ffbbf370730707918e",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_llamamoe.LlamaMoeStreamRelP (layer streaming; residual MLP = always-routed expert)",
+    "native_reference": "the checkpoint's modeling_mixtral.py (MixtralDecoderLayer, eager attention), exec'd in-process",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "f7bca65b85c1434025311e828af2db7fbd0f29b93bb541948aab34f9f39b0329"
+      },
+      "generation_config.json": {
+        "sha256": "8c54f1a5e8f4064082d98edcd21ff53e24fbc6913dcb53d38f6f6b8fe26980b2"
+      },
+      "model-00001-of-00004.safetensors": {
+        "size": 4977240456,
+        "mtime_ns": 1795555642929600090
+      },
+      "model-00002-of-00004.safetensors": {
+        "size": 4985843216,
+        "mtime_ns": 1795555646874395485
+      },
+      "model-00003-of-00004.safetensors": {
+        "size": 4989980392,
+        "mtime_ns": 1795555647246376256
+      },
+      "model-00004-of-00004.safetensors": {
+        "size": 1109418920,
+        "mtime_ns": 1795555639078800636
+      },
+      "model.safetensors.index.json": {
+        "sha256": "5cbb096f3852c65a33ae1e17957bf7501c0d8d23111ce2e9dc5e3266f5a57c50"
+      },
+      "special_tokens_map.json": {
+        "sha256": "208d307467cabecb563e033fdb478b7c11a1bc6eca9a9c761bf6a303ccfce4c1"
+      },
+      "tokenizer.json": {
+        "sha256": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7"
+      },
+      "tokenizer_config.json": {
+        "sha256": "6f645f7ca04c4bba6eb31c9bc490e6255c095df9e74e4d40fde3ff969037d2d3"
+      },
+      "trainer_state.json": {
+        "sha256": "7b842fb371b262be8e3744db5ea554a17f2789fb4cad1922942a4a7a339c4708"
+      }
+    },
+    "llamamoe_engine_sha256": "01749eb6c5759d1766ac803a8c6d8ef307228b689152bf190c9d81b68932736d",
+    "custom_modeling_sha256": "33a1cfa107d40d13bfacfd8166cbdbf427d51be9dda519a3191c8f82cc202015",
+    "scale_factor": 4.0,
+    "n_routed": 7,
+    "k_routed": 1,
+    "n_shared": 1
+  },
+  "model_revision": "a7c9b55c155a64d21a810cfe26ddeee74998b202",
+  "source_revision": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7",
+  "script_sha256": "59d0d622c15bc4d71c035f2e8aa1258c6c1fe05018021e233dcb8285e37ed981",
+  "status": "complete"
+}

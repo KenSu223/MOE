@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "profile": "p10_paired",
+ "seed": 12,
+ "model": {
+  "repository": "Qwen/Qwen3-30B-A3B-Base",
+  "revision": "1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+  "tokenizer_files": [
+   "config.json",
+   "tokenizer.json",
+   "tokenizer_config.json",
+   "vocab.json",
+   "merges.txt"
+  ],
+  "tokenizer_sha256": {
+   "config.json": "7e4142150e976c6b4796adf88fce0a2a23e581ed63bcede7e1d69a645e73b362",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+   "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+  }
+ },
+ "tokenizer_sha256": {
+  "config.json": "7e4142150e976c6b4796adf88fce0a2a23e581ed63bcede7e1d69a645e73b362",
+  "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5"
+ },
+ "source_revision": "scripts/relp_moe_p10_nocf_pairs.py (templates in the script)",
+ "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+ "roles": {
+  "subject": "the changed token (language name / second operand)",
+  "final": "last token"
+ },
+ "prepare_script_sha256": "8f3ac08c980f4ac3ff9919950abbb4738ef1639004bfc63fa22a05e28b853b63",
+ "tasks": {
+  "b3_arith": {
+   "task": "b3_arith",
+   "files_sha256": {
+    "discovery": "3db903a1426eeec76a5333b27574083592bc62e2b524db0283e85147f05fda40",
+    "calibration": "056ddc0fb24f014779fe99c97c4815082b101c0a745b6365d8fa830cfb02ff39",
+    "validation": "b6354adcb43726a161c76bccd0694aceff1a68e6c069b71138832f2260f3690a",
+    "test": "0d3eef48f98ab592b3b0ef955a9c16b94339a57d4731ec7f77183ffe0cf93750"
+   },
+   "audit": {
+    "discovery": {
+     "rows": 200,
+     "pairs": 100,
+     "lengths": {
+      "22": 200
+     },
+     "cases": {
+      "sub": 108,
+      "add": 92
+     }
+    },
+    "calibration": {
+     "rows": 30,
+     "pairs": 15,
+     "lengths": {
+      "22": 30
+     },
+     "cases": {
+      "sub": 16,
+      "add": 14
+     }
+    },
+    "validation": {
+     "rows": 64,
+     "pairs": 32,
+     "lengths": {
+      "22": 64
+     },
+     "cases": {
+      "add": 38,
+      "sub": 26
+     }
+    },
+    "test": {
+     "rows": 66,
+     "pairs": 33,
+     "lengths": {
+      "22": 66
+     },
+     "cases": {
+      "sub": 36,
+      "add": 30
+     }
+    }
+   },
+   "funnel": {
+    "candidate_pairs": 330,
+    "margin_pairs": 329
+   },
+   "competence": "logit(target) - logit(foil) >= 1 on both prompts of the pair",
+   "split_rule": "groups shuffled with random.Random(12); discovery = first min(100, 55 %); held-out = next <= 80; calibration = 2 groups of the modal length + more until min(15, max(2, held // 4)); rest halved"
+  }
+ }
+}

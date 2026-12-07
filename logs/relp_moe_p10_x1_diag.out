@@ -1,0 +1,232 @@
+
+rescue | keep (mean) | keep_cf (twin, rest frozen) | disruption | remove (mean); mean over tasks and the signed rankings
+                          denoise   keep  keep_cf  noise  remove  tasks
+family model      budget                                               
+SVA    llama31_8b 5         0.874  0.024    0.019  0.873   0.247      4
+                  20        0.995  0.512    0.228  0.996   0.024      4
+                  50        0.999  1.115    1.004  0.999   0.001      4
+       mistral7b  5         0.737  0.016    0.005  0.731   0.591      4
+                  20        0.979  0.486    0.078  0.977   0.127      4
+                  50        0.998  1.068    0.881  0.997   0.009      4
+       mixtral    5         0.782  0.008    0.002  0.778   0.651      4
+                  20        0.969  0.092    0.010  0.969   0.307      4
+                  50        0.995  0.564    0.114  0.996   0.104      4
+       mixtral22  5         0.415  0.001    0.001  0.415   0.759      4
+                  20        0.763  0.016    0.003  0.762   0.467      4
+                  50        0.939  0.204    0.011  0.937   0.206      4
+       olmoe      5         0.591  0.172    0.022  0.596   0.481      4
+                  20        0.905  0.644    0.134  0.908   0.196      4
+                  50        0.971  0.986    0.673  0.973   0.055      4
+       qwen3      5         0.427  0.135    0.006  0.425   0.622      4
+                  20        0.845  0.302    0.035  0.848   0.326      4
+                  50        0.946  0.667    0.212  0.947   0.166      4
+       qwen3_4b   5         0.883  0.058    0.023  0.883   0.321      4
+                  20        0.998  0.871    0.497  0.998   0.028      4
+                  50        0.999  1.250    1.163  0.998  -0.009      4
+other  mistral7b  5         0.770  0.002    0.045  0.770   0.465      8
+                  20        0.992  0.036    0.538  0.992   0.062      8
+                  50        0.997  0.035    1.344  0.997   0.021      8
+       mixtral    5         0.543  0.001    0.011  0.544   0.779     12
+                  20        0.786  0.004    0.065  0.785   0.413     12
+                  50        0.948  0.012    0.291  0.947   0.180     12
+       olmoe      5         0.358  0.080    0.131  0.358   0.691      7
+                  20        0.629  0.203    0.369  0.629   0.422      7
+                  50        0.766  0.316    0.641  0.766   0.284      7
+       qwen3      5         0.303  0.021    0.046  0.303   0.814     12
+                  20        0.547  0.071    0.139  0.547   0.652     12
+                  50        0.682  0.148    0.241  0.682   0.531     12
+       qwen3_4b   5         0.857  0.005    0.103  0.857   0.289     10
+                  20        0.985  0.137    0.652  0.985   0.080     10
+                  50        0.994  0.189    1.422  0.994   0.041     10
+
+== qwen3 (4 tasks)
+intervention  switch_share  lost_per_site
+       empty         0.736          0.140
+    empty_cf         0.900          0.177
+                    lost_per_site                  norm                switch_share               
+intervention                 keep keep_cf remove   keep keep_cf remove         keep keep_cf remove
+ranking      budget                                                                               
+exact_signed 20             0.140   0.177  0.012  0.286   0.004  0.284        0.736   0.899  0.170
+             50             0.137   0.175  0.040  0.470   0.011  0.192        0.733   0.897  0.469
+             200            0.124   0.152  0.099  0.899   0.237  0.127        0.719   0.867  0.771
+ig_signed    20             0.127   0.153  0.077  0.379   0.095  0.484        0.723   0.871  0.690
+             50             0.122   0.137  0.109  0.803   0.505  0.150        0.714   0.843  0.804
+             200            0.104   0.104  0.163  1.032   0.940  0.011        0.684   0.780  0.899
+random       20             0.140   0.177  0.010  0.043   0.001  0.831        0.736   0.899  0.149
+             50             0.139   0.176  0.017  0.016   0.001  0.890        0.735   0.899  0.229
+             200            0.137   0.174  0.032  0.291   0.006  0.598        0.732   0.895  0.414
+relp_signed  20             0.140   0.177  0.013  0.281   0.005  0.285        0.736   0.899  0.179
+             50             0.129   0.162  0.067  0.779   0.109  0.171        0.724   0.883  0.659
+             200            0.110   0.111  0.147  1.046   0.946  0.016        0.693   0.795  0.879
+
+== mixtral (4 tasks)
+intervention  switch_share  lost_per_site
+       empty         0.316          0.139
+    empty_cf         0.381          0.155
+                    lost_per_site                  norm                switch_share               
+intervention                 keep keep_cf remove   keep keep_cf remove         keep keep_cf remove
+ranking      budget                                                                               
+exact_signed 20             0.132   0.148  0.073  0.160   0.006  0.357        0.302   0.363  0.202
+             50             0.117   0.132  0.126  0.533   0.044  0.153        0.273   0.335  0.316
+             200            0.082   0.052  0.126  0.997   0.593  0.021        0.200   0.145  0.300
+ig_signed    20             0.116   0.133  0.151  0.100   0.022  0.205        0.273   0.326  0.365
+             50             0.098   0.092  0.159  0.684   0.281  0.030        0.236   0.245  0.378
+             200            0.069   0.030  0.134  1.035   0.959  0.004        0.165   0.085  0.316
+random       20             0.139   0.154  0.009  0.001   0.000  0.892        0.315   0.380  0.028
+             50             0.131   0.148  0.074  0.076   0.005  0.592        0.302   0.368  0.207
+             200            0.098   0.054  0.107  0.767   0.502  0.138        0.229   0.147  0.263
+relp_signed  20             0.137   0.153  0.054  0.078   0.004  0.343        0.313   0.378  0.154
+             50             0.122   0.139  0.131  0.545   0.029  0.140        0.283   0.345  0.327
+             200            0.072   0.034  0.132  1.034   0.959  0.004        0.171   0.099  0.311
+
+== mixtral22 (4 tasks)
+intervention  switch_share  lost_per_site
+       empty         0.357          0.155
+    empty_cf         0.411          0.172
+                    lost_per_site                  norm                switch_share               
+intervention                 keep keep_cf remove   keep keep_cf remove         keep keep_cf remove
+ranking      budget                                                                               
+exact_signed 20             0.155   0.170  0.032  0.025   0.002  0.477        0.354   0.406  0.103
+             50             0.153   0.168  0.075  0.199   0.002  0.268        0.350   0.403  0.201
+             200            0.111   0.076  0.176  0.887   0.512  0.059        0.267   0.212  0.417
+ig_signed    20             0.138   0.152  0.131  0.037   0.006  0.508        0.327   0.374  0.327
+             50             0.126   0.138  0.171  0.375   0.028  0.118        0.302   0.344  0.406
+             200            0.092   0.053  0.194  1.037   0.817  0.001        0.225   0.154  0.452
+random       20             0.156   0.172  0.017  0.002   0.000  0.719        0.355   0.411  0.058
+             50             0.156   0.172  0.026  0.006   0.000  0.598        0.357   0.410  0.087
+             200            0.129   0.133  0.146  0.557   0.161  0.310        0.309   0.337  0.355
+relp_signed  20             0.156   0.172  0.029  0.012   0.000  0.444        0.357   0.411  0.090
+             50             0.156   0.169  0.072  0.148   0.002  0.239        0.355   0.403  0.194
+             200            0.102   0.075  0.186  1.055   0.582  0.012        0.245   0.211  0.434
+
+== olmoe (4 tasks)
+intervention  switch_share  lost_per_site
+       empty         0.574           0.02
+    empty_cf         0.763           0.05
+                    lost_per_site                  norm                switch_share               
+intervention                 keep keep_cf remove   keep keep_cf remove         keep keep_cf remove
+ranking      budget                                                                               
+exact_signed 20             0.024   0.049  0.006  0.618   0.049  0.192        0.570   0.760  0.216
+             50             0.023   0.038  0.019  0.980   0.563  0.071        0.537   0.690  0.549
+             200            0.019   0.023  0.026  1.072   0.988  0.013        0.467   0.534  0.713
+ig_signed    20             0.019   0.040  0.019  0.709   0.277  0.221        0.547   0.712  0.471
+             50             0.020   0.033  0.026  0.987   0.773  0.054        0.518   0.642  0.630
+             200            0.018   0.019  0.028  1.090   0.999  0.000        0.455   0.475  0.733
+random       20             0.022   0.050  0.003  0.024  -0.001  0.930        0.573   0.762  0.107
+             50             0.023   0.050  0.004  0.084   0.003  0.694        0.573   0.760  0.167
+             200            0.023   0.039  0.016  0.463   0.243  0.445        0.544   0.708  0.513
+relp_signed  20             0.024   0.049  0.006  0.638   0.071  0.195        0.568   0.760  0.202
+             50             0.023   0.039  0.017  1.003   0.675  0.053        0.538   0.687  0.542
+             200            0.019   0.021  0.027  1.089   1.009  0.001        0.462   0.511  0.719/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3065: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3066: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3065: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3066: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3065: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3066: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+
+
+== qwen3_4b (4 tasks)
+intervention  switch_share  lost_per_site
+       empty           0.0            0.0
+    empty_cf           0.0            0.0
+                    lost_per_site                  norm                switch_share               
+intervention                 keep keep_cf remove   keep keep_cf remove         keep keep_cf remove
+ranking      budget                                                                               
+exact_signed 20               0.0     0.0    0.0  0.849   0.390  0.048          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.202   1.130 -0.005          0.0     0.0    0.0
+             200              0.0     0.0    0.0  1.299   1.347  0.001          0.0     0.0    0.0
+ig_signed    20               0.0     0.0    0.0  0.993   0.712  0.015          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.241   1.174 -0.005          0.0     0.0    0.0
+             200              0.0     0.0    0.0  1.299   1.339  0.003          0.0     0.0    0.0
+random       20               0.0     0.0    0.0  0.634   0.316  0.073          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.052   0.988 -0.007          0.0     0.0    0.0
+             200              0.0     0.0    0.0  1.002   1.000 -0.001          0.0     0.0    0.0
+relp_signed  20               0.0     0.0    0.0  0.789   0.361  0.046          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.248   1.179 -0.004          0.0     0.0    0.0
+             200              0.0     0.0    0.0  1.328   1.352  0.001          0.0     0.0    0.0
+
+== mistral7b (4 tasks)
+intervention  switch_share  lost_per_site
+       empty           0.0            0.0
+    empty_cf           0.0            0.0
+                    lost_per_site                  norm                switch_share               
+intervention                 keep keep_cf remove   keep keep_cf remove         keep keep_cf remove
+ranking      budget                                                                               
+exact_signed 20               0.0     0.0    0.0  0.566   0.022  0.151          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.091   0.738  0.009          0.0     0.0    0.0
+ig_signed    20               0.0     0.0    0.0  0.629   0.212  0.083          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.069   0.933  0.004          0.0     0.0    0.0
+random       20               0.0     0.0    0.0  0.293   0.009  0.170          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.055   0.923  0.015          0.0     0.0    0.0
+relp_signed  20               0.0     0.0    0.0  0.313   0.008  0.143          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.094   0.954  0.005          0.0     0.0    0.0
+
+== llama31_8b (4 tasks)
+intervention  switch_share  lost_per_site
+       empty           0.0            0.0
+    empty_cf           0.0            0.0
+                    lost_per_site                  norm                switch_share               
+intervention                 keep keep_cf remove   keep keep_cf remove         keep keep_cf remove
+ranking      budget                                                                               
+exact_signed 20               0.0     0.0    0.0  0.489   0.134  0.034          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.074   0.991 -0.007          0.0     0.0    0.0
+ig_signed    20               0.0     0.0    0.0  0.641   0.439  0.029          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.113   1.003 -0.010          0.0     0.0    0.0
+random       20               0.0     0.0    0.0  0.464   0.109  0.031          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.086   0.990 -0.009          0.0     0.0    0.0
+relp_signed  20               0.0     0.0    0.0  0.456   0.105  0.031          0.0     0.0    0.0
+             50               0.0     0.0    0.0  1.131   1.007 -0.007          0.0     0.0    0.0
+
+Spearman(keep normalised margin per row, switch share) per model:
+  llama31_8b: nan (n 1920)
+  mistral7b: nan (n 1920)
+  mixtral: -0.486 (n 2880)
+  mixtral22: -0.385 (n 2880)
+  olmoe: -0.114 (n 2880)
+  qwen3: -0.241 (n 2880)
+  qwen3_4b: nan (n 2160)
+
+switch share by layer third, keep, K = 20, signed rankings (mean over rows / tasks):
+  llama31_8b: 0.000 / 0.000 / 0.000
+  mistral7b: 0.000 / 0.000 / 0.000
+  mixtral: 0.291 / 0.273 / 0.324
+  mixtral22: 0.336 / 0.312 / 0.389
+  olmoe: 0.418 / 0.658 / 0.601
+  qwen3: 0.723 / 0.757 / 0.714
+  qwen3_4b: 0.000 / 0.000 / 0.000
+
+check vs p9_addback keep / remove (max |margin difference| over matching rows):
+  llama31_8b/nounpp: n 960, max |d margin| 0.0719, median 0.0105, max |d empty| 0.0356
+  llama31_8b/rc: n 960, max |d margin| 0.0977, median 0.0113, max |d empty| 0.0386
+  llama31_8b/simple: n 960, max |d margin| 0.0567, median 0.0093, max |d empty| 0.0174
+  llama31_8b/within_rc: n 960, max |d margin| 0.0739, median 0.0102, max |d empty| 0.0525
+  mistral7b/nounpp: n 960, max |d margin| 0.0583, median 0.0079, max |d empty| 0.0174
+  mistral7b/rc: n 960, max |d margin| 0.0919, median 0.0089, max |d empty| 0.0193
+  mistral7b/simple: n 960, max |d margin| 0.0911, median 0.0082, max |d empty| 0.0214
+  mistral7b/within_rc: n 960, max |d margin| 0.0830, median 0.0092, max |d empty| 0.0167
+  mixtral/nounpp: n 1440, max |d margin| 0.6045, median 0.0139, max |d empty| 0.0335
+  mixtral/rc: n 1440, max |d margin| 0.9357, median 0.0167, max |d empty| 0.0972
+  mixtral/simple: n 1440, max |d margin| 1.7166, median 0.0112, max |d empty| 0.0227
+  mixtral/within_rc: n 1440, max |d margin| 0.9792, median 0.0140, max |d empty| 0.0433
+  mixtral22/nounpp: n 1440, max |d margin| 0.6465, median 0.0133, max |d empty| 0.0768
+  mixtral22/rc: n 1440, max |d margin| 0.8726, median 0.0172, max |d empty| 0.0727
+  mixtral22/simple: n 1440, max |d margin| 1.0393, median 0.0148, max |d empty| 0.2567
+  mixtral22/within_rc: n 1440, max |d margin| 1.3063, median 0.0144, max |d empty| 0.1344
+  olmoe/nounpp: n 1440, max |d margin| 0.9936, median 0.0158, max |d empty| 0.0550
+  olmoe/rc: n 1440, max |d margin| 0.8156, median 0.0181, max |d empty| 0.0877
+  olmoe/simple: n 1440, max |d margin| 0.8929, median 0.0102, max |d empty| 0.0982
+  olmoe/within_rc: n 1440, max |d margin| 0.8202, median 0.0155, max |d empty| 0.0847
+  qwen3/nounpp: n 1440, max |d margin| 1.3475, median 0.0528, max |d empty| 0.1667
+  qwen3/rc: n 1440, max |d margin| 0.7069, median 0.0441, max |d empty| 0.1507
+  qwen3/simple: n 1440, max |d margin| 3.5751, median 0.0321, max |d empty| 0.0000
+  qwen3/within_rc: n 1440, max |d margin| 0.7210, median 0.0349, max |d empty| 0.0978
+  qwen3_4b/nounpp: n 960, max |d margin| 0.1129, median 0.0188, max |d empty| 0.0613
+  qwen3_4b/rc: n 1440, max |d margin| 0.1381, median 0.0188, max |d empty| 0.0622
+  qwen3_4b/simple: n 960, max |d margin| 0.1357, median 0.0173, max |d empty| 0.0379
+  qwen3_4b/within_rc: n 960, max |d margin| 0.1376, median 0.0201, max |d empty| 0.0564

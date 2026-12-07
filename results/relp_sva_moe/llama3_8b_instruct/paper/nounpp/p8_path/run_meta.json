@@ -1,0 +1,134 @@
+{
+  "utc": "2026-11-25T22:23:41.390571+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p8_run.py",
+    "path",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c",
+    "--manifest-dir",
+    "data/relp_sva/llama3_8b_instruct_paper_v1",
+    "--task",
+    "nounpp",
+    "--verification",
+    "results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json",
+    "--phase7-dir",
+    "results/relp_sva_moe/llama3_8b_instruct/paper/nounpp",
+    "--sub-rows",
+    "3000",
+    "--path-variants",
+    "relp",
+    "relp_rw",
+    "grad_rw",
+    "grad",
+    "--path-form",
+    "both",
+    "--chunk",
+    "50",
+    "--output-dir",
+    "results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p8_path"
+  ],
+  "task": "nounpp",
+  "manifest_sha256": "67a695e5535cd1a3595fb75078bee3ca468ea2f1fdf69c46b90e070ae047aceb",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_p10_llama_engine.LlamaStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (LlamaDecoderLayer, llama3 RoPE from LlamaRotaryEmbedding)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "61f3de03a16ca8046b05dc777bce72717022bc8522152eee61a69072272ef54b"
+      },
+      "generation_config.json": {
+        "sha256": "d1af74d8ba49428ab2faa65f7948165cc6bf52b740e57e840f8af772587c894c"
+      },
+      "model-00001-of-00004.safetensors": {
+        "size": 4976698672,
+        "mtime_ns": 1795555687572284934
+      },
+      "model-00002-of-00004.safetensors": {
+        "size": 4999802720,
+        "mtime_ns": 1795555677888788949
+      },
+      "model-00003-of-00004.safetensors": {
+        "size": 4915916176,
+        "mtime_ns": 1795555683909475579
+      },
+      "model-00004-of-00004.safetensors": {
+        "size": 1168138808,
+        "mtime_ns": 1795555675491913416
+      },
+      "model.safetensors.index.json": {
+        "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b"
+      },
+      "special_tokens_map.json": {
+        "sha256": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc"
+      },
+      "tokenizer.json": {
+        "sha256": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7"
+      },
+      "tokenizer_config.json": {
+        "sha256": "da0e3a7cce6e4d787e85eb1c24d548420e0d7fe2c7a214e192795c46e40d75bb"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416",
+    "llama_engine_sha256": "0961e648320e18b8b24a85aa7c1e0239f123272f7bba0bf906fd3a82b4e128e8"
+  },
+  "verification_sha256": "6b32e24e454005bd3cafe0a54fd7446962d20467fa4bc73598fb6478bf058b63",
+  "script_sha256": "475423e1ac42c8af4a53dd9d5f9f3649fae9f44b3ab13f3b7e17b1ba84a3abe6",
+  "p8_module_sha256": "d28a12caa9cd131f1f8ce57ab3d34c253b3c921bf9690033904292177385a8c5",
+  "patch_module_sha256": "1db02d24d11ca84790bebd7dc982bf31b1ac0171dbf5eaa145afae13e3bd6a6d",
+  "status": "complete",
+  "seconds": 120.4090518951416,
+  "rows": 300,
+  "steps": 8,
+  "variants": [
+    "relp",
+    "relp_rw",
+    "grad_rw",
+    "grad"
+  ],
+  "tau_per_layer": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "path_form": "both",
+  "score_std": "sum_j w_j (q_A - q_B) . beta_j, trapezoid weights (scores_path_std.npz; Phase 9)",
+  "score": "sum_j (q_{j+1} - q_j) . (beta_j + beta_{j+1}) / 2 on the straight line from the B to the A embeddings"
+}

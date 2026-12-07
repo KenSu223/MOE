@@ -1,0 +1,32 @@
+{
+ "variant": "ig_released",
+ "task": "nounpp",
+ "args": [
+  "--config",
+  "sweep/fc_evaluation/sva_pair.yaml",
+  "--method",
+  "nap",
+  "--num_train_examples",
+  "300",
+  "--model",
+  "meta-llama/Llama-3.1-8B",
+  "--force_eval",
+  "--dataset",
+  "nounpp",
+  "--save_path",
+  "/home/ubuntu/MOE/results/relp_xcheck/llama31_8b/theirs/ig_released/nounpp",
+  "--steps",
+  "10",
+  "--use_neurons",
+  "--use_mlp_acts",
+  "--disable_stop_grad"
+ ],
+ "causal_mask_restored": false,
+ "interpolation_applied": false,
+ "parameters_frozen_for_memory": true,
+ "repo_commit": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7",
+ "eval_seconds": 18.6,
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.3",
+ "nnsight": "0.3.7"
+}

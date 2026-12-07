@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-25T18:25:11.232063+00:00",
+  "command": [
+    "scripts/relp_moe_p10_nocf_run.py",
+    "scan",
+    "--model",
+    "mixtral",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0",
+    "--chunk",
+    "25"
+  ],
+  "script_sha256": "e86ab740273453901f1d9e915cd301e3de6690c3f5d515d77984b4f41fc68b71",
+  "status": "complete",
+  "seconds": 563.2654178142548,
+  "rows": 3000,
+  "selection": {
+    "code": {
+      "candidates": 1000,
+      "top1": 530,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    },
+    "en": {
+      "candidates": 1000,
+      "top1": 423,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    },
+    "de": {
+      "candidates": 1000,
+      "top1": 561,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    }
+  },
+  "metric": "centred logit: logit(target) - mean_v logit(v), final position"
+}

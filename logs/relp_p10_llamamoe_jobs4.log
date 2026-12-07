@@ -1,0 +1,983 @@
+2026-11-25T16:34:36Z START p10lo-llamamoe-llamamoe2_top2-p9scan (waited 66786s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_p9prep.py scan llamamoe2_top2
+pass 1/3: 24284 prompts (61s)
+pass 2/3: 17194 prompts (117s)
+pass 3/3: 7094 prompts (149s)
+{"seconds": 148.6, "prompts": 48572, "pairs": 16946, "probes": 14680, "passes": 3}
+2026-11-25T16:37:10Z END   p10lo-llamamoe-llamamoe2_top2-p9scan rc=0 (154s)
+2026-11-25T16:38:33Z START p10lo-llamamoe-llamamoe2_top2-l_ioi-verify (waited 77s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_top2/l_ioi --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-25T16:38:52Z END   p10lo-llamamoe-llamamoe2_top2-l_ioi-verify rc=0 (19s)
+2026-11-25T16:39:07Z START p10lo-llamamoe-llamamoe2_top2-l_ioi-rules (waited 15s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_top2/l_ioi --sub-rows 1500
+rules done in 48s
+2026-11-25T16:39:58Z END   p10lo-llamamoe-llamamoe2_top2-l_ioi-rules rc=0 (51s)
+2026-11-25T16:40:08Z START p10lo-llamamoe-llamamoe2_top2-l_ioi-path (waited 10s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_top2/l_ioi --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/7 (39s)
+buckets 4/7 (57s)
+buckets 6/7 (70s)
+buckets 7/7 (84s)
+path done in 84s
+2026-11-25T16:41:35Z END   p10lo-llamamoe-llamamoe2_top2-l_ioi-path rc=0 (87s)
+2026-11-25T16:41:42Z START p10lo-llamamoe-llamamoe2_top2-l_ioi-patch (waited 7s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_top2/l_ioi --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 50874 units x 1 variants in 7 buckets, ~3 passes
+patch_T15: 76 rows, 8750 units x 1 variants, 4 passes
+patch_T16: 200 rows, 16714 units x 1 variants, 3 passes
+patch_T17: 28 rows, 3566 units x 1 variants, 3 passes
+patch_T18: 56 rows, 7148 units x 1 variants, 3 passes
+patch_T19: 44 rows, 4768 units x 1 variants, 3 passes
+patch_T20: 34 rows, 3982 units x 1 variants, 4 passes
+patch_T21: 44 rows, 5946 units x 1 variants, 3 passes
+patch_T15 pass 1/4: 2790 units in 23s
+patch_T16 pass 1/3: 5594 units in 23s
+patch_T17 pass 1/3: 1186 units in 23s
+patch_T18 pass 1/3: 2402 units in 23s
+patch_T19 pass 1/3: 1600 units in 23s
+patch_T20 pass 1/4: 1204 units in 23s
+patch_T21 pass 1/3: 1984 units in 23s
+patch_T15 pass 2/4: 2796 units in 23s
+patch_T16 pass 2/3: 5566 units in 23s
+patch_T17 pass 2/3: 1188 units in 23s
+patch_T18 pass 2/3: 2366 units in 23s
+patch_T19 pass 2/3: 1592 units in 23s
+patch_T20 pass 2/4: 1192 units in 23s
+patch_T21 pass 2/3: 1980 units in 23s
+patch_T15 pass 3/4: 2965 units in 24s
+patch_T16 pass 3/3: 5554 units in 24s
+patch_T17 pass 3/3: 1192 units in 24s
+patch_T18 pass 3/3: 2380 units in 24s
+patch_T19 pass 3/3: 1576 units in 24s
+patch_T20 pass 3/4: 1190 units in 24s
+patch_T21 pass 3/3: 1982 units in 24s
+patch_T15 pass 4/4: 199 units in 3s
+patch_T20 pass 4/4: 396 units in 3s
+patch done in 79s
+2026-11-25T16:43:05Z END   p10lo-llamamoe-llamamoe2_top2-l_ioi-patch rc=0 (83s)
+2026-11-25T16:47:24Z START p10lo-llamamoe-llamamoe2_top2-l_ioi-addback (waited 259s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_top2/l_ioi --sub-rows 1500 --nominate --buf-gb 3
+role: 182 labels, 180 eligible units
+all: 98 labels, 129 eligible units
+role: labels 27/182 (51s)
+role: labels 54/182 (95s)
+role: labels 81/182 (140s)
+role: labels 108/182 (185s)
+role: labels 135/182 (230s)
+role: labels 162/182 (275s)
+role: labels 182/182 (309s)
+all: labels 27/98 (352s)
+all: labels 54/98 (396s)
+all: labels 81/98 (440s)
+all: labels 98/98 (470s)
+addback done in 470s
+2026-11-25T16:55:18Z END   p10lo-llamamoe-llamamoe2_top2-l_ioi-addback rc=0 (474s)
+2026-11-25T16:57:36Z START p10lo-llamamoe-llamamoe2_top2-l_ioi-neurons (waited 138s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_top2/l_ioi
+neurons: groups 8/11 (12s)
+neurons: groups 11/11 (17s)
+neurons done in 17s
+2026-11-25T16:57:57Z END   p10lo-llamamoe-llamamoe2_top2-l_ioi-neurons rc=0 (21s)
+2026-11-25T17:10:05Z START p10lo-llamamoe-llamamoe2_top2-l_ioi-neuronpatch (waited 728s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_top2/l_ioi
+np_T15: 20 rows, 3992 units x 1 variants, 1 passes
+np_T16: 32 rows, 6380 units x 1 variants, 1 passes
+np_T17: 6 rows, 1196 units x 1 variants, 1 passes
+np_T18: 14 rows, 2792 units x 1 variants, 1 passes
+np_T19: 8 rows, 1596 units x 1 variants, 1 passes
+np_T20: 8 rows, 1600 units x 1 variants, 1 passes
+np_T21: 12 rows, 2388 units x 1 variants, 1 passes
+np_T15 pass 1/1: 3992 units in 10s
+np_T16 pass 1/1: 6380 units in 10s
+np_T17 pass 1/1: 1196 units in 10s
+np_T18 pass 1/1: 2792 units in 10s
+np_T19 pass 1/1: 1596 units in 10s
+np_T20 pass 1/1: 1600 units in 10s
+np_T21 pass 1/1: 2388 units in 10s
+neuronpatch done in 28s
+2026-11-25T17:10:40Z END   p10lo-llamamoe-llamamoe2_top2-l_ioi-neuronpatch rc=0 (35s)
+2026-11-25T17:13:14Z START p10lo-llamamoe-llamamoe2_top2-l_bind-verify (waited 154s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_top2/l_bind --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-25T17:13:33Z END   p10lo-llamamoe-llamamoe2_top2-l_bind-verify rc=0 (19s)
+2026-11-25T17:13:49Z START p10lo-llamamoe-llamamoe2_top2-l_bind-rules (waited 16s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_top2/l_bind --sub-rows 1500
+rules done in 43s
+2026-11-25T17:14:35Z END   p10lo-llamamoe-llamamoe2_top2-l_bind-rules rc=0 (46s)
+2026-11-25T17:14:45Z START p10lo-llamamoe-llamamoe2_top2-l_bind-path (waited 10s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_top2/l_bind --sub-rows 1500 --chunk 25 --bucket-batch 2
+path done in 99s
+2026-11-25T17:16:28Z END   p10lo-llamamoe-llamamoe2_top2-l_bind-path rc=0 (103s)
+2026-11-25T17:16:35Z START p10lo-llamamoe-llamamoe2_top2-l_bind-patch (waited 7s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_top2/l_bind --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 50940 units x 1 variants in 1 buckets, ~4 passes
+patch_T22: 480 rows, 50940 units x 1 variants, 4 passes
+patch_T22 pass 1/4: 12941 units in 21s
+patch_T22 pass 2/4: 12927 units in 21s
+patch_T22 pass 3/4: 12953 units in 21s
+patch_T22 pass 4/4: 12119 units in 21s
+patch done in 90s
+2026-11-25T17:18:08Z END   p10lo-llamamoe-llamamoe2_top2-l_bind-patch rc=0 (93s)
+2026-11-25T17:33:48Z START p10lo-llamamoe-llamamoe2_top2-l_bind-addback (waited 940s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_top2/l_bind --sub-rows 1500 --nominate --buf-gb 3
+role: 182 labels, 181 eligible units
+all: 98 labels, 126 eligible units
+role: labels 21/182 (38s)
+role: labels 42/182 (78s)
+role: labels 63/182 (115s)
+role: labels 84/182 (152s)
+role: labels 105/182 (189s)
+role: labels 126/182 (226s)
+role: labels 147/182 (264s)
+role: labels 168/182 (301s)
+role: labels 182/182 (327s)
+all: labels 21/98 (361s)
+all: labels 42/98 (400s)
+all: labels 63/98 (438s)
+all: labels 84/98 (474s)
+all: labels 98/98 (499s)
+addback done in 500s
+2026-11-25T17:42:11Z END   p10lo-llamamoe-llamamoe2_top2-l_bind-addback rc=0 (503s)
+2026-11-25T17:55:49Z START p10lo-llamamoe-llamamoe2_top2-l_bind-neurons (waited 818s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_top2/l_bind
+neurons: groups 1/1 (22s)
+neurons done in 22s
+2026-11-25T17:56:15Z END   p10lo-llamamoe-llamamoe2_top2-l_bind-neurons rc=0 (26s)
+2026-11-25T17:57:47Z START p10lo-llamamoe-llamamoe2_top2-l_bind-neuronpatch (waited 92s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_top2/l_bind
+np_T22: 100 rows, 19988 units x 1 variants, 1 passes
+np_T22 pass 1/1: 19988 units in 8s
+neuronpatch done in 12s
+2026-11-25T17:58:02Z END   p10lo-llamamoe-llamamoe2_top2-l_bind-neuronpatch rc=0 (15s)
+2026-11-25T18:17:41Z START p10lo-llamamoe-llamamoe2_top2-l_ant-verify (waited 1179s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_top2/l_ant --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-25T18:18:13Z END   p10lo-llamamoe-llamamoe2_top2-l_ant-verify rc=0 (32s)
+2026-11-25T18:18:31Z START p10lo-llamamoe-llamamoe2_top2-l_ant-rules (waited 18s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_top2/l_ant --sub-rows 1500
+rules done in 26s
+2026-11-25T18:19:00Z END   p10lo-llamamoe-llamamoe2_top2-l_ant-rules rc=0 (29s)
+2026-11-25T18:19:08Z START p10lo-llamamoe-llamamoe2_top2-l_ant-path (waited 8s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_top2/l_ant --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/3 (32s)
+buckets 3/3 (57s)
+path done in 57s
+2026-11-25T18:20:08Z END   p10lo-llamamoe-llamamoe2_top2-l_ant-path rc=0 (60s)
+2026-11-25T18:45:29Z START p10lo-llamamoe-llamamoe2_top2-l_ant-patch (waited 1521s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_top2/l_ant --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 49822 units x 1 variants in 3 buckets, ~2 passes
+patch_T6: 156 rows, 16680 units x 1 variants, 2 passes
+patch_T7: 156 rows, 16756 units x 1 variants, 2 passes
+patch_T12: 156 rows, 16386 units x 1 variants, 2 passes
+patch_T6 pass 1/2: 8319 units in 17s
+patch_T7 pass 1/2: 8359 units in 17s
+patch_T12 pass 1/2: 8180 units in 17s
+patch_T6 pass 2/2: 8361 units in 18s
+patch_T7 pass 2/2: 8397 units in 18s
+patch_T12 pass 2/2: 8206 units in 18s
+patch done in 52s
+2026-11-25T18:46:25Z END   p10lo-llamamoe-llamamoe2_top2-l_ant-patch rc=0 (56s)
+2026-11-25T18:46:33Z START p10lo-llamamoe-llamamoe2_top2-l_ant-addback (waited 8s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_top2/l_ant --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 257 eligible units
+all: 99 labels, 177 eligible units
+role: labels 57/208 (48s)
+role: labels 114/208 (94s)
+role: labels 171/208 (141s)
+role: labels 208/208 (172s)
+all: labels 57/99 (215s)
+all: labels 99/99 (248s)
+addback done in 248s
+2026-11-25T18:50:44Z END   p10lo-llamamoe-llamamoe2_top2-l_ant-addback rc=0 (251s)
+2026-11-25T19:25:35Z START p10lo-llamamoe-llamamoe2_top2-l_ant-neurons (waited 2090s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_top2/l_ant
+neurons: groups 3/3 (20s)
+neurons done in 20s
+2026-11-25T19:25:58Z END   p10lo-llamamoe-llamamoe2_top2-l_ant-neurons rc=0 (23s)
+2026-11-25T20:04:44Z START p10lo-llamamoe-llamamoe2_top2-l_ant-neuronpatch (waited 2326s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_top2/l_ant
+np_T6: 36 rows, 6896 units x 1 variants, 1 passes
+np_T7: 40 rows, 7724 units x 1 variants, 1 passes
+np_T12: 24 rows, 4456 units x 1 variants, 1 passes
+np_T6 pass 1/1: 6896 units in 9s
+np_T7 pass 1/1: 7724 units in 9s
+np_T12 pass 1/1: 4456 units in 9s
+neuronpatch done in 26s
+2026-11-25T20:05:13Z END   p10lo-llamamoe-llamamoe2_top2-l_ant-neuronpatch rc=0 (29s)
+2026-11-25T20:07:44Z START p10lo-llamamoe-llamamoe2_top2-l_prop-verify (waited 151s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_top2/l_prop --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-25T20:08:01Z END   p10lo-llamamoe-llamamoe2_top2-l_prop-verify rc=0 (17s)
+2026-11-25T20:14:00Z START p10lo-llamamoe-llamamoe2_top2-l_prop-rules (waited 359s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_top2/l_prop --sub-rows 1500
+rules done in 50s
+2026-11-25T20:14:57Z END   p10lo-llamamoe-llamamoe2_top2-l_prop-rules rc=0 (57s)
+2026-11-25T20:47:30Z START p10lo-llamamoe-llamamoe2_top2-l_prop-path (waited 1953s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_top2/l_prop --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/7 (34s)
+buckets 4/7 (48s)
+buckets 6/7 (56s)
+buckets 7/7 (77s)
+path done in 77s
+2026-11-25T20:48:50Z END   p10lo-llamamoe-llamamoe2_top2-l_prop-path rc=0 (80s)
+2026-11-25T21:02:03Z START p10lo-llamamoe-llamamoe2_top2-l_prop-patch (waited 793s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_top2/l_prop --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 50824 units x 1 variants in 8 buckets, ~2 passes
+patch_T6: 62 rows, 6914 units x 1 variants, 2 passes
+patch_T7: 130 rows, 12376 units x 1 variants, 2 passes
+patch_T8: 82 rows, 7528 units x 1 variants, 2 passes
+patch_T9: 36 rows, 6066 units x 1 variants, 2 passes
+patch_T10: 26 rows, 2380 units x 1 variants, 2 passes
+patch_T11: 34 rows, 2806 units x 1 variants, 2 passes
+patch_T16: 106 rows, 12754 units x 1 variants, 2 passes
+patch_T6 pass 1/2: 3459 units in 21s
+patch_T7 pass 1/2: 6196 units in 20s
+patch_T8 pass 1/2: 3760 units in 20s
+patch_T9 pass 1/2: 3033 units in 20s
+patch_T10 pass 1/2: 1190 units in 20s
+patch_T11 pass 1/2: 1394 units in 21s
+patch_T16 pass 1/2: 6372 units in 21s
+patch_T6 pass 2/2: 3455 units in 21s
+patch_T7 pass 2/2: 6180 units in 21s
+patch_T8 pass 2/2: 3768 units in 21s
+patch_T9 pass 2/2: 3033 units in 21s
+patch_T10 pass 2/2: 1190 units in 21s
+patch_T11 pass 2/2: 1412 units in 21s
+patch_T16 pass 2/2: 6382 units in 21s
+patch done in 59s
+2026-11-25T21:03:05Z END   p10lo-llamamoe-llamamoe2_top2-l_prop-patch rc=0 (62s)
+2026-11-25T21:14:44Z START p10lo-llamamoe-llamamoe2_top2-l_prop-addback (waited 699s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_top2/l_prop --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 239 eligible units
+all: 99 labels, 173 eligible units
+role: labels 50/208 (62s)
+role: labels 100/208 (119s)
+role: labels 150/208 (176s)
+role: labels 200/208 (234s)
+role: labels 208/208 (246s)
+all: labels 50/99 (298s)
+all: labels 99/99 (348s)
+addback done in 350s
+2026-11-25T21:20:36Z END   p10lo-llamamoe-llamamoe2_top2-l_prop-addback rc=0 (352s)
+2026-11-25T21:20:53Z START p10lo-llamamoe-llamamoe2_top2-l_prop-neurons (waited 17s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_top2/l_prop
+neurons: groups 8/9 (11s)
+neurons: groups 9/9 (15s)
+neurons done in 15s
+2026-11-25T21:21:11Z END   p10lo-llamamoe-llamamoe2_top2-l_prop-neurons rc=0 (18s)
+2026-11-25T21:21:24Z START p10lo-llamamoe-llamamoe2_top2-l_prop-neuronpatch (waited 13s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_top2/l_prop
+np_T6: 12 rows, 2364 units x 1 variants, 1 passes
+np_T7: 26 rows, 5048 units x 1 variants, 1 passes
+np_T8: 12 rows, 2376 units x 1 variants, 1 passes
+np_T9: 10 rows, 1916 units x 1 variants, 1 passes
+np_T10: 4 rows, 796 units x 1 variants, 1 passes
+np_T11: 6 rows, 1120 units x 1 variants, 1 passes
+np_T16: 30 rows, 5964 units x 1 variants, 1 passes
+np_T6 pass 1/1: 2364 units in 12s
+np_T7 pass 1/1: 5048 units in 12s
+np_T8 pass 1/1: 2376 units in 12s
+np_T9 pass 1/1: 1916 units in 12s
+np_T10 pass 1/1: 796 units in 12s
+np_T11 pass 1/1: 1120 units in 12s
+np_T16 pass 1/1: 5964 units in 12s
+neuronpatch done in 17s
+2026-11-25T21:21:43Z END   p10lo-llamamoe-llamamoe2_top2-l_prop-neuronpatch rc=0 (19s)
+2026-11-25T21:21:52Z START p10lo-llamamoe-llamamoe2_top2-l_ind-verify (waited 9s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_top2/l_ind --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-25T21:22:09Z END   p10lo-llamamoe-llamamoe2_top2-l_ind-verify rc=0 (17s)
+2026-11-25T22:22:43Z START p10lo-llamamoe-llamamoe2_top2-l_ind-rules (waited 3634s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_top2/l_ind --sub-rows 1500
+rules done in 50s
+2026-11-25T22:23:36Z END   p10lo-llamamoe-llamamoe2_top2-l_ind-rules rc=0 (53s)
+2026-11-25T22:25:43Z START p10lo-llamamoe-llamamoe2_top2-l_ind-path (waited 127s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_top2/l_ind --sub-rows 1500 --chunk 25 --bucket-batch 2
+path done in 94s
+2026-11-25T22:27:20Z END   p10lo-llamamoe-llamamoe2_top2-l_ind-path rc=0 (97s)
+2026-11-25T22:32:37Z START p10lo-llamamoe-llamamoe2_top2-l_ind-patch (waited 317s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_top2/l_ind --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 52088 units x 1 variants in 1 buckets, ~3 passes
+patch_T20: 480 rows, 52088 units x 1 variants, 3 passes
+patch_T20 pass 1/3: 17699 units in 26s
+patch_T20 pass 2/3: 17693 units in 26s
+patch_T20 pass 3/3: 16696 units in 26s
+patch done in 84s
+2026-11-25T22:34:03Z END   p10lo-llamamoe-llamamoe2_top2-l_ind-patch rc=0 (86s)
+2026-11-25T22:34:17Z START p10lo-llamamoe-llamamoe2_top2-l_ind-addback (waited 14s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_top2/l_ind --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 205 eligible units
+all: 99 labels, 136 eligible units
+role: labels 23/208 (37s)
+role: labels 46/208 (77s)
+role: labels 69/208 (115s)
+role: labels 92/208 (153s)
+role: labels 115/208 (191s)
+role: labels 138/208 (230s)
+role: labels 161/208 (268s)
+role: labels 184/208 (306s)
+role: labels 207/208 (343s)
+role: labels 208/208 (348s)
+all: labels 23/99 (383s)
+all: labels 46/99 (421s)
+all: labels 69/99 (458s)
+all: labels 92/99 (495s)
+all: labels 99/99 (508s)
+addback done in 509s
+2026-11-25T22:42:49Z END   p10lo-llamamoe-llamamoe2_top2-l_ind-addback rc=0 (512s)
+2026-11-25T22:43:03Z START p10lo-llamamoe-llamamoe2_top2-l_ind-neurons (waited 14s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_top2/l_ind
+neurons: groups 1/1 (9s)
+neurons done in 9s
+2026-11-25T22:43:15Z END   p10lo-llamamoe-llamamoe2_top2-l_ind-neurons rc=0 (12s)
+2026-11-25T22:43:24Z START p10lo-llamamoe-llamamoe2_top2-l_ind-neuronpatch (waited 9s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_p9/llamamoe2_top2_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_top2/l_ind
+np_T20: 100 rows, 19992 units x 1 variants, 1 passes
+np_T20 pass 1/1: 19992 units in 7s
+neuronpatch done in 12s
+2026-11-25T22:43:38Z END   p10lo-llamamoe-llamamoe2_top2-l_ind-neuronpatch rc=0 (14s)
+2026-11-25T22:45:05Z START p10lo-llamamoe-llamamoe2_res-p9scan (waited 87s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_p9prep.py scan llamamoe2_res
+pass 1/3: 24284 prompts (61s)
+pass 2/3: 17194 prompts (117s)
+pass 3/3: 7094 prompts (148s)
+{"seconds": 148.3, "prompts": 48572, "pairs": 16946, "probes": 14680, "passes": 3}
+2026-11-25T22:47:36Z END   p10lo-llamamoe-llamamoe2_res-p9scan rc=0 (151s)
+2026-11-25T22:55:19Z START p10lo-llamamoe-llamamoe2_res-l_ioi-verify (waited 457s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_res/l_ioi --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-25T22:55:36Z END   p10lo-llamamoe-llamamoe2_res-l_ioi-verify rc=0 (17s)
+2026-11-25T22:58:31Z START p10lo-llamamoe-llamamoe2_res-l_ioi-rules (waited 175s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_res/l_ioi --sub-rows 1500
+rules done in 48s
+2026-11-25T22:59:21Z END   p10lo-llamamoe-llamamoe2_res-l_ioi-rules rc=0 (50s)
+2026-11-25T23:15:21Z START p10lo-llamamoe-llamamoe2_res-l_ioi-path (waited 960s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_res/l_ioi --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/7 (41s)
+buckets 4/7 (59s)
+buckets 6/7 (77s)
+buckets 7/7 (90s)
+path done in 91s
+2026-11-25T23:16:55Z END   p10lo-llamamoe-llamamoe2_res-l_ioi-path rc=0 (94s)
+2026-11-25T23:18:12Z START p10lo-llamamoe-llamamoe2_res-l_ioi-patch (waited 77s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_res/l_ioi --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 51894 units x 1 variants in 7 buckets, ~3 passes
+patch_T15: 74 rows, 7750 units x 1 variants, 4 passes
+patch_T16: 190 rows, 16182 units x 1 variants, 3 passes
+patch_T17: 34 rows, 4438 units x 1 variants, 4 passes
+patch_T18: 56 rows, 8168 units x 1 variants, 4 passes
+patch_T19: 56 rows, 6052 units x 1 variants, 3 passes
+patch_T20: 30 rows, 3596 units x 1 variants, 3 passes
+patch_T21: 42 rows, 5708 units x 1 variants, 4 passes
+patch_T15 pass 1/4: 2450 units in 23s
+patch_T16 pass 1/3: 5456 units in 23s
+patch_T17 pass 1/4: 1403 units in 23s
+patch_T18 pass 1/4: 2644 units in 23s
+patch_T19 pass 1/3: 2006 units in 23s
+patch_T20 pass 1/3: 1192 units in 23s
+patch_T21 pass 1/4: 1848 units in 23s
+patch_T15 pass 2/4: 2448 units in 23s
+patch_T16 pass 2/3: 5460 units in 23s
+patch_T17 pass 2/4: 1417 units in 23s
+patch_T18 pass 2/4: 2690 units in 23s
+patch_T19 pass 2/3: 2016 units in 23s
+patch_T20 pass 2/3: 1212 units in 23s
+patch_T21 pass 2/4: 1820 units in 23s
+patch_T15 pass 3/4: 2438 units in 23s
+patch_T16 pass 3/3: 5266 units in 23s
+patch_T17 pass 3/4: 1417 units in 23s
+patch_T18 pass 3/4: 2628 units in 23s
+patch_T19 pass 3/3: 2030 units in 23s
+patch_T20 pass 3/3: 1192 units in 23s
+patch_T21 pass 3/4: 1839 units in 23s
+patch_T15 pass 4/4: 414 units in 4s
+patch_T17 pass 4/4: 201 units in 4s
+patch_T18 pass 4/4: 206 units in 4s
+patch_T21 pass 4/4: 201 units in 4s
+patch done in 80s
+2026-11-25T23:19:35Z END   p10lo-llamamoe-llamamoe2_res-l_ioi-patch rc=0 (83s)
+2026-11-25T23:19:51Z START p10lo-llamamoe-llamamoe2_res-l_ioi-addback (waited 16s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_res/l_ioi --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 227 eligible units
+all: 99 labels, 153 eligible units
+role: labels 27/208 (45s)
+role: labels 54/208 (94s)
+role: labels 81/208 (141s)
+role: labels 108/208 (187s)
+role: labels 135/208 (235s)
+role: labels 162/208 (282s)
+role: labels 189/208 (329s)
+role: labels 208/208 (364s)
+all: labels 27/99 (406s)
+all: labels 54/99 (450s)
+all: labels 81/99 (494s)
+all: labels 99/99 (525s)
+addback done in 526s
+2026-11-25T23:28:39Z END   p10lo-llamamoe-llamamoe2_res-l_ioi-addback rc=0 (528s)
+2026-11-25T23:29:27Z START p10lo-llamamoe-llamamoe2_res-l_ioi-neurons (waited 48s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_res/l_ioi
+neurons: groups 8/11 (11s)
+neurons: groups 11/11 (17s)
+neurons done in 17s
+2026-11-25T23:29:47Z END   p10lo-llamamoe-llamamoe2_res-l_ioi-neurons rc=0 (20s)
+2026-11-25T23:30:01Z START p10lo-llamamoe-llamamoe2_res-l_ioi-neuronpatch (waited 14s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llamamoe2_res/l_ioi
+np_T15: 10 rows, 1940 units x 1 variants, 1 passes
+np_T16: 28 rows, 5328 units x 1 variants, 1 passes
+np_T17: 6 rows, 1176 units x 1 variants, 1 passes
+np_T18: 16 rows, 3128 units x 1 variants, 1 passes
+np_T19: 18 rows, 3516 units x 1 variants, 1 passes
+np_T20: 6 rows, 1180 units x 1 variants, 1 passes
+np_T21: 16 rows, 3144 units x 1 variants, 1 passes
+np_T15 pass 1/1: 1940 units in 12s
+np_T16 pass 1/1: 5328 units in 12s
+np_T17 pass 1/1: 1176 units in 11s
+np_T18 pass 1/1: 3128 units in 11s
+np_T19 pass 1/1: 3516 units in 11s
+np_T20 pass 1/1: 1180 units in 11s
+np_T21 pass 1/1: 3144 units in 11s
+neuronpatch done in 16s
+2026-11-25T23:30:21Z END   p10lo-llamamoe-llamamoe2_res-l_ioi-neuronpatch rc=0 (20s)
+2026-11-25T23:30:30Z START p10lo-llamamoe-llamamoe2_res-l_bind-verify (waited 9s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_res/l_bind --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-25T23:30:47Z END   p10lo-llamamoe-llamamoe2_res-l_bind-verify rc=0 (17s)
+2026-11-25T23:36:00Z START p10lo-llamamoe-llamamoe2_res-l_bind-rules (waited 313s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_res/l_bind --sub-rows 1500
+rules done in 44s
+2026-11-25T23:36:47Z END   p10lo-llamamoe-llamamoe2_res-l_bind-rules rc=0 (47s)
+2026-11-25T23:37:55Z START p10lo-llamamoe-llamamoe2_res-l_bind-path (waited 68s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_res/l_bind --sub-rows 1500 --chunk 25 --bucket-batch 2
+path done in 100s
+2026-11-25T23:39:38Z END   p10lo-llamamoe-llamamoe2_res-l_bind-path rc=0 (103s)
+2026-11-25T23:45:29Z START p10lo-llamamoe-llamamoe2_res-l_bind-patch (waited 351s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_res/l_bind --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 51160 units x 1 variants in 1 buckets, ~4 passes
+patch_T22: 480 rows, 51160 units x 1 variants, 4 passes
+patch_T22 pass 1/4: 13006 units in 21s
+patch_T22 pass 2/4: 12996 units in 21s
+patch_T22 pass 3/4: 12968 units in 21s
+patch_T22 pass 4/4: 12190 units in 21s
+patch done in 99s
+2026-11-25T23:47:11Z END   p10lo-llamamoe-llamamoe2_res-l_bind-patch rc=0 (102s)
+2026-11-26T00:08:18Z START p10lo-llamamoe-llamamoe2_res-l_bind-addback (waited 1267s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_res/l_bind --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 210 eligible units
+all: 99 labels, 157 eligible units
+role: labels 21/208 (37s)
+role: labels 42/208 (78s)
+role: labels 63/208 (118s)
+role: labels 84/208 (156s)
+role: labels 105/208 (195s)
+role: labels 126/208 (233s)
+role: labels 147/208 (272s)
+role: labels 168/208 (312s)
+role: labels 189/208 (350s)
+role: labels 208/208 (386s)
+all: labels 21/99 (420s)
+all: labels 42/99 (460s)
+all: labels 63/99 (498s)
+all: labels 84/99 (536s)
+all: labels 99/99 (563s)
+addback done in 564s
+2026-11-26T00:17:45Z END   p10lo-llamamoe-llamamoe2_res-l_bind-addback rc=0 (567s)
+2026-11-26T00:18:16Z START p10lo-llamamoe-llamamoe2_res-l_bind-neurons (waited 31s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_res/l_bind
+neurons: groups 1/1 (10s)
+neurons done in 10s
+2026-11-26T00:18:29Z END   p10lo-llamamoe-llamamoe2_res-l_bind-neurons rc=0 (13s)
+2026-11-26T00:20:06Z START p10lo-llamamoe-llamamoe2_res-l_bind-neuronpatch (waited 97s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_bind_v1 --task l_bind --base-dir results/relp_p9/llamamoe2_res/l_bind
+np_T22: 100 rows, 19676 units x 1 variants, 1 passes
+np_T22 pass 1/1: 19676 units in 9s
+neuronpatch done in 13s
+2026-11-26T00:20:22Z END   p10lo-llamamoe-llamamoe2_res-l_bind-neuronpatch rc=0 (16s)
+2026-11-26T00:20:48Z START p10lo-llamamoe-llamamoe2_res-l_ant-verify (waited 26s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_res/l_ant --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T00:21:03Z END   p10lo-llamamoe-llamamoe2_res-l_ant-verify rc=0 (15s)
+2026-11-26T00:21:38Z START p10lo-llamamoe-llamamoe2_res-l_ant-rules (waited 35s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_res/l_ant --sub-rows 1500
+rules done in 19s
+2026-11-26T00:21:59Z END   p10lo-llamamoe-llamamoe2_res-l_ant-rules rc=0 (21s)
+2026-11-26T00:24:01Z START p10lo-llamamoe-llamamoe2_res-l_ant-path (waited 122s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_res/l_ant --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/3 (16s)
+buckets 3/3 (28s)
+path done in 28s
+2026-11-26T00:24:32Z END   p10lo-llamamoe-llamamoe2_res-l_ant-path rc=0 (31s)
+2026-11-26T00:24:54Z START p10lo-llamamoe-llamamoe2_res-l_ant-patch (waited 22s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_res/l_ant --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 20628 units x 1 variants in 3 buckets, ~1 passes
+patch_T6: 66 rows, 6970 units x 1 variants, 1 passes
+patch_T7: 66 rows, 6916 units x 1 variants, 1 passes
+patch_T12: 66 rows, 6742 units x 1 variants, 1 passes
+patch_T6 pass 1/1: 6970 units in 14s
+patch_T7 pass 1/1: 6916 units in 14s
+patch_T12 pass 1/1: 6742 units in 14s
+patch done in 19s
+2026-11-26T00:25:16Z END   p10lo-llamamoe-llamamoe2_res-l_ant-patch rc=0 (22s)
+2026-11-26T00:25:47Z START p10lo-llamamoe-llamamoe2_res-l_ant-addback (waited 31s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_res/l_ant --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 275 eligible units
+all: 99 labels, 170 eligible units
+role: labels 132/208 (57s)
+role: labels 208/208 (89s)
+all: labels 99/99 (127s)
+addback done in 127s
+2026-11-26T00:27:57Z END   p10lo-llamamoe-llamamoe2_res-l_ant-addback rc=0 (130s)
+2026-11-26T00:29:33Z START p10lo-llamamoe-llamamoe2_res-l_ant-neurons (waited 96s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_res/l_ant
+neurons: groups 3/3 (8s)
+neurons done in 8s
+2026-11-26T00:29:44Z END   p10lo-llamamoe-llamamoe2_res-l_ant-neurons rc=0 (10s)
+2026-11-26T00:30:18Z START p10lo-llamamoe-llamamoe2_res-l_ant-neuronpatch (waited 34s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ant_v1 --task l_ant --base-dir results/relp_p9/llamamoe2_res/l_ant
+np_T6: 32 rows, 5780 units x 1 variants, 1 passes
+np_T7: 34 rows, 5996 units x 1 variants, 1 passes
+np_T12: 34 rows, 5576 units x 1 variants, 1 passes
+np_T6 pass 1/1: 5780 units in 8s
+np_T7 pass 1/1: 5996 units in 8s
+np_T12 pass 1/1: 5576 units in 8s
+neuronpatch done in 13s
+2026-11-26T00:30:34Z END   p10lo-llamamoe-llamamoe2_res-l_ant-neuronpatch rc=0 (16s)
+2026-11-26T00:31:01Z START p10lo-llamamoe-llamamoe2_res-l_prop-verify (waited 27s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_res/l_prop --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T00:31:17Z END   p10lo-llamamoe-llamamoe2_res-l_prop-verify rc=0 (16s)
+2026-11-26T00:32:36Z START p10lo-llamamoe-llamamoe2_res-l_prop-rules (waited 79s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_res/l_prop --sub-rows 1500
+rules done in 36s
+2026-11-26T00:33:15Z END   p10lo-llamamoe-llamamoe2_res-l_prop-rules rc=0 (39s)
+2026-11-26T00:33:54Z START p10lo-llamamoe-llamamoe2_res-l_prop-path (waited 39s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_res/l_prop --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/7 (21s)
+buckets 4/7 (44s)
+buckets 6/7 (51s)
+buckets 7/7 (57s)
+path done in 58s
+2026-11-26T00:34:54Z END   p10lo-llamamoe-llamamoe2_res-l_prop-path rc=0 (60s)
+2026-11-26T00:35:43Z START p10lo-llamamoe-llamamoe2_res-l_prop-patch (waited 49s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_res/l_prop --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 53688 units x 1 variants in 7 buckets, ~2 passes
+patch_T6: 48 rows, 4778 units x 1 variants, 2 passes
+patch_T7: 158 rows, 15152 units x 1 variants, 2 passes
+patch_T8: 66 rows, 9456 units x 1 variants, 2 passes
+patch_T9: 100 rows, 15164 units x 1 variants, 2 passes
+patch_T10: 28 rows, 2080 units x 1 variants, 2 passes
+patch_T11: 38 rows, 2826 units x 1 variants, 2 passes
+patch_T16: 44 rows, 4232 units x 1 variants, 2 passes
+patch_T6 pass 1/2: 2412 units in 19s
+patch_T7 pass 1/2: 7592 units in 19s
+patch_T8 pass 1/2: 4735 units in 19s
+patch_T9 pass 1/2: 7614 units in 19s
+patch_T10 pass 1/2: 1052 units in 19s
+patch_T11 pass 1/2: 1399 units in 19s
+patch_T16 pass 1/2: 2122 units in 19s
+patch_T6 pass 2/2: 2366 units in 20s
+patch_T7 pass 2/2: 7560 units in 20s
+patch_T8 pass 2/2: 4721 units in 20s
+patch_T9 pass 2/2: 7550 units in 20s
+patch_T10 pass 2/2: 1028 units in 20s
+patch_T11 pass 2/2: 1427 units in 20s
+patch_T16 pass 2/2: 2110 units in 20s
+patch done in 44s
+2026-11-26T00:36:30Z END   p10lo-llamamoe-llamamoe2_res-l_prop-patch rc=0 (47s)
+2026-11-26T00:39:00Z START p10lo-llamamoe-llamamoe2_res-l_prop-addback (waited 150s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_res/l_prop --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 312 eligible units
+all: 99 labels, 202 eligible units
+role: labels 53/208 (56s)
+role: labels 106/208 (111s)
+role: labels 159/208 (166s)
+role: labels 208/208 (216s)
+all: labels 53/99 (265s)
+all: labels 99/99 (310s)
+addback done in 310s
+2026-11-26T00:44:13Z END   p10lo-llamamoe-llamamoe2_res-l_prop-addback rc=0 (313s)
+2026-11-26T00:44:57Z START p10lo-llamamoe-llamamoe2_res-l_prop-neurons (waited 44s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_res/l_prop
+neurons: groups 8/10 (11s)
+neurons: groups 10/10 (15s)
+neurons done in 15s
+2026-11-26T00:45:15Z END   p10lo-llamamoe-llamamoe2_res-l_prop-neurons rc=0 (18s)
+2026-11-26T00:46:11Z START p10lo-llamamoe-llamamoe2_res-l_prop-neuronpatch (waited 56s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_prop_v1 --task l_prop --base-dir results/relp_p9/llamamoe2_res/l_prop
+np_T6: 6 rows, 1100 units x 1 variants, 1 passes
+np_T7: 28 rows, 5208 units x 1 variants, 1 passes
+np_T8: 18 rows, 3372 units x 1 variants, 1 passes
+np_T9: 28 rows, 5272 units x 1 variants, 1 passes
+np_T10: 8 rows, 1464 units x 1 variants, 1 passes
+np_T11: 6 rows, 1032 units x 1 variants, 1 passes
+np_T16: 6 rows, 1092 units x 1 variants, 1 passes
+np_T6 pass 1/1: 1100 units in 11s
+np_T7 pass 1/1: 5208 units in 11s
+np_T8 pass 1/1: 3372 units in 11s
+np_T9 pass 1/1: 5272 units in 11s
+np_T10 pass 1/1: 1464 units in 11s
+np_T11 pass 1/1: 1032 units in 11s
+np_T16 pass 1/1: 1092 units in 11s
+neuronpatch done in 16s
+2026-11-26T00:46:29Z END   p10lo-llamamoe-llamamoe2_res-l_prop-neuronpatch rc=0 (18s)
+2026-11-26T00:49:19Z START p10lo-llamamoe-llamamoe2_res-l_ind-verify (waited 170s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_res/l_ind --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T00:49:36Z END   p10lo-llamamoe-llamamoe2_res-l_ind-verify rc=0 (17s)
+2026-11-26T00:50:15Z START p10lo-llamamoe-llamamoe2_res-l_ind-rules (waited 39s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_res/l_ind --sub-rows 1500
+rules done in 40s
+2026-11-26T00:50:58Z END   p10lo-llamamoe-llamamoe2_res-l_ind-rules rc=0 (43s)
+2026-11-26T00:51:46Z START p10lo-llamamoe-llamamoe2_res-l_ind-path (waited 48s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_res/l_ind --sub-rows 1500 --chunk 25 --bucket-batch 2
+path done in 95s
+2026-11-26T00:53:24Z END   p10lo-llamamoe-llamamoe2_res-l_ind-path rc=0 (98s)
+2026-11-26T00:55:53Z START p10lo-llamamoe-llamamoe2_res-l_ind-patch (waited 149s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_res/l_ind --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 55074 units x 1 variants in 1 buckets, ~4 passes
+patch_T20: 480 rows, 55074 units x 1 variants, 4 passes
+patch_T20 pass 1/4: 13955 units in 20s
+patch_T20 pass 2/4: 13969 units in 20s
+patch_T20 pass 3/4: 13922 units in 21s
+patch_T20 pass 4/4: 13228 units in 21s
+patch done in 88s
+2026-11-26T00:57:24Z END   p10lo-llamamoe-llamamoe2_res-l_ind-patch rc=0 (91s)
+2026-11-26T00:58:01Z START p10lo-llamamoe-llamamoe2_res-l_ind-addback (waited 37s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_res/l_ind --sub-rows 1500 --nominate --buf-gb 3
+role: 208 labels, 310 eligible units
+all: 99 labels, 186 eligible units
+role: labels 23/208 (37s)
+role: labels 46/208 (78s)
+role: labels 69/208 (116s)
+role: labels 92/208 (154s)
+role: labels 115/208 (193s)
+role: labels 138/208 (231s)
+role: labels 161/208 (270s)
+role: labels 184/208 (309s)
+role: labels 207/208 (345s)
+role: labels 208/208 (350s)
+all: labels 23/99 (385s)
+all: labels 46/99 (423s)
+all: labels 69/99 (461s)
+all: labels 92/99 (498s)
+all: labels 99/99 (511s)
+addback done in 511s
+2026-11-26T01:06:35Z END   p10lo-llamamoe-llamamoe2_res-l_ind-addback rc=0 (514s)
+2026-11-26T01:07:06Z START p10lo-llamamoe-llamamoe2_res-l_ind-neurons (waited 31s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_res/l_ind
+neurons: groups 1/1 (9s)
+neurons done in 9s
+2026-11-26T01:07:18Z END   p10lo-llamamoe-llamamoe2_res-l_ind-neurons rc=0 (12s)
+2026-11-26T01:08:37Z START p10lo-llamamoe-llamamoe2_res-l_ind-neuronpatch (waited 79s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_p9/llamamoe2_res_l_ind_v1 --task l_ind --base-dir results/relp_p9/llamamoe2_res/l_ind
+np_T20: 100 rows, 19652 units x 1 variants, 1 passes
+np_T20 pass 1/1: 19652 units in 6s
+neuronpatch done in 11s
+2026-11-26T01:08:50Z END   p10lo-llamamoe-llamamoe2_res-l_ind-neuronpatch rc=0 (13s)
+2026-11-26T01:09:30Z START p10lo-llamamoe-llama3_8b_instruct-p9scan (waited 39s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_p9prep.py scan llama3_8b_instruct
+pass 1/3: 24284 prompts (109s)
+pass 2/3: 17194 prompts (212s)
+pass 3/3: 7094 prompts (269s)
+{"seconds": 268.6, "prompts": 48572, "pairs": 16946, "probes": 14680, "passes": 3}
+2026-11-26T01:14:02Z END   p10lo-llamamoe-llama3_8b_instruct-p9scan rc=0 (272s)
+2026-11-26T01:14:50Z START p10lo-llamamoe-llama3_8b_instruct-l_ioi-verify (waited 41s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llama3_8b_instruct/l_ioi --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T01:15:04Z END   p10lo-llamamoe-llama3_8b_instruct-l_ioi-verify rc=0 (14s)
+2026-11-26T01:17:35Z START p10lo-llamamoe-llama3_8b_instruct-l_ioi-rules (waited 151s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llama3_8b_instruct/l_ioi --sub-rows 1500
+rules done in 69s
+2026-11-26T01:18:47Z END   p10lo-llamamoe-llama3_8b_instruct-l_ioi-rules rc=0 (72s)
+2026-11-26T01:19:32Z START p10lo-llamamoe-llama3_8b_instruct-l_ioi-path (waited 45s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llama3_8b_instruct/l_ioi --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/7 (58s)
+buckets 4/7 (89s)
+buckets 6/7 (116s)
+buckets 7/7 (135s)
+path done in 135s
+2026-11-26T01:21:50Z END   p10lo-llamamoe-llama3_8b_instruct-l_ioi-path rc=0 (138s)
+2026-11-26T01:22:03Z START p10lo-llamamoe-llama3_8b_instruct-l_ioi-patch (waited 13s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llama3_8b_instruct/l_ioi --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32768 units x 1 variants in 7 buckets, ~2 passes
+patch_T15: 72 rows, 4608 units x 1 variants, 2 passes
+patch_T16: 192 rows, 10752 units x 1 variants, 2 passes
+patch_T17: 34 rows, 2816 units x 1 variants, 2 passes
+patch_T18: 56 rows, 5120 units x 1 variants, 2 passes
+patch_T19: 52 rows, 3584 units x 1 variants, 2 passes
+patch_T20: 32 rows, 2304 units x 1 variants, 2 passes
+patch_T21: 44 rows, 3584 units x 1 variants, 2 passes
+patch_T15 pass 1/2: 2304 units in 40s
+patch_T16 pass 1/2: 5376 units in 40s
+patch_T17 pass 1/2: 1408 units in 40s
+patch_T18 pass 1/2: 2560 units in 40s
+patch_T19 pass 1/2: 1792 units in 40s
+patch_T20 pass 1/2: 1152 units in 40s
+patch_T21 pass 1/2: 1792 units in 40s
+patch_T15 pass 2/2: 2304 units in 42s
+patch_T16 pass 2/2: 5376 units in 42s
+patch_T17 pass 2/2: 1408 units in 42s
+patch_T18 pass 2/2: 2560 units in 42s
+patch_T19 pass 2/2: 1792 units in 42s
+patch_T20 pass 2/2: 1152 units in 42s
+patch_T21 pass 2/2: 1792 units in 42s
+patch done in 91s
+2026-11-26T01:23:37Z END   p10lo-llamamoe-llama3_8b_instruct-l_ioi-patch rc=0 (94s)
+2026-11-26T01:24:56Z START p10lo-llamamoe-llama3_8b_instruct-l_ioi-addback (waited 79s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llama3_8b_instruct/l_ioi --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 17/156 (45s)
+role: labels 34/156 (93s)
+role: labels 51/156 (138s)
+role: labels 68/156 (184s)
+role: labels 85/156 (230s)
+role: labels 102/156 (276s)
+role: labels 119/156 (320s)
+role: labels 136/156 (366s)
+role: labels 153/156 (411s)
+role: labels 156/156 (423s)
+all: labels 17/71 (464s)
+all: labels 34/71 (507s)
+all: labels 51/71 (550s)
+all: labels 68/71 (593s)
+all: labels 71/71 (605s)
+addback done in 605s
+2026-11-26T01:35:04Z END   p10lo-llamamoe-llama3_8b_instruct-l_ioi-addback rc=0 (608s)
+2026-11-26T01:37:54Z START p10lo-llamamoe-llama3_8b_instruct-l_ioi-neurons (waited 170s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llama3_8b_instruct/l_ioi
+neurons: groups 8/11 (13s)
+neurons: groups 11/11 (18s)
+neurons done in 18s
+2026-11-26T01:38:15Z END   p10lo-llamamoe-llama3_8b_instruct-l_ioi-neurons rc=0 (21s)
+2026-11-26T01:38:55Z START p10lo-llamamoe-llama3_8b_instruct-l_ioi-neuronpatch (waited 40s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/llama3_8b_instruct/l_ioi
+np_T15: 10 rows, 2000 units x 1 variants, 1 passes
+np_T16: 42 rows, 8400 units x 1 variants, 2 passes
+np_T17: 6 rows, 1200 units x 1 variants, 1 passes
+np_T18: 16 rows, 3200 units x 1 variants, 1 passes
+np_T19: 12 rows, 2400 units x 1 variants, 1 passes
+np_T20: 4 rows, 800 units x 1 variants, 1 passes
+np_T21: 10 rows, 2000 units x 1 variants, 1 passes
+np_T15 pass 1/1: 2000 units in 8s
+np_T16 pass 1/2: 6400 units in 7s
+np_T17 pass 1/1: 1200 units in 7s
+np_T18 pass 1/1: 3200 units in 7s
+np_T19 pass 1/1: 2400 units in 7s
+np_T20 pass 1/1: 800 units in 7s
+np_T21 pass 1/1: 2000 units in 7s
+np_T16 pass 2/2: 2000 units in 2s
+neuronpatch done in 16s
+2026-11-26T01:39:14Z END   p10lo-llamamoe-llama3_8b_instruct-l_ioi-neuronpatch rc=0 (19s)
+2026-11-26T01:40:02Z START p10lo-llamamoe-llama3_8b_instruct-l_bind-verify (waited 48s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_bind_v1 --task l_bind --base-dir results/relp_p9/llama3_8b_instruct/l_bind --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T01:40:17Z END   p10lo-llamamoe-llama3_8b_instruct-l_bind-verify rc=0 (15s)
+2026-11-26T01:42:47Z START p10lo-llamamoe-llama3_8b_instruct-l_bind-rules (waited 150s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_bind_v1 --task l_bind --base-dir results/relp_p9/llama3_8b_instruct/l_bind --sub-rows 1500
+rules done in 76s
+2026-11-26T01:44:06Z END   p10lo-llamamoe-llama3_8b_instruct-l_bind-rules rc=0 (79s)
+2026-11-26T01:56:01Z START p10lo-llamamoe-llama3_8b_instruct-l_bind-path (waited 715s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_bind_v1 --task l_bind --base-dir results/relp_p9/llama3_8b_instruct/l_bind --sub-rows 1500 --chunk 25 --bucket-batch 2
+path done in 168s
+2026-11-26T01:59:01Z END   p10lo-llamamoe-llama3_8b_instruct-l_bind-path rc=0 (180s)
+2026-11-26T02:05:01Z START p10lo-llamamoe-llama3_8b_instruct-l_bind-patch (waited 360s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_bind_v1 --task l_bind --base-dir results/relp_p9/llama3_8b_instruct/l_bind --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 31232 units x 1 variants in 1 buckets, ~2 passes
+patch_T22: 400 rows, 31232 units x 1 variants, 2 passes
+patch_T22 pass 1/2: 15872 units in 47s
+patch_T22 pass 2/2: 15360 units in 47s
+patch done in 116s
+2026-11-26T02:07:09Z END   p10lo-llamamoe-llama3_8b_instruct-l_bind-patch rc=0 (128s)
+2026-11-26T02:28:02Z START p10lo-llamamoe-llama3_8b_instruct-l_bind-addback (waited 1253s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_bind_v1 --task l_bind --base-dir results/relp_p9/llama3_8b_instruct/l_bind --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 19/156 (50s)
+role: labels 38/156 (93s)
+role: labels 57/156 (135s)
+role: labels 76/156 (177s)
+role: labels 95/156 (219s)
+role: labels 114/156 (261s)
+role: labels 133/156 (303s)
+role: labels 152/156 (344s)
+role: labels 156/156 (356s)
+all: labels 19/71 (395s)
+all: labels 38/71 (435s)
+all: labels 57/71 (476s)
+all: labels 71/71 (507s)
+addback done in 507s
+2026-11-26T02:36:38Z END   p10lo-llamamoe-llama3_8b_instruct-l_bind-addback rc=0 (516s)
+2026-11-26T02:44:19Z START p10lo-llamamoe-llama3_8b_instruct-l_bind-neurons (waited 461s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_bind_v1 --task l_bind --base-dir results/relp_p9/llama3_8b_instruct/l_bind
+neurons: groups 1/1 (30s)
+neurons done in 30s
+2026-11-26T02:45:01Z END   p10lo-llamamoe-llama3_8b_instruct-l_bind-neurons rc=0 (42s)
+2026-11-26T02:50:24Z START p10lo-llamamoe-llama3_8b_instruct-l_bind-neuronpatch (waited 323s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_bind_v1 --task l_bind --base-dir results/relp_p9/llama3_8b_instruct/l_bind
+np_T22: 100 rows, 20000 units x 1 variants, 1 passes
+np_T22 pass 1/1: 20000 units in 14s
+neuronpatch done in 36s
+2026-11-26T02:51:08Z END   p10lo-llamamoe-llama3_8b_instruct-l_bind-neuronpatch rc=0 (44s)
+2026-11-26T03:18:43Z START p10lo-llamamoe-llama3_8b_instruct-l_ant-verify (waited 1655s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ant_v1 --task l_ant --base-dir results/relp_p9/llama3_8b_instruct/l_ant --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T03:19:20Z END   p10lo-llamamoe-llama3_8b_instruct-l_ant-verify rc=0 (37s)
+2026-11-26T03:22:35Z START p10lo-llamamoe-llama3_8b_instruct-l_ant-rules (waited 195s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ant_v1 --task l_ant --base-dir results/relp_p9/llama3_8b_instruct/l_ant --sub-rows 1500
+rules done in 51s
+2026-11-26T03:23:37Z END   p10lo-llamamoe-llama3_8b_instruct-l_ant-rules rc=0 (62s)
+2026-11-26T03:31:03Z START p10lo-llamamoe-llama3_8b_instruct-l_ant-path (waited 446s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ant_v1 --task l_ant --base-dir results/relp_p9/llama3_8b_instruct/l_ant --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/3 (57s)
+buckets 3/3 (91s)
+path done in 91s
+2026-11-26T03:32:45Z END   p10lo-llamamoe-llama3_8b_instruct-l_ant-path rc=0 (102s)
+2026-11-26T03:55:53Z START p10lo-llamamoe-llama3_8b_instruct-l_ant-patch (waited 1388s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ant_v1 --task l_ant --base-dir results/relp_p9/llama3_8b_instruct/l_ant --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32256 units x 1 variants in 3 buckets, ~1 passes
+patch_T6: 158 rows, 10752 units x 1 variants, 1 passes
+patch_T7: 158 rows, 10752 units x 1 variants, 1 passes
+patch_T12: 158 rows, 10752 units x 1 variants, 1 passes
+patch_T6 pass 1/1: 10752 units in 39s
+patch_T7 pass 1/1: 10752 units in 39s
+patch_T12 pass 1/1: 10752 units in 39s
+patch done in 60s
+2026-11-26T03:57:05Z END   p10lo-llamamoe-llama3_8b_instruct-l_ant-patch rc=0 (72s)
+2026-11-26T04:12:47Z START p10lo-llamamoe-llama3_8b_instruct-l_ant-addback (waited 942s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ant_v1 --task l_ant --base-dir results/relp_p9/llama3_8b_instruct/l_ant --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 36/156 (55s)
+role: labels 72/156 (100s)
+role: labels 108/156 (144s)
+role: labels 144/156 (189s)
+role: labels 156/156 (206s)
+all: labels 36/71 (248s)
+all: labels 71/71 (289s)
+addback done in 290s
+2026-11-26T04:17:47Z END   p10lo-llamamoe-llama3_8b_instruct-l_ant-addback rc=0 (300s)
+2026-11-26T04:24:38Z START p10lo-llamamoe-llama3_8b_instruct-l_ant-neurons (waited 411s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ant_v1 --task l_ant --base-dir results/relp_p9/llama3_8b_instruct/l_ant
+neurons: groups 3/3 (26s)
+neurons done in 26s
+2026-11-26T04:25:16Z END   p10lo-llamamoe-llama3_8b_instruct-l_ant-neurons rc=0 (38s)
+2026-11-26T05:16:41Z START p10lo-llamamoe-llama3_8b_instruct-l_ant-neuronpatch (waited 3085s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_ant_v1 --task l_ant --base-dir results/relp_p9/llama3_8b_instruct/l_ant
+np_T6: 26 rows, 5200 units x 1 variants, 1 passes
+np_T7: 42 rows, 8400 units x 1 variants, 1 passes
+np_T12: 32 rows, 6400 units x 1 variants, 1 passes
+np_T6 pass 1/1: 5200 units in 13s
+np_T7 pass 1/1: 8400 units in 12s
+np_T12 pass 1/1: 6400 units in 12s
+neuronpatch done in 34s
+2026-11-26T05:17:27Z END   p10lo-llamamoe-llama3_8b_instruct-l_ant-neuronpatch rc=0 (46s)
+2026-11-26T05:28:14Z START p10lo-llamamoe-llama3_8b_instruct-l_prop-verify (waited 647s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_prop_v1 --task l_prop --base-dir results/relp_p9/llama3_8b_instruct/l_prop --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T05:28:50Z END   p10lo-llamamoe-llama3_8b_instruct-l_prop-verify rc=0 (36s)
+2026-11-26T05:33:06Z START p10lo-llamamoe-llama3_8b_instruct-l_prop-rules (waited 256s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_prop_v1 --task l_prop --base-dir results/relp_p9/llama3_8b_instruct/l_prop --sub-rows 1500
+rules done in 60s
+2026-11-26T05:34:15Z END   p10lo-llamamoe-llama3_8b_instruct-l_prop-rules rc=0 (69s)
+2026-11-26T06:10:41Z START p10lo-llamamoe-llama3_8b_instruct-l_prop-path (waited 2186s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_prop_v1 --task l_prop --base-dir results/relp_p9/llama3_8b_instruct/l_prop --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/7 (42s)
+buckets 4/7 (63s)
+buckets 6/7 (73s)
+buckets 7/7 (104s)
+path done in 104s
+2026-11-26T06:12:34Z END   p10lo-llamamoe-llama3_8b_instruct-l_prop-path rc=0 (113s)
+2026-11-26T07:19:09Z START p10lo-llamamoe-llama3_8b_instruct-l_prop-patch (waited 3995s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_prop_v1 --task l_prop --base-dir results/relp_p9/llama3_8b_instruct/l_prop --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 32768 units x 1 variants in 7 buckets, ~1 passes
+patch_T6: 58 rows, 4096 units x 1 variants, 1 passes
+patch_T7: 140 rows, 7424 units x 1 variants, 1 passes
+patch_T8: 96 rows, 5632 units x 1 variants, 1 passes
+patch_T9: 34 rows, 4096 units x 1 variants, 1 passes
+patch_T10: 32 rows, 1536 units x 1 variants, 1 passes
+patch_T11: 42 rows, 2048 units x 1 variants, 1 passes
+patch_T16: 80 rows, 7936 units x 1 variants, 1 passes
+patch_T6 pass 1/1: 4096 units in 46s
+patch_T7 pass 1/1: 7424 units in 46s
+patch_T8 pass 1/1: 5632 units in 46s
+patch_T9 pass 1/1: 4096 units in 46s
+patch_T10 pass 1/1: 1536 units in 46s
+patch_T11 pass 1/1: 2048 units in 46s
+patch_T16 pass 1/1: 7936 units in 46s
+patch done in 68s
+2026-11-26T07:20:25Z END   p10lo-llamamoe-llama3_8b_instruct-l_prop-patch rc=0 (76s)
+2026-11-26T07:27:56Z START p10lo-llamamoe-llama3_8b_instruct-l_prop-addback (waited 451s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_prop_v1 --task l_prop --base-dir results/relp_p9/llama3_8b_instruct/l_prop --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 34/156 (58s)
+role: labels 68/156 (107s)
+role: labels 102/156 (156s)
+role: labels 136/156 (204s)
+role: labels 156/156 (235s)
+all: labels 34/71 (278s)
+all: labels 68/71 (322s)
+all: labels 71/71 (330s)
+addback done in 330s
+2026-11-26T07:33:36Z END   p10lo-llamamoe-llama3_8b_instruct-l_prop-addback rc=0 (340s)
+2026-11-26T07:35:12Z START p10lo-llamamoe-llama3_8b_instruct-l_prop-neurons (waited 96s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_prop_v1 --task l_prop --base-dir results/relp_p9/llama3_8b_instruct/l_prop
+neurons: groups 8/9 (25s)
+neurons: groups 9/9 (30s)
+neurons done in 30s
+2026-11-26T07:35:53Z END   p10lo-llamamoe-llama3_8b_instruct-l_prop-neurons rc=0 (41s)
+2026-11-26T08:16:10Z START p10lo-llamamoe-llama3_8b_instruct-l_prop-neuronpatch (waited 2417s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_l_prop_v1 --task l_prop --base-dir results/relp_p9/llama3_8b_instruct/l_prop
+np_T6: 6 rows, 1200 units x 1 variants, 1 passes
+np_T7: 24 rows, 4800 units x 1 variants, 1 passes
+np_T8: 18 rows, 3600 units x 1 variants, 1 passes
+np_T9: 10 rows, 2000 units x 1 variants, 1 passes
+np_T10: 8 rows, 1600 units x 1 variants, 1 passes
+np_T11: 4 rows, 800 units x 1 variants, 1 passes
+np_T16: 30 rows, 6000 units x 1 variants, 1 passes
+np_T6 pass 1/1: 1200 units in 18s
+np_T7 pass 1/1: 4800 units in 18s
+np_T8 pass 1/1: 3600 units in 18s
+np_T9 pass 1/1: 2000 units in 18s
+np_T10 pass 1/1: 1600 units in 18s
+np_T11 pass 1/1: 800 units in 18s
+np_T16 pass 1/1: 6000 units in 18s
+neuronpatch done in 39s
+2026-11-26T08:16:58Z END   p10lo-llamamoe-llama3_8b_instruct-l_prop-neuronpatch rc=0 (48s)
+2026-11-26T09:53:46Z START p10lo-llamamoe-llama3_8b_instruct-e3_e2a-verify (waited 5808s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a --sub-rows 1500
+{"passed": true, "n_checks": 1444, "failed_checks": []}
+2026-11-26T09:54:20Z END   p10lo-llamamoe-llama3_8b_instruct-e3_e2a-verify rc=0 (34s)
+2026-11-26T09:59:03Z START p10lo-llamamoe-llama3_8b_instruct-e3_e2a-rules (waited 283s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a --sub-rows 1500
+rules done in 58s
+2026-11-26T10:00:10Z END   p10lo-llamamoe-llama3_8b_instruct-e3_e2a-rules rc=0 (67s)
+2026-11-26T10:02:53Z START p10lo-llamamoe-llama3_8b_instruct-e3_e2a-path (waited 162s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a --sub-rows 1500 --chunk 25 --bucket-batch 2
+buckets 2/12 (31s)
+buckets 4/12 (46s)
+buckets 6/12 (63s)
+buckets 8/12 (72s)
+buckets 10/12 (79s)
+buckets 12/12 (85s)
+path done in 85s
+2026-11-26T10:04:27Z END   p10lo-llamamoe-llama3_8b_instruct-e3_e2a-path rc=0 (94s)
+2026-11-26T10:40:16Z START p10lo-llamamoe-llama3_8b_instruct-e3_e2a-patch (waited 2149s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a --sub-rows 1500 --patch-splits discovery --patch-positions roles --directions denoise --buf-gb 3
+patch: 14080 units x 1 variants in 15 buckets, ~1 passes
+patch_T15: 10 rows, 768 units x 1 variants, 1 passes
+patch_T16: 54 rows, 2560 units x 1 variants, 1 passes
+patch_T17: 30 rows, 2048 units x 1 variants, 1 passes
+patch_T18: 24 rows, 1792 units x 1 variants, 1 passes
+patch_T19: 30 rows, 1792 units x 1 variants, 1 passes
+patch_T20: 28 rows, 2304 units x 1 variants, 1 passes
+patch_T21: 18 rows, 1024 units x 1 variants, 1 passes
+patch_T22: 14 rows, 512 units x 1 variants, 1 passes
+patch_T23: 6 rows, 512 units x 1 variants, 1 passes
+patch_T26: 4 rows, 256 units x 1 variants, 1 passes
+patch_T27: 2 rows, 256 units x 1 variants, 1 passes
+patch_T31: 2 rows, 256 units x 1 variants, 1 passes
+patch_T15 pass 1/1: 768 units in 40s
+patch_T16 pass 1/1: 2560 units in 39s
+patch_T17 pass 1/1: 2048 units in 39s
+patch_T18 pass 1/1: 1792 units in 39s
+patch_T19 pass 1/1: 1792 units in 39s
+patch_T20 pass 1/1: 2304 units in 39s
+patch_T21 pass 1/1: 1024 units in 39s
+patch_T22 pass 1/1: 512 units in 39s
+patch_T23 pass 1/1: 512 units in 39s
+patch_T26 pass 1/1: 256 units in 39s
+patch_T27 pass 1/1: 256 units in 39s
+patch_T31 pass 1/1: 256 units in 39s
+patch done in 61s
+2026-11-26T10:41:26Z END   p10lo-llamamoe-llama3_8b_instruct-e3_e2a-patch rc=0 (70s)
+2026-11-26T11:41:20Z START p10lo-llamamoe-llama3_8b_instruct-e3_e2a-addback (waited 3594s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a --sub-rows 1500 --nominate --buf-gb 3
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: labels 29/156 (64s)
+role: labels 58/156 (117s)
+role: labels 87/156 (171s)
+role: labels 116/156 (226s)
+role: labels 145/156 (280s)
+role: labels 156/156 (303s)
+all: labels 29/71 (350s)
+all: labels 58/71 (398s)
+all: labels 71/71 (423s)
+addback done in 423s
+2026-11-26T11:48:32Z END   p10lo-llamamoe-llama3_8b_instruct-e3_e2a-addback rc=0 (432s)
+2026-11-26T12:02:32Z START p10lo-llamamoe-llama3_8b_instruct-e3_e2a-neurons (waited 840s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neurons --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a
+neurons: groups 8/20 (25s)
+neurons: groups 16/20 (31s)
+neurons: groups 20/20 (36s)
+neurons done in 36s
+2026-11-26T12:03:17Z END   p10lo-llamamoe-llama3_8b_instruct-e3_e2a-neurons rc=0 (45s)
+2026-11-26T12:05:00Z START p10lo-llamamoe-llama3_8b_instruct-e3_e2a-neuronpatch (waited 103s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a
+np_T15: 6 rows, 1200 units x 1 variants, 1 passes
+np_T16: 20 rows, 4000 units x 1 variants, 2 passes
+np_T17: 16 rows, 3200 units x 1 variants, 1 passes
+np_T18: 10 rows, 2000 units x 1 variants, 1 passes
+np_T19: 12 rows, 2400 units x 1 variants, 1 passes
+np_T20: 14 rows, 2800 units x 1 variants, 1 passes
+np_T21: 8 rows, 1600 units x 1 variants, 1 passes
+np_T22: 4 rows, 800 units x 1 variants, 1 passes
+np_T23: 4 rows, 800 units x 1 variants, 1 passes
+np_T26: 2 rows, 400 units x 1 variants, 1 passes
+np_T27: 2 rows, 400 units x 1 variants, 1 passes
+np_T31: 2 rows, 400 units x 1 variants, 1 passes
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_engine.py", line 68, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_engine.py", line 64, in main
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p9_run4.py", line 176, in main
+    res = lockstep(m, [lambda mp, idx=idx: job(mp, idx) for idx in bk.values()])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 736, in lockstep
+    for l, w in m.stream(reverse=rev):
+                ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/relp_dense_stream.py", line 116, in stream
+    for l, w in super().stream(reverse):
+                ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 190, in __iter__
+    w = self.store._to_device(slot)
+  File "/home/ubuntu/MOE/moetrace/weights.py", line 118, in _to_device
+    gate_up=buf.gate_up.to(d, dt, non_blocking=True), down=buf.down.to(d, dt, non_blocking=True),
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 224.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 51.44 MiB is free. Including non-PyTorch memory, this process has 22.00 GiB memory in use. Of the allocated memory 20.73 GiB is allocated by PyTorch, and 902.32 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26T12:05:43Z END   p10lo-llamamoe-llama3_8b_instruct-e3_e2a-neuronpatch rc=1 (43s)
+2026-11-29T19:03:29Z START p10-llamamoe-llama3_8b_instruct-e3_e2a-neuronpatch-rerun (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run4 neuronpatch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_p9/llama3_8b_instruct_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/llama3_8b_instruct/e3_e2a --sub-rows 300 --buf-gb 2
+np_T15: 6 rows, 1200 units x 1 variants, 1 passes
+np_T16: 20 rows, 4000 units x 1 variants, 4 passes
+np_T17: 16 rows, 3200 units x 1 variants, 4 passes
+np_T18: 10 rows, 2000 units x 1 variants, 2 passes
+np_T19: 12 rows, 2400 units x 1 variants, 3 passes
+np_T20: 14 rows, 2800 units x 1 variants, 3 passes
+np_T21: 8 rows, 1600 units x 1 variants, 2 passes
+np_T22: 4 rows, 800 units x 1 variants, 1 passes
+np_T23: 4 rows, 800 units x 1 variants, 1 passes
+np_T26: 2 rows, 400 units x 1 variants, 1 passes
+np_T27: 2 rows, 400 units x 1 variants, 1 passes
+np_T31: 2 rows, 400 units x 1 variants, 1 passes
+np_T15 pass 1/1: 1200 units in 18s
+np_T16 pass 1/4: 1200 units in 17s
+np_T17 pass 1/4: 1000 units in 17s
+np_T18 pass 1/2: 1000 units in 17s
+np_T19 pass 1/3: 1000 units in 17s
+np_T20 pass 1/3: 1000 units in 17s
+np_T21 pass 1/2: 800 units in 17s
+np_T22 pass 1/1: 800 units in 17s
+np_T23 pass 1/1: 800 units in 17s
+np_T26 pass 1/1: 400 units in 17s
+np_T27 pass 1/1: 400 units in 17s
+np_T31 pass 1/1: 400 units in 17s
+np_T16 pass 2/4: 1200 units in 10s
+np_T17 pass 2/4: 1000 units in 10s
+np_T18 pass 2/2: 1000 units in 10s
+np_T19 pass 2/3: 1000 units in 10s
+np_T20 pass 2/3: 1000 units in 10s
+np_T21 pass 2/2: 800 units in 10s
+np_T16 pass 3/4: 1200 units in 6s
+np_T17 pass 3/4: 1000 units in 6s
+np_T19 pass 3/3: 400 units in 6s
+np_T20 pass 3/3: 800 units in 6s
+np_T16 pass 4/4: 400 units in 3s
+np_T17 pass 4/4: 200 units in 3s
+neuronpatch done in 53s
+2026-11-29T19:04:28Z END   p10-llamamoe-llama3_8b_instruct-e3_e2a-neuronpatch-rerun rc=0 (59s)

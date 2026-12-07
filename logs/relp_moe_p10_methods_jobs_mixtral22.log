@@ -1,0 +1,71 @@
+2026-11-24T03:51:56Z START p10-methods-p10_x8-mixtral22-simple (waited 186s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --output-dir results/relp_sva_moe/mixtral22/paper/simple/p10_x8 --pairs 40 --layers 0 1 2 --max-exact 10
+x8: units per pair min 7 max 9
+x8: 10752 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 10752 rows in 6 groups
+x8 done in 290s (10752 rows, route mismatches 0)
+2026-11-24T03:57:17Z END   p10-methods-p10_x8-mixtral22-simple rc=0 (321s)
+2026-11-24T04:06:29Z START p10-methods-p10_x8-mixtral22-nounpp (waited 552s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p10_x8 --pairs 40 --layers 0 1 2 --max-exact 10
+x8: units per pair min 7 max 9
+x8: 10624 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 10624 rows in 6 groups
+x8 done in 288s (10624 rows, route mismatches 0)
+2026-11-24T04:11:40Z END   p10-methods-p10_x8-mixtral22-nounpp rc=0 (311s)
+2026-11-24T04:22:45Z START p10-methods-signed-mixtral22-simple (waited 844s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --output-dir results/relp_sva_moe/mixtral22/paper/simple/p10_addback_signed --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw --rankings relp_signed ig_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed
+6 rankings, 49 labels, 421 eligible units
+labels 46/49 (292s)
+labels 49/49 (571s)
+addback done in 578s
+2026-11-24T04:32:48Z END   p10-methods-signed-mixtral22-simple rc=0 (603s)
+2026-11-24T04:34:33Z START p10-methods-p10_x8-mixtral22-rc (waited 1373s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --output-dir results/relp_sva_moe/mixtral22/paper/rc/p10_x8 --pairs 40 --layers 0 1 2 --max-exact 10
+x8: units per pair min 7 max 9
+x8: 9984 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 9984 rows in 6 groups
+x8 done in 287s (9984 rows, route mismatches 0)
+2026-11-24T04:39:42Z END   p10-methods-p10_x8-mixtral22-rc rc=0 (309s)
+2026-11-24T05:00:30Z START p10-methods-signed-mixtral22-nounpp (waited 1662s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p10_addback_signed --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw --rankings relp_signed ig_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed
+6 rankings, 55 labels, 1368 eligible units
+labels 23/55 (290s)
+labels 46/55 (571s)
+labels 55/55 (851s)
+addback done in 852s
+2026-11-24T05:15:07Z END   p10-methods-signed-mixtral22-nounpp rc=0 (877s)
+2026-11-24T05:15:44Z START p10-methods-p10_x8-mixtral22-within_rc (waited 2162s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p10_x8 --pairs 40 --layers 0 1 2 --max-exact 10
+x8: units per pair min 6 max 8
+x8: 4288 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 4288 rows in 3 groups
+x8 done in 283s (4288 rows, route mismatches 0)
+2026-11-24T05:20:50Z END   p10-methods-p10_x8-mixtral22-within_rc rc=0 (306s)
+2026-11-24T05:27:55Z START p10-methods-signed-mixtral22-rc (waited 768s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --output-dir results/relp_sva_moe/mixtral22/paper/rc/p10_addback_signed --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw --rankings relp_signed ig_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed
+6 rankings, 55 labels, 1628 eligible units
+labels 19/55 (292s)
+labels 38/55 (573s)
+labels 55/55 (854s)
+addback done in 854s
+2026-11-24T05:42:37Z END   p10-methods-signed-mixtral22-rc rc=0 (882s)
+2026-11-24T05:45:06Z START p10-methods-p10_igact_l02-mixtral22-simple (waited 1456s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task simple --verification results/relp_sva_moe/mixtral22/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/simple --output-dir results/relp_sva_moe/mixtral22/paper/simple/p10_igact_l02 --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40
+ig_activations_sel: endpoint records (14s)
+ig_activations_sel: pairs 40/40 (529s)
+igact done in 529s; completeness {'grad_rw_B': {'pearson': 0.7716674067315188, 'sum_ratio': 0.20859143137931824}, 'grad_rw_A': {'pearson': 0.7408825915109801, 'sum_ratio': 0.23830276727676392}, 'relp_B': {'pearson': 0.6530805288295415, 'sum_ratio': 0.036440394818782806}, 'relp_A': {'pearson': 0.7169840569348627, 'sum_ratio': 0.0398520790040493}}
+2026-11-24T05:54:18Z END   p10-methods-p10_igact_l02-mixtral22-simple rc=0 (552s)
+2026-11-24T06:15:01Z START p10-methods-signed-mixtral22-within_rc (waited 1944s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p9_run.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p10_addback_signed --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw --rankings relp_signed ig_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed
+6 rankings, 55 labels, 1215 eligible units
+labels 23/55 (290s)
+labels 46/55 (571s)
+labels 55/55 (851s)
+addback done in 852s
+2026-11-24T06:29:44Z END   p10-methods-signed-mixtral22-within_rc rc=0 (883s)
+2026-11-24T06:29:44Z START p10-methods-p10_igact_l02-mixtral22-nounpp (waited 2126s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral22/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/nounpp --output-dir results/relp_sva_moe/mixtral22/paper/nounpp/p10_igact_l02 --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40
+ig_activations_sel: endpoint records (14s)
+ig_activations_sel: pairs 40/40 (529s)
+igact done in 530s; completeness {'grad_rw_B': {'pearson': 0.43853283571065177, 'sum_ratio': 0.8025099635124207}, 'grad_rw_A': {'pearson': 0.44599679802140957, 'sum_ratio': 1.0204793214797974}, 'relp_B': {'pearson': 0.7545394850571893, 'sum_ratio': 0.09712419658899307}, 'relp_A': {'pearson': 0.6881830493612384, 'sum_ratio': 0.11838296055793762}}
+2026-11-24T06:39:08Z END   p10-methods-p10_igact_l02-mixtral22-nounpp rc=0 (564s)
+2026-11-24T06:58:19Z START p10-methods-p10_igact_l02-mixtral22-rc (waited 1151s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task rc --verification results/relp_sva_moe/mixtral22/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/rc --output-dir results/relp_sva_moe/mixtral22/paper/rc/p10_igact_l02 --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40
+ig_activations_sel: endpoint records (14s)
+ig_activations_sel: pairs 40/40 (533s)
+igact done in 534s; completeness {'grad_rw_B': {'pearson': 0.8636079715917988, 'sum_ratio': 0.5566457509994507}, 'grad_rw_A': {'pearson': 0.8854541351330224, 'sum_ratio': 0.6569309830665588}, 'relp_B': {'pearson': 0.8629738113535818, 'sum_ratio': 0.09811413288116455}, 'relp_A': {'pearson': 0.8825857187133721, 'sum_ratio': 0.10785418003797531}}
+2026-11-24T07:07:47Z END   p10-methods-p10_igact_l02-mixtral22-rc rc=0 (568s)
+2026-11-24T07:30:46Z START p10-methods-p10_igact_l02-mixtral22-within_rc (waited 1379s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2 --manifest-dir data/relp_sva/mixtral22_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral22/paper/within_rc --output-dir results/relp_sva_moe/mixtral22/paper/within_rc/p10_igact_l02 --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40
+ig_activations_sel: endpoint records (3s)
+ig_activations_sel: pairs 40/40 (514s)
+igact done in 515s; completeness {'grad_rw_B': {'pearson': 0.6410712733135455, 'sum_ratio': 0.2121315598487854}, 'grad_rw_A': {'pearson': 0.25447749406328146, 'sum_ratio': 1.068515419960022}, 'relp_B': {'pearson': 0.5641434751513584, 'sum_ratio': 0.05594120919704437}, 'relp_A': {'pearson': 0.5225196522625791, 'sum_ratio': 0.07793164998292923}}
+2026-11-24T07:39:54Z END   p10-methods-p10_igact_l02-mixtral22-within_rc rc=0 (548s)

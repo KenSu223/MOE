@@ -1,0 +1,102 @@
+{
+ "schema": 1,
+ "profile": "p10_paired",
+ "seed": 12,
+ "model": {
+  "repository": "mistralai/Mixtral-8x7B-v0.1",
+  "revision": "fc7ac94680e38d7348cfa806e51218e6273104b0",
+  "tokenizer_files": [
+   "config.json",
+   "special_tokens_map.json",
+   "tokenizer.json",
+   "tokenizer_config.json",
+   "tokenizer.model"
+  ],
+  "tokenizer_sha256": {
+   "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+   "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+   "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+   "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b",
+   "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+  }
+ },
+ "tokenizer_sha256": {
+  "config.json": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793",
+  "special_tokens_map.json": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33",
+  "tokenizer.json": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc",
+  "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+  "tokenizer_config.json": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b"
+ },
+ "source_revision": "scripts/relp_moe_p10_nocf_pairs.py (templates in the script)",
+ "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+ "roles": {
+  "subject": "the changed token (language name / second operand)",
+  "final": "last token"
+ },
+ "prepare_script_sha256": "8f3ac08c980f4ac3ff9919950abbb4738ef1639004bfc63fa22a05e28b853b63",
+ "tasks": {
+  "b2_lang": {
+   "task": "b2_lang",
+   "files_sha256": {
+    "discovery": "b6f38cb652db8b7e8baff499122f0369749e276b3c0e8d78adb70149c102e075",
+    "calibration": "6b62253281f1ccdd3ae5ec680b6c7ff13d2b1f9f89c37283a6aab8c512922171",
+    "validation": "98e21e5406ce7fcab50ae315be4f24875b078b22058d39297d36125bfdfcd179",
+    "test": "53fa0053676faff957c883b6585d87bed69f1021e23d55deb1b98bc2ec8e817a"
+   },
+   "audit": {
+    "discovery": {
+     "rows": 200,
+     "pairs": 100,
+     "lengths": {
+      "23": 120,
+      "24": 70,
+      "25": 10
+     },
+     "cases": {
+      "fr|de": 200
+     }
+    },
+    "calibration": {
+     "rows": 30,
+     "pairs": 15,
+     "lengths": {
+      "23": 14,
+      "24": 16
+     },
+     "cases": {
+      "fr|de": 30
+     }
+    },
+    "validation": {
+     "rows": 64,
+     "pairs": 32,
+     "lengths": {
+      "23": 38,
+      "24": 26
+     },
+     "cases": {
+      "fr|de": 64
+     }
+    },
+    "test": {
+     "rows": 66,
+     "pairs": 33,
+     "lengths": {
+      "23": 38,
+      "24": 24,
+      "25": 4
+     },
+     "cases": {
+      "fr|de": 66
+     }
+    }
+   },
+   "funnel": {
+    "candidate_pairs": 203,
+    "margin_pairs": 194
+   },
+   "competence": "logit(target) - logit(foil) >= 1 on both prompts of the pair",
+   "split_rule": "groups shuffled with random.Random(12); discovery = first min(100, 55 %); held-out = next <= 80; calibration = 2 groups of the modal length + more until min(15, max(2, held // 4)); rest halved"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+2026-11-23T22:58:30Z START p10-mech-l0e002-hf (waited 0s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_moe_p10_l0e002_hf.py --n-pairs 40 --out results/relp_p10/l0e002/hf
+[x3] layer 0 done (2s); checks {'simple_recompose_maxabs': 0.0, 'simple_decomp_maxabs': 0.0, 'nounpp_recompose_maxabs': 0.0, 'nounpp_decomp_maxabs': 0.0, 'rc_recompose_maxabs': 0.0, 'rc_decomp_maxabs': 0.0, 'within_rc_recompose_maxabs': 0.0, 'within_rc_decomp_maxabs': 0.0}
+[x3] layer 4 done (11s, load 7s)
+[x3] layer 8 done (22s, load 18s)
+[x3] layer 12 done (34s, load 28s)
+[x3] layer 16 done (45s, load 38s)
+[x3] layer 20 done (57s, load 48s)
+[x3] layer 24 done (68s, load 58s)
+[x3] layer 28 done (95s, load 84s)
+[x3] layer 31 done (103s, load 91s)
+task                      nounpp     rc  simple  within_rc
+direction condition                                       
+denoise   attn_component  -0.004 -0.004   0.012      0.003
+          attn_natural     0.014 -0.000   0.030     -0.025
+          e2_add           8.082  6.200   9.760      7.607
+          emb_component    0.003  0.066   0.113      0.204
+          emb_input        8.331  6.821   9.910      7.914
+          expert_replace   3.088  2.665   4.036      2.899
+          moe_except_e2    0.004 -0.004   0.039      0.010
+          moe_layer        8.188  6.438   9.784      7.758
+          resid_layer0     8.275  6.694   9.910      7.908
+noise     attn_component  -0.003  0.020   0.008     -0.007
+          attn_natural     0.002 -0.018   0.019     -0.003
+          e2_add           8.133  6.326   9.779      7.466
+          emb_component    0.011  0.087   0.136      0.149
+          emb_input        8.320  6.859   9.908      7.917
+          expert_replace   3.111  2.733   4.043      2.837
+          moe_except_e2    0.009  0.038   0.026      0.001
+          moe_layer        8.251  6.527   9.795      7.683
+          resid_layer0     8.330  6.704   9.908      7.916
+[x3] done in 104s; checks {'simple_recompose_maxabs': 0.0, 'simple_decomp_maxabs': 0.0, 'nounpp_recompose_maxabs': 0.0, 'nounpp_decomp_maxabs': 0.0, 'rc_recompose_maxabs': 0.0, 'rc_decomp_maxabs': 0.0, 'within_rc_recompose_maxabs': 0.0, 'within_rc_decomp_maxabs': 0.0, 'simple_emb_input_maxabs_vs_src': 0.30717039108276367, 'nounpp_emb_input_maxabs_vs_src': 0.21303582191467285, 'rc_emb_input_maxabs_vs_src': 0.5653328895568848, 'within_rc_emb_input_maxabs_vs_src': 0.15232300758361816}
+2026-11-23T23:00:22Z END   p10-mech-l0e002-hf rc=0 (112s)

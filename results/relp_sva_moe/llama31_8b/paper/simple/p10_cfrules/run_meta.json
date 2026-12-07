@@ -1,0 +1,134 @@
+{
+  "utc": "2026-11-26T00:57:29.896324+00:00",
+  "command": [
+    "scripts/relp_moe_p10_methods_run.py",
+    "cfrules",
+    "--pairs",
+    "0",
+    "--chunk",
+    "300",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f",
+    "--manifest-dir",
+    "data/relp_sva/llama31_8b_paper_v1",
+    "--task",
+    "simple",
+    "--verification",
+    "results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json",
+    "--phase7-dir",
+    "results/relp_sva_moe/llama31_8b/paper/simple",
+    "--output-dir",
+    "results/relp_sva_moe/llama31_8b/paper/simple/p10_cfrules"
+  ],
+  "task": "simple",
+  "manifest_sha256": "91ee06eaa473f3528c0a851017244e0b7009af3f42fb66cdf695d178b1dbbf31",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_p10_llama_engine.LlamaStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (LlamaDecoderLayer, llama3 RoPE from LlamaRotaryEmbedding)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "54acfad3cffe057640904ca8a1e83525e6551c70c7a04c641f5a9eda0bbf64bd"
+      },
+      "generation_config.json": {
+        "sha256": "e645194d2dd27c86ed34a5a23f306c1a0fd79a42123c26551b7251c700a3379d"
+      },
+      "model-00001-of-00004.safetensors": {
+        "size": 4976698672,
+        "mtime_ns": 1795473826660863027
+      },
+      "model-00002-of-00004.safetensors": {
+        "size": 4999802720,
+        "mtime_ns": 1795473826599866153
+      },
+      "model-00003-of-00004.safetensors": {
+        "size": 4915916176,
+        "mtime_ns": 1795473820717167694
+      },
+      "model-00004-of-00004.safetensors": {
+        "size": 1168138808,
+        "mtime_ns": 1795473815466436840
+      },
+      "model.safetensors.index.json": {
+        "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b"
+      },
+      "special_tokens_map.json": {
+        "sha256": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc"
+      },
+      "tokenizer.json": {
+        "sha256": "76e48799b099d43365bd24ccd8ecc5aedac831718da780552f03b0a6eb4412aa"
+      },
+      "tokenizer_config.json": {
+        "sha256": "8004530facf809ac432114de2a4dcc65fcb632da5ec16d666091aeb6a2ee444a"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416",
+    "llama_engine_sha256": "0961e648320e18b8b24a85aa7c1e0239f123272f7bba0bf906fd3a82b4e128e8"
+  },
+  "verification_sha256": "ad315750f90fd3280f27e2af03c7d149add96b25f105137831954ad1d958b680",
+  "script_sha256": "12695382e32d0c28c7de1570d1c6aba592fefe49a4656eeb8098d395e9d37be4",
+  "p10_module_sha256": "dec6e62e59c6d7fcbf63984475616ed6e9b2c6d7f94b4c344298b2235c15bdad",
+  "status": "complete",
+  "seconds": 30.032878875732422,
+  "rows": 300,
+  "variants": [
+    "relp",
+    "relp_nohalf",
+    "relp_cf",
+    "relp_cf_rw",
+    "relp_gatedet",
+    "relp_lxt"
+  ],
+  "seconds_parts": {
+    "forward": 12.967887878417969,
+    "B": 8.597568035125732,
+    "A": 8.402630805969238
+  },
+  "rules": {
+    "relp_cf": {
+      "norm": true,
+      "attn": true,
+      "gate": true,
+      "half": false,
+      "router": "frozen",
+      "tau": null,
+      "cf": "act"
+    },
+    "relp_cf_rw": {
+      "norm": true,
+      "attn": true,
+      "gate": true,
+      "half": false,
+      "router": "weights",
+      "tau": null,
+      "cf": "both"
+    },
+    "relp_gatedet": {
+      "norm": true,
+      "attn": true,
+      "gate": true,
+      "half": false,
+      "router": "frozen",
+      "tau": null,
+      "gate_detach": true
+    },
+    "relp_lxt": {
+      "norm": true,
+      "attn": true,
+      "gate": true,
+      "half": true,
+      "router": "weights",
+      "tau": null,
+      "lxt": true
+    }
+  },
+  "note": "one reverse stream per endpoint serves all variants (cost per variant ~ one RelP backward)"
+}

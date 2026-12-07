@@ -1,0 +1,355 @@
+2026-11-24T04:32:48Z START p10-llamamoe-tests (waited 1325s): .venv-relp/bin/python -m pytest tests/test_relp_moe_llamamoe.py -q -p no:cacheprovider --maxfail=15 -W ignore::FutureWarning
+FFFF..................F..................                                [100%]
+=================================== FAILURES ===================================
+_________________ test_forward_equals_custom_code[dtype0-top2] _________________
+
+variant = 'top2', dtype = torch.bfloat16
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod0')
+
+    @pytest.mark.parametrize("variant", VARS)
+    @pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float32])
+    def test_forward_equals_custom_code(variant, dtype, tmp_path):
+        """Engine (functional) = the repo's classes in-process (native harness) = the full model under transformers 4.42.4."""
+        d = tiny(variant, tmp_path)
+        m = LM.LlamaMoeStreamRelP(str(d), DEV, dtype)
+        assert (m.E, m.k) == ((6, 2) if variant == "top2" else (6, 2)) and m.n_shared == (variant == "res") and m.scale == 4.0
+        ids = make_ids(5, 6)
+        tg, fo = [3] * 5, [9] * 5
+        gf = Group("f", ids, tg, fo, record_out=True, record_route=True, record_dense_q=True)
+        gn = Group("n", ids, tg, fo, native=True, record_out=True, record_route=True, record_dense_q=True)
+        singles = [Group(f"s{i}", ids[i:i + 1], tg[:1], fo[:1], record_out=True, record_route=True) for i in range(2)]
+        forward_pass(m, [gf, gn] + singles)
+        assert torch.equal(gf.delta, gn.delta), (gf.delta - gn.delta).abs().max()
+        assert torch.equal(gf.residual_final, gn.residual_final)
+        for l in range(m.L):
+            assert torch.equal(gf.outs[l], gn.outs[l]), l
+            assert torch.equal(gf.routes[l][0], gn.routes[l][0]) and torch.equal(gf.routes[l][1], gn.routes[l][1]), l
+            assert torch.equal(gf.dense_q[l], gn.dense_q[l]), l
+        # the full model under transformers 4.42.4 (trust_remote_code), same batch compositions
+        sname = "bfloat16" if dtype == torch.bfloat16 else "float32"
+>       ref = hf442(d, [{"ids": ids, "target": tg, "foil": fo}, {"ids": ids[:1], "target": tg[:1], "foil": fo[:1]},
+                        {"ids": ids[1:2], "target": tg[:1], "foil": fo[:1]}], sname, tmp_path, dense_q=True)
+
+tests/test_relp_moe_llamamoe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+d = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod0/top2')
+batches = [{'ids': tensor([[14,  4, 39, 35, 30, 22],
+        [40, 11, 19, 29,  2, 13],
+        [ 5, 21,  8, 35, 13, 46],
+       ...9, 35, 30, 22]]), 'target': [3], 'foil': [9]}, {'ids': tensor([[40, 11, 19, 29,  2, 13]]), 'target': [3], 'foil': [9]}]
+dtype = 'bfloat16'
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod0')
+dense_q = True
+
+    def hf442(d, batches, dtype, tmp_path, dense_q=False):
+        """The full model under transformers 4.42.4 (.venv-llamamoe), out of process."""
+        if not REF_PY.exists():
+            pytest.skip(".venv-llamamoe missing")
+        inp, out = tmp_path / "hfref_in.pt", tmp_path / "hfref_out.pt"
+        torch.save({"batches": batches, "dense_q": dense_q}, inp)
+        env = dict(os.environ, HF_HOME=str(tmp_path / "hf_home"), HF_HUB_OFFLINE="1", TRANSFORMERS_VERBOSITY="error")
+        r = subprocess.run([str(REF_PY), "-I", str(ROOT / "scripts/relp_p10_llamamoe_hfref.py"), "--model-dir", str(d), "--inputs", str(inp),
+                            "--out", str(out), "--dtype", dtype], capture_output=True, text=True, env=env)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 195, in <module>
+E             main()
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 181, in main
+E             model = load(a.model_dir, getattr(torch, a.dtype), a.device)
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 70, in load
+E             model = AutoModelForCausalLM.from_pretrained(model_dir, trust_remote_code=True, torch_dtype=dtype,
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 551, in from_pretrained
+E             model_class = get_class_from_dynamic_module(
+E                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 502, in get_class_from_dynamic_module
+E             final_module = get_cached_module_file(
+E                            ^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 327, in get_cached_module_file
+E             modules_needed = check_imports(resolved_module_file)
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 182, in check_imports
+E             raise ImportError(
+E         ImportError: This modeling file requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/ubuntu/MOE/.venv-llamamoe/bin/python', '-I', '/home/ubuntu/MOE/scripts/relp_p10_llamamoe...e requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`\n').returncode
+
+tests/test_relp_moe_llamamoe.py:217: AssertionError
+_________________ test_forward_equals_custom_code[dtype0-res] __________________
+
+variant = 'res', dtype = torch.bfloat16
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod1')
+
+    @pytest.mark.parametrize("variant", VARS)
+    @pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float32])
+    def test_forward_equals_custom_code(variant, dtype, tmp_path):
+        """Engine (functional) = the repo's classes in-process (native harness) = the full model under transformers 4.42.4."""
+        d = tiny(variant, tmp_path)
+        m = LM.LlamaMoeStreamRelP(str(d), DEV, dtype)
+        assert (m.E, m.k) == ((6, 2) if variant == "top2" else (6, 2)) and m.n_shared == (variant == "res") and m.scale == 4.0
+        ids = make_ids(5, 6)
+        tg, fo = [3] * 5, [9] * 5
+        gf = Group("f", ids, tg, fo, record_out=True, record_route=True, record_dense_q=True)
+        gn = Group("n", ids, tg, fo, native=True, record_out=True, record_route=True, record_dense_q=True)
+        singles = [Group(f"s{i}", ids[i:i + 1], tg[:1], fo[:1], record_out=True, record_route=True) for i in range(2)]
+        forward_pass(m, [gf, gn] + singles)
+        assert torch.equal(gf.delta, gn.delta), (gf.delta - gn.delta).abs().max()
+        assert torch.equal(gf.residual_final, gn.residual_final)
+        for l in range(m.L):
+            assert torch.equal(gf.outs[l], gn.outs[l]), l
+            assert torch.equal(gf.routes[l][0], gn.routes[l][0]) and torch.equal(gf.routes[l][1], gn.routes[l][1]), l
+            assert torch.equal(gf.dense_q[l], gn.dense_q[l]), l
+        # the full model under transformers 4.42.4 (trust_remote_code), same batch compositions
+        sname = "bfloat16" if dtype == torch.bfloat16 else "float32"
+>       ref = hf442(d, [{"ids": ids, "target": tg, "foil": fo}, {"ids": ids[:1], "target": tg[:1], "foil": fo[:1]},
+                        {"ids": ids[1:2], "target": tg[:1], "foil": fo[:1]}], sname, tmp_path, dense_q=True)
+
+tests/test_relp_moe_llamamoe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+d = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod1/res')
+batches = [{'ids': tensor([[14,  4, 39, 35, 30, 22],
+        [40, 11, 19, 29,  2, 13],
+        [ 5, 21,  8, 35, 13, 46],
+       ...9, 35, 30, 22]]), 'target': [3], 'foil': [9]}, {'ids': tensor([[40, 11, 19, 29,  2, 13]]), 'target': [3], 'foil': [9]}]
+dtype = 'bfloat16'
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod1')
+dense_q = True
+
+    def hf442(d, batches, dtype, tmp_path, dense_q=False):
+        """The full model under transformers 4.42.4 (.venv-llamamoe), out of process."""
+        if not REF_PY.exists():
+            pytest.skip(".venv-llamamoe missing")
+        inp, out = tmp_path / "hfref_in.pt", tmp_path / "hfref_out.pt"
+        torch.save({"batches": batches, "dense_q": dense_q}, inp)
+        env = dict(os.environ, HF_HOME=str(tmp_path / "hf_home"), HF_HUB_OFFLINE="1", TRANSFORMERS_VERBOSITY="error")
+        r = subprocess.run([str(REF_PY), "-I", str(ROOT / "scripts/relp_p10_llamamoe_hfref.py"), "--model-dir", str(d), "--inputs", str(inp),
+                            "--out", str(out), "--dtype", dtype], capture_output=True, text=True, env=env)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 195, in <module>
+E             main()
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 181, in main
+E             model = load(a.model_dir, getattr(torch, a.dtype), a.device)
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 70, in load
+E             model = AutoModelForCausalLM.from_pretrained(model_dir, trust_remote_code=True, torch_dtype=dtype,
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 551, in from_pretrained
+E             model_class = get_class_from_dynamic_module(
+E                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 502, in get_class_from_dynamic_module
+E             final_module = get_cached_module_file(
+E                            ^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 327, in get_cached_module_file
+E             modules_needed = check_imports(resolved_module_file)
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 182, in check_imports
+E             raise ImportError(
+E         ImportError: This modeling file requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/ubuntu/MOE/.venv-llamamoe/bin/python', '-I', '/home/ubuntu/MOE/scripts/relp_p10_llamamoe...e requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`\n').returncode
+
+tests/test_relp_moe_llamamoe.py:217: AssertionError
+_________________ test_forward_equals_custom_code[dtype1-top2] _________________
+
+variant = 'top2', dtype = torch.float32
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod2')
+
+    @pytest.mark.parametrize("variant", VARS)
+    @pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float32])
+    def test_forward_equals_custom_code(variant, dtype, tmp_path):
+        """Engine (functional) = the repo's classes in-process (native harness) = the full model under transformers 4.42.4."""
+        d = tiny(variant, tmp_path)
+        m = LM.LlamaMoeStreamRelP(str(d), DEV, dtype)
+        assert (m.E, m.k) == ((6, 2) if variant == "top2" else (6, 2)) and m.n_shared == (variant == "res") and m.scale == 4.0
+        ids = make_ids(5, 6)
+        tg, fo = [3] * 5, [9] * 5
+        gf = Group("f", ids, tg, fo, record_out=True, record_route=True, record_dense_q=True)
+        gn = Group("n", ids, tg, fo, native=True, record_out=True, record_route=True, record_dense_q=True)
+        singles = [Group(f"s{i}", ids[i:i + 1], tg[:1], fo[:1], record_out=True, record_route=True) for i in range(2)]
+        forward_pass(m, [gf, gn] + singles)
+        assert torch.equal(gf.delta, gn.delta), (gf.delta - gn.delta).abs().max()
+        assert torch.equal(gf.residual_final, gn.residual_final)
+        for l in range(m.L):
+            assert torch.equal(gf.outs[l], gn.outs[l]), l
+            assert torch.equal(gf.routes[l][0], gn.routes[l][0]) and torch.equal(gf.routes[l][1], gn.routes[l][1]), l
+            assert torch.equal(gf.dense_q[l], gn.dense_q[l]), l
+        # the full model under transformers 4.42.4 (trust_remote_code), same batch compositions
+        sname = "bfloat16" if dtype == torch.bfloat16 else "float32"
+>       ref = hf442(d, [{"ids": ids, "target": tg, "foil": fo}, {"ids": ids[:1], "target": tg[:1], "foil": fo[:1]},
+                        {"ids": ids[1:2], "target": tg[:1], "foil": fo[:1]}], sname, tmp_path, dense_q=True)
+
+tests/test_relp_moe_llamamoe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+d = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod2/top2')
+batches = [{'ids': tensor([[14,  4, 39, 35, 30, 22],
+        [40, 11, 19, 29,  2, 13],
+        [ 5, 21,  8, 35, 13, 46],
+       ...9, 35, 30, 22]]), 'target': [3], 'foil': [9]}, {'ids': tensor([[40, 11, 19, 29,  2, 13]]), 'target': [3], 'foil': [9]}]
+dtype = 'float32'
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod2')
+dense_q = True
+
+    def hf442(d, batches, dtype, tmp_path, dense_q=False):
+        """The full model under transformers 4.42.4 (.venv-llamamoe), out of process."""
+        if not REF_PY.exists():
+            pytest.skip(".venv-llamamoe missing")
+        inp, out = tmp_path / "hfref_in.pt", tmp_path / "hfref_out.pt"
+        torch.save({"batches": batches, "dense_q": dense_q}, inp)
+        env = dict(os.environ, HF_HOME=str(tmp_path / "hf_home"), HF_HUB_OFFLINE="1", TRANSFORMERS_VERBOSITY="error")
+        r = subprocess.run([str(REF_PY), "-I", str(ROOT / "scripts/relp_p10_llamamoe_hfref.py"), "--model-dir", str(d), "--inputs", str(inp),
+                            "--out", str(out), "--dtype", dtype], capture_output=True, text=True, env=env)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 195, in <module>
+E             main()
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 181, in main
+E             model = load(a.model_dir, getattr(torch, a.dtype), a.device)
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 70, in load
+E             model = AutoModelForCausalLM.from_pretrained(model_dir, trust_remote_code=True, torch_dtype=dtype,
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 551, in from_pretrained
+E             model_class = get_class_from_dynamic_module(
+E                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 502, in get_class_from_dynamic_module
+E             final_module = get_cached_module_file(
+E                            ^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 327, in get_cached_module_file
+E             modules_needed = check_imports(resolved_module_file)
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 182, in check_imports
+E             raise ImportError(
+E         ImportError: This modeling file requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/ubuntu/MOE/.venv-llamamoe/bin/python', '-I', '/home/ubuntu/MOE/scripts/relp_p10_llamamoe...e requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`\n').returncode
+
+tests/test_relp_moe_llamamoe.py:217: AssertionError
+_________________ test_forward_equals_custom_code[dtype1-res] __________________
+
+variant = 'res', dtype = torch.float32
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod3')
+
+    @pytest.mark.parametrize("variant", VARS)
+    @pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float32])
+    def test_forward_equals_custom_code(variant, dtype, tmp_path):
+        """Engine (functional) = the repo's classes in-process (native harness) = the full model under transformers 4.42.4."""
+        d = tiny(variant, tmp_path)
+        m = LM.LlamaMoeStreamRelP(str(d), DEV, dtype)
+        assert (m.E, m.k) == ((6, 2) if variant == "top2" else (6, 2)) and m.n_shared == (variant == "res") and m.scale == 4.0
+        ids = make_ids(5, 6)
+        tg, fo = [3] * 5, [9] * 5
+        gf = Group("f", ids, tg, fo, record_out=True, record_route=True, record_dense_q=True)
+        gn = Group("n", ids, tg, fo, native=True, record_out=True, record_route=True, record_dense_q=True)
+        singles = [Group(f"s{i}", ids[i:i + 1], tg[:1], fo[:1], record_out=True, record_route=True) for i in range(2)]
+        forward_pass(m, [gf, gn] + singles)
+        assert torch.equal(gf.delta, gn.delta), (gf.delta - gn.delta).abs().max()
+        assert torch.equal(gf.residual_final, gn.residual_final)
+        for l in range(m.L):
+            assert torch.equal(gf.outs[l], gn.outs[l]), l
+            assert torch.equal(gf.routes[l][0], gn.routes[l][0]) and torch.equal(gf.routes[l][1], gn.routes[l][1]), l
+            assert torch.equal(gf.dense_q[l], gn.dense_q[l]), l
+        # the full model under transformers 4.42.4 (trust_remote_code), same batch compositions
+        sname = "bfloat16" if dtype == torch.bfloat16 else "float32"
+>       ref = hf442(d, [{"ids": ids, "target": tg, "foil": fo}, {"ids": ids[:1], "target": tg[:1], "foil": fo[:1]},
+                        {"ids": ids[1:2], "target": tg[:1], "foil": fo[:1]}], sname, tmp_path, dense_q=True)
+
+tests/test_relp_moe_llamamoe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+d = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod3/res')
+batches = [{'ids': tensor([[14,  4, 39, 35, 30, 22],
+        [40, 11, 19, 29,  2, 13],
+        [ 5, 21,  8, 35, 13, 46],
+       ...9, 35, 30, 22]]), 'target': [3], 'foil': [9]}, {'ids': tensor([[40, 11, 19, 29,  2, 13]]), 'target': [3], 'foil': [9]}]
+dtype = 'float32'
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_forward_equals_custom_cod3')
+dense_q = True
+
+    def hf442(d, batches, dtype, tmp_path, dense_q=False):
+        """The full model under transformers 4.42.4 (.venv-llamamoe), out of process."""
+        if not REF_PY.exists():
+            pytest.skip(".venv-llamamoe missing")
+        inp, out = tmp_path / "hfref_in.pt", tmp_path / "hfref_out.pt"
+        torch.save({"batches": batches, "dense_q": dense_q}, inp)
+        env = dict(os.environ, HF_HOME=str(tmp_path / "hf_home"), HF_HUB_OFFLINE="1", TRANSFORMERS_VERBOSITY="error")
+        r = subprocess.run([str(REF_PY), "-I", str(ROOT / "scripts/relp_p10_llamamoe_hfref.py"), "--model-dir", str(d), "--inputs", str(inp),
+                            "--out", str(out), "--dtype", dtype], capture_output=True, text=True, env=env)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 195, in <module>
+E             main()
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 181, in main
+E             model = load(a.model_dir, getattr(torch, a.dtype), a.device)
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfref.py", line 70, in load
+E             model = AutoModelForCausalLM.from_pretrained(model_dir, trust_remote_code=True, torch_dtype=dtype,
+E                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 551, in from_pretrained
+E             model_class = get_class_from_dynamic_module(
+E                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 502, in get_class_from_dynamic_module
+E             final_module = get_cached_module_file(
+E                            ^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 327, in get_cached_module_file
+E             modules_needed = check_imports(resolved_module_file)
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/ubuntu/MOE/.venv-llamamoe/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 182, in check_imports
+E             raise ImportError(
+E         ImportError: This modeling file requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/ubuntu/MOE/.venv-llamamoe/bin/python', '-I', '/home/ubuntu/MOE/scripts/relp_p10_llamamoe...e requires the following packages that were not found in your environment: flash_attn. Run `pip install flash_attn`\n').returncode
+
+tests/test_relp_moe_llamamoe.py:217: AssertionError
+_____________ test_rules_are_derivatives_of_the_frozen_models[res] _____________
+
+variant = 'res'
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-42/test_rules_are_derivatives_of_1')
+
+    @pytest.mark.parametrize("variant", VARS)
+    def test_rules_are_derivatives_of_the_frozen_models(variant, tmp_path):
+        """Finite differences of a scaled whole-output patch against the endpoint-B scores: 'grad' = model with later routing
+        frozen (R); 'relp_nohalf' = model with everything RelP holds fixed frozen (RANG); 'grad_rw' = natural model."""
+        d = tiny(variant, tmp_path)
+        m = LM.LlamaMoeRuleRelP(str(d), DEV, torch.float32)
+        n, T = 3, 5
+        A, Bb = pair_batch(n, T, 81)
+        tg, fo = [5, 6, 7], [9, 10, 11]
+        pool = torch.ones(n, T, dtype=torch.bool)
+        g = scored(m, A, Bb, tg, fo)
+        res = multi_backward(m, g, endpoint_triples(n, "B"), pool, ["relp", "grad", "grad_rw", "relp_nohalf"])
+        units = np.array([(i, 0, 0, l, t, -1, 0, 0, -1) for i in range(n) for l in range(m.L) for t in (2, 3, 4)], dtype=np.int64)
+        eps = 0.02
+        var = ("R", "natural", "RANG")
+        up = patch_p8(m, A, Bb, tg, fo, units, variants=var, scale=eps)
+        dn = patch_p8(m, A, Bb, tg, fo, units, variants=var, scale=-eps)
+        fd = (up["margin"] - dn["margin"]) / (2 * eps)
+        i, l, t = units[:, 0], units[:, 3], units[:, 4]
+        for vi, rule, frac in ((0, "grad", 1.0), (1, "grad_rw", 0.85), (2, "relp_nohalf", 1.0)):
+            sc = res[rule]["pair_expert"][i, l, t].sum(-1).numpy()
+            ok = np.abs(fd[:, vi] - sc) <= 3e-3 + 3e-2 * np.abs(sc)
+            if rule == "grad_rw":
+                ok |= (up["route_changes"] + dn["route_changes"]) > 0
+>           assert ok.mean() >= frac, (rule, ok.mean(), np.abs(fd[:, vi] - sc).max())
+E           AssertionError: ('grad', np.float64(0.9629629629629629), np.float32(0.27883816))
+E           assert np.float64(0.9629629629629629) >= 1.0
+E            +  where np.float64(0.9629629629629629) = <built-in method mean of numpy.ndarray object at 0x78eeac102c70>()
+E            +    where <built-in method mean of numpy.ndarray object at 0x78eeac102c70> = array([ True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True, False,  True,  True,  True,  True,  True,  True,  True]).mean
+
+tests/test_relp_moe_llamamoe.py:457: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_relp_moe_llamamoe.py::test_forward_equals_custom_code[dtype0-top2]
+FAILED tests/test_relp_moe_llamamoe.py::test_forward_equals_custom_code[dtype0-res]
+FAILED tests/test_relp_moe_llamamoe.py::test_forward_equals_custom_code[dtype1-top2]
+FAILED tests/test_relp_moe_llamamoe.py::test_forward_equals_custom_code[dtype1-res]
+FAILED tests/test_relp_moe_llamamoe.py::test_rules_are_derivatives_of_the_frozen_models[res]
+5 failed, 36 passed in 103.19s (0:01:43)
+2026-11-24T04:34:33Z END   p10-llamamoe-tests rc=1 (105s)

@@ -1,0 +1,912 @@
+2026-11-24T05:20:50Z START p10-x1-kcf-olmoe-mixtral22 (waited 2093s): bash -c 
+  declare -A DIRS=([olmoe]=$DIRS_OLMOE [mixtral22]=$DIRS_M22); declare -A GB=([olmoe]=7 [mixtral22]=4)
+  "$PY" -m pytest tests/test_relp_moe_p10_eval.py -q -x -k "counterfactual or routing" > logs/relp_moe_p10_x1_test.out 2>&1 \
+    || { echo "[group] tests failed (logs/relp_moe_p10_x1_test.out)"; exit 2; }
+  one olmoe simple keep_cf remove_cf || { echo "[group] olmoe smoke failed"; exit 3; }
+  for t in simple nounpp rc within_rc; do one mixtral22 $t keep_cf || echo "[group] mixtral22 $t failed"; done
+[group] tests failed (logs/relp_moe_p10_x1_test.out)
+2026-11-24T05:21:10Z END   p10-x1-kcf-olmoe-mixtral22 rc=2 (20s)
+2026-11-24T05:57:13Z START p10-x1-kcf-olmoe-mixtral22 (waited 2146s): bash -c 
+  declare -A DIRS=([olmoe]=$DIRS_OLMOE [mixtral22]=$DIRS_M22); declare -A GB=([olmoe]=7 [mixtral22]=4)
+  "$PY" -m pytest tests/test_relp_moe_p10_eval.py -q -x -k "counterfactual or routing" > logs/relp_moe_p10_x1_test.out 2>&1 \
+    || { echo "[group] tests failed (logs/relp_moe_p10_x1_test.out)"; exit 2; }
+  one olmoe simple keep_cf remove_cf || { echo "[group] olmoe smoke failed"; exit 3; }
+  for t in simple nounpp rc within_rc; do one mixtral22 $t keep_cf || echo "[group] mixtral22 $t failed"; done
+[group] tests failed (logs/relp_moe_p10_x1_test.out)
+2026-11-24T05:57:26Z END   p10-x1-kcf-olmoe-mixtral22 rc=2 (13s)
+2026-11-24T20:23:34Z START p10-x1-kcf-olmoe-mixtral22 (waited 637s): bash -c 
+  declare -A DIRS=([olmoe]=$DIRS_OLMOE [mixtral22]=$DIRS_M22); declare -A GB=([olmoe]=7 [mixtral22]=4)
+  "$PY" -m pytest tests/test_relp_moe_p10_eval.py -q -x -k "counterfactual or routing" > logs/relp_moe_p10_x1_test.out 2>&1 \
+    || { echo "[group] tests failed (logs/relp_moe_p10_x1_test.out)"; exit 2; }
+  one olmoe simple keep_cf remove_cf || { echo "[group] olmoe smoke failed"; exit 3; }
+  for t in simple nounpp rc within_rc; do one mixtral22 $t keep_cf || echo "[group] mixtral22 $t failed"; done
+31 rankings, 273 labels, 479 eligible units
+labels 127/273 (1s)
+labels 254/273 (1s)
+labels 273/273 (1s)
+addback done in 1s
+labels recorded: 273 (4s)
+118 unique masks, 445 masks per pass
+masks 118/118 (31s, peak 3.3 GiB)
+diag labels 18/18 (34s)
+kcf done in 36s
+25 rankings, 225 labels, 421 eligible units
+labels 46/225 (9s)
+labels 92/225 (9s)
+labels 138/225 (9s)
+labels 184/225 (9s)
+labels 225/225 (9s)
+addback done in 9s
+labels recorded: 225 (25s)
+99 unique masks, 184 masks per pass
+masks 99/99 (304s, peak 8.6 GiB)
+diag labels 18/18 (585s)
+kcf done in 588s
+25 rankings, 252 labels, 1368 eligible units
+labels 23/252 (10s)
+labels 46/252 (10s)
+labels 69/252 (10s)
+labels 92/252 (10s)
+labels 115/252 (10s)
+labels 138/252 (10s)
+labels 161/252 (10s)
+labels 184/252 (10s)
+labels 207/252 (10s)
+labels 230/252 (10s)
+labels 252/252 (10s)
+addback done in 10s
+labels recorded: 252 (25s)
+125 unique masks, 92 masks per pass
+masks 92/125 (305s, peak 11.6 GiB)
+masks 125/125 (585s, peak 11.6 GiB)
+diag labels 18/18 (868s)
+kcf done in 869s
+25 rankings, 252 labels, 1628 eligible units
+labels 19/252 (12s)
+labels 38/252 (12s)
+labels 57/252 (12s)
+labels 76/252 (12s)
+labels 95/252 (12s)
+labels 114/252 (12s)
+labels 133/252 (12s)
+labels 152/252 (12s)
+labels 171/252 (12s)
+labels 190/252 (12s)
+labels 209/252 (12s)
+labels 228/252 (12s)
+labels 247/252 (12s)
+labels 252/252 (12s)
+addback done in 12s
+labels recorded: 252 (27s)
+121 unique masks, 79 masks per pass
+masks 79/121 (307s, peak 11.7 GiB)
+masks 121/121 (587s, peak 11.7 GiB)
+diag labels 18/18 (871s)
+kcf done in 872s
+25 rankings, 252 labels, 1215 eligible units
+labels 23/252 (10s)
+labels 46/252 (10s)
+labels 69/252 (10s)
+labels 92/252 (10s)
+labels 115/252 (10s)
+labels 138/252 (10s)
+labels 161/252 (10s)
+labels 184/252 (10s)
+labels 207/252 (10s)
+labels 230/252 (10s)
+labels 252/252 (10s)
+addback done in 10s
+labels recorded: 252 (25s)
+105 unique masks, 92 masks per pass
+masks 92/105 (305s, peak 11.5 GiB)
+masks 105/105 (584s, peak 11.5 GiB)
+diag labels 18/18 (867s)
+kcf done in 868s
+2026-11-24T21:18:53Z END   p10-x1-kcf-olmoe-mixtral22 rc=0 (3319s)
+2026-11-24T21:30:03Z START p10-x1-kcf-olmoe-nounpp (waited 515s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task nounpp --verification results/relp_sva_moe/olmoe/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/nounpp --output-dir results/relp_sva_moe/olmoe/paper/nounpp/p10_kcf --gb 7 --kinds keep_cf
+31 rankings, 306 labels, 1670 eligible units
+labels 50/306 (1s)
+labels 100/306 (1s)
+labels 150/306 (1s)
+labels 200/306 (1s)
+labels 250/306 (1s)
+labels 300/306 (1s)
+labels 306/306 (1s)
+addback done in 1s
+labels recorded: 306 (9s)
+131 unique masks, 356 masks per pass
+masks 131/131 (21s, peak 4.2 GiB)
+diag labels 18/18 (25s)
+kcf done in 26s
+2026-11-24T21:30:39Z END   p10-x1-kcf-olmoe-nounpp rc=0 (36s)
+2026-11-24T21:33:58Z START p10-x1-kcf-olmoe-rc (waited 199s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task rc --verification results/relp_sva_moe/olmoe/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/rc --output-dir results/relp_sva_moe/olmoe/paper/rc/p10_kcf --gb 7 --kinds keep_cf
+31 rankings, 307 labels, 2085 eligible units
+labels 42/307 (1s)
+labels 84/307 (1s)
+labels 126/307 (1s)
+labels 168/307 (1s)
+labels 210/307 (1s)
+labels 252/307 (1s)
+labels 294/307 (1s)
+labels 307/307 (1s)
+addback done in 1s
+labels recorded: 307 (4s)
+131 unique masks, 296 masks per pass
+masks 131/131 (18s, peak 4.8 GiB)
+diag labels 18/18 (22s)
+kcf done in 23s
+2026-11-24T21:34:25Z END   p10-x1-kcf-olmoe-rc rc=0 (27s)
+2026-11-24T21:41:46Z START p10-x1-kcf-olmoe-within_rc (waited 441s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task within_rc --verification results/relp_sva_moe/olmoe/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/within_rc --output-dir results/relp_sva_moe/olmoe/paper/within_rc/p10_kcf --gb 7 --kinds keep_cf
+31 rankings, 306 labels, 1493 eligible units
+labels 50/306 (1s)
+labels 100/306 (1s)
+labels 150/306 (1s)
+labels 200/306 (1s)
+labels 250/306 (1s)
+labels 300/306 (1s)
+labels 306/306 (1s)
+addback done in 1s
+labels recorded: 306 (4s)
+120 unique masks, 356 masks per pass
+masks 120/120 (15s, peak 3.9 GiB)
+diag labels 18/18 (19s)
+kcf done in 20s
+2026-11-24T21:42:09Z END   p10-x1-kcf-olmoe-within_rc rc=0 (23s)
+2026-11-24T21:46:39Z START p10-x1-kcf-qwen3_4b-simple (waited 270s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 162 labels, 72 eligible units
+labels 162/162 (0s)
+addback done in 0s
+labels recorded: 162 (4s)
+26 unique masks, 1780 masks per pass
+masks 26/26 (11s, peak 1.2 GiB)
+diag labels 12/12 (13s)
+kcf done in 13s
+2026-11-24T21:46:55Z END   p10-x1-kcf-qwen3_4b-simple rc=0 (16s)
+2026-11-24T21:52:37Z START p10-x1-kcf-qwen3_4b-nounpp (waited 342s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 180 eligible units
+labels 101/188 (0s)
+labels 188/188 (0s)
+addback done in 0s
+labels recorded: 188 (3s)
+56 unique masks, 712 masks per pass
+masks 56/56 (11s, peak 2.0 GiB)
+diag labels 12/12 (14s)
+kcf done in 14s
+2026-11-24T21:52:54Z END   p10-x1-kcf-qwen3_4b-nounpp rc=0 (17s)
+2026-11-24T21:58:57Z START p10-x1-kcf-qwen3_4b-rc (waited 363s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 214 labels, 216 eligible units
+labels 84/214 (0s)
+labels 168/214 (0s)
+labels 214/214 (0s)
+addback done in 0s
+labels recorded: 214 (3s)
+69 unique masks, 593 masks per pass
+masks 69/69 (13s, peak 2.4 GiB)
+diag labels 18/18 (17s)
+kcf done in 18s
+2026-11-24T21:59:17Z END   p10-x1-kcf-qwen3_4b-rc rc=0 (20s)
+2026-11-24T22:02:50Z START p10-x1-kcf-qwen3_4b-within_rc (waited 213s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 180 eligible units
+labels 101/188 (0s)
+labels 188/188 (0s)
+addback done in 0s
+labels recorded: 188 (3s)
+39 unique masks, 712 masks per pass
+masks 39/39 (9s, peak 1.8 GiB)
+diag labels 12/12 (12s)
+kcf done in 12s
+2026-11-24T22:03:05Z END   p10-x1-kcf-qwen3_4b-within_rc rc=0 (15s)
+2026-11-24T22:06:34Z START p10-x1-kcf-mistral7b-simple (waited 209s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task simple --verification results/relp_sva_moe/mistral7b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/simple --output-dir results/relp_sva_moe/mistral7b/paper/simple/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 162 labels, 64 eligible units
+labels 113/162 (0s)
+labels 162/162 (0s)
+addback done in 0s
+labels recorded: 162 (3s)
+24 unique masks, 791 masks per pass
+masks 24/24 (16s, peak 1.7 GiB)
+diag labels 12/12 (23s)
+kcf done in 23s
+2026-11-24T22:06:59Z END   p10-x1-kcf-mistral7b-simple rc=0 (25s)
+2026-11-24T22:12:14Z START p10-x1-kcf-mistral7b-nounpp (waited 314s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task nounpp --verification results/relp_sva_moe/mistral7b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/nounpp --output-dir results/relp_sva_moe/mistral7b/paper/nounpp/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 160 eligible units
+labels 56/188 (0s)
+labels 112/188 (0s)
+labels 168/188 (0s)
+labels 188/188 (0s)
+addback done in 0s
+labels recorded: 188 (3s)
+45 unique masks, 395 masks per pass
+masks 45/45 (13s, peak 2.9 GiB)
+diag labels 12/12 (18s)
+kcf done in 19s
+2026-11-24T22:12:35Z END   p10-x1-kcf-mistral7b-nounpp rc=0 (21s)
+2026-11-24T22:17:52Z START p10-x1-kcf-mistral7b-rc (waited 317s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task rc --verification results/relp_sva_moe/mistral7b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/rc --output-dir results/relp_sva_moe/mistral7b/paper/rc/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 192 eligible units
+labels 48/188 (1s)
+labels 96/188 (1s)
+labels 144/188 (1s)
+labels 188/188 (1s)
+addback done in 1s
+labels recorded: 188 (3s)
+56 unique masks, 339 masks per pass
+masks 56/56 (16s, peak 3.6 GiB)
+diag labels 12/12 (22s)
+kcf done in 22s
+2026-11-24T22:18:17Z END   p10-x1-kcf-mistral7b-rc rc=0 (25s)
+2026-11-24T22:24:20Z START p10-x1-kcf-mistral7b-within_rc (waited 363s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_sva/mistral7b_paper_v1 --task within_rc --verification results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mistral7b/paper/within_rc --output-dir results/relp_sva_moe/mistral7b/paper/within_rc/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 160 eligible units
+labels 56/188 (0s)
+labels 112/188 (0s)
+labels 168/188 (0s)
+labels 188/188 (0s)
+addback done in 0s
+labels recorded: 188 (3s)
+25 unique masks, 395 masks per pass
+masks 25/25 (10s, peak 2.5 GiB)
+diag labels 12/12 (15s)
+kcf done in 15s
+2026-11-24T22:24:38Z END   p10-x1-kcf-mistral7b-within_rc rc=0 (18s)
+2026-11-24T22:28:53Z START p10-x1-kcf-llama31_8b-simple (waited 255s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_sva_moe/llama31_8b/paper/simple/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 162 labels, 64 eligible units
+labels 113/162 (0s)
+labels 162/162 (0s)
+addback done in 0s
+labels recorded: 162 (4s)
+26 unique masks, 791 masks per pass
+masks 26/26 (17s, peak 3.2 GiB)
+diag labels 12/12 (21s)
+kcf done in 21s
+2026-11-24T22:29:18Z END   p10-x1-kcf-llama31_8b-simple rc=0 (25s)
+2026-11-24T22:36:10Z START p10-x1-kcf-llama31_8b-nounpp (waited 412s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task nounpp --verification results/relp_sva_moe/llama31_8b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/nounpp --output-dir results/relp_sva_moe/llama31_8b/paper/nounpp/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 160 eligible units
+labels 56/188 (0s)
+labels 112/188 (0s)
+labels 168/188 (0s)
+labels 188/188 (0s)
+addback done in 0s
+labels recorded: 188 (4s)
+50 unique masks, 395 masks per pass
+masks 50/50 (14s, peak 4.5 GiB)
+diag labels 12/12 (19s)
+kcf done in 19s
+2026-11-24T22:36:32Z END   p10-x1-kcf-llama31_8b-nounpp rc=0 (22s)
+2026-11-24T22:41:36Z START p10-x1-kcf-llama31_8b-rc (waited 304s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task rc --verification results/relp_sva_moe/llama31_8b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/rc --output-dir results/relp_sva_moe/llama31_8b/paper/rc/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 192 eligible units
+labels 48/188 (1s)
+labels 96/188 (1s)
+labels 144/188 (1s)
+labels 188/188 (1s)
+addback done in 1s
+labels recorded: 188 (4s)
+48 unique masks, 339 masks per pass
+masks 48/48 (15s, peak 4.7 GiB)
+diag labels 12/12 (21s)
+kcf done in 21s
+2026-11-24T22:42:00Z END   p10-x1-kcf-llama31_8b-rc rc=0 (24s)
+2026-11-24T22:49:32Z START p10-x1-kcf-llama31_8b-within_rc (waited 452s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task within_rc --verification results/relp_sva_moe/llama31_8b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/within_rc --output-dir results/relp_sva_moe/llama31_8b/paper/within_rc/p10_kcf --gb 7 --kinds keep_cf
+24 rankings, 188 labels, 160 eligible units
+labels 56/188 (0s)
+labels 112/188 (0s)
+labels 168/188 (0s)
+labels 188/188 (0s)
+addback done in 0s
+labels recorded: 188 (3s)
+30 unique masks, 395 masks per pass
+masks 30/30 (11s, peak 4.0 GiB)
+diag labels 12/12 (16s)
+kcf done in 16s
+2026-11-24T22:49:52Z END   p10-x1-kcf-llama31_8b-within_rc rc=0 (20s)
+2026-11-24T22:57:50Z START p10-x1-kcf-qwen3-simple (waited 478s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task simple --verification results/relp_sva_moe/qwen3/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/simple --output-dir results/relp_sva_moe/qwen3/paper/simple/p10_kcf --gb 7 --kinds keep_cf
+31 rankings, 307 labels, 1928 eligible units
+labels 138/307 (1s)
+labels 276/307 (1s)
+labels 307/307 (1s)
+addback done in 1s
+labels recorded: 307 (7s)
+149 unique masks, 971 masks per pass
+masks 149/149 (66s, peak 3.6 GiB)
+diag labels 18/18 (102s)
+kcf done in 103s
+2026-11-24T22:59:41Z END   p10-x1-kcf-qwen3-simple rc=0 (111s)
+2026-11-24T23:05:27Z START p10-x1-kcf-qwen3-nounpp (waited 346s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/nounpp --output-dir results/relp_sva_moe/qwen3/paper/nounpp/p10_kcf --gb 7 --kinds keep_cf
+31 rankings, 307 labels, 6776 eligible units
+labels 55/307 (9s)
+labels 110/307 (9s)
+labels 165/307 (9s)
+labels 220/307 (9s)
+labels 275/307 (9s)
+labels 307/307 (9s)
+addback done in 9s
+labels recorded: 307 (14s)
+144 unique masks, 388 masks per pass
+masks 144/144 (72s, peak 5.4 GiB)
+diag labels 18/18 (114s)
+kcf done in 114s
+2026-11-24T23:07:29Z END   p10-x1-kcf-qwen3-nounpp rc=0 (122s)
+2026-11-24T23:12:16Z START p10-x1-kcf-qwen3-rc (waited 287s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task rc --verification results/relp_sva_moe/qwen3/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/rc --output-dir results/relp_sva_moe/qwen3/paper/rc/p10_kcf --gb 7 --kinds keep_cf
+25 rankings, 253 labels, 8148 eligible units
+labels 46/253 (11s)
+labels 92/253 (11s)
+labels 138/253 (11s)
+labels 184/253 (11s)
+labels 230/253 (11s)
+labels 253/253 (11s)
+addback done in 11s
+labels recorded: 253 (17s)
+128 unique masks, 323 masks per pass
+masks 128/128 (74s, peak 5.7 GiB)
+diag labels 18/18 (115s)
+kcf done in 116s
+2026-11-24T23:14:21Z END   p10-x1-kcf-qwen3-rc rc=0 (125s)
+2026-11-24T23:23:40Z START p10-x1-kcf-qwen3-within_rc (waited 559s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_sva/qwen3_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3/paper/within_rc --output-dir results/relp_sva_moe/qwen3/paper/within_rc/p10_kcf --gb 7 --kinds keep_cf
+25 rankings, 253 labels, 6101 eligible units
+labels 55/253 (5s)
+labels 110/253 (5s)
+labels 165/253 (5s)
+labels 220/253 (5s)
+labels 253/253 (5s)
+addback done in 5s
+labels recorded: 253 (10s)
+118 unique masks, 388 masks per pass
+masks 118/118 (65s, peak 4.9 GiB)
+diag labels 18/18 (109s)
+kcf done in 109s
+2026-11-24T23:25:38Z END   p10-x1-kcf-qwen3-within_rc rc=0 (118s)
+2026-11-24T23:28:16Z START p10-x1-kcf-mixtral-simple (waited 158s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_sva/mixtral_paper_v1 --task simple --verification results/relp_sva_moe/mixtral/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral/paper/simple --output-dir results/relp_sva_moe/mixtral/paper/simple/p10_kcf --gb 6 --kinds keep_cf
+31 rankings, 272 labels, 228 eligible units
+labels 56/272 (4s)
+labels 112/272 (4s)
+labels 168/272 (4s)
+labels 224/272 (4s)
+labels 272/272 (4s)
+addback done in 4s
+labels recorded: 272 (11s)
+86 unique masks, 339 masks per pass
+masks 86/86 (103s, peak 5.5 GiB)
+diag labels 18/18 (191s)
+kcf done in 192s
+2026-11-24T23:31:37Z END   p10-x1-kcf-mixtral-simple rc=0 (201s)
+2026-11-24T23:40:36Z START p10-x1-kcf-mixtral-nounpp (waited 538s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_sva/mixtral_paper_v1 --task nounpp --verification results/relp_sva_moe/mixtral/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral/paper/nounpp --output-dir results/relp_sva_moe/mixtral/paper/nounpp/p10_kcf --gb 6 --kinds keep_cf
+31 rankings, 306 labels, 742 eligible units
+labels 28/306 (6s)
+labels 56/306 (6s)
+labels 84/306 (6s)
+labels 112/306 (6s)
+labels 140/306 (6s)
+labels 168/306 (6s)
+labels 196/306 (6s)
+labels 224/306 (6s)
+labels 252/306 (6s)
+labels 280/306 (6s)
+labels 306/306 (6s)
+addback done in 6s
+labels recorded: 306 (14s)
+130 unique masks, 169 masks per pass
+masks 130/130 (94s, peak 9.5 GiB)
+diag labels 18/18 (168s)
+kcf done in 168s
+2026-11-24T23:43:32Z END   p10-x1-kcf-mixtral-nounpp rc=0 (176s)
+2026-11-24T23:46:04Z START p10-x1-kcf-mixtral-rc (waited 152s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_sva/mixtral_paper_v1 --task rc --verification results/relp_sva_moe/mixtral/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral/paper/rc --output-dir results/relp_sva_moe/mixtral/paper/rc/p10_kcf --gb 6 --kinds keep_cf
+25 rankings, 252 labels, 872 eligible units
+labels 24/252 (6s)
+labels 48/252 (6s)
+labels 72/252 (6s)
+labels 96/252 (6s)
+labels 120/252 (6s)
+labels 144/252 (6s)
+labels 168/252 (6s)
+labels 192/252 (6s)
+labels 216/252 (6s)
+labels 240/252 (6s)
+labels 252/252 (6s)
+addback done in 6s
+labels recorded: 252 (13s)
+113 unique masks, 145 masks per pass
+masks 113/113 (94s, peak 9.6 GiB)
+diag labels 18/18 (165s)
+kcf done in 166s
+2026-11-24T23:48:59Z END   p10-x1-kcf-mixtral-rc rc=0 (175s)
+2026-11-24T23:56:35Z START p10-x1-kcf-mixtral-within_rc (waited 456s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_x1_kcf.py --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_sva/mixtral_paper_v1 --task within_rc --verification results/relp_sva_moe/mixtral/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/mixtral/paper/within_rc --output-dir results/relp_sva_moe/mixtral/paper/within_rc/p10_kcf --gb 6 --kinds keep_cf
+25 rankings, 251 labels, 642 eligible units
+labels 28/251 (4s)
+labels 56/251 (4s)
+labels 84/251 (4s)
+labels 112/251 (4s)
+labels 140/251 (4s)
+labels 168/251 (4s)
+labels 196/251 (4s)
+labels 224/251 (4s)
+labels 251/251 (4s)
+addback done in 4s
+labels recorded: 251 (12s)
+89 unique masks, 169 masks per pass
+masks 89/89 (89s, peak 7.9 GiB)
+diag labels 18/18 (158s)
+kcf done in 159s
+2026-11-24T23:59:22Z END   p10-x1-kcf-mixtral-within_rc rc=0 (167s)
+2026-11-25T00:02:39Z START p10-x1-kcf-olmoe-l_ioi (waited 197s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/olmoe/l_ioi --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 788 eligible units
+all: 99 labels, 791 eligible units
+role: 49 labels -> 46 unique masks, 39 per pass (5s)
+role: masks 39/46 (30s) (35s)
+role: masks 46/46 (49s) (54s)
+all: 43 labels -> 40 unique masks, 39 per pass (54s)
+all: masks 39/40 (76s) (81s)
+all: masks 40/40 (83s) (88s)
+addback done in 88s
+2026-11-25T00:04:14Z END   p10-x1-kcf-olmoe-l_ioi rc=0 (95s)
+2026-11-25T00:11:44Z START p10-x1-kcf-olmoe-l_bind (waited 449s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_bind_v1 --task l_bind --base-dir results/relp_p9/olmoe/l_bind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 552 eligible units
+all: 99 labels, 555 eligible units
+role: 49 labels -> 49 unique masks, 30 per pass (5s)
+role: masks 30/49 (22s) (27s)
+role: masks 49/49 (37s) (42s)
+all: 43 labels -> 43 unique masks, 30 per pass (42s)
+all: masks 30/43 (58s) (63s)
+all: masks 43/43 (69s) (74s)
+addback done in 74s
+2026-11-25T00:13:02Z END   p10-x1-kcf-olmoe-l_bind rc=0 (78s)
+2026-11-25T00:27:09Z START p10-x1-kcf-olmoe-l_ant (waited 847s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ant_v1 --task l_ant --base-dir results/relp_p9/olmoe/l_ant --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 1136 eligible units
+all: 99 labels, 886 eligible units
+role: 49 labels -> 46 unique masks, 80 per pass (8s)
+role: masks 46/46 (27s) (36s)
+all: 43 labels -> 40 unique masks, 80 per pass (36s)
+all: masks 40/40 (42s) (50s)
+addback done in 50s
+2026-11-25T00:28:09Z END   p10-x1-kcf-olmoe-l_ant rc=0 (60s)
+2026-11-25T00:35:22Z START p10-x1-kcf-olmoe-l_prop (waited 433s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_prop_v1 --task l_prop --base-dir results/relp_p9/olmoe/l_prop --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 1188 eligible units
+all: 99 labels, 962 eligible units
+role: 49 labels -> 44 unique masks, 77 per pass (8s)
+role: masks 44/44 (27s) (36s)
+all: 43 labels -> 40 unique masks, 77 per pass (36s)
+all: masks 40/40 (48s) (56s)
+addback done in 56s
+2026-11-25T00:36:27Z END   p10-x1-kcf-olmoe-l_prop rc=0 (65s)
+2026-11-25T00:56:13Z START p10-x1-kcf-olmoe-l_ind (waited 1185s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ind_v1 --task l_ind --base-dir results/relp_p9/olmoe/l_ind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 717 eligible units
+all: 99 labels, 526 eligible units
+role: 49 labels -> 47 unique masks, 153 per pass (8s)
+role: masks 47/47 (26s) (35s)
+all: 43 labels -> 41 unique masks, 153 per pass (35s)
+all: masks 41/41 (35s) (43s)
+addback done in 43s
+2026-11-25T00:57:05Z END   p10-x1-kcf-olmoe-l_ind rc=0 (52s)
+2026-11-25T01:17:55Z START p10-x1-kcf-olmoe-e3_e2a (waited 1250s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/olmoe/e3_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 1185 eligible units
+all: 99 labels, 778 eligible units
+role: 49 labels -> 45 unique masks, 37 per pass (8s)
+role: masks 37/45 (40s) (48s)
+role: masks 45/45 (57s) (65s)
+all: 43 labels -> 39 unique masks, 37 per pass (65s)
+all: masks 37/39 (91s) (99s)
+all: masks 39/39 (104s) (112s)
+addback done in 112s
+2026-11-25T01:19:57Z END   p10-x1-kcf-olmoe-e3_e2a rc=0 (122s)
+2026-11-25T01:31:29Z START p10-x1-kcf-olmoe-e1_e2a (waited 692s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/olmoe/e1_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 1041 eligible units
+all: 99 labels, 761 eligible units
+role: 49 labels -> 44 unique masks, 87 per pass (8s)
+role: masks 44/44 (27s) (35s)
+all: 43 labels -> 39 unique masks, 87 per pass (35s)
+all: masks 39/39 (42s) (51s)
+addback done in 51s
+2026-11-25T01:32:29Z END   p10-x1-kcf-olmoe-e1_e2a rc=0 (60s)
+2026-11-25T01:46:51Z START p10-x1-kcf-qwen3_4b-l_ioi (waited 861s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3_4b/l_ioi --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 23 unique masks, 78 per pass (8s)
+role: masks 23/23 (26s) (34s)
+all: 31 labels -> 20 unique masks, 78 per pass (34s)
+all: masks 20/20 (46s) (54s)
+addback done in 54s
+2026-11-25T01:47:53Z END   p10-x1-kcf-qwen3_4b-l_ioi rc=0 (62s)
+2026-11-25T01:56:33Z START p10-x1-kcf-qwen3_4b-l_bind (waited 519s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3_4b/l_bind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 24 unique masks, 60 per pass (7s)
+role: masks 24/24 (27s) (34s)
+all: 31 labels -> 20 unique masks, 60 per pass (34s)
+all: masks 20/20 (47s) (54s)
+addback done in 54s
+2026-11-25T01:57:37Z END   p10-x1-kcf-qwen3_4b-l_bind rc=0 (64s)
+2026-11-25T02:23:27Z START p10-x1-kcf-qwen3_4b-l_ant (waited 1550s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3_4b/l_ant --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 23 unique masks, 174 per pass (8s)
+role: masks 23/23 (13s) (21s)
+all: 31 labels -> 20 unique masks, 174 per pass (21s)
+all: masks 20/20 (23s) (30s)
+addback done in 30s
+2026-11-25T02:24:06Z END   p10-x1-kcf-qwen3_4b-l_ant rc=0 (39s)
+2026-11-25T03:15:19Z START p10-x1-kcf-qwen3_4b-l_prop (waited 3073s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3_4b/l_prop --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 22 unique masks, 153 per pass (8s)
+role: masks 22/22 (19s) (26s)
+all: 31 labels -> 18 unique masks, 153 per pass (26s)
+all: masks 18/18 (32s) (39s)
+addback done in 39s
+2026-11-25T03:16:07Z END   p10-x1-kcf-qwen3_4b-l_prop rc=0 (48s)
+2026-11-25T03:39:20Z START p10-x1-kcf-qwen3_4b-l_ind (waited 1393s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3_4b/l_ind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 23 unique masks, 66 per pass (7s)
+role: masks 23/23 (24s) (31s)
+all: 31 labels -> 19 unique masks, 66 per pass (31s)
+all: masks 19/19 (41s) (49s)
+addback done in 49s
+2026-11-25T03:40:18Z END   p10-x1-kcf-qwen3_4b-l_ind rc=0 (58s)
+2026-11-25T05:09:44Z START p10-x1-kcf-qwen3_4b-e3_e2a (waited 5366s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3_4b/e3_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 22 unique masks, 69 per pass (8s)
+role: masks 22/22 (35s) (43s)
+all: 31 labels -> 18 unique masks, 69 per pass (43s)
+all: masks 18/18 (61s) (68s)
+addback done in 68s
+2026-11-25T05:11:01Z END   p10-x1-kcf-qwen3_4b-e3_e2a rc=0 (77s)
+2026-11-25T05:43:32Z START p10-x1-kcf-qwen3_4b-e3_a2e (waited 1951s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3_4b/e3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 24 unique masks, 78 per pass (7s)
+role: masks 24/24 (35s) (43s)
+all: 31 labels -> 20 unique masks, 78 per pass (43s)
+all: masks 20/20 (60s) (68s)
+addback done in 68s
+2026-11-25T05:44:49Z END   p10-x1-kcf-qwen3_4b-e3_a2e rc=0 (77s)
+2026-11-25T06:11:30Z START p10-x1-kcf-qwen3_4b-e1_e2a (waited 1601s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3_4b/e1_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 24 unique masks, 84 per pass (8s)
+role: masks 24/24 (24s) (32s)
+all: 31 labels -> 20 unique masks, 84 per pass (32s)
+all: masks 20/20 (42s) (50s)
+addback done in 50s
+2026-11-25T06:12:28Z END   p10-x1-kcf-qwen3_4b-e1_e2a rc=0 (58s)
+2026-11-25T07:05:44Z START p10-x1-kcf-qwen3_4b-e1_a2e (waited 3196s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3_4b/e1_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 24 unique masks, 51 per pass (8s)
+role: masks 24/24 (35s) (43s)
+all: 31 labels -> 20 unique masks, 51 per pass (43s)
+all: masks 20/20 (62s) (70s)
+addback done in 70s
+2026-11-25T07:07:03Z END   p10-x1-kcf-qwen3_4b-e1_a2e rc=0 (79s)
+2026-11-25T07:41:10Z START p10-x1-kcf-qwen3_4b-e3p3_a2e (waited 2047s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3_4b/e3p3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 72 eligible units
+all: 71 labels, 36 eligible units
+role: 37 labels -> 24 unique masks, 84 per pass (8s)
+role: masks 24/24 (30s) (38s)
+all: 31 labels -> 20 unique masks, 84 per pass (38s)
+all: masks 20/20 (53s) (60s)
+addback done in 60s
+2026-11-25T07:42:19Z END   p10-x1-kcf-qwen3_4b-e3p3_a2e rc=0 (69s)
+2026-11-25T08:23:14Z START p10-x1-kcf-mistral7b-l_ioi (waited 2455s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mistral7b/l_ioi --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 24 unique masks, 49 per pass (8s)
+role: masks 24/24 (40s) (48s)
+all: 31 labels -> 20 unique masks, 49 per pass (48s)
+all: masks 20/20 (71s) (79s)
+addback done in 79s
+2026-11-25T08:24:42Z END   p10-x1-kcf-mistral7b-l_ioi rc=0 (88s)
+2026-11-25T09:15:54Z START p10-x1-kcf-mistral7b-l_bind (waited 3072s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_bind_v1 --task l_bind --base-dir results/relp_p9/mistral7b/l_bind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 24 unique masks, 38 per pass (8s)
+role: masks 24/24 (42s) (50s)
+all: 31 labels -> 20 unique masks, 38 per pass (50s)
+all: masks 20/20 (76s) (83s)
+addback done in 83s
+2026-11-25T09:17:26Z END   p10-x1-kcf-mistral7b-l_bind rc=0 (92s)
+2026-11-25T09:39:03Z START p10-x1-kcf-mistral7b-l_ant (waited 1297s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ant_v1 --task l_ant --base-dir results/relp_p9/mistral7b/l_ant --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 20 unique masks, 95 per pass (8s)
+role: masks 20/20 (19s) (27s)
+all: 31 labels -> 17 unique masks, 95 per pass (27s)
+all: masks 17/17 (34s) (41s)
+addback done in 41s
+2026-11-25T09:39:53Z END   p10-x1-kcf-mistral7b-l_ant rc=0 (50s)
+2026-11-25T10:21:33Z START p10-x1-kcf-mistral7b-l_prop (waited 2500s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_prop_v1 --task l_prop --base-dir results/relp_p9/mistral7b/l_prop --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 22 unique masks, 92 per pass (8s)
+role: masks 22/22 (25s) (33s)
+all: 31 labels -> 20 unique masks, 92 per pass (33s)
+all: masks 20/20 (44s) (52s)
+addback done in 52s
+2026-11-25T10:22:33Z END   p10-x1-kcf-mistral7b-l_prop rc=0 (60s)
+2026-11-25T11:04:08Z START p10-x1-kcf-mistral7b-l_ind (waited 2495s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_l_ind_v1 --task l_ind --base-dir results/relp_p9/mistral7b/l_ind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 23 unique masks, 40 per pass (8s)
+role: masks 23/23 (40s) (47s)
+all: 31 labels -> 19 unique masks, 40 per pass (47s)
+all: masks 19/19 (70s) (78s)
+addback done in 79s
+2026-11-25T11:05:36Z END   p10-x1-kcf-mistral7b-l_ind rc=0 (88s)
+2026-11-25T11:27:55Z START p10-x1-kcf-mistral7b-e3_e2a (waited 1339s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mistral7b/e3_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 22 unique masks, 43 per pass (8s)
+role: masks 22/22 (47s) (55s)
+all: 31 labels -> 18 unique masks, 43 per pass (55s)
+all: masks 18/18 (82s) (90s)
+addback done in 90s
+2026-11-25T11:29:34Z END   p10-x1-kcf-mistral7b-e3_e2a rc=0 (99s)
+2026-11-25T11:54:00Z START p10-x1-kcf-mistral7b-e3_a2e (waited 1466s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mistral7b/e3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 23 unique masks, 89 per pass (8s)
+role: masks 23/23 (28s) (36s)
+all: 31 labels -> 19 unique masks, 89 per pass (36s)
+all: masks 19/19 (49s) (56s)
+addback done in 56s
+2026-11-25T11:55:05Z END   p10-x1-kcf-mistral7b-e3_a2e rc=0 (65s)
+2026-11-25T12:42:37Z START p10-x1-kcf-mistral7b-e3p3_a2e (waited 2852s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_dense_verify.py --runner relp_moe_p8_run3 addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da --manifest-dir data/relp_p9/mistral7b_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mistral7b/e3p3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 156 labels, 64 eligible units
+all: 71 labels, 32 eligible units
+role: 37 labels -> 22 unique masks, 72 per pass (8s)
+role: masks 22/22 (34s) (41s)
+all: 31 labels -> 20 unique masks, 72 per pass (41s)
+all: masks 20/20 (60s) (68s)
+addback done in 68s
+2026-11-25T12:43:54Z END   p10-x1-kcf-mistral7b-e3p3_a2e rc=0 (77s)
+2026-11-25T13:51:05Z START p10-x1-kcf-qwen3-counterfact (waited 4031s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_counterfact_v1 --task counterfact --base-dir results/relp_p8/qwen3/counterfact --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 6832 eligible units
+all: 99 labels, 5063 eligible units
+role: 49 labels -> 45 unique masks, 113 per pass (10s)
+role: masks 45/45 (95s) (105s)
+all: 43 labels -> 41 unique masks, 113 per pass (105s)
+all: masks 41/41 (181s) (191s)
+addback done in 191s
+2026-11-25T13:54:31Z END   p10-x1-kcf-qwen3-counterfact rc=0 (206s)
+2026-11-25T14:02:21Z START p10-x1-kcf-qwen3-twohop (waited 469s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p8/qwen3_twohop_v1 --task twohop --base-dir results/relp_p8/qwen3/twohop --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 1700 eligible units
+all: 99 labels, 1689 eligible units
+role: 49 labels -> 46 unique masks, 189 per pass (9s)
+role: masks 46/46 (59s) (68s)
+all: 43 labels -> 40 unique masks, 189 per pass (68s)
+all: masks 40/40 (101s) (110s)
+addback done in 111s
+2026-11-25T14:04:22Z END   p10-x1-kcf-qwen3-twohop rc=0 (121s)
+2026-11-25T14:06:19Z START p10-x1-kcf-qwen3-l_ioi (waited 117s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3/l_ioi --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 2666 eligible units
+all: 99 labels, 2628 eligible units
+role: 49 labels -> 48 unique masks, 43 per pass (8s)
+role: masks 43/48 (96s) (105s)
+role: masks 48/48 (135s) (143s)
+all: 43 labels -> 42 unique masks, 43 per pass (143s)
+all: masks 42/42 (225s) (233s)
+addback done in 237s
+2026-11-25T14:10:27Z END   p10-x1-kcf-qwen3-l_ioi rc=0 (248s)
+2026-11-25T14:12:49Z START p10-x1-kcf-qwen3-l_bind (waited 142s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3/l_bind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 2324 eligible units
+all: 99 labels, 2095 eligible units
+role: 49 labels -> 49 unique masks, 33 per pass (9s)
+role: masks 33/49 (77s) (86s)
+role: masks 49/49 (121s) (130s)
+all: 43 labels -> 43 unique masks, 33 per pass (130s)
+all: masks 33/43 (196s) (205s)
+all: masks 43/43 (236s) (245s)
+addback done in 247s
+2026-11-25T14:17:08Z END   p10-x1-kcf-qwen3-l_bind rc=0 (259s)
+2026-11-25T14:22:56Z START p10-x1-kcf-qwen3-l_ant (waited 348s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ant_v1 --task l_ant --base-dir results/relp_p9/qwen3/l_ant --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 4659 eligible units
+all: 99 labels, 3588 eligible units
+role: 49 labels -> 47 unique masks, 95 per pass (9s)
+role: masks 47/47 (59s) (68s)
+all: 43 labels -> 40 unique masks, 95 per pass (68s)
+all: masks 40/40 (108s) (117s)
+addback done in 120s
+2026-11-25T14:25:06Z END   p10-x1-kcf-qwen3-l_ant rc=0 (130s)
+2026-11-25T14:25:31Z START p10-x1-kcf-qwen3-l_prop (waited 25s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_prop_v1 --task l_prop --base-dir results/relp_p9/qwen3/l_prop --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 5296 eligible units
+all: 99 labels, 4248 eligible units
+role: 49 labels -> 47 unique masks, 89 per pass (9s)
+role: masks 47/47 (81s) (91s)
+all: 43 labels -> 41 unique masks, 89 per pass (91s)
+all: masks 41/41 (150s) (159s)
+addback done in 159s
+2026-11-25T14:28:20Z END   p10-x1-kcf-qwen3-l_prop rc=0 (169s)
+2026-11-25T14:29:20Z START p10-x1-kcf-qwen3-l_ind (waited 60s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_l_ind_v1 --task l_ind --base-dir results/relp_p9/qwen3/l_ind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 2338 eligible units
+all: 99 labels, 1720 eligible units
+role: 49 labels -> 49 unique masks, 185 per pass (8s)
+role: masks 49/49 (55s) (63s)
+all: 43 labels -> 43 unique masks, 185 per pass (63s)
+all: masks 43/43 (91s) (99s)
+addback done in 99s
+2026-11-25T14:31:09Z END   p10-x1-kcf-qwen3-l_ind rc=0 (109s)
+2026-11-25T14:32:54Z START p10-x1-kcf-qwen3-e3_e2a (waited 105s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3/e3_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 4409 eligible units
+all: 99 labels, 2908 eligible units
+role: 49 labels -> 47 unique masks, 38 per pass (9s)
+role: masks 38/47 (131s) (139s)
+role: masks 47/47 (199s) (208s)
+all: 43 labels -> 41 unique masks, 38 per pass (208s)
+all: masks 38/41 (324s) (332s)
+all: masks 41/41 (385s) (394s)
+addback done in 394s
+2026-11-25T14:39:39Z END   p10-x1-kcf-qwen3-e3_e2a rc=0 (405s)
+2026-11-25T14:40:34Z START p10-x1-kcf-qwen3-e3_a2e (waited 55s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/qwen3/e3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 3453 eligible units
+all: 99 labels, 3117 eligible units
+role: 49 labels -> 48 unique masks, 40 per pass (9s)
+role: masks 40/48 (107s) (116s)
+role: masks 48/48 (160s) (169s)
+all: 43 labels -> 43 unique masks, 40 per pass (169s)
+all: masks 40/43 (261s) (270s)
+all: masks 43/43 (308s) (317s)
+addback done in 317s
+2026-11-25T14:46:02Z END   p10-x1-kcf-qwen3-e3_a2e rc=0 (328s)
+2026-11-25T14:48:28Z START p10-x1-kcf-qwen3-e1_e2a (waited 146s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/qwen3/e1_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 4014 eligible units
+all: 99 labels, 2793 eligible units
+role: 49 labels -> 48 unique masks, 42 per pass (8s)
+role: masks 42/48 (96s) (104s)
+role: masks 48/48 (136s) (144s)
+all: 43 labels -> 41 unique masks, 42 per pass (144s)
+all: masks 41/41 (226s) (234s)
+addback done in 238s
+2026-11-25T14:52:36Z END   p10-x1-kcf-qwen3-e1_e2a rc=0 (248s)
+2026-11-25T14:54:33Z START p10-x1-kcf-qwen3-e1_a2e (waited 117s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/qwen3/e1_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 2783 eligible units
+all: 99 labels, 2719 eligible units
+role: 49 labels -> 49 unique masks, 28 per pass (9s)
+role: masks 28/49 (91s) (100s)
+role: masks 49/49 (165s) (173s)
+all: 43 labels -> 43 unique masks, 28 per pass (173s)
+all: masks 28/43 (250s) (259s)
+all: masks 43/43 (309s) (317s)
+addback done in 318s
+2026-11-25T15:00:01Z END   p10-x1-kcf-qwen3-e1_a2e rc=0 (328s)
+2026-11-25T15:03:44Z START p10-x1-kcf-qwen3-e3p3_a2e (waited 223s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9 --manifest-dir data/relp_p9/qwen3_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/qwen3/e3p3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 7
+role: 209 labels, 3154 eligible units
+all: 99 labels, 2942 eligible units
+role: 49 labels -> 49 unique masks, 50 per pass (9s)
+role: masks 49/49 (131s) (140s)
+all: 43 labels -> 43 unique masks, 50 per pass (140s)
+all: masks 43/43 (244s) (253s)
+addback done in 256s
+2026-11-25T15:08:10Z END   p10-x1-kcf-qwen3-e3p3_a2e rc=0 (266s)
+2026-11-25T15:12:37Z START p10-x1-kcf-mixtral-counterfact (waited 267s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p8/mixtral_counterfact_v1 --task counterfact --base-dir results/relp_p8/mixtral/counterfact --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 209 labels, 504 eligible units
+all: 99 labels, 256 eligible units
+role: 49 labels -> 48 unique masks, 52 per pass (12s)
+role: masks 48/48 (94s) (105s)
+all: 43 labels -> 42 unique masks, 52 per pass (105s)
+all: masks 42/42 (188s) (199s)
+addback done in 203s
+2026-11-25T15:16:08Z END   p10-x1-kcf-mixtral-counterfact rc=0 (211s)
+2026-11-25T15:19:22Z START p10-x1-kcf-mixtral-twohop (waited 193s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p8/mixtral_twohop_v1 --task twohop --base-dir results/relp_p8/mixtral/twohop --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 318 eligible units
+all: 99 labels, 243 eligible units
+role: 49 labels -> 46 unique masks, 77 per pass (10s)
+role: masks 46/46 (92s) (101s)
+all: 43 labels -> 40 unique masks, 77 per pass (101s)
+all: masks 40/40 (168s) (178s)
+addback done in 181s
+2026-11-25T15:22:33Z END   p10-x1-kcf-mixtral-twohop rc=0 (191s)
+2026-11-25T15:23:05Z START p10-x1-kcf-mixtral-l_ioi (waited 32s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/mixtral/l_ioi --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 341 eligible units
+all: 99 labels, 247 eligible units
+role: 49 labels -> 47 unique masks, 21 per pass (8s)
+role: masks 21/47 (76s) (84s)
+role: masks 42/47 (145s) (153s)
+role: masks 47/47 (210s) (218s)
+all: 43 labels -> 41 unique masks, 21 per pass (218s)
+all: masks 21/41 (282s) (290s)
+all: masks 41/41 (355s) (364s)
+addback done in 364s
+2026-11-25T15:29:18Z END   p10-x1-kcf-mixtral-l_ioi rc=0 (373s)
+2026-11-25T15:29:44Z START p10-x1-kcf-mixtral-l_bind (waited 26s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_l_bind_v1 --task l_bind --base-dir results/relp_p9/mixtral/l_bind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 290 eligible units
+all: 99 labels, 234 eligible units
+role: 49 labels -> 48 unique masks, 16 per pass (11s)
+role: masks 16/48 (73s) (83s)
+role: masks 32/48 (141s) (151s)
+role: masks 48/48 (207s) (218s)
+all: 43 labels -> 41 unique masks, 16 per pass (218s)
+all: masks 16/41 (277s) (288s)
+all: masks 32/41 (345s) (356s)
+all: masks 41/41 (417s) (428s)
+addback done in 429s
+2026-11-25T15:37:02Z END   p10-x1-kcf-mixtral-l_bind rc=0 (438s)
+2026-11-25T15:37:23Z START p10-x1-kcf-mixtral-l_ant (waited 21s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_l_ant_v1 --task l_ant --base-dir results/relp_p9/mixtral/l_ant --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 209 labels, 433 eligible units
+all: 99 labels, 252 eligible units
+role: 49 labels -> 47 unique masks, 40 per pass (9s)
+role: masks 40/47 (82s) (91s)
+role: masks 47/47 (148s) (157s)
+all: 43 labels -> 41 unique masks, 40 per pass (157s)
+all: masks 40/41 (220s) (229s)
+all: masks 41/41 (295s) (304s)
+addback done in 304s
+2026-11-25T15:42:36Z END   p10-x1-kcf-mixtral-l_ant rc=0 (313s)
+2026-11-25T15:43:31Z START p10-x1-kcf-mixtral-l_prop (waited 55s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_l_prop_v1 --task l_prop --base-dir results/relp_p9/mixtral/l_prop --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 209 labels, 443 eligible units
+all: 99 labels, 254 eligible units
+role: 49 labels -> 47 unique masks, 38 per pass (9s)
+role: masks 38/47 (81s) (90s)
+role: masks 47/47 (149s) (158s)
+all: 43 labels -> 41 unique masks, 38 per pass (158s)
+all: masks 38/41 (219s) (228s)
+all: masks 41/41 (280s) (289s)
+addback done in 293s
+2026-11-25T15:48:34Z END   p10-x1-kcf-mixtral-l_prop rc=0 (303s)
+2026-11-25T15:49:35Z START p10-x1-kcf-mixtral-l_ind (waited 61s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_l_ind_v1 --task l_ind --base-dir results/relp_p9/mixtral/l_ind --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 357 eligible units
+all: 99 labels, 231 eligible units
+role: 49 labels -> 48 unique masks, 17 per pass (15s)
+role: masks 17/48 (78s) (93s)
+role: masks 34/48 (154s) (169s)
+role: masks 48/48 (223s) (238s)
+all: 43 labels -> 41 unique masks, 17 per pass (238s)
+all: masks 17/41 (284s) (299s)
+all: masks 34/41 (353s) (367s)
+all: masks 41/41 (419s) (434s)
+addback done in 440s
+2026-11-25T15:57:06Z END   p10-x1-kcf-mixtral-l_ind rc=0 (451s)
+2026-11-25T15:57:40Z START p10-x1-kcf-mixtral-e3_e2a (waited 34s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/mixtral/e3_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 209 labels, 437 eligible units
+all: 99 labels, 251 eligible units
+role: 49 labels -> 47 unique masks, 18 per pass (11s)
+role: masks 18/47 (89s) (100s)
+role: masks 36/47 (172s) (183s)
+role: masks 47/47 (246s) (258s)
+all: 43 labels -> 41 unique masks, 18 per pass (258s)
+all: masks 18/41 (330s) (342s)
+all: masks 36/41 (403s) (414s)
+all: masks 41/41 (469s) (480s)
+addback done in 481s
+2026-11-25T16:05:54Z END   p10-x1-kcf-mixtral-e3_e2a rc=0 (494s)
+2026-11-25T16:06:41Z START p10-x1-kcf-mixtral-e3_a2e (waited 47s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_e3_a2e_v1 --task e3_a2e --base-dir results/relp_p9/mixtral/e3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 371 eligible units
+all: 99 labels, 253 eligible units
+role: 49 labels -> 48 unique masks, 34 per pass (11s)
+role: masks 34/48 (84s) (95s)
+role: masks 48/48 (148s) (159s)
+all: 43 labels -> 43 unique masks, 34 per pass (159s)
+all: masks 34/43 (226s) (237s)
+all: masks 43/43 (295s) (306s)
+addback done in 306s
+2026-11-25T16:12:01Z END   p10-x1-kcf-mixtral-e3_a2e rc=0 (320s)
+2026-11-25T16:12:31Z START p10-x1-kcf-mixtral-e1_e2a (waited 30s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_e1_e2a_v1 --task e1_e2a --base-dir results/relp_p9/mixtral/e1_e2a --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 367 eligible units
+all: 99 labels, 234 eligible units
+role: 49 labels -> 47 unique masks, 79 per pass (9s)
+role: masks 47/47 (67s) (77s)
+all: 43 labels -> 41 unique masks, 79 per pass (77s)
+all: masks 41/41 (139s) (149s)
+addback done in 151s
+2026-11-25T16:15:11Z END   p10-x1-kcf-mixtral-e1_e2a rc=0 (160s)
+2026-11-25T16:15:35Z START p10-x1-kcf-mixtral-e1_a2e (waited 24s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_e1_a2e_v1 --task e1_a2e --base-dir results/relp_p9/mixtral/e1_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 340 eligible units
+all: 99 labels, 249 eligible units
+role: 49 labels -> 48 unique masks, 20 per pass (12s)
+role: masks 20/48 (68s) (80s)
+role: masks 40/48 (138s) (149s)
+role: masks 48/48 (214s) (225s)
+all: 43 labels -> 43 unique masks, 20 per pass (225s)
+all: masks 20/43 (289s) (301s)
+all: masks 40/43 (365s) (377s)
+all: masks 43/43 (435s) (447s)
+addback done in 451s
+2026-11-25T16:23:17Z END   p10-x1-kcf-mixtral-e1_a2e rc=0 (462s)
+2026-11-25T16:24:03Z START p10-x1-kcf-mixtral-e3p3_a2e (waited 46s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p8_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0 --manifest-dir data/relp_p9/mixtral_e3p3_a2e_v1 --task e3p3_a2e --base-dir results/relp_p9/mixtral/e3p3_a2e --nominate --kcf --kcf-rankings exact_signed relp_signed ig_signed --kcf-gb 6
+role: 208 labels, 373 eligible units
+all: 99 labels, 251 eligible units
+role: 49 labels -> 49 unique masks, 20 per pass (14s)
+role: masks 20/49 (82s) (95s)
+role: masks 40/49 (157s) (171s)
+role: masks 49/49 (228s) (241s)
+all: 43 labels -> 43 unique masks, 20 per pass (241s)
+all: masks 20/43 (306s) (320s)
+all: masks 40/43 (382s) (396s)
+all: masks 43/43 (454s) (467s)
+addback done in 468s
+2026-11-25T16:32:00Z END   p10-x1-kcf-mixtral-e3p3_a2e rc=0 (477s)

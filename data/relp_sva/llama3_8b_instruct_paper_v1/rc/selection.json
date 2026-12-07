@@ -1,0 +1,106 @@
+{
+  "task": "rc",
+  "signature": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "funnel": {
+    "raw": {
+      "train": 105600,
+      "test": 26400
+    },
+    "rejected_checks": {
+      "pair_length_mismatch": 19800
+    },
+    "eligible_signature": {
+      "train": 77142,
+      "test": 19248
+    },
+    "other_signature": 15810
+  },
+  "audit": {
+    "splits": {
+      "discovery": {
+        "rows": 300,
+        "unique_content": 297,
+        "unique_groups": 286,
+        "case_counts": {
+          "singular_plural": 76,
+          "singular_singular": 72,
+          "plural_singular": 76,
+          "plural_plural": 76
+        }
+      },
+      "calibration": {
+        "rows": 40,
+        "unique_content": 40,
+        "unique_groups": 40,
+        "case_counts": {
+          "singular_plural": 11,
+          "plural_singular": 9,
+          "singular_singular": 10,
+          "plural_plural": 10
+        }
+      },
+      "validation": {
+        "rows": 40,
+        "unique_content": 40,
+        "unique_groups": 40,
+        "case_counts": {
+          "plural_plural": 8,
+          "plural_singular": 15,
+          "singular_singular": 8,
+          "singular_plural": 9
+        }
+      },
+      "test": {
+        "rows": 40,
+        "unique_content": 40,
+        "unique_groups": 40,
+        "case_counts": {
+          "plural_plural": 8,
+          "singular_plural": 16,
+          "singular_singular": 8,
+          "plural_singular": 8
+        }
+      }
+    },
+    "overlaps": {
+      "discovery|calibration": {
+        "content_id": 1,
+        "group_id": 2
+      },
+      "discovery|validation": {
+        "content_id": 0,
+        "group_id": 3
+      },
+      "discovery|test": {
+        "content_id": 0,
+        "group_id": 1
+      },
+      "calibration|validation": {
+        "content_id": 0,
+        "group_id": 0
+      },
+      "calibration|test": {
+        "content_id": 0,
+        "group_id": 1
+      },
+      "validation|test": {
+        "content_id": 0,
+        "group_id": 1
+      }
+    }
+  },
+  "files_sha256": {
+    "discovery": "44942c85d9e8bbbff7f9fa9ea1fe7c95b1db0c1246d19617f26f475cca6b74c7",
+    "calibration": "f6a573ea56beca48ad43470a62a033501f7a09d8db29a867ecf74f1348498b3f",
+    "validation": "017c7d0b2cb27d7973c321c90f07d1aa36f3f962980057f47a3822c4093e3fb0",
+    "test": "8389a17f5fbf7fb47051cbe5ea27e6c0e0b6cf98c43ccbe05e4b5024f86015a2"
+  }
+}

@@ -130,6 +130,29 @@ SVA tasks, range in brackets):
 | IG over the inputs, path-integral form | 1.53 (0.71-2.09) | 1.28 | 1.11 | 1.50 |
 | IG over the activations (Marks et al.; 60 pairs, simple + nounpp) | 0.46 | 1.25 | - | - |
 
+> **Caveat (added 2026-11-24, Phase 10 A11; logged 2026-11-23 17:30Z).** The ratios in this table divide a method's scores summed over
+> layers 0-2 at the changed token by the sum of the three whole-layer patches there. That mixes layers: the whole-layer patches at layers
+> 1-2 are small (mean 0.07-0.70 logits) while the path methods put 1.6-7.2 logits there (the same early signal relayed and counted again
+> in each layer), so the 0.68-1.53 above are not "fraction of the early site recovered", and "the path-integral form overshoots" is not a
+> general result. The clean comparison is per layer and per unit (`scripts/relp_moe_p10_rules.py` / `results/tables/relp_moe_p10_rules.md`,
+> recomputed from `cmp_units.parquet`; ratio of 4-task means):
+>
+> | layer 0 only: score / exact whole-layer patch | Qwen3-30B-A3B | Mixtral-8x7B | Mixtral-8x22B | Qwen3-4B (dense) | Mistral-7B (dense) |
+> |---|---|---|---|---|---|
+> | exact whole-layer-0 patch (logits) | 4.98 | 7.82 | 6.40 | 7.84 | 2.64 |
+> | RelP, one point | 0.03 | 0.02 | 0.02 | 0.02 | 0.05 |
+> | plain gradient, one point | 0.01 | 0.00 | 0.00 | 0.02 | 0.02 |
+> | RelP, 8-step path | 0.08 | 0.06 | 0.06 | 0.07 | 0.20 |
+> | plain gradient, 8-step path, router frozen | 0.29 | 0.62 | 0.51 | 0.92 | 1.82 |
+> | IG over the inputs, standard form | 0.50 | 0.50 | 0.47 | 0.77 | 1.40 |
+> | IG over the inputs, path-integral form | 0.72 | 0.65 | 0.54 | 0.92 | 1.82 |
+> | IG over the activations (simple + nounpp) | 0.55 | 1.39 | - | - | - |
+>
+> Per unit, the strongest early unit: Mixtral L0E002 IG 4.60 vs single patch 7.68 (0.60); Qwen3 L2E115 IG 1.95 vs single patch 0.06
+> (about 30x: a unit that matters only jointly). Mistral-7B's ratio above 1 reflects its small layer-0 effect (2.64 logits; its early
+> site is spread over the embedding and the layer 0-2 MLPs). The qualitative reading of this section (single-point methods miss the
+> layer-0 site; interpolation recovers most of it; RelP's rules damp it) is unchanged.
+
 - **Single-point methods miss the site in every model, dense included.** RelP gives 3-6 % of the exact effect, the plain gradient 0-2 %.
   The dense Qwen3-4B behaves like the MoE models: its layer-0 MLP at the subject alone restores 10.4 of the 10.5-logit difference
   (simple), and RelP assigns it 3 %.
@@ -417,6 +440,14 @@ exhaustive single patches only as a secondary check, because single patches are 
 - **Data:** the ten new tasks inherit the Phase-3 / Phase-6 pair construction and competence filters; OLMoE skips the attribute -> entity
   cells (below 64 passing pairs), Mistral-7B the stated WinoGrande cells.
 - **Numerics:** bf16 throughout except the OLMoE fp32 check; single exact patches carry the noise floor of 3.2.
+- **Route-switch counts (added 2026-11-24, Phase 10 A11; logged 2026-11-23 17:52Z).** The `route_changes` count of Phases 7-8 (later
+  (layer, position) top-k sets that differ from the unpatched run) includes positions BEFORE the patched one, whose inputs are identical;
+  there only bf16 batch-shape differences can flip near-tied routers (Qwen3 simple, whole-layer-0 patch at the subject: median 55
+  switches although only 47 later sets exist at the subject position). The outside-engine replication (`results/tables/relp_moe_p10_l0e002_hf.md`
+  section 4) shows the same artefact in plain transformers: 0-2.1 flips per patched row at positions before the patch (Mixtral rc, within_rc)
+  against 13-35 at and after it for the L0E002 swap. Counts therefore cannot show whether a patch moves later routing toward the source
+  run's; the freeze-based numbers this report cites from Phase 8 (Qwen3 layer 0: 5.84 / 4.90 / 3.82 / 5.38 logits natural vs 0.88 / 1.47 /
+  1.60 / 0.98 with later sets frozen) do not use the count and stand.
 
 ## 8. Files
 

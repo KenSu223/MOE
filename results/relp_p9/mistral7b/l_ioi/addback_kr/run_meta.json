@@ -1,0 +1,157 @@
+{
+  "utc": "2026-11-24T22:43:42.173004+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p8_run3.py",
+    "addback",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "--manifest-dir",
+    "data/relp_p9/mistral7b_l_ioi_v1",
+    "--task",
+    "l_ioi",
+    "--base-dir",
+    "results/relp_p9/mistral7b/l_ioi",
+    "--nominate",
+    "--keep-remove",
+    "--kr-patch-rankings",
+    "exact_signed",
+    "relp_signed",
+    "ig_signed",
+    "random",
+    "--kr-gb",
+    "8"
+  ],
+  "task": "l_ioi",
+  "script_sha256": "23269e9a4812d1ff82fc07432d8df1914a9b9de44e5b3dbe8b0f6d7e9a78cd4c",
+  "p8_module_sha256": "d28a12caa9cd131f1f8ce57ab3d34c253b3c921bf9690033904292177385a8c5",
+  "status": "complete",
+  "manifest_sha256": "b6cc16718e79da0a625dc6f097c07753092866f542c8f3c72cefd778f6f93f66",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_dense_stream.DenseStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (Qwen3DecoderLayer / MistralDecoderLayer)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "cf25cdf4719f181d1d1d371973285d9afe9afde0d0c6a6fd48de857555ce1e0d"
+      },
+      "generation_config.json": {
+        "sha256": "afcf2a1da583dbeb66bb367a759713901e23ce19ed83ed8f5a21b0e877addd5b"
+      },
+      "model-00001-of-00002.safetensors": {
+        "size": 9942981696,
+        "mtime_ns": 1794989145876357698
+      },
+      "model-00002-of-00002.safetensors": {
+        "size": 4540516344,
+        "mtime_ns": 1794989141458590067
+      },
+      "model.safetensors.index.json": {
+        "sha256": "c94ab46aaf5fcca44720c10bcc498c1b0d9759d47534a396e3512edc451ebd06"
+      },
+      "pytorch_model.bin.index.json": {
+        "sha256": "f2d239108d89fb1568b9041e23f8526879c3fd500f65ac8d7c3204b270b648ef"
+      },
+      "special_tokens_map.json": {
+        "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+      },
+      "tokenizer.json": {
+        "sha256": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720"
+      },
+      "tokenizer.model": {
+        "size": 493443,
+        "mtime_ns": 1794089243472024529
+      },
+      "tokenizer_config.json": {
+        "sha256": "ddb008229511e51607002ffe28925001c4a9ca4177dc4de3a655d085cc610b99"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416"
+  },
+  "verification_sha256": "545185354566059a5237a411faefaefa018a1fa0570857d45cd664f102701361",
+  "seconds": 351.81893968582153,
+  "rows": 226,
+  "budgets": {
+    "role": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "all": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ]
+  },
+  "p10_module_sha256": "ed76041574a406402036b2d5bb92f75c281a09fb5a30419c9127a8362078e0c3",
+  "interventions": "keep: input A, every MoE unit at every non-special position except the selected ones := class mean of q (routed experts only); remove: input A, only the selected units := class mean; empty: all units := class mean",
+  "mean_classes": "0 subject role (last changed token), 1 final token, 2 first non-special position, 3 other non-special positions (pooled)",
+  "baseline_defs": {
+    "cal_clean": "calibration split, clean inputs A (SVA mean_q_routed by position class)",
+    "patch_batch": "evaluated rows (validation + test), patch inputs B (Arora et al.'s variant, by position class)"
+  },
+  "normalization": "(m - m_empty) / (m_A - m_empty), ratio of means; keep = faithfulness, remove = completeness (remaining)",
+  "baselines": [
+    "cal_clean",
+    "patch_batch"
+  ],
+  "patch_batch_rankings": [
+    "exact_signed",
+    "ig_signed",
+    "random",
+    "relp_signed"
+  ],
+  "classes": [
+    "subject",
+    "final",
+    "first",
+    "other"
+  ],
+  "mean_coverage": {
+    "cal_clean": {
+      "subject": 1.0,
+      "final": 1.0,
+      "first": 1.0,
+      "other": 1.0
+    },
+    "patch_batch": {
+      "subject": 1.0,
+      "final": 1.0,
+      "first": 1.0,
+      "other": 1.0
+    }
+  },
+  "evaluated": {
+    "role": {
+      "labels": 156,
+      "unique_masks": 50,
+      "mask_baseline_pairs": 74
+    },
+    "all": {
+      "labels": 71,
+      "unique_masks": 38,
+      "mask_baseline_pairs": 58
+    }
+  },
+  "pairs_per_pass": 28,
+  "kr_gb": 8.0,
+  "calibration_rows": 30,
+  "heldout_rows": 226,
+  "kr_seconds": 348.6315367221832
+}

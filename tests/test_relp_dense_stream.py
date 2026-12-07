@@ -12,6 +12,12 @@ transformers 5.22.2. Run through the queue:
 3. patch_p8 (position, expert = whole MLP, neuron units; natural and every freeze variant), patch_pass, diagnose_pass,
    evaluate_roles and the protocol evaluate equal brute-force recomputation with the reference; lockstep = separate runs.
 4. scripts/relp_dense_verify.py runs scripts/relp_sva_moe_run.py verify / score / evaluate / evaluate-multi.
+
+Phase 10 (p10-llama, 2026-11-23): a third family, LlamaForCausalLM with "llama3" RoPE scaling (tiny checkpoint whose
+original_max_position_embeddings = 16 puts the rotary frequencies in all three llama3 regimes: kept, smoothed, divided by
+the factor). Its engine classes live in scripts/relp_p10_llama_engine.py (subclasses of the dense engine; the dense module is
+unchanged so that the Phase-9 dense verification identities stay valid); every parametrised test above runs on it too, the
+adapter test runs scripts/relp_p10_llama_engine.py, and test_llama_* check the RoPE scaling, guards, dispatch and identity.
 """
 import json
 import subprocess
@@ -33,20 +39,32 @@ from moetrace.relp_moe_p8 import (FREEZE, RULES, endpoint_triples, evaluate_role
 from moetrace.relp_moe_patch import (diagnose_pass, enumerate_units, patch_pass, relp_backward_endpoint,  # noqa: E402
                                      routes_pass)
 from moetrace.relp_moe_stream import Group, Override, forward_pass, relp_backward  # noqa: E402
+import relp_p10_llama_engine as LL  # noqa: E402  (Phase 10: Llama classes, subclasses of the dense engine)
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA (layer streamer uses pinned memory)")
 DEV = "cuda"
-FAMS = ("qwen3", "mistral")
+FAMS = ("qwen3", "mistral", "llama")
 NONE = dict(norm=False, attn=False, gate=False, half=False)
+LLAMA3_ROPE = dict(rope_type="llama3", factor=8.0, low_freq_factor=1.0, high_freq_factor=4.0, original_max_position_embeddings=16)
+
+
+def stream_cls(family):
+    return LL.LlamaStreamRelP if family == "llama" else DenseStreamRelP
+
+
+def rule_cls(family):
+    return LL.LlamaRuleRelP if family == "llama" else DenseRuleRelP
 
 
 def tiny(family, tmp_path, seed=7):
-    from transformers import MistralConfig, MistralForCausalLM, Qwen3Config, Qwen3ForCausalLM
+    from transformers import LlamaConfig, LlamaForCausalLM, MistralConfig, MistralForCausalLM, Qwen3Config, Qwen3ForCausalLM
     torch.manual_seed(seed)
     common = dict(vocab_size=48, hidden_size=32, num_hidden_layers=3, num_attention_heads=4, num_key_value_heads=2,
                   intermediate_size=12, max_position_embeddings=64, rms_norm_eps=1e-6)
     if family == "qwen3":
         m = Qwen3ForCausalLM(Qwen3Config(head_dim=16, tie_word_embeddings=True, **common))
+    elif family == "llama":
+        m = LlamaForCausalLM(LlamaConfig(tie_word_embeddings=False, rope_theta=10000.0, rope_scaling=dict(LLAMA3_ROPE), **common))
     else:
         m = MistralForCausalLM(MistralConfig(sliding_window=16, tie_word_embeddings=False, **common))
     with torch.no_grad():  # larger random weights; random norm weights (incl. q / k norms) so that loading them matters
@@ -243,7 +261,7 @@ def test_streamed_forward_equals_hf_model(family, dtype, tmp_path):
         h.remove()
     W = ref.lm_head.weight
     delta_hf = (normed[:, -1].float() * (W[torch.tensor(tg, device=DEV)].float() - W[torch.tensor(fo, device=DEV)].float())).sum(-1)
-    for cls in (DenseStreamRelP, DenseRuleRelP):
+    for cls in (stream_cls(family), rule_cls(family)):
         m = cls(str(d), DEV, dtype)
         assert (m.E, m.k, m.moe, m.dense) == (1, 1, False, True)
         gf = Group("f", ids, tg, fo, record_out=True, record_route=True, record_dense_q=True)
@@ -267,7 +285,7 @@ def test_complete_position_patches_are_bitwise_output_patches(family, tmp_path):
     """bf16: complete-position q patch = MLP output patch = native output hook patch; patch_p8 expert unit = position
     unit (the one expert IS the MLP)."""
     d = tiny(family, tmp_path)
-    m = DenseStreamRelP(str(d), DEV, torch.bfloat16)
+    m = stream_cls(family)(str(d), DEV, torch.bfloat16)
     T = 6
     A = make_ids(1, T, 31)
     Bb = A.clone()
@@ -309,7 +327,7 @@ def test_relp_backward_equals_autograd_reference(family, mode, tmp_path):
     """relp_moe_stream.relp_backward (the protocol's score) = the four-rule autograd reference (fp32)."""
     d = tiny(family, tmp_path)
     R = DenseRef(hf_model(d, torch.float32))
-    m = DenseStreamRelP(str(d), DEV, torch.float32)
+    m = stream_cls(family)(str(d), DEV, torch.float32)
     n, T = 4, 6
     A, Bb = pair_batch(n, T, 11)
     tg, fo = [5, 6, 7, 8], [9, 10, 11, 12]
@@ -342,7 +360,7 @@ def test_rule_variants_equal_autograd_reference(family, tmp_path):
     neurons and neuron totals; relp_backward_endpoint('A') = relp_backward, ('B') = reference."""
     d = tiny(family, tmp_path)
     R = DenseRef(hf_model(d, torch.float32))
-    m = DenseRuleRelP(str(d), DEV, torch.float32)
+    m = rule_cls(family)(str(d), DEV, torch.float32)
     n, T = 3, 5
     A, Bb = pair_batch(n, T, 51)
     tg, fo = [5, 6, 7], [9, 10, 11]
@@ -411,7 +429,7 @@ def test_path_scores_equal_reference(family, tmp_path):
     path = the two runs; one segment = mean of the endpoint scores."""
     d = tiny(family, tmp_path)
     R = DenseRef(hf_model(d, torch.float32))
-    m = DenseRuleRelP(str(d), DEV, torch.float32)
+    m = rule_cls(family)(str(d), DEV, torch.float32)
     n, T, steps = 2, 5, 3
     A, Bb = pair_batch(n, T, 91)
     tg, fo = [5, 6], [9, 10]
@@ -474,7 +492,7 @@ def test_patch_tools_equal_brute_force(family, tmp_path):
     its direct effect, patch_pass and diagnose_pass = brute-force recomputation with the reference (fp32)."""
     d = tiny(family, tmp_path)
     R = DenseRef(hf_model(d, torch.float32))
-    m = DenseRuleRelP(str(d), DEV, torch.float32)
+    m = rule_cls(family)(str(d), DEV, torch.float32)
     n, T = 2, 5
     A, Bb = pair_batch(n, T, 61)
     tg, fo = [5, 6], [9, 10]
@@ -516,7 +534,7 @@ def test_rules_are_derivatives_of_the_frozen_models(family, tmp_path):
     = derivative of the natural dense model; 'relp_nohalf' = derivative of the model with everything RelP holds fixed
     frozen (RANG); 'relp' (half rule) is not, except in the last layer."""
     d = tiny(family, tmp_path)
-    m = DenseRuleRelP(str(d), DEV, torch.float32)
+    m = rule_cls(family)(str(d), DEV, torch.float32)
     n, T = 3, 5
     A, Bb = pair_batch(n, T, 81)
     tg, fo = [5, 6, 7], [9, 10, 11]
@@ -546,7 +564,7 @@ def test_evaluate_roles_equals_brute_force_and_protocol(family, tmp_path):
     import relp_sva_moe_run as Rn
     d = tiny(family, tmp_path)
     R = DenseRef(hf_model(d, torch.float32))
-    m = DenseStreamRelP(str(d), DEV, torch.float32)
+    m = stream_cls(family)(str(d), DEV, torch.float32)
     n, T = 3, 6
     A, Bb = pair_batch(n, T, 111)
     tg, fo = [5, 6, 7], [9, 10, 11]
@@ -603,7 +621,7 @@ def test_evaluate_roles_equals_brute_force_and_protocol(family, tmp_path):
 def test_lockstep_equals_separate_runs(family, tmp_path):
     """Buckets of different length served by shared passes = each bucket alone, bit for bit (bf16)."""
     d = tiny(family, tmp_path)
-    m = DenseRuleRelP(str(d), DEV, torch.bfloat16)
+    m = rule_cls(family)(str(d), DEV, torch.bfloat16)
     buckets = []
     for bi, (n, T) in enumerate(((3, 5), (2, 7), (4, 4))):
         A, Bb = pair_batch(n, T, 100 + bi)
@@ -643,7 +661,7 @@ def test_gate_probe_dense(family, tmp_path):
     from test_relp_moe_stream import tiny as tiny_moe
     d = tiny(family, tmp_path)
     R = DenseRef(hf_model(d, torch.float32))
-    m = DenseRuleRelP(str(d), DEV, torch.float32)
+    m = rule_cls(family)(str(d), DEV, torch.float32)
     n, T = 3, 5
     A, Bb = pair_batch(n, T, 121)
     pr = gate_probe(m, A, Bb, 2)
@@ -734,7 +752,8 @@ def test_cli_verify_score_evaluate_through_adapter(family, tmp_path):
     common = ["--model-dir", str(d), "--manifest-dir", str(root), "--task", "simple", "--dtype", "bfloat16"]
 
     def run(command, extra, ok=True, adapter=True):
-        script = ROOT / ("scripts/relp_dense_verify.py" if adapter else "scripts/relp_sva_moe_run.py")
+        adapter_script = "scripts/relp_p10_llama_engine.py" if family == "llama" else "scripts/relp_dense_verify.py"
+        script = ROOT / (adapter_script if adapter else "scripts/relp_sva_moe_run.py")
         r = subprocess.run([sys.executable, str(script), command] + common + extra, capture_output=True, text=True)
         assert (r.returncode == 0) == ok, r.stdout + r.stderr
         return r
@@ -743,6 +762,7 @@ def test_cli_verify_score_evaluate_through_adapter(family, tmp_path):
     run("verify", ["--output-dir", str(ver), "--verify-cases", "2"])
     rep = json.loads((ver / "verification.json").read_text())
     assert rep["passed"] and len(rep["checks"]) > 50 and "dense_engine_sha256" in rep["identity"]
+    assert ("llama_engine_sha256" in rep["identity"]) == (family == "llama")
     assert all(c.get("max_abs") in (None, 0.0) for c in rep["checks"] if "/HF/" in c["name"])   # bit-exact vs native
     for baseline in ("zero", "mean_q_routed"):
         score = tmp_path / f"score_{baseline}"
@@ -766,3 +786,87 @@ def test_cli_verify_score_evaluate_through_adapter(family, tmp_path):
     S.write_json(ver / "bad.json", data)
     run("score", ["--output-dir", str(tmp_path / "rejected"), "--verification", str(ver / "bad.json")], ok=False)
     assert not (tmp_path / "rejected").exists()
+
+
+# ---- Phase 10 (p10-llama): Llama-specific checks -----------------------------------------------------------------------
+def test_llama_rope_scaling_is_transformers_llama3(tmp_path):
+    """The engine's rotary tables = transformers' LlamaRotaryEmbedding with rope_type llama3 (all three frequency regimes
+    present in the tiny config), differ from unscaled RoPE, and the bf16 streamed forward equals the HF model only with them
+    (a copy of the checkpoint without rope scaling gives different margins)."""
+    from transformers import AutoConfig
+    from transformers.models.llama.modeling_llama import LlamaRotaryEmbedding
+    d = tiny("llama", tmp_path)
+    m = LL.LlamaStreamRelP(str(d), DEV, torch.bfloat16)
+    cfg = AutoConfig.from_pretrained(d)
+    ref = LlamaRotaryEmbedding(config=cfg).to(DEV)
+    assert ref.rope_type == "llama3" and m.rotary.rope_type == "llama3" and torch.equal(m.rotary.inv_freq, ref.inv_freq)
+    D_ = m.D
+    plain = 1.0 / (10000.0 ** (torch.arange(0, D_, 2, dtype=torch.float32, device=DEV) / D_))
+    ratio = (m.rotary.inv_freq / plain).cpu()
+    assert (ratio[1:] - 1 / 8).abs().max() < 1e-6                          # low frequencies divided by the factor
+    assert 1 / 8 < float(ratio[0]) < 1.0                                   # wavelength 6.3 in (4, 16): smoothed
+    x = torch.zeros(1, 6, m.H, dtype=torch.bfloat16, device=DEV)
+    c1, s1 = m.rope(6, x)
+    c2, s2 = ref(x, position_ids=torch.arange(6, device=DEV)[None])
+    assert torch.equal(c1, c2) and torch.equal(s1, s2)
+    # the scaling matters for the forward: the same weights without rope scaling give different margins
+    ids = make_ids(3, 6)
+    g = Group("s", ids, [3] * 3, [9] * 3)
+    forward_pass(m, [g])
+    import shutil
+    d2 = tmp_path / "llama_norope"
+    shutil.copytree(d, d2)
+    cj = json.loads((d2 / "config.json").read_text())
+    cj.pop("rope_parameters", None)
+    cj.pop("rope_scaling", None)
+    cj["rope_theta"] = 10000.0
+    (d2 / "config.json").write_text(json.dumps(cj))
+    m2 = LL.LlamaStreamRelP(str(d2), DEV, torch.bfloat16)
+    g2 = Group("s", ids, [3] * 3, [9] * 3)
+    forward_pass(m2, [g2])
+    assert (g.delta - g2.delta).abs().max() > 1e-2
+
+
+def test_llama_construction_guards_dispatch_identity(tmp_path):
+    """load_engine dispatch (Llama -> Llama classes, others -> relp_dense_stream.load_engine), attributes, guards (other
+    rope types, pretraining_tp, biases), identity: dense_engine_sha256 = the unchanged dense module's, plus
+    llama_engine_sha256; the runner adapter's factories dispatch Llama and leave Mistral / MoE untouched."""
+    import shutil
+    from moetrace.relp_dense_stream import identity_extra as dense_identity
+    from moetrace.relp_moe_p8 import RuleRelP
+    from moetrace.relp_moe_stream import StreamRelP
+    d = tiny("llama", tmp_path)
+    m = LL.load_engine(d, DEV, torch.float32)
+    assert type(m) is LL.LlamaRuleRelP and type(LL.load_engine(d, DEV, torch.float32, rules=False)) is LL.LlamaStreamRelP
+    assert isinstance(m, DenseRuleRelP) and m.dense and not m.moe
+    assert (m.family, m.dense_family, m.sliding_window, m.E, m.k, m.cast_route) == ("mixtral", "llama", None, 1, 1, False)
+    assert m.spec.family == "mistral" and m.D == 8 and torch.equal(m.W_U.cpu(), hf_model(d, torch.float32).lm_head.weight.cpu())
+    dm = tiny("mistral", tmp_path)
+    assert type(LL.load_engine(dm, DEV, torch.float32)) is DenseRuleRelP
+    ide = LL.identity_extra(m)
+    assert ide["dense_engine_sha256"] == dense_identity(DenseRuleRelP(str(dm), DEV, torch.float32))["dense_engine_sha256"]
+    assert "llama_engine_sha256" in ide and "llama_engine_sha256" not in LL.identity_extra(DenseRuleRelP(str(dm), DEV, torch.float32))
+    for change in ({"rope_parameters": dict(LLAMA3_ROPE, rope_type="yarn", rope_theta=10000.0)}, {"pretraining_tp": 2},
+                   {"attention_bias": True}, {"mlp_bias": True}, {"hidden_act": "gelu"}):
+        d2 = tmp_path / f"bad_{len(list(tmp_path.iterdir()))}"
+        shutil.copytree(d, d2)
+        cj = json.loads((d2 / "config.json").read_text())
+        cj.update(change)
+        (d2 / "config.json").write_text(json.dumps(cj))
+        with pytest.raises(ValueError):
+            LL.LlamaStreamRelP(str(d2), DEV, torch.float32)
+    from moetrace import relp_moe_p8, relp_moe_stream
+    sys.path.insert(0, str(ROOT / "tests"))
+    from test_relp_moe_stream import tiny as tiny_moe
+    orig = (relp_moe_p8.gate_probe, relp_moe_p8.RuleRelP, relp_moe_stream.StreamRelP)
+    try:
+        LL.install()
+        assert type(relp_moe_p8.RuleRelP(str(d), DEV, torch.float32)) is LL.LlamaRuleRelP
+        assert type(relp_moe_stream.StreamRelP(str(d), DEV, torch.float32)) is LL.LlamaStreamRelP
+        assert type(relp_moe_p8.RuleRelP(str(dm), DEV, torch.float32)) is DenseRuleRelP
+        assert type(relp_moe_stream.StreamRelP(str(tiny_moe("mixtral", tmp_path)), DEV, torch.float32)) is StreamRelP
+    finally:
+        import importlib
+        relp_moe_p8.gate_probe, relp_moe_p8.RuleRelP, relp_moe_stream.StreamRelP = orig
+        assert relp_moe_p8.RuleRelP is RuleRelP
+        importlib.reload(sys.modules["relp_sva_moe_run"])

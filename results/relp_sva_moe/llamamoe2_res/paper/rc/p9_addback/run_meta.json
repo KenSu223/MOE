@@ -1,0 +1,131 @@
+{
+  "utc": "2026-11-25T18:11:56.045819+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p9_run.py",
+    "addback",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202",
+    "--manifest-dir",
+    "data/relp_sva/llamamoe2_res_paper_v1",
+    "--task",
+    "rc",
+    "--verification",
+    "results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json",
+    "--phase7-dir",
+    "results/relp_sva_moe/llamamoe2_res/paper/rc",
+    "--output-dir",
+    "results/relp_sva_moe/llamamoe2_res/paper/rc/p9_addback"
+  ],
+  "task": "rc",
+  "manifest_sha256": "bdbd8f6ddaedea557486ea3d8540de5cc337c50bb84533ffbbf370730707918e",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_llamamoe.LlamaMoeStreamRelP (layer streaming; residual MLP = always-routed expert)",
+    "native_reference": "the checkpoint's modeling_mixtral.py (MixtralDecoderLayer, eager attention), exec'd in-process",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "f7bca65b85c1434025311e828af2db7fbd0f29b93bb541948aab34f9f39b0329"
+      },
+      "generation_config.json": {
+        "sha256": "8c54f1a5e8f4064082d98edcd21ff53e24fbc6913dcb53d38f6f6b8fe26980b2"
+      },
+      "model-00001-of-00004.safetensors": {
+        "size": 4977240456,
+        "mtime_ns": 1795555642929600090
+      },
+      "model-00002-of-00004.safetensors": {
+        "size": 4985843216,
+        "mtime_ns": 1795555646874395485
+      },
+      "model-00003-of-00004.safetensors": {
+        "size": 4989980392,
+        "mtime_ns": 1795555647246376256
+      },
+      "model-00004-of-00004.safetensors": {
+        "size": 1109418920,
+        "mtime_ns": 1795555639078800636
+      },
+      "model.safetensors.index.json": {
+        "sha256": "5cbb096f3852c65a33ae1e17957bf7501c0d8d23111ce2e9dc5e3266f5a57c50"
+      },
+      "special_tokens_map.json": {
+        "sha256": "208d307467cabecb563e033fdb478b7c11a1bc6eca9a9c761bf6a303ccfce4c1"
+      },
+      "tokenizer.json": {
+        "sha256": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7"
+      },
+      "tokenizer_config.json": {
+        "sha256": "6f645f7ca04c4bba6eb31c9bc490e6255c095df9e74e4d40fde3ff969037d2d3"
+      },
+      "trainer_state.json": {
+        "sha256": "7b842fb371b262be8e3744db5ea554a17f2789fb4cad1922942a4a7a339c4708"
+      }
+    },
+    "llamamoe_engine_sha256": "01749eb6c5759d1766ac803a8c6d8ef307228b689152bf190c9d81b68932736d",
+    "custom_modeling_sha256": "33a1cfa107d40d13bfacfd8166cbdbf427d51be9dda519a3191c8f82cc202015",
+    "scale_factor": 4.0,
+    "n_routed": 7,
+    "k_routed": 1,
+    "n_shared": 1
+  },
+  "verification_sha256": "ec38a6d36746fbc67533361044eaff10664d868d46803c2daadfddf40ffc3719",
+  "script_sha256": "be1969e5b18cc1bf360ed01b43457ce26790eb103f206096b84404a1cd40f1c2",
+  "p9_module_sha256": "bb0f99fd715c8afce9fe4366601413e796a252fe98c874a9430de70b7d8de3a4",
+  "status": "complete",
+  "seconds": 167.1714186668396,
+  "rows": 80,
+  "rankings": [
+    "relp",
+    "relp_B",
+    "exact",
+    "grad",
+    "ig_inputs",
+    "path_grad",
+    "path_relp",
+    "path_relp_rw",
+    "ig_inputs_std",
+    "nom_relp_20",
+    "nom_relp_50",
+    "nom_relp_100",
+    "nom_relp_200",
+    "nom_ig_inputs_20",
+    "nom_ig_inputs_50",
+    "nom_ig_inputs_100",
+    "nom_ig_inputs_200",
+    "nom_union_20",
+    "nom_union_50",
+    "nom_union_100",
+    "nom_union_200",
+    "exact_signed",
+    "relp_signed",
+    "ig_signed",
+    "lu"
+  ],
+  "nominate_cost_units": {
+    "nom_relp_20": 20,
+    "nom_relp_50": 50,
+    "nom_relp_100": 100,
+    "nom_relp_200": 200,
+    "nom_ig_inputs_20": 20,
+    "nom_ig_inputs_50": 50,
+    "nom_ig_inputs_100": 100,
+    "nom_ig_inputs_200": 200,
+    "nom_union_20": 29,
+    "nom_union_50": 62,
+    "nom_union_100": 125,
+    "nom_union_200": 246
+  },
+  "n_disc": 300,
+  "n_igact_pairs": null,
+  "extra_scores": [],
+  "extra_score_pairs": {},
+  "nominate_semantics": "top N of the method re-ranked by |exact discovery mean| (exhaustive grid), rest in the method's order"
+}

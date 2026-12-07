@@ -96,7 +96,27 @@ def main():
     p.add_argument("--nominate", action="store_true",
                    help="Phase 9 addback: add nominate-then-patch rankings (top N of RelP / IG / their union re-ranked by the grid's exact means)")
     p.add_argument("--out-sub", default=None, help="Phase 9: output sub-directory of --base-dir (default: the command name)")
+    p.add_argument("--keep-remove", action="store_true",
+                   help="Phase 10 X1 addback: mean-baseline keep / remove (faithfulness / completeness) instead of noise / denoise, "
+                        "same rankings and labels (moetrace/relp_moe_p10_eval.py); default output sub-directory addback_kr")
+    p.add_argument("--kr-baselines", nargs="+", default=["cal_clean", "patch_batch"], choices=("cal_clean", "patch_batch"))
+    p.add_argument("--kr-patch-rankings", nargs="+", default=["all"],
+                   help="rankings that also get the patch_batch baseline ('all' = every ranking)")
+    p.add_argument("--kr-gb", type=float, default=5.0, help="keep / remove: GB of q / c records per pass (labels per pass)")
+    p.add_argument("--kcf", action="store_true",
+                   help="Phase 10 X1 follow-up addback: keep_cf / remove_cf (twin sentence B as the frozen reference; "
+                        "moetrace/relp_moe_p10_eval.evaluate_cf); default output sub-directory p10_kcf")
+    p.add_argument("--kcf-kinds", nargs="+", default=["keep_cf"], choices=("keep_cf", "remove_cf"))
+    p.add_argument("--kcf-rankings", nargs="+", default=["all"], help="rankings evaluated ('all' = every ranking; random and "
+                   "the all-units label always)")
+    p.add_argument("--kcf-gb", type=float, default=5.0)
     a = p.parse_args()
+    if a.keep_remove and a.kcf:
+        p.error("--keep-remove and --kcf are separate runs")
+    if a.keep_remove and a.out_sub is None:
+        a.out_sub = "addback_kr"
+    if a.kcf and a.out_sub is None:
+        a.out_sub = "p10_kcf"
     import numpy as np
     import pandas as pd
     import torch
@@ -563,6 +583,31 @@ def main():
         jobs[unit] = masks
         print(f"{unit}: {len(masks)} labels, {n_el} eligible units", flush=True)
     S.write_json(out / "rankings.json", rk_out)
+    if a.keep_remove:                            # Phase 10 X1: same labels, mean-baseline keep / remove (two baselines)
+        from moetrace import relp_moe_p10_eval as X
+        pr = None if "all" in a.kr_patch_rankings else set(a.kr_patch_rankings)
+        kr = X.run_addback_kr(m, rows, split_of, calibration, jobs, run_buckets, lockstep, out, baselines=tuple(a.kr_baselines),
+                              patch_rankings=pr, gb=a.kr_gb, bucket_batch=a.bucket_batch,
+                              log=lambda s_: print(f"{s_} ({time.time() - t0:.0f}s)", flush=True))
+        done(rows=len(rows), budgets={"role": ROLE_BUDGETS, "all": WHOLE_BUDGETS}, p10_module_sha256=S.sha(ROOT / "moetrace/relp_moe_p10_eval.py"),
+             interventions="keep: input A, every MoE unit at every non-special position except the selected ones := class mean of q "
+                           "(routed experts only); remove: input A, only the selected units := class mean; empty: all units := class mean",
+             mean_classes="0 subject role (last changed token), 1 final token, 2 first non-special position, 3 other non-special positions (pooled)",
+             baseline_defs={"cal_clean": "calibration split, clean inputs A (SVA mean_q_routed by position class)",
+                            "patch_batch": "evaluated rows (validation + test), patch inputs B (Arora et al.'s variant, by position class)"},
+             normalization="(m - m_empty) / (m_A - m_empty), ratio of means; keep = faithfulness, remove = completeness (remaining)", **kr)
+        return
+    if a.kcf:                                    # Phase 10 X1 follow-up: same labels, twin-reference keep / remove
+        from moetrace import relp_moe_p10_eval as X
+        kc = X.run_addback_kcf(m, rows, split_of, jobs, run_buckets, out, kinds=tuple(a.kcf_kinds),
+                               rankings=None if "all" in a.kcf_rankings else set(a.kcf_rankings), gb=a.kcf_gb,
+                               bucket_batch=a.bucket_batch, log=lambda s_: print(f"{s_} ({time.time() - t0:.0f}s)", flush=True))
+        done(rows=len(rows), p10_module_sha256=S.sha(ROOT / "moetrace/relp_moe_p10_eval.py"),
+             definitions={"keep_cf": "input A; every MoE unit outside the set := its value in the unintervened twin run B (frozen, "
+                                     "full semantics); the set runs live", "remove_cf": "input A; the set := B's values (frozen), "
+                                     "the rest live (= the add-back's noise)", "empty_cf": "every unit at every non-special position := B's value"},
+             normalization="(m - m_empty_cf) / (m_A - m_empty_cf), ratio of means", **kc)
+        return
     bk = buckets_of(rows)
     tok = sum(len(idx) * T for T, idx in bk.items())
     per_label = 2 * tok * m.k * (m.I + m.H) * 2

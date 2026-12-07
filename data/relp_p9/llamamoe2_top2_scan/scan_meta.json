@@ -1,0 +1,25 @@
+{
+ "utc": "2026-11-25T16:37:07Z",
+ "status": "complete",
+ "seconds": 148.6,
+ "model_dir": "/opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab",
+ "dtype": "bfloat16",
+ "engine": "moetrace.relp_moe_stream.StreamRelP forward_pass",
+ "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+ "torch": "2.15.0+cu132",
+ "prompts": 48572,
+ "pairs": 16946,
+ "probes": 14680,
+ "passes": 3,
+ "max_tokens": 400000,
+ "chunk": 1024,
+ "candidates_sha256": "851025c04432f0c61e0d0fabdc16efef0ac6d47d477dd505256c3afb3eaf1942",
+ "probes_sha256": "4fe3db88685f0d3d79569f36d1986f7735f82c288ee0570b9ccf536fc2d48fee",
+ "metric": "logit(trig_a) - logit(trig_b) at the final position (fp32 readout of the bf16 residual), top-1 over the vocabulary",
+ "command": [
+  "scripts/relp_p10_llamamoe_p9prep.py",
+  "scan",
+  "llamamoe2_top2"
+ ],
+ "script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950"
+}

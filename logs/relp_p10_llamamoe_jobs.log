@@ -1,0 +1,1385 @@
+2026-11-24T21:31:56Z START p10-llamamoe-hfcheck-llamamoe2_top2 (waited 157s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_hfcheck.py llamamoe2_top2
+/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfcheck.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  rec = {"rows": B_, "T": T_, "F_equal": bool(torch.equal(d, rb["F"])), "F_max_abs": float((d - rb["F"]).abs().max()),
+# Engine vs the checkpoint's own code (transformers 4.42.4), llamamoe2_top2
+
+All quantities bit-identical: **True**. Reference: transformers_modules.4f1c13a24d3fdd3f074c965194c5b67870fcbcab.modeling_mixtral.MixtralForCausalLM, attention eager, moe_type modulelist, torch 2.15.0+cu132.
+
+| batch | rows x T | F equal | max abs dF | final residual equal | layers MoE out equal | max abs out | top-k sets equal | weights equal |
+|---|---|---|---|---|---|---|---|---|
+| simple/batch40 | 40 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:316/A | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:316/B | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:480/A | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:480/B | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/batch40 | 40 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:965/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:965/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:282/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:282/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/batch40 | 40 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:30305/A | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:30305/B | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:6599/A | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:6599/B | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/batch40 | 40 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:6796/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:6796/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:8643/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:8643/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+2026-11-24T21:32:38Z END   p10-llamamoe-hfcheck-llamamoe2_top2 rc=0 (42s)
+2026-11-24T21:35:15Z START p10-llamamoe-hfcheck-llamamoe2_res (waited 156s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_hfcheck.py llamamoe2_res
+/home/ubuntu/MOE/scripts/relp_p10_llamamoe_hfcheck.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  rec = {"rows": B_, "T": T_, "F_equal": bool(torch.equal(d, rb["F"])), "F_max_abs": float((d - rb["F"]).abs().max()),
+# Engine vs the checkpoint's own code (transformers 4.42.4), llamamoe2_res
+
+All quantities bit-identical: **True**. Reference: transformers_modules.a7c9b55c155a64d21a810cfe26ddeee74998b202.modeling_mixtral.MixtralForCausalLM, attention eager, moe_type modulelist, torch 2.15.0+cu132.
+
+| batch | rows x T | F equal | max abs dF | final residual equal | layers MoE out equal | max abs out | top-k sets equal | weights equal |
+|---|---|---|---|---|---|---|---|---|
+| simple/batch40 | 40 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:316/A | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:316/B | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:480/A | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| simple/simple:train:480/B | 1 x 3 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/batch40 | 40 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:965/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:965/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:282/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| nounpp/nounpp:train:282/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/batch40 | 40 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:30305/A | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:30305/B | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:6599/A | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| rc/rc:train:6599/B | 1 x 7 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/batch40 | 40 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:6796/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:6796/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:8643/A | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+| within_rc/within_rc:train:8643/B | 1 x 6 | True | 0 | True | 32/32 | 0 | 32/32 | 32/32 |
+2026-11-24T21:35:49Z END   p10-llamamoe-hfcheck-llamamoe2_res rc=0 (34s)
+2026-11-24T21:43:18Z START p10-llamamoe-competence-llamamoe2_top2 (waited 449s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_competence.py llamamoe2_top2
+{
+ "model": "llamamoe2_top2",
+ "label": "LLaMA-MoE-v2 8 experts top-2",
+ "class": "LlamaMoeStreamRelP",
+ "tasks": {
+  "simple": {
+   "pass": 420,
+   "n": 420,
+   "rate": 1.0,
+   "pool_n": 6,
+   "pool_pass": 6,
+   "pool_rate": 1.0,
+   "eligible_unique": 131,
+   "usable_pool_estimate": 131,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "F_A_mean": 4.973525047302246,
+   "F_B_mean": -4.970875263214111,
+   "F_A_median": 4.83953857421875,
+   "F_B_median": -4.865822792053223,
+   "by_split": {
+    "discovery": {
+     "pass": 300,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 40,
+     "n": 40
+    },
+    "validation": {
+     "pass": 40,
+     "n": 40
+    },
+    "test": {
+     "pass": 40,
+     "n": 40
+    },
+    "pool": {
+     "pass": 6,
+     "n": 6
+    }
+   }
+  },
+  "nounpp": {
+   "pass": 346,
+   "n": 420,
+   "rate": 0.8238095045089722,
+   "pool_n": 1379,
+   "pool_pass": 1127,
+   "pool_rate": 0.817258894443512,
+   "eligible_unique": 1791,
+   "usable_pool_estimate": 1464,
+   "A_correct": 0.9571428298950195,
+   "B_correct": 0.961904764175415,
+   "F_A_mean": 3.942343235015869,
+   "F_B_mean": -3.9334354400634766,
+   "F_A_median": 4.06005859375,
+   "F_B_median": -4.196593284606934,
+   "by_split": {
+    "discovery": {
+     "pass": 247,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 32,
+     "n": 40
+    },
+    "validation": {
+     "pass": 36,
+     "n": 40
+    },
+    "test": {
+     "pass": 31,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1127,
+     "n": 1379
+    }
+   }
+  },
+  "rc": {
+   "pass": 236,
+   "n": 420,
+   "rate": 0.561904788017273,
+   "pool_n": 2000,
+   "pool_pass": 1100,
+   "pool_rate": 0.550000011920929,
+   "eligible_unique": 25374,
+   "usable_pool_estimate": 13956,
+   "A_correct": 0.9166666865348816,
+   "B_correct": 0.8880952596664429,
+   "F_A_mean": 2.339783191680908,
+   "F_B_mean": -2.2593088150024414,
+   "F_A_median": 2.3009767532348633,
+   "F_B_median": -2.381909132003784,
+   "by_split": {
+    "discovery": {
+     "pass": 175,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 21,
+     "n": 40
+    },
+    "validation": {
+     "pass": 22,
+     "n": 40
+    },
+    "test": {
+     "pass": 18,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1100,
+     "n": 2000
+    }
+   }
+  },
+  "within_rc": {
+   "pass": 351,
+   "n": 420,
+   "rate": 0.8357142806053162,
+   "pool_n": 2000,
+   "pool_pass": 1682,
+   "pool_rate": 0.8410000205039978,
+   "eligible_unique": 2562,
+   "usable_pool_estimate": 2155,
+   "A_correct": 0.9642857313156128,
+   "B_correct": 0.961904764175415,
+   "F_A_mean": 3.8792805671691895,
+   "F_B_mean": -3.7845163345336914,
+   "F_A_median": 4.134144306182861,
+   "F_B_median": -4.001670837402344,
+   "by_split": {
+    "discovery": {
+     "pass": 253,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 33,
+     "n": 40
+    },
+    "validation": {
+     "pass": 30,
+     "n": 40
+    },
+    "test": {
+     "pass": 35,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1682,
+     "n": 2000
+    }
+   }
+  }
+ },
+ "seconds": 27.8
+}
+2026-11-24T21:43:49Z END   p10-llamamoe-competence-llamamoe2_top2 rc=0 (31s)
+2026-11-24T21:48:20Z START p10-llamamoe-competence-llamamoe2_res (waited 271s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_competence.py llamamoe2_res
+{
+ "model": "llamamoe2_res",
+ "label": "LLaMA-MoE-v2 7 experts top-1 + residual MLP",
+ "class": "LlamaMoeStreamRelP",
+ "tasks": {
+  "simple": {
+   "pass": 420,
+   "n": 420,
+   "rate": 1.0,
+   "pool_n": 6,
+   "pool_pass": 6,
+   "pool_rate": 1.0,
+   "eligible_unique": 131,
+   "usable_pool_estimate": 131,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "F_A_mean": 5.968128681182861,
+   "F_B_mean": -6.043493270874023,
+   "F_A_median": 5.961286544799805,
+   "F_B_median": -6.088902473449707,
+   "by_split": {
+    "discovery": {
+     "pass": 300,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 40,
+     "n": 40
+    },
+    "validation": {
+     "pass": 40,
+     "n": 40
+    },
+    "test": {
+     "pass": 40,
+     "n": 40
+    },
+    "pool": {
+     "pass": 6,
+     "n": 6
+    }
+   }
+  },
+  "nounpp": {
+   "pass": 278,
+   "n": 420,
+   "rate": 0.6619047522544861,
+   "pool_n": 1379,
+   "pool_pass": 816,
+   "pool_rate": 0.5917331576347351,
+   "eligible_unique": 1791,
+   "usable_pool_estimate": 1060,
+   "A_correct": 0.8999999761581421,
+   "B_correct": 0.8809523582458496,
+   "F_A_mean": 3.3859314918518066,
+   "F_B_mean": -3.256915330886841,
+   "F_A_median": 3.4121453762054443,
+   "F_B_median": -3.5930302143096924,
+   "by_split": {
+    "discovery": {
+     "pass": 205,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 21,
+     "n": 40
+    },
+    "validation": {
+     "pass": 24,
+     "n": 40
+    },
+    "test": {
+     "pass": 28,
+     "n": 40
+    },
+    "pool": {
+     "pass": 816,
+     "n": 1379
+    }
+   }
+  },
+  "rc": {
+   "pass": 262,
+   "n": 420,
+   "rate": 0.6238095164299011,
+   "pool_n": 2000,
+   "pool_pass": 1285,
+   "pool_rate": 0.6424999833106995,
+   "eligible_unique": 25374,
+   "usable_pool_estimate": 16303,
+   "A_correct": 0.9214285612106323,
+   "B_correct": 0.9023809432983398,
+   "F_A_mean": 3.258044958114624,
+   "F_B_mean": -3.2702133655548096,
+   "F_A_median": 3.4370853900909424,
+   "F_B_median": -3.167336940765381,
+   "by_split": {
+    "discovery": {
+     "pass": 185,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 27,
+     "n": 40
+    },
+    "validation": {
+     "pass": 24,
+     "n": 40
+    },
+    "test": {
+     "pass": 26,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1285,
+     "n": 2000
+    }
+   }
+  },
+  "within_rc": {
+   "pass": 375,
+   "n": 420,
+   "rate": 0.8928571343421936,
+   "pool_n": 2000,
+   "pool_pass": 1794,
+   "pool_rate": 0.8970000147819519,
+   "eligible_unique": 2562,
+   "usable_pool_estimate": 2298,
+   "A_correct": 0.973809540271759,
+   "B_correct": 0.9785714149475098,
+   "F_A_mean": 5.045858860015869,
+   "F_B_mean": -4.846925735473633,
+   "F_A_median": 5.363528251647949,
+   "F_B_median": -5.0203070640563965,
+   "by_split": {
+    "discovery": {
+     "pass": 273,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 33,
+     "n": 40
+    },
+    "validation": {
+     "pass": 35,
+     "n": 40
+    },
+    "test": {
+     "pass": 34,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1794,
+     "n": 2000
+    }
+   }
+  }
+ },
+ "seconds": 28.1
+}
+2026-11-24T21:48:53Z END   p10-llamamoe-competence-llamamoe2_res rc=0 (33s)
+2026-11-24T21:54:07Z START p10-llamamoe-competence-llama3_8b_instruct (waited 314s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_competence.py llama3_8b_instruct
+{
+ "model": "llama3_8b_instruct",
+ "label": "Llama-3-8B-Instruct (dense parent)",
+ "class": "LlamaStreamRelP",
+ "tasks": {
+  "simple": {
+   "pass": 410,
+   "n": 420,
+   "rate": 0.976190447807312,
+   "pool_n": 6,
+   "pool_pass": 6,
+   "pool_rate": 1.0,
+   "eligible_unique": 131,
+   "usable_pool_estimate": 131,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "F_A_mean": 5.18156099319458,
+   "F_B_mean": -5.187324523925781,
+   "F_A_median": 5.246988773345947,
+   "F_B_median": -5.1807966232299805,
+   "by_split": {
+    "discovery": {
+     "pass": 293,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 40,
+     "n": 40
+    },
+    "validation": {
+     "pass": 39,
+     "n": 40
+    },
+    "test": {
+     "pass": 38,
+     "n": 40
+    },
+    "pool": {
+     "pass": 6,
+     "n": 6
+    }
+   }
+  },
+  "nounpp": {
+   "pass": 373,
+   "n": 420,
+   "rate": 0.8880952596664429,
+   "pool_n": 1379,
+   "pool_pass": 1198,
+   "pool_rate": 0.8687454462051392,
+   "eligible_unique": 1791,
+   "usable_pool_estimate": 1556,
+   "A_correct": 0.9809523820877075,
+   "B_correct": 0.9714285731315613,
+   "F_A_mean": 3.512683391571045,
+   "F_B_mean": -3.4104349613189697,
+   "F_A_median": 3.6284523010253906,
+   "F_B_median": -3.600796699523926,
+   "by_split": {
+    "discovery": {
+     "pass": 267,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 35,
+     "n": 40
+    },
+    "validation": {
+     "pass": 35,
+     "n": 40
+    },
+    "test": {
+     "pass": 36,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1198,
+     "n": 1379
+    }
+   }
+  },
+  "rc": {
+   "pass": 391,
+   "n": 420,
+   "rate": 0.9309523701667786,
+   "pool_n": 2000,
+   "pool_pass": 1870,
+   "pool_rate": 0.9350000023841858,
+   "eligible_unique": 25374,
+   "usable_pool_estimate": 23725,
+   "A_correct": 0.9928571581840515,
+   "B_correct": 0.9928571581840515,
+   "F_A_mean": 3.8728795051574707,
+   "F_B_mean": -3.986884117126465,
+   "F_A_median": 3.770050525665283,
+   "F_B_median": -3.831109046936035,
+   "by_split": {
+    "discovery": {
+     "pass": 278,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 38,
+     "n": 40
+    },
+    "validation": {
+     "pass": 39,
+     "n": 40
+    },
+    "test": {
+     "pass": 36,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1870,
+     "n": 2000
+    }
+   }
+  },
+  "within_rc": {
+   "pass": 404,
+   "n": 420,
+   "rate": 0.961904764175415,
+   "pool_n": 2000,
+   "pool_pass": 1945,
+   "pool_rate": 0.9725000262260437,
+   "eligible_unique": 2562,
+   "usable_pool_estimate": 2492,
+   "A_correct": 1.0,
+   "B_correct": 1.0,
+   "F_A_mean": 4.344906806945801,
+   "F_B_mean": -4.287933349609375,
+   "F_A_median": 4.3700785636901855,
+   "F_B_median": -4.443270683288574,
+   "by_split": {
+    "discovery": {
+     "pass": 290,
+     "n": 300
+    },
+    "calibration": {
+     "pass": 39,
+     "n": 40
+    },
+    "validation": {
+     "pass": 37,
+     "n": 40
+    },
+    "test": {
+     "pass": 38,
+     "n": 40
+    },
+    "pool": {
+     "pass": 1945,
+     "n": 2000
+    }
+   }
+  }
+ },
+ "seconds": 40.8
+}
+2026-11-24T21:54:51Z END   p10-llamamoe-competence-llama3_8b_instruct rc=0 (44s)
+2026-11-24T22:00:48Z START p10-llamamoe-llamamoe2_top2-simple-verify (waited 357s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.6566829681396484, "metric_functional_batched_vs_single_max_abs": 0.6566829681396484, "metric_abs_mean": 5.0850419998168945, "route_sets_native_batched_vs_single_changed": 16}}
+2026-11-24T22:01:11Z END   p10-llamamoe-llamamoe2_top2-simple-verify rc=0 (23s)
+2026-11-24T22:04:13Z START p10-llamamoe-llamamoe2_top2-simple-score_zero (waited 182s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-24T22:04:23Z END   p10-llamamoe-llamamoe2_top2-simple-score_zero rc=0 (10s)
+2026-11-24T22:08:18Z START p10-llamamoe-llamamoe2_top2-simple-score_mean (waited 235s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_top2/paper/simple/score_zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-24T22:08:33Z END   p10-llamamoe-llamamoe2_top2-simple-score_mean rc=0 (15s)
+2026-11-24T22:13:08Z START p10-llamamoe-llamamoe2_top2-simple-validation (waited 274s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/simple/score_zero results/relp_sva_moe/llamamoe2_top2/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/validation
+2026-11-24T22:13:58Z END   p10-llamamoe-llamamoe2_top2-simple-validation rc=0 (50s)
+2026-11-24T22:19:10Z START p10-llamamoe-llamamoe2_top2-simple-test (waited 312s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/simple/score_zero results/relp_sva_moe/llamamoe2_top2/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/test
+2026-11-24T22:20:00Z END   p10-llamamoe-llamamoe2_top2-simple-test rc=0 (50s)
+2026-11-24T22:25:29Z START p10-llamamoe-llamamoe2_top2-simple-endpointB (waited 329s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/score_endpointB
+endpointB done in 7s
+2026-11-24T22:25:41Z END   p10-llamamoe-llamamoe2_top2-simple-endpointB rc=0 (12s)
+2026-11-24T22:30:40Z START p10-llamamoe-llamamoe2_top2-simple-patch_full (waited 299s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/patch_full
+380 rows, 76442 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 76442 units in 18s
+patch done in 21s
+2026-11-24T22:31:06Z END   p10-llamamoe-llamamoe2_top2-simple-patch_full rc=0 (26s)
+2026-11-24T22:37:30Z START p10-llamamoe-llamamoe2_top2-simple-noise (waited 384s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/p8_noise
+40 rows, 8014 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 8014 units in 3s
+patch done in 6s
+2026-11-24T22:37:40Z END   p10-llamamoe-llamamoe2_top2-simple-noise rc=0 (10s)
+2026-11-24T22:43:30Z START p10-llamamoe-llamamoe2_top2-simple-probe (waited 350s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/p8_probe
+probe done in 3s
+2026-11-24T22:43:37Z END   p10-llamamoe-llamamoe2_top2-simple-probe rc=0 (7s)
+2026-11-24T22:50:43Z START p10-llamamoe-llamamoe2_top2-simple-rules (waited 426s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.000962257385254}
+endpoint B: 12 variants in 10s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.000962257385254}
+endpoint A: 12 variants in 9s
+rules done in 22s
+2026-11-24T22:51:09Z END   p10-llamamoe-llamamoe2_top2-simple-rules rc=0 (26s)
+2026-11-24T23:01:10Z START p10-llamamoe-llamamoe2_top2-simple-path (waited 601s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/simple --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/p8_path
+path pairs 50/300 (22s)
+path pairs 100/300 (32s)
+path pairs 150/300 (41s)
+path pairs 200/300 (52s)
+path pairs 250/300 (61s)
+path pairs 300/300 (71s)
+path done in 71s
+2026-11-24T23:02:30Z END   p10-llamamoe-llamamoe2_top2-simple-path rc=0 (80s)
+2026-11-24T23:08:37Z START p10-llamamoe-llamamoe2_top2-simple-freeze (waited 367s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/simple --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/p8_freeze
+freeze: 50 rows, 8209 units x 8 variants, 1 passes
+freeze pass 1/1: 8209 units in 19s
+freeze done in 19s
+2026-11-24T23:09:04Z END   p10-llamamoe-llamamoe2_top2-simple-freeze rc=0 (27s)
+2026-11-24T23:15:54Z START p10-llamamoe-llamamoe2_top2-simple-addback (waited 410s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/simple --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/p9_addback
+25 rankings, 196 labels, 154 eligible units
+labels 176/196 (69s)
+labels 196/196 (79s)
+addback done in 79s
+2026-11-24T23:17:20Z END   p10-llamamoe-llamamoe2_top2-simple-addback rc=0 (86s)
+2026-11-24T23:27:21Z START p10-llamamoe-llamamoe2_top2-nounpp-verify (waited 601s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.3040900230407715, "metric_functional_batched_vs_single_max_abs": 0.3040900230407715, "metric_abs_mean": 4.0080695152282715, "route_sets_native_batched_vs_single_changed": 17}}
+2026-11-24T23:27:46Z END   p10-llamamoe-llamamoe2_top2-nounpp-verify rc=0 (25s)
+2026-11-24T23:33:55Z START p10-llamamoe-llamamoe2_top2-nounpp-score_zero (waited 369s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-24T23:34:17Z END   p10-llamamoe-llamamoe2_top2-nounpp-score_zero rc=0 (22s)
+2026-11-24T23:45:21Z START p10-llamamoe-llamamoe2_top2-nounpp-score_mean (waited 664s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-24T23:45:40Z END   p10-llamamoe-llamamoe2_top2-nounpp-score_mean rc=0 (19s)
+2026-11-24T23:51:32Z START p10-llamamoe-llamamoe2_top2-nounpp-validation (waited 352s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_zero results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/validation
+2026-11-24T23:52:40Z END   p10-llamamoe-llamamoe2_top2-nounpp-validation rc=0 (68s)
+2026-11-25T00:01:03Z START p10-llamamoe-llamamoe2_top2-nounpp-test (waited 503s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_zero results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/test
+2026-11-25T00:02:12Z END   p10-llamamoe-llamamoe2_top2-nounpp-test rc=0 (69s)
+2026-11-25T00:06:23Z START p10-llamamoe-llamamoe2_top2-nounpp-endpointB (waited 251s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/score_endpointB
+endpointB done in 19s
+2026-11-25T00:06:47Z END   p10-llamamoe-llamamoe2_top2-nounpp-endpointB rc=0 (24s)
+2026-11-25T00:14:12Z START p10-llamamoe-llamamoe2_top2-nounpp-patch_full (waited 445s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/patch_full
+380 rows, 304328 units (4 positions), 3 passes (cap 122070 units)
+pass 1/3: 121698 units in 51s
+pass 2/3: 121758 units in 51s
+pass 3/3: 60872 units in 26s
+patch done in 130s
+2026-11-25T00:16:28Z END   p10-llamamoe-llamamoe2_top2-nounpp-patch_full rc=0 (136s)
+2026-11-25T00:29:37Z START p10-llamamoe-llamamoe2_top2-nounpp-noise (waited 789s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/p8_noise
+40 rows, 31982 units (4 positions), 1 passes (cap 122070 units)
+pass 1/1: 31982 units in 15s
+patch done in 27s
+2026-11-25T00:30:15Z END   p10-llamamoe-llamamoe2_top2-nounpp-noise rc=0 (38s)
+2026-11-25T00:38:11Z START p10-llamamoe-llamamoe2_top2-nounpp-probe (waited 476s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/p8_probe
+probe done in 13s
+2026-11-25T00:38:33Z END   p10-llamamoe-llamamoe2_top2-nounpp-probe rc=0 (22s)
+2026-11-25T00:59:18Z START p10-llamamoe-llamamoe2_top2-nounpp-rules (waited 1245s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.2073469161987305}
+endpoint B: 12 variants in 18s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.315726280212402}
+endpoint A: 12 variants in 17s
+rules done in 47s
+2026-11-25T01:00:17Z END   p10-llamamoe-llamamoe2_top2-nounpp-rules rc=0 (59s)
+2026-11-25T01:21:51Z START p10-llamamoe-llamamoe2_top2-nounpp-path (waited 1294s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/p8_path
+path pairs 50/300 (25s)
+path pairs 100/300 (38s)
+path pairs 150/300 (52s)
+path pairs 200/300 (65s)
+path pairs 250/300 (78s)
+path pairs 300/300 (91s)
+path done in 92s
+2026-11-25T01:23:31Z END   p10-llamamoe-llamamoe2_top2-nounpp-path rc=0 (100s)
+2026-11-25T01:34:58Z START p10-llamamoe-llamamoe2_top2-nounpp-freeze (waited 687s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/p8_freeze
+freeze: 50 rows, 18006 units x 8 variants, 2 passes
+freeze pass 1/2: 15121 units in 55s
+freeze pass 2/2: 2885 units in 12s
+freeze done in 68s
+2026-11-25T01:36:15Z END   p10-llamamoe-llamamoe2_top2-nounpp-freeze rc=0 (77s)
+2026-11-25T01:49:36Z START p10-llamamoe-llamamoe2_top2-nounpp-addback (waited 801s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/p9_addback
+25 rankings, 224 labels, 453 eligible units
+labels 88/224 (53s)
+labels 176/224 (103s)
+labels 224/224 (131s)
+addback done in 132s
+2026-11-25T01:51:56Z END   p10-llamamoe-llamamoe2_top2-nounpp-addback rc=0 (140s)
+2026-11-25T01:59:47Z START p10-llamamoe-llamamoe2_top2-rc-verify (waited 471s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.5451269149780273, "metric_functional_batched_vs_single_max_abs": 0.5451269149780273, "metric_abs_mean": 1.7258973121643066, "route_sets_native_batched_vs_single_changed": 24}}
+2026-11-25T02:00:16Z END   p10-llamamoe-llamamoe2_top2-rc-verify rc=0 (29s)
+2026-11-25T02:54:14Z START p10-llamamoe-llamamoe2_top2-rc-score_zero (waited 3238s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T02:54:51Z END   p10-llamamoe-llamamoe2_top2-rc-score_zero rc=0 (37s)
+2026-11-25T03:23:00Z START p10-llamamoe-llamamoe2_top2-rc-score_mean (waited 1689s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_top2/paper/rc/score_zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T03:23:29Z END   p10-llamamoe-llamamoe2_top2-rc-score_mean rc=0 (29s)
+2026-11-25T04:45:37Z START p10-llamamoe-llamamoe2_top2-rc-validation (waited 4927s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/rc/score_zero results/relp_sva_moe/llamamoe2_top2/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/validation
+2026-11-25T04:46:58Z END   p10-llamamoe-llamamoe2_top2-rc-validation rc=0 (81s)
+2026-11-25T05:23:06Z START p10-llamamoe-llamamoe2_top2-rc-test (waited 2168s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/rc/score_zero results/relp_sva_moe/llamamoe2_top2/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/test
+2026-11-25T05:24:28Z END   p10-llamamoe-llamamoe2_top2-rc-test rc=0 (82s)
+2026-11-25T05:55:45Z START p10-llamamoe-llamamoe2_top2-rc-endpointB (waited 1877s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/score_endpointB
+endpointB done in 24s
+2026-11-25T05:56:28Z END   p10-llamamoe-llamamoe2_top2-rc-endpointB rc=0 (43s)
+2026-11-25T06:49:25Z START p10-llamamoe-llamamoe2_top2-rc-patch_full (waited 3177s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/patch_full
+380 rows, 379106 units (5 positions), 4 passes (cap 104631 units)
+pass 1/4: 103790 units in 51s
+pass 2/4: 103684 units in 50s
+pass 3/4: 103800 units in 50s
+pass 4/4: 67832 units in 33s
+patch done in 199s
+2026-11-25T06:53:00Z END   p10-llamamoe-llamamoe2_top2-rc-patch_full rc=0 (215s)
+2026-11-25T07:08:58Z START p10-llamamoe-llamamoe2_top2-rc-noise (waited 958s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/p8_noise
+40 rows, 39864 units (5 positions), 1 passes (cap 104631 units)
+pass 1/1: 39864 units in 21s
+patch done in 33s
+2026-11-25T07:09:40Z END   p10-llamamoe-llamamoe2_top2-rc-noise rc=0 (42s)
+2026-11-25T07:44:16Z START p10-llamamoe-llamamoe2_top2-rc-probe (waited 2077s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/p8_probe
+probe done in 13s
+2026-11-25T07:44:39Z END   p10-llamamoe-llamamoe2_top2-rc-probe rc=0 (22s)
+2026-11-25T08:57:51Z START p10-llamamoe-llamamoe2_top2-rc-rules (waited 4392s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 4.6681365966796875}
+endpoint B: 12 variants in 20s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 4.539206027984619}
+endpoint A: 12 variants in 19s
+rules done in 52s
+2026-11-25T08:58:56Z END   p10-llamamoe-llamamoe2_top2-rc-rules rc=0 (65s)
+2026-11-25T09:19:22Z START p10-llamamoe-llamamoe2_top2-rc-path (waited 1226s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/p8_path
+path pairs 50/300 (26s)
+path pairs 100/300 (41s)
+path pairs 150/300 (55s)
+path pairs 200/300 (70s)
+path pairs 250/300 (84s)
+path pairs 300/300 (98s)
+path done in 99s
+2026-11-25T09:21:09Z END   p10-llamamoe-llamamoe2_top2-rc-path rc=0 (107s)
+2026-11-25T09:41:55Z START p10-llamamoe-llamamoe2_top2-rc-freeze (waited 1246s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/rc --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/p8_freeze
+freeze: 50 rows, 20600 units x 8 variants, 2 passes
+freeze pass 1/2: 12760 units in 55s
+freeze pass 2/2: 7840 units in 34s
+freeze done in 89s
+2026-11-25T09:43:32Z END   p10-llamamoe-llamamoe2_top2-rc-freeze rc=0 (97s)
+2026-11-25T10:25:14Z START p10-llamamoe-llamamoe2_top2-rc-addback (waited 2502s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/rc --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/p9_addback
+25 rankings, 251 labels, 519 eligible units
+labels 75/251 (51s)
+labels 150/251 (99s)
+labels 225/251 (148s)
+labels 251/251 (166s)
+addback done in 167s
+2026-11-25T10:28:09Z END   p10-llamamoe-llamamoe2_top2-rc-addback rc=0 (175s)
+2026-11-25T11:06:18Z START p10-llamamoe-llamamoe2_top2-within_rc-verify (waited 2289s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.679027795791626, "metric_functional_batched_vs_single_max_abs": 0.679027795791626, "metric_abs_mean": 3.8400959968566895, "route_sets_native_batched_vs_single_changed": 20}}
+2026-11-25T11:06:44Z END   p10-llamamoe-llamamoe2_top2-within_rc-verify rc=0 (26s)
+2026-11-25T11:30:12Z START p10-llamamoe-llamamoe2_top2-within_rc-score_zero (waited 1408s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T11:30:38Z END   p10-llamamoe-llamamoe2_top2-within_rc-score_zero rc=0 (26s)
+2026-11-25T11:57:29Z START p10-llamamoe-llamamoe2_top2-within_rc-score_mean (waited 1610s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_zero --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T11:57:47Z END   p10-llamamoe-llamamoe2_top2-within_rc-score_mean rc=0 (18s)
+2026-11-25T12:46:54Z START p10-llamamoe-llamamoe2_top2-within_rc-validation (waited 2947s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_zero results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/validation
+2026-11-25T12:48:05Z END   p10-llamamoe-llamamoe2_top2-within_rc-validation rc=0 (71s)
+2026-11-25T13:58:36Z START p10-llamamoe-llamamoe2_top2-within_rc-test (waited 4231s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_zero results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/test
+2026-11-25T13:59:45Z END   p10-llamamoe-llamamoe2_top2-within_rc-test rc=0 (69s)
+2026-11-25T14:05:51Z START p10-llamamoe-llamamoe2_top2-within_rc-endpointB (waited 366s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/score_endpointB
+endpointB done in 19s
+2026-11-25T14:06:19Z END   p10-llamamoe-llamamoe2_top2-within_rc-endpointB rc=0 (28s)
+2026-11-25T14:11:56Z START p10-llamamoe-llamamoe2_top2-within_rc-patch_full (waited 337s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/patch_full
+380 rows, 75062 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 75062 units in 32s
+patch done in 45s
+2026-11-25T14:12:49Z END   p10-llamamoe-llamamoe2_top2-within_rc-patch_full rc=0 (53s)
+2026-11-25T14:22:29Z START p10-llamamoe-llamamoe2_top2-within_rc-noise (waited 580s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p8_noise
+40 rows, 7926 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 7926 units in 5s
+patch done in 18s
+2026-11-25T14:22:56Z END   p10-llamamoe-llamamoe2_top2-within_rc-noise rc=0 (27s)
+2026-11-25T14:25:06Z START p10-llamamoe-llamamoe2_top2-within_rc-probe (waited 129s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p8_probe
+probe done in 13s
+2026-11-25T14:25:31Z END   p10-llamamoe-llamamoe2_top2-within_rc-probe rc=0 (25s)
+2026-11-25T14:28:20Z START p10-llamamoe-llamamoe2_top2-within_rc-rules (waited 169s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 4.942004680633545}
+endpoint B: 12 variants in 18s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 4.68426513671875}
+endpoint A: 12 variants in 16s
+rules done in 47s
+2026-11-25T14:29:20Z END   p10-llamamoe-llamamoe2_top2-within_rc-rules rc=0 (60s)
+2026-11-25T14:31:09Z START p10-llamamoe-llamamoe2_top2-within_rc-path (waited 109s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p8_path
+path pairs 50/300 (25s)
+path pairs 100/300 (38s)
+path pairs 150/300 (52s)
+path pairs 200/300 (65s)
+path pairs 250/300 (78s)
+path pairs 300/300 (91s)
+path done in 91s
+2026-11-25T14:32:54Z END   p10-llamamoe-llamamoe2_top2-within_rc-path rc=0 (105s)
+2026-11-25T14:39:39Z START p10-llamamoe-llamamoe2_top2-within_rc-freeze (waited 405s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p8_freeze
+freeze: 50 rows, 8656 units x 8 variants, 1 passes
+freeze pass 1/1: 8656 units in 41s
+freeze done in 41s
+2026-11-25T14:40:34Z END   p10-llamamoe-llamamoe2_top2-within_rc-freeze rc=0 (55s)
+2026-11-25T14:46:02Z START p10-llamamoe-llamamoe2_top2-within_rc-addback (waited 328s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p9_addback
+25 rankings, 223 labels, 412 eligible units
+labels 88/223 (53s)
+labels 176/223 (103s)
+labels 223/223 (131s)
+addback done in 132s
+2026-11-25T14:48:28Z END   p10-llamamoe-llamamoe2_top2-within_rc-addback rc=0 (146s)
+2026-11-25T14:52:36Z START p10-llamamoe-llamamoe2_top2-simple-neuron (waited 248s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_top2/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/simple/p8_neuron
+neuron: 300 rows, 740617 units x 1 variants, 4 passes
+neuron pass 1/4: 241899 units in 31s
+neuron pass 2/4: 241785 units in 28s
+neuron pass 3/4: 242179 units in 28s
+neuron pass 4/4: 14754 units in 3s
+neuron done in 104s
+2026-11-25T14:54:33Z END   p10-llamamoe-llamamoe2_top2-simple-neuron rc=0 (117s)
+2026-11-25T15:00:01Z START p10-llamamoe-llamamoe2_top2-nounpp-neuron (waited 328s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_top2/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/nounpp/p8_neuron
+neuron: 300 rows, 715209 units x 1 variants, 6 passes
+neuron pass 1/6: 121814 units in 35s
+neuron pass 2/6: 121683 units in 32s
+neuron pass 3/6: 121524 units in 32s
+neuron pass 4/6: 121346 units in 32s
+neuron pass 5/6: 121470 units in 32s
+neuron pass 6/6: 107372 units in 29s
+neuron done in 209s
+2026-11-25T15:03:44Z END   p10-llamamoe-llamamoe2_top2-nounpp-neuron rc=0 (223s)
+2026-11-25T15:08:10Z START p10-llamamoe-llamamoe2_top2-rc-neuron (waited 266s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_top2/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/rc/p8_neuron
+neuron: 300 rows, 721895 units x 1 variants, 7 passes
+neuron pass 1/7: 103394 units in 36s
+neuron pass 2/7: 103344 units in 34s
+neuron pass 3/7: 103346 units in 33s
+neuron pass 4/7: 103527 units in 34s
+neuron pass 5/7: 103682 units in 33s
+neuron pass 6/7: 103249 units in 34s
+neuron pass 7/7: 101353 units in 33s
+neuron done in 253s
+2026-11-25T15:12:37Z END   p10-llamamoe-llamamoe2_top2-rc-neuron rc=0 (267s)
+2026-11-25T15:16:09Z START p10-llamamoe-llamamoe2_top2-within_rc-neuron (waited 212s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab --manifest-dir data/relp_sva/llamamoe2_top2_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p8_neuron
+neuron: 300 rows, 742032 units x 1 variants, 7 passes
+neuron pass 1/7: 121188 units in 28s
+neuron pass 2/7: 121224 units in 26s
+neuron pass 3/7: 121148 units in 26s
+neuron pass 4/7: 121258 units in 26s
+neuron pass 5/7: 120937 units in 26s
+neuron pass 6/7: 121428 units in 26s
+neuron pass 7/7: 14849 units in 5s
+neuron done in 180s
+2026-11-25T15:19:22Z END   p10-llamamoe-llamamoe2_top2-within_rc-neuron rc=0 (193s)
+2026-11-25T15:22:33Z START p10-llamamoe-llamamoe2_res-simple-verify (waited 191s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 1.6439146995544434, "metric_functional_batched_vs_single_max_abs": 1.6439146995544434, "metric_abs_mean": 6.040322780609131, "route_sets_native_batched_vs_single_changed": 1}}
+2026-11-25T15:23:05Z END   p10-llamamoe-llamamoe2_res-simple-verify rc=0 (32s)
+2026-11-25T15:29:18Z START p10-llamamoe-llamamoe2_res-simple-score_zero (waited 373s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T15:29:44Z END   p10-llamamoe-llamamoe2_res-simple-score_zero rc=0 (26s)
+2026-11-25T15:37:02Z START p10-llamamoe-llamamoe2_res-simple-score_mean (waited 438s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_res/paper/simple/score_zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T15:37:23Z END   p10-llamamoe-llamamoe2_res-simple-score_mean rc=0 (21s)
+2026-11-25T15:42:36Z START p10-llamamoe-llamamoe2_res-simple-validation (waited 312s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_res/paper/simple/score_zero results/relp_sva_moe/llamamoe2_res/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/validation
+2026-11-25T15:43:31Z END   p10-llamamoe-llamamoe2_res-simple-validation rc=0 (55s)
+2026-11-25T15:48:34Z START p10-llamamoe-llamamoe2_res-simple-test (waited 303s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_res/paper/simple/score_zero results/relp_sva_moe/llamamoe2_res/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/test
+2026-11-25T15:49:35Z END   p10-llamamoe-llamamoe2_res-simple-test rc=0 (61s)
+2026-11-25T15:57:06Z START p10-llamamoe-llamamoe2_res-simple-endpointB (waited 451s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/score_endpointB
+endpointB done in 19s
+2026-11-25T15:57:40Z END   p10-llamamoe-llamamoe2_res-simple-endpointB rc=0 (34s)
+2026-11-25T16:05:54Z START p10-llamamoe-llamamoe2_res-simple-patch_full (waited 494s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/patch_full
+380 rows, 77344 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 77344 units in 19s
+patch done in 32s
+2026-11-25T16:06:41Z END   p10-llamamoe-llamamoe2_res-simple-patch_full rc=0 (47s)
+2026-11-25T16:12:01Z START p10-llamamoe-llamamoe2_res-simple-noise (waited 320s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/p8_noise
+40 rows, 8154 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 8154 units in 4s
+patch done in 17s
+2026-11-25T16:12:31Z END   p10-llamamoe-llamamoe2_res-simple-noise rc=0 (30s)
+2026-11-25T16:15:11Z START p10-llamamoe-llamamoe2_res-simple-probe (waited 160s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/p8_probe
+probe done in 13s
+2026-11-25T16:15:35Z END   p10-llamamoe-llamamoe2_res-simple-probe rc=0 (24s)
+2026-11-25T16:23:17Z START p10-llamamoe-llamamoe2_res-simple-rules (waited 462s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.557509422302246}
+endpoint B: 12 variants in 11s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.531549453735352}
+endpoint A: 12 variants in 9s
+rules done in 33s
+2026-11-25T16:24:03Z END   p10-llamamoe-llamamoe2_res-simple-rules rc=0 (46s)
+2026-11-25T16:32:00Z START p10-llamamoe-llamamoe2_res-simple-path (waited 477s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/simple --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/p8_path
+path pairs 50/300 (22s)
+path pairs 100/300 (31s)
+path pairs 150/300 (41s)
+path pairs 200/300 (51s)
+path pairs 250/300 (61s)
+path pairs 300/300 (71s)
+path done in 71s
+2026-11-25T16:33:24Z END   p10-llamamoe-llamamoe2_res-simple-path rc=0 (84s)
+2026-11-25T16:34:12Z START p10-llamamoe-llamamoe2_res-simple-freeze (waited 48s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/simple --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/p8_freeze
+freeze: 50 rows, 8303 units x 8 variants, 1 passes
+freeze pass 1/1: 8303 units in 17s
+freeze done in 17s
+2026-11-25T16:34:36Z END   p10-llamamoe-llamamoe2_res-simple-freeze rc=0 (24s)
+2026-11-25T16:37:10Z START p10-llamamoe-llamamoe2_res-simple-addback (waited 154s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/simple --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/p9_addback
+25 rankings, 197 labels, 165 eligible units
+labels 176/197 (67s)
+labels 197/197 (77s)
+addback done in 77s
+2026-11-25T16:38:33Z END   p10-llamamoe-llamamoe2_res-simple-addback rc=0 (83s)
+2026-11-25T16:38:52Z START p10-llamamoe-llamamoe2_res-nounpp-verify (waited 19s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 1.9023141860961914, "metric_functional_batched_vs_single_max_abs": 1.9023141860961914, "metric_abs_mean": 3.464888572692871, "route_sets_native_batched_vs_single_changed": 10}}
+2026-11-25T16:39:07Z END   p10-llamamoe-llamamoe2_res-nounpp-verify rc=0 (15s)
+2026-11-25T16:39:58Z START p10-llamamoe-llamamoe2_res-nounpp-score_zero (waited 51s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T16:40:08Z END   p10-llamamoe-llamamoe2_res-nounpp-score_zero rc=0 (10s)
+2026-11-25T16:41:35Z START p10-llamamoe-llamamoe2_res-nounpp-score_mean (waited 87s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T16:41:42Z END   p10-llamamoe-llamamoe2_res-nounpp-score_mean rc=0 (7s)
+2026-11-25T16:43:05Z START p10-llamamoe-llamamoe2_res-nounpp-validation (waited 83s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_zero results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/validation
+2026-11-25T16:44:10Z END   p10-llamamoe-llamamoe2_res-nounpp-validation rc=0 (65s)
+2026-11-25T16:44:35Z START p10-llamamoe-llamamoe2_res-nounpp-test (waited 25s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_zero results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/test
+2026-11-25T16:45:41Z END   p10-llamamoe-llamamoe2_res-nounpp-test rc=0 (66s)
+2026-11-25T16:46:59Z START p10-llamamoe-llamamoe2_res-nounpp-endpointB (waited 78s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/score_endpointB
+endpointB done in 17s
+2026-11-25T16:47:23Z END   p10-llamamoe-llamamoe2_res-nounpp-endpointB rc=0 (24s)
+2026-11-25T16:55:18Z START p10-llamamoe-llamamoe2_res-nounpp-patch_full (waited 474s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/patch_full
+380 rows, 311632 units (4 positions), 3 passes (cap 122070 units)
+pass 1/3: 121356 units in 50s
+pass 2/3: 121246 units in 50s
+pass 3/3: 69030 units in 29s
+patch done in 132s
+2026-11-25T16:57:36Z END   p10-llamamoe-llamamoe2_res-nounpp-patch_full rc=0 (138s)
+2026-11-25T16:57:57Z START p10-llamamoe-llamamoe2_res-nounpp-noise (waited 21s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/p8_noise
+40 rows, 32654 units (4 positions), 1 passes (cap 122070 units)
+pass 1/1: 32654 units in 15s
+patch done in 17s
+2026-11-25T16:58:19Z END   p10-llamamoe-llamamoe2_res-nounpp-noise rc=0 (22s)
+2026-11-25T16:59:41Z START p10-llamamoe-llamamoe2_res-nounpp-probe (waited 82s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/p8_probe
+probe done in 13s
+2026-11-25T17:00:12Z END   p10-llamamoe-llamamoe2_res-nounpp-probe rc=0 (31s)
+2026-11-25T17:02:02Z START p10-llamamoe-llamamoe2_res-nounpp-rules (waited 110s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.065340042114258}
+endpoint B: 12 variants in 18s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.484648704528809}
+endpoint A: 12 variants in 17s
+rules done in 38s
+2026-11-25T17:02:47Z END   p10-llamamoe-llamamoe2_res-nounpp-rules rc=0 (45s)
+2026-11-25T17:04:51Z START p10-llamamoe-llamamoe2_res-nounpp-path (waited 123s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/p8_path
+path pairs 50/300 (25s)
+path pairs 100/300 (39s)
+path pairs 150/300 (52s)
+path pairs 200/300 (65s)
+path pairs 250/300 (78s)
+path pairs 300/300 (91s)
+path done in 91s
+2026-11-25T17:06:31Z END   p10-llamamoe-llamamoe2_res-nounpp-path rc=0 (100s)
+2026-11-25T17:08:44Z START p10-llamamoe-llamamoe2_res-nounpp-freeze (waited 133s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/p8_freeze
+freeze: 50 rows, 17620 units x 8 variants, 2 passes
+freeze pass 1/2: 15146 units in 57s
+freeze pass 2/2: 2474 units in 11s
+freeze done in 68s
+2026-11-25T17:10:05Z END   p10-llamamoe-llamamoe2_res-nounpp-freeze rc=0 (81s)
+2026-11-25T17:10:40Z START p10-llamamoe-llamamoe2_res-nounpp-addback (waited 35s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/p9_addback
+25 rankings, 251 labels, 554 eligible units
+labels 88/251 (52s)
+labels 176/251 (102s)
+labels 251/251 (145s)
+addback done in 146s
+2026-11-25T17:13:14Z END   p10-llamamoe-llamamoe2_res-nounpp-addback rc=0 (154s)
+2026-11-25T17:13:33Z START p10-llamamoe-llamamoe2_res-rc-verify (waited 19s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.9100570678710938, "metric_functional_batched_vs_single_max_abs": 0.9100570678710938, "metric_abs_mean": 2.9545955657958984, "route_sets_native_batched_vs_single_changed": 13}}
+2026-11-25T17:13:49Z END   p10-llamamoe-llamamoe2_res-rc-verify rc=0 (16s)
+2026-11-25T17:14:35Z START p10-llamamoe-llamamoe2_res-rc-score_zero (waited 46s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T17:14:45Z END   p10-llamamoe-llamamoe2_res-rc-score_zero rc=0 (10s)
+2026-11-25T17:16:28Z START p10-llamamoe-llamamoe2_res-rc-score_mean (waited 103s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_res/paper/rc/score_zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T17:16:35Z END   p10-llamamoe-llamamoe2_res-rc-score_mean rc=0 (7s)
+2026-11-25T17:18:08Z START p10-llamamoe-llamamoe2_res-rc-validation (waited 93s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_res/paper/rc/score_zero results/relp_sva_moe/llamamoe2_res/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/validation
+2026-11-25T17:19:18Z END   p10-llamamoe-llamamoe2_res-rc-validation rc=0 (70s)
+2026-11-25T17:22:57Z START p10-llamamoe-llamamoe2_res-rc-test (waited 219s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_res/paper/rc/score_zero results/relp_sva_moe/llamamoe2_res/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/test
+2026-11-25T17:24:19Z END   p10-llamamoe-llamamoe2_res-rc-test rc=0 (82s)
+2026-11-25T17:28:40Z START p10-llamamoe-llamamoe2_res-rc-endpointB (waited 261s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/score_endpointB
+endpointB done in 20s
+2026-11-25T17:29:14Z END   p10-llamamoe-llamamoe2_res-rc-endpointB rc=0 (34s)
+2026-11-25T17:30:21Z START p10-llamamoe-llamamoe2_res-rc-patch_full (waited 67s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/patch_full
+380 rows, 385824 units (5 positions), 4 passes (cap 104631 units)
+pass 1/4: 103696 units in 50s
+pass 2/4: 103624 units in 50s
+pass 3/4: 104474 units in 50s
+pass 4/4: 74030 units in 36s
+patch done in 199s
+2026-11-25T17:33:48Z END   p10-llamamoe-llamamoe2_res-rc-patch_full rc=0 (207s)
+2026-11-25T17:42:11Z START p10-llamamoe-llamamoe2_res-rc-noise (waited 503s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/p8_noise
+40 rows, 40696 units (5 positions), 1 passes (cap 104631 units)
+pass 1/1: 40696 units in 21s
+patch done in 23s
+2026-11-25T17:42:41Z END   p10-llamamoe-llamamoe2_res-rc-noise rc=0 (30s)
+2026-11-25T17:50:16Z START p10-llamamoe-llamamoe2_res-rc-probe (waited 455s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/p8_probe
+probe done in 13s
+2026-11-25T17:50:44Z END   p10-llamamoe-llamamoe2_res-rc-probe rc=0 (28s)
+2026-11-25T17:54:43Z START p10-llamamoe-llamamoe2_res-rc-rules (waited 239s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 5.831328868865967}
+endpoint B: 12 variants in 20s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.579888343811035}
+endpoint A: 12 variants in 19s
+rules done in 52s
+2026-11-25T17:55:49Z END   p10-llamamoe-llamamoe2_res-rc-rules rc=0 (66s)
+2026-11-25T17:56:15Z START p10-llamamoe-llamamoe2_res-rc-path (waited 26s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/p8_path
+path pairs 50/300 (15s)
+path pairs 100/300 (30s)
+path pairs 150/300 (44s)
+path pairs 200/300 (59s)
+path pairs 250/300 (73s)
+path pairs 300/300 (88s)
+path done in 88s
+2026-11-25T17:57:47Z END   p10-llamamoe-llamamoe2_res-rc-path rc=0 (92s)
+2026-11-25T17:58:02Z START p10-llamamoe-llamamoe2_res-rc-freeze (waited 15s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/rc --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/p8_freeze
+freeze: 50 rows, 19265 units x 8 variants, 2 passes
+freeze pass 1/2: 12714 units in 55s
+freeze pass 2/2: 6551 units in 29s
+freeze done in 85s
+2026-11-25T17:59:31Z END   p10-llamamoe-llamamoe2_res-rc-freeze rc=0 (89s)
+2026-11-25T18:11:44Z START p10-llamamoe-llamamoe2_res-rc-addback (waited 733s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/rc --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/p9_addback
+25 rankings, 251 labels, 659 eligible units
+labels 75/251 (52s)
+labels 150/251 (100s)
+labels 225/251 (148s)
+labels 251/251 (166s)
+addback done in 167s
+2026-11-25T18:14:44Z END   p10-llamamoe-llamamoe2_res-rc-addback rc=0 (180s)
+2026-11-25T18:17:04Z START p10-llamamoe-llamamoe2_res-within_rc-verify (waited 140s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.3652338981628418, "metric_functional_batched_vs_single_max_abs": 0.3652338981628418, "metric_abs_mean": 5.234691143035889, "route_sets_native_batched_vs_single_changed": 1}}
+2026-11-25T18:17:41Z END   p10-llamamoe-llamamoe2_res-within_rc-verify rc=0 (37s)
+2026-11-25T18:18:13Z START p10-llamamoe-llamamoe2_res-within_rc-score_zero (waited 32s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T18:18:31Z END   p10-llamamoe-llamamoe2_res-within_rc-score_zero rc=0 (18s)
+2026-11-25T18:19:00Z START p10-llamamoe-llamamoe2_res-within_rc-score_mean (waited 29s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_zero --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T18:19:08Z END   p10-llamamoe-llamamoe2_res-within_rc-score_mean rc=0 (8s)
+2026-11-25T18:20:08Z START p10-llamamoe-llamamoe2_res-within_rc-validation (waited 60s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_zero results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/validation
+2026-11-25T18:21:13Z END   p10-llamamoe-llamamoe2_res-within_rc-validation rc=0 (65s)
+2026-11-25T18:23:57Z START p10-llamamoe-llamamoe2_res-within_rc-test (waited 164s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_zero results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/test
+2026-11-25T18:25:09Z END   p10-llamamoe-llamamoe2_res-within_rc-test rc=0 (72s)
+2026-11-25T18:34:41Z START p10-llamamoe-llamamoe2_res-within_rc-endpointB (waited 572s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/score_endpointB
+endpointB done in 19s
+2026-11-25T18:35:14Z END   p10-llamamoe-llamamoe2_res-within_rc-endpointB rc=0 (33s)
+2026-11-25T18:41:32Z START p10-llamamoe-llamamoe2_res-within_rc-patch_full (waited 378s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/patch_full
+380 rows, 76878 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 76878 units in 33s
+patch done in 46s
+2026-11-25T18:42:31Z END   p10-llamamoe-llamamoe2_res-within_rc-patch_full rc=0 (59s)
+2026-11-25T18:45:00Z START p10-llamamoe-llamamoe2_res-within_rc-noise (waited 149s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/p8_noise
+40 rows, 8074 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 8074 units in 5s
+patch done in 18s
+2026-11-25T18:45:29Z END   p10-llamamoe-llamamoe2_res-within_rc-noise rc=0 (29s)
+2026-11-25T18:46:25Z START p10-llamamoe-llamamoe2_res-within_rc-probe (waited 56s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/p8_probe
+probe done in 3s
+2026-11-25T18:46:33Z END   p10-llamamoe-llamamoe2_res-within_rc-probe rc=0 (8s)
+2026-11-25T18:50:44Z START p10-llamamoe-llamamoe2_res-within_rc-rules (waited 251s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.780607223510742}
+endpoint B: 12 variants in 18s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 6.8423752784729}
+endpoint A: 12 variants in 17s
+rules done in 37s
+2026-11-25T18:51:26Z END   p10-llamamoe-llamamoe2_res-within_rc-rules rc=0 (42s)
+2026-11-25T18:54:10Z START p10-llamamoe-llamamoe2_res-within_rc-path (waited 164s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/p8_path
+path pairs 50/300 (25s)
+path pairs 100/300 (38s)
+path pairs 150/300 (51s)
+path pairs 200/300 (64s)
+path pairs 250/300 (77s)
+path pairs 300/300 (90s)
+path done in 90s
+2026-11-25T18:55:53Z END   p10-llamamoe-llamamoe2_res-within_rc-path rc=0 (103s)
+2026-11-25T18:57:44Z START p10-llamamoe-llamamoe2_res-within_rc-freeze (waited 111s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/p8_freeze
+freeze: 50 rows, 7554 units x 8 variants, 1 passes
+freeze pass 1/1: 7554 units in 35s
+freeze done in 35s
+2026-11-25T18:58:32Z END   p10-llamamoe-llamamoe2_res-within_rc-freeze rc=0 (48s)
+2026-11-25T19:23:11Z START p10-llamamoe-llamamoe2_res-within_rc-addback (waited 1479s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/p9_addback
+25 rankings, 224 labels, 498 eligible units
+labels 88/224 (52s)
+labels 176/224 (102s)
+labels 224/224 (130s)
+addback done in 131s
+2026-11-25T19:25:35Z END   p10-llamamoe-llamamoe2_res-within_rc-addback rc=0 (144s)
+2026-11-25T19:25:58Z START p10-llamamoe-llamamoe2_res-simple-neuron (waited 23s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task simple --verification results/relp_sva_moe/llamamoe2_res/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/simple/p8_neuron
+neuron: 300 rows, 690358 units x 1 variants, 3 passes
+neuron pass 1/3: 243969 units in 24s
+neuron pass 2/3: 243701 units in 24s
+neuron pass 3/3: 202688 units in 20s
+neuron done in 82s
+2026-11-25T19:27:27Z END   p10-llamamoe-llamamoe2_res-simple-neuron rc=0 (89s)
+2026-11-25T19:50:20Z START p10-llamamoe-llamamoe2_res-nounpp-neuron (waited 1373s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task nounpp --verification results/relp_sva_moe/llamamoe2_res/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/nounpp/p8_neuron
+neuron: 300 rows, 669024 units x 1 variants, 6 passes
+neuron pass 1/6: 120458 units in 32s
+neuron pass 2/6: 120539 units in 30s
+neuron pass 3/6: 120111 units in 31s
+neuron pass 4/6: 120473 units in 31s
+neuron pass 5/6: 120537 units in 30s
+neuron pass 6/6: 66906 units in 18s
+neuron done in 188s
+2026-11-25T19:53:41Z END   p10-llamamoe-llamamoe2_res-nounpp-neuron rc=0 (201s)
+2026-11-25T20:00:43Z START p10-llamamoe-llamamoe2_res-rc-neuron (waited 422s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task rc --verification results/relp_sva_moe/llamamoe2_res/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/rc/p8_neuron
+neuron: 300 rows, 652654 units x 1 variants, 7 passes
+neuron pass 1/7: 104490 units in 36s
+neuron pass 2/7: 104599 units in 33s
+neuron pass 3/7: 104374 units in 33s
+neuron pass 4/7: 104391 units in 33s
+neuron pass 5/7: 104438 units in 33s
+neuron pass 6/7: 104262 units in 33s
+neuron pass 7/7: 26100 units in 10s
+neuron done in 227s
+2026-11-25T20:04:44Z END   p10-llamamoe-llamamoe2_res-rc-neuron rc=0 (241s)
+2026-11-25T20:05:13Z START p10-llamamoe-llamamoe2_res-within_rc-neuron (waited 29s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-residual-sft/snapshots/a7c9b55c155a64d21a810cfe26ddeee74998b202 --manifest-dir data/relp_sva/llamamoe2_res_paper_v1 --task within_rc --verification results/relp_sva_moe/llamamoe2_res/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llamamoe2_res/paper/within_rc/p8_neuron
+neuron: 300 rows, 638963 units x 1 variants, 6 passes
+neuron pass 1/6: 121229 units in 24s
+neuron pass 2/6: 121098 units in 24s
+neuron pass 3/6: 121646 units in 24s
+neuron pass 4/6: 121437 units in 24s
+neuron pass 5/6: 121576 units in 24s
+neuron pass 6/6: 31977 units in 8s
+neuron done in 144s
+2026-11-25T20:07:44Z END   p10-llamamoe-llamamoe2_res-within_rc-neuron rc=0 (151s)
+2026-11-25T20:08:01Z START p10-llamamoe-llama3_8b_instruct-simple-verify (waited 17s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.06298065185546875, "metric_functional_batched_vs_single_max_abs": 0.06298065185546875, "metric_abs_mean": 6.238232612609863, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-25T20:08:24Z END   p10-llamamoe-llama3_8b_instruct-simple-verify rc=0 (23s)
+2026-11-25T20:10:37Z START p10-llamamoe-llama3_8b_instruct-simple-score_zero (waited 133s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T20:11:04Z END   p10-llamamoe-llama3_8b_instruct-simple-score_zero rc=0 (27s)
+2026-11-25T20:13:28Z START p10-llamamoe-llama3_8b_instruct-simple-score_mean (waited 144s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T20:14:00Z END   p10-llamamoe-llama3_8b_instruct-simple-score_mean rc=0 (32s)
+2026-11-25T20:14:57Z START p10-llamamoe-llama3_8b_instruct-simple-validation (waited 57s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/validation
+2026-11-25T20:15:58Z END   p10-llamamoe-llama3_8b_instruct-simple-validation rc=0 (61s)
+2026-11-25T20:21:54Z START p10-llamamoe-llama3_8b_instruct-simple-test (waited 356s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --split test --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/test
+2026-11-25T20:23:03Z END   p10-llamamoe-llama3_8b_instruct-simple-test rc=0 (69s)
+2026-11-25T20:27:31Z START p10-llamamoe-llama3_8b_instruct-simple-endpointB (waited 268s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/score_endpointB
+endpointB done in 18s
+2026-11-25T20:28:06Z END   p10-llamamoe-llama3_8b_instruct-simple-endpointB rc=0 (35s)
+2026-11-25T20:36:28Z START p10-llamamoe-llama3_8b_instruct-simple-patch_full (waited 501s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/patch_full
+380 rows, 48640 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 48640 units in 22s
+patch done in 35s
+2026-11-25T20:37:19Z END   p10-llamamoe-llama3_8b_instruct-simple-patch_full rc=0 (51s)
+2026-11-25T20:42:50Z START p10-llamamoe-llama3_8b_instruct-simple-noise (waited 331s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/p8_noise
+40 rows, 5120 units (1 positions), 1 passes (cap 244140 units)
+pass 1/1: 5120 units in 4s
+patch done in 17s
+2026-11-25T20:43:24Z END   p10-llamamoe-llama3_8b_instruct-simple-noise rc=0 (34s)
+2026-11-25T20:47:00Z START p10-llamamoe-llama3_8b_instruct-simple-probe (waited 216s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/p8_probe
+probe done in 13s
+2026-11-25T20:47:30Z END   p10-llamamoe-llama3_8b_instruct-simple-probe rc=0 (30s)
+2026-11-25T20:48:50Z START p10-llamamoe-llama3_8b_instruct-simple-rules (waited 80s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 5.832220077514648}
+endpoint B: 12 variants in 15s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 5.832220077514648}
+endpoint A: 12 variants in 15s
+rules done in 32s
+2026-11-25T20:49:31Z END   p10-llamamoe-llama3_8b_instruct-simple-rules rc=0 (41s)
+2026-11-25T21:00:20Z START p10-llamamoe-llama3_8b_instruct-simple-path (waited 649s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/p8_path
+path pairs 50/300 (24s)
+path pairs 100/300 (36s)
+path pairs 150/300 (49s)
+path pairs 200/300 (61s)
+path pairs 250/300 (74s)
+path pairs 300/300 (86s)
+path done in 86s
+2026-11-25T21:02:03Z END   p10-llamamoe-llama3_8b_instruct-simple-path rc=0 (102s)
+2026-11-25T21:03:05Z START p10-llamamoe-llama3_8b_instruct-simple-freeze (waited 62s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/p8_freeze
+freeze: 50 rows, 4800 units x 8 variants, 1 passes
+freeze pass 1/1: 4800 units in 18s
+freeze done in 19s
+2026-11-25T21:03:32Z END   p10-llamamoe-llama3_8b_instruct-simple-freeze rc=0 (27s)
+2026-11-25T21:13:03Z START p10-llamamoe-llama3_8b_instruct-simple-addback (waited 571s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/p9_addback
+25 rankings, 168 labels, 64 eligible units
+labels 113/168 (57s)
+labels 168/168 (84s)
+addback done in 85s
+2026-11-25T21:14:44Z END   p10-llamamoe-llama3_8b_instruct-simple-addback rc=0 (101s)
+2026-11-25T21:20:36Z START p10-llamamoe-llama3_8b_instruct-nounpp-verify (waited 352s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.047713518142700195, "metric_functional_batched_vs_single_max_abs": 0.047713518142700195, "metric_abs_mean": 3.3491339683532715, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-25T21:20:53Z END   p10-llamamoe-llama3_8b_instruct-nounpp-verify rc=0 (17s)
+2026-11-25T21:21:11Z START p10-llamamoe-llama3_8b_instruct-nounpp-score_zero (waited 18s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T21:21:24Z END   p10-llamamoe-llama3_8b_instruct-nounpp-score_zero rc=0 (13s)
+2026-11-25T21:21:43Z START p10-llamamoe-llama3_8b_instruct-nounpp-score_mean (waited 19s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T21:21:52Z END   p10-llamamoe-llama3_8b_instruct-nounpp-score_mean rc=0 (9s)
+2026-11-25T21:22:09Z START p10-llamamoe-llama3_8b_instruct-nounpp-validation (waited 17s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/validation
+2026-11-25T21:23:27Z END   p10-llamamoe-llama3_8b_instruct-nounpp-validation rc=0 (78s)
+2026-11-25T21:27:41Z START p10-llamamoe-llama3_8b_instruct-nounpp-test (waited 254s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --split test --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/test
+2026-11-25T21:29:14Z END   p10-llamamoe-llama3_8b_instruct-nounpp-test rc=0 (93s)
+2026-11-25T21:39:58Z START p10-llamamoe-llama3_8b_instruct-nounpp-endpointB (waited 644s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/score_endpointB
+endpointB done in 21s
+2026-11-25T21:40:36Z END   p10-llamamoe-llama3_8b_instruct-nounpp-endpointB rc=0 (38s)
+2026-11-25T21:52:50Z START p10-llamamoe-llama3_8b_instruct-nounpp-patch_full (waited 734s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/patch_full
+380 rows, 194560 units (4 positions), 2 passes (cap 122070 units)
+pass 1/2: 121856 units in 94s
+pass 2/2: 72704 units in 57s
+patch done in 164s
+2026-11-25T21:55:53Z END   p10-llamamoe-llama3_8b_instruct-nounpp-patch_full rc=0 (183s)
+2026-11-25T22:00:11Z START p10-llamamoe-llama3_8b_instruct-nounpp-noise (waited 258s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p8_noise
+40 rows, 20480 units (4 positions), 1 passes (cap 122070 units)
+pass 1/1: 20480 units in 17s
+patch done in 30s
+2026-11-25T22:00:58Z END   p10-llamamoe-llama3_8b_instruct-nounpp-noise rc=0 (47s)
+2026-11-25T22:11:12Z START p10-llamamoe-llama3_8b_instruct-nounpp-probe (waited 614s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p8_probe
+probe done in 13s
+2026-11-25T22:11:42Z END   p10-llamamoe-llama3_8b_instruct-nounpp-probe rc=0 (30s)
+2026-11-25T22:21:18Z START p10-llamamoe-llama3_8b_instruct-nounpp-rules (waited 576s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 4.306548595428467}
+endpoint B: 12 variants in 28s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 4.325065612792969}
+endpoint A: 12 variants in 28s
+rules done in 69s
+2026-11-25T22:22:43Z END   p10-llamamoe-llama3_8b_instruct-nounpp-rules rc=0 (85s)
+2026-11-25T22:23:36Z START p10-llamamoe-llama3_8b_instruct-nounpp-path (waited 53s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p8_path
+path pairs 50/300 (20s)
+path pairs 100/300 (40s)
+path pairs 150/300 (60s)
+path pairs 200/300 (80s)
+path pairs 250/300 (100s)
+path pairs 300/300 (120s)
+path done in 120s
+2026-11-25T22:25:43Z END   p10-llamamoe-llama3_8b_instruct-nounpp-path rc=0 (127s)
+2026-11-25T22:27:20Z START p10-llamamoe-llama3_8b_instruct-nounpp-freeze (waited 97s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p8_freeze
+freeze: 50 rows, 14400 units x 8 variants, 1 passes
+freeze pass 1/1: 14400 units in 91s
+freeze done in 92s
+2026-11-25T22:28:58Z END   p10-llamamoe-llama3_8b_instruct-nounpp-freeze rc=0 (98s)
+2026-11-25T22:29:42Z START p10-llamamoe-llama3_8b_instruct-nounpp-addback (waited 44s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p9_addback
+25 rankings, 195 labels, 160 eligible units
+labels 56/195 (48s)
+labels 112/195 (94s)
+labels 168/195 (141s)
+labels 195/195 (164s)
+addback done in 165s
+2026-11-25T22:32:37Z END   p10-llamamoe-llama3_8b_instruct-nounpp-addback rc=0 (175s)
+2026-11-25T22:34:03Z START p10-llamamoe-llama3_8b_instruct-rc-verify (waited 86s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.06426548957824707, "metric_functional_batched_vs_single_max_abs": 0.06426548957824707, "metric_abs_mean": 3.2935330867767334, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-25T22:34:17Z END   p10-llamamoe-llama3_8b_instruct-rc-verify rc=0 (14s)
+2026-11-25T22:42:49Z START p10-llamamoe-llama3_8b_instruct-rc-score_zero (waited 512s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T22:43:03Z END   p10-llamamoe-llama3_8b_instruct-rc-score_zero rc=0 (14s)
+2026-11-25T22:43:15Z START p10-llamamoe-llama3_8b_instruct-rc-score_mean (waited 12s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T22:43:24Z END   p10-llamamoe-llama3_8b_instruct-rc-score_mean rc=0 (9s)
+2026-11-25T22:43:38Z START p10-llamamoe-llama3_8b_instruct-rc-validation (waited 14s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/validation
+2026-11-25T22:45:05Z END   p10-llamamoe-llama3_8b_instruct-rc-validation rc=0 (87s)
+2026-11-25T22:47:36Z START p10-llamamoe-llama3_8b_instruct-rc-test (waited 151s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/test
+2026-11-25T22:49:03Z END   p10-llamamoe-llama3_8b_instruct-rc-test rc=0 (87s)
+2026-11-25T22:49:50Z START p10-llamamoe-llama3_8b_instruct-rc-endpointB (waited 47s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/score_endpointB
+endpointB done in 27s
+2026-11-25T22:50:23Z END   p10-llamamoe-llama3_8b_instruct-rc-endpointB rc=0 (33s)
+2026-11-25T22:51:30Z START p10-llamamoe-llama3_8b_instruct-rc-patch_full (waited 67s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/patch_full
+380 rows, 243200 units (5 positions), 3 passes (cap 104631 units)
+pass 1/3: 104320 units in 94s
+pass 2/3: 104320 units in 94s
+pass 3/3: 34560 units in 32s
+patch done in 223s
+2026-11-25T22:55:19Z END   p10-llamamoe-llama3_8b_instruct-rc-patch_full rc=0 (229s)
+2026-11-25T22:55:36Z START p10-llamamoe-llama3_8b_instruct-rc-noise (waited 17s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/p8_noise
+40 rows, 25600 units (5 positions), 1 passes (cap 104631 units)
+pass 1/1: 25600 units in 24s
+patch done in 27s
+2026-11-25T22:56:09Z END   p10-llamamoe-llama3_8b_instruct-rc-noise rc=0 (33s)
+2026-11-25T22:56:38Z START p10-llamamoe-llama3_8b_instruct-rc-probe (waited 29s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/p8_probe
+probe done in 4s
+2026-11-25T22:56:48Z END   p10-llamamoe-llama3_8b_instruct-rc-probe rc=0 (10s)
+2026-11-25T22:57:17Z START p10-llamamoe-llama3_8b_instruct-rc-rules (waited 29s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 5.328015327453613}
+endpoint B: 12 variants in 33s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 5.447610378265381}
+endpoint A: 12 variants in 32s
+rules done in 68s
+2026-11-25T22:58:31Z END   p10-llamamoe-llama3_8b_instruct-rc-rules rc=0 (74s)
+2026-11-25T22:59:21Z START p10-llamamoe-llama3_8b_instruct-rc-path (waited 50s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/p8_path
+path pairs 50/300 (23s)
+path pairs 100/300 (45s)
+path pairs 150/300 (67s)
+path pairs 200/300 (90s)
+path pairs 250/300 (112s)
+path pairs 300/300 (134s)
+path done in 135s
+2026-11-25T23:01:42Z END   p10-llamamoe-llama3_8b_instruct-rc-path rc=0 (141s)
+2026-11-25T23:03:47Z START p10-llamamoe-llama3_8b_instruct-rc-freeze (waited 125s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/p8_freeze
+freeze: 50 rows, 17600 units x 8 variants, 2 passes
+freeze pass 1/2: 13024 units in 96s
+freeze pass 2/2: 4576 units in 35s
+freeze done in 131s
+2026-11-25T23:06:04Z END   p10-llamamoe-llama3_8b_instruct-rc-freeze rc=0 (137s)
+2026-11-25T23:06:33Z START p10-llamamoe-llama3_8b_instruct-rc-addback (waited 29s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/p9_addback
+25 rankings, 195 labels, 192 eligible units
+labels 48/195 (46s)
+labels 96/195 (92s)
+labels 144/195 (138s)
+labels 192/195 (183s)
+labels 195/195 (188s)
+addback done in 189s
+2026-11-25T23:09:48Z END   p10-llamamoe-llama3_8b_instruct-rc-addback rc=0 (195s)
+2026-11-25T23:10:19Z START p10-llamamoe-llama3_8b_instruct-within_rc-verify (waited 31s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run verify --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify
+{"passed": true, "n_checks": 1444, "failed_checks": [], "diagnostics": {"metric_native_batched_vs_single_max_abs": 0.05508089065551758, "metric_functional_batched_vs_single_max_abs": 0.05508089065551758, "metric_abs_mean": 3.986574649810791, "route_sets_native_batched_vs_single_changed": 0}}
+2026-11-25T23:10:32Z END   p10-llamamoe-llama3_8b_instruct-within_rc-verify rc=0 (13s)
+2026-11-25T23:12:48Z START p10-llamamoe-llama3_8b_instruct-within_rc-score_zero (waited 136s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_zero
+scored 300/300
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T23:13:01Z END   p10-llamamoe-llama3_8b_instruct-within_rc-score_zero rc=0 (13s)
+2026-11-25T23:13:27Z START p10-llamamoe-llama3_8b_instruct-within_rc-score_mean (waited 26s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run score --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --mode paired --pool non_special --baseline mean_q_routed --reuse-scores results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_zero --expert-budgets 1 2 5 10 20 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_mean
+Saved complete signed means and independent neuron/expert rankings.
+2026-11-25T23:13:36Z END   p10-llamamoe-llama3_8b_instruct-within_rc-score_mean rc=0 (9s)
+2026-11-25T23:14:04Z START p10-llamamoe-llama3_8b_instruct-within_rc-validation (waited 28s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --split validation --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/validation
+2026-11-25T23:15:21Z END   p10-llamamoe-llama3_8b_instruct-within_rc-validation rc=0 (77s)
+2026-11-25T23:16:55Z START p10-llamamoe-llama3_8b_instruct-within_rc-test (waited 94s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_sva_moe_run evaluate-multi --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --split test --score-dirs results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_zero results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_mean --units neuron expert_position expert_all_positions --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/test
+2026-11-25T23:18:12Z END   p10-llamamoe-llama3_8b_instruct-within_rc-test rc=0 (77s)
+2026-11-25T23:19:35Z START p10-llamamoe-llama3_8b_instruct-within_rc-endpointB (waited 83s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run endpointB --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/score_endpointB
+endpointB done in 10s
+2026-11-25T23:19:51Z END   p10-llamamoe-llama3_8b_instruct-within_rc-endpointB rc=0 (16s)
+2026-11-25T23:28:39Z START p10-llamamoe-llama3_8b_instruct-within_rc-patch_full (waited 528s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/patch_full
+380 rows, 48640 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 48640 units in 39s
+patch done in 42s
+2026-11-25T23:29:27Z END   p10-llamamoe-llama3_8b_instruct-within_rc-patch_full rc=0 (48s)
+2026-11-25T23:29:47Z START p10-llamamoe-llama3_8b_instruct-within_rc-noise (waited 20s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_compare_run patch --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --splits discovery --max-rows 40 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/p8_noise
+40 rows, 5120 units (1 positions), 1 passes (cap 122070 units)
+pass 1/1: 5120 units in 6s
+patch done in 8s
+2026-11-25T23:30:01Z END   p10-llamamoe-llama3_8b_instruct-within_rc-noise rc=0 (14s)
+2026-11-25T23:30:21Z START p10-llamamoe-llama3_8b_instruct-within_rc-probe (waited 20s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run probe --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/p8_probe
+probe done in 3s
+2026-11-25T23:30:30Z END   p10-llamamoe-llama3_8b_instruct-within_rc-probe rc=0 (9s)
+2026-11-25T23:30:47Z START p10-llamamoe-llama3_8b_instruct-within_rc-rules (waited 17s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run rules --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/p8_rules
+D1 endpoint B: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 5.85759162902832}
+endpoint B: 12 variants in 28s
+D1 endpoint A: {'bit_identical': True, 'max_abs': 0.0, 'ref_max_abs': 5.573058128356934}
+endpoint A: 12 variants in 28s
+rules done in 58s
+2026-11-25T23:31:52Z END   p10-llamamoe-llama3_8b_instruct-within_rc-rules rc=0 (65s)
+2026-11-25T23:33:51Z START p10-llamamoe-llama3_8b_instruct-within_rc-path (waited 119s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run path --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc --sub-rows 3000 --path-variants relp relp_rw grad_rw grad --path-form both --chunk 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/p8_path
+path pairs 50/300 (20s)
+path pairs 100/300 (40s)
+path pairs 150/300 (60s)
+path pairs 200/300 (80s)
+path pairs 250/300 (100s)
+path pairs 300/300 (120s)
+path done in 120s
+2026-11-25T23:36:00Z END   p10-llamamoe-llama3_8b_instruct-within_rc-path rc=0 (129s)
+2026-11-25T23:36:47Z START p10-llamamoe-llama3_8b_instruct-within_rc-freeze (waited 47s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run freeze --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc --sub-rows 3000 --freeze-rows 50 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/p8_freeze
+freeze: 50 rows, 9600 units x 8 variants, 1 passes
+freeze pass 1/1: 9600 units in 61s
+freeze done in 62s
+2026-11-25T23:37:55Z END   p10-llamamoe-llama3_8b_instruct-within_rc-freeze rc=0 (68s)
+2026-11-25T23:39:38Z START p10-llamamoe-llama3_8b_instruct-within_rc-addback (waited 103s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p9_run addback --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/p9_addback
+25 rankings, 195 labels, 160 eligible units
+labels 56/195 (47s)
+labels 112/195 (94s)
+labels 168/195 (140s)
+labels 195/195 (163s)
+addback done in 164s
+2026-11-25T23:42:28Z END   p10-llamamoe-llama3_8b_instruct-within_rc-addback rc=0 (170s)
+2026-11-25T23:42:48Z START p10-llamamoe-llama3_8b_instruct-simple-neuron (waited 20s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task simple --verification results/relp_sva_moe/llama3_8b_instruct/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/simple/p8_neuron
+neuron: 300 rows, 755400 units x 1 variants, 4 passes
+neuron pass 1/4: 241728 units in 45s
+neuron pass 2/4: 241728 units in 44s
+neuron pass 3/4: 241728 units in 44s
+neuron pass 4/4: 30216 units in 7s
+neuron done in 155s
+2026-11-25T23:45:29Z END   p10-llamamoe-llama3_8b_instruct-simple-neuron rc=0 (161s)
+2026-11-25T23:47:11Z START p10-llamamoe-llama3_8b_instruct-nounpp-neuron (waited 102s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task nounpp --verification results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/nounpp/p8_neuron
+neuron: 300 rows, 777000 units x 1 variants, 7 passes
+neuron pass 1/7: 121730 units in 58s
+neuron pass 2/7: 121730 units in 58s
+neuron pass 3/7: 121730 units in 58s
+neuron pass 4/7: 121730 units in 58s
+neuron pass 5/7: 121730 units in 58s
+neuron pass 6/7: 121730 units in 58s
+neuron pass 7/7: 46620 units in 23s
+neuron done in 388s
+2026-11-25T23:53:48Z END   p10-llamamoe-llama3_8b_instruct-nounpp-neuron rc=0 (397s)
+2026-11-25T23:54:07Z START p10-llamamoe-llama3_8b_instruct-rc-neuron (waited 19s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/rc/p8_neuron
+neuron: 300 rows, 779100 units x 1 variants, 8 passes
+neuron pass 1/8: 103880 units in 59s
+neuron pass 2/8: 103880 units in 59s
+neuron pass 3/8: 103880 units in 59s
+neuron pass 4/8: 103880 units in 59s
+neuron pass 5/8: 103880 units in 59s
+neuron pass 6/8: 103880 units in 59s
+neuron pass 7/8: 103880 units in 59s
+neuron pass 8/8: 51940 units in 30s
+neuron done in 464s
+2026-11-26T00:01:57Z END   p10-llamamoe-llama3_8b_instruct-rc-neuron rc=0 (470s)
+2026-11-26T00:02:50Z START p10-llamamoe-llama3_8b_instruct-within_rc-neuron (waited 53s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llamamoe_engine.py --runner relp_moe_p8_run neuron --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3-8B-Instruct/snapshots/53346005fb0ef11d3b6a83b12c895cca40156b6c --manifest-dir data/relp_sva/llama3_8b_instruct_paper_v1 --task within_rc --verification results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc --sub-rows 3000 --output-dir results/relp_sva_moe/llama3_8b_instruct/paper/within_rc/p8_neuron
+neuron: 300 rows, 762300 units x 1 variants, 7 passes
+neuron pass 1/7: 121968 units in 45s
+neuron pass 2/7: 121968 units in 44s
+neuron pass 3/7: 121968 units in 44s
+neuron pass 4/7: 121968 units in 44s
+neuron pass 5/7: 121968 units in 44s
+neuron pass 6/7: 121968 units in 44s
+neuron pass 7/7: 30492 units in 12s
+neuron done in 299s
+2026-11-26T00:07:55Z END   p10-llamamoe-llama3_8b_instruct-within_rc-neuron rc=0 (305s)

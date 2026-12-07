@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-25T16:33:26.402284+00:00",
+  "command": [
+    "scripts/relp_moe_p10_nocf_run.py",
+    "scan",
+    "--model",
+    "olmoe",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654",
+    "--chunk",
+    "50"
+  ],
+  "script_sha256": "e86ab740273453901f1d9e915cd301e3de6690c3f5d515d77984b4f41fc68b71",
+  "status": "complete",
+  "seconds": 43.647478342056274,
+  "rows": 3000,
+  "selection": {
+    "code": {
+      "candidates": 1000,
+      "top1": 529,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    },
+    "en": {
+      "candidates": 1000,
+      "top1": 369,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    },
+    "de": {
+      "candidates": 1000,
+      "top1": 492,
+      "rule": "top-1",
+      "discovery": 100,
+      "calibration": 60,
+      "test": 60
+    }
+  },
+  "metric": "centred logit: logit(target) - mean_v logit(v), final position"
+}

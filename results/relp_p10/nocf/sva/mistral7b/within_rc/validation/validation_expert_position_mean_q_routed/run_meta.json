@@ -1,0 +1,130 @@
+{
+  "utc": "2026-11-24T11:26:17.761113+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_sva_moe_run.py",
+    "evaluate-multi",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "--manifest-dir",
+    "data/relp_sva/mistral7b_paper_v1",
+    "--task",
+    "within_rc",
+    "--verification",
+    "results/relp_sva_moe/mistral7b/paper/within_rc/verify/verification.json",
+    "--split",
+    "validation",
+    "--score-dirs",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/score_unpaired_zero",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/score_unpaired_mean",
+    "--units",
+    "neuron",
+    "expert_position",
+    "expert_all_positions",
+    "--output-dir",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/validation"
+  ],
+  "task": "within_rc",
+  "manifest_sha256": "8efddb3b998a3a8c316040068ebf306cf64b8ca9bc18bee749cf283a0f7a497c",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--mistralai--Mistral-7B-v0.1/snapshots/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_dense_stream.DenseStreamRelP (layer streaming; dense MLP = one expert of weight 1)",
+    "native_reference": "transformers eager attention + dense MLP (Qwen3DecoderLayer / MistralDecoderLayer)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "cf25cdf4719f181d1d1d371973285d9afe9afde0d0c6a6fd48de857555ce1e0d"
+      },
+      "generation_config.json": {
+        "sha256": "afcf2a1da583dbeb66bb367a759713901e23ce19ed83ed8f5a21b0e877addd5b"
+      },
+      "model-00001-of-00002.safetensors": {
+        "size": 9942981696,
+        "mtime_ns": 1794989145876357698
+      },
+      "model-00002-of-00002.safetensors": {
+        "size": 4540516344,
+        "mtime_ns": 1794989141458590067
+      },
+      "model.safetensors.index.json": {
+        "sha256": "c94ab46aaf5fcca44720c10bcc498c1b0d9759d47534a396e3512edc451ebd06"
+      },
+      "pytorch_model.bin.index.json": {
+        "sha256": "f2d239108d89fb1568b9041e23f8526879c3fd500f65ac8d7c3204b270b648ef"
+      },
+      "special_tokens_map.json": {
+        "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+      },
+      "tokenizer.json": {
+        "sha256": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720"
+      },
+      "tokenizer.model": {
+        "size": 493443,
+        "mtime_ns": 1794089243472024529
+      },
+      "tokenizer_config.json": {
+        "sha256": "ddb008229511e51607002ffe28925001c4a9ca4177dc4de3a655d085cc610b99"
+      }
+    },
+    "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416"
+  },
+  "model_revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+  "source_revision": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7",
+  "script_sha256": "59d0d622c15bc4d71c035f2e8aa1258c6c1fe05018021e233dcb8285e37ed981",
+  "status": "complete",
+  "verification_sha256": "1f83455abcc4ffc210876257120871268ab83bae8727b23b8ea150e090360cda",
+  "split": "validation",
+  "unit": "expert_position",
+  "score_dir": "results/relp_p10/nocf/sva/mistral7b/within_rc/score_unpaired_mean",
+  "selection_plan": {
+    "mode": "unpaired",
+    "endpoint": "A",
+    "pool": "non_special",
+    "baseline": "mean_q_routed",
+    "neuron_budgets": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "expert_budgets": [
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "random_seeds": [
+      101,
+      102,
+      103
+    ],
+    "ranking": "abs(mean(signed score))",
+    "expert_aggregation": "sum over all neurons before ranking",
+    "mean_baseline": "E[q | expert selected], per layer-position-expert on calibration A only; applied to live-routed experts",
+    "discovery_sha256": "df1141cf2c7dc906bba7ec08d391f553bfd3e245568d8570dd67e906c1bf45f7",
+    "n_discovery": 300,
+    "aggregate_sha256": "f6c777cfeb67770d6b208a2113eb36d79bad7d127d8f59a77b1830791319f5f6"
+  },
+  "n": 40,
+  "batched_with": [
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/validation/validation_neuron_zero",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/validation/validation_expert_position_zero",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/validation/validation_expert_all_positions_zero",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/validation/validation_neuron_mean_q_routed",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/validation/validation_expert_position_mean_q_routed",
+    "results/relp_p10/nocf/sva/mistral7b/within_rc/validation/validation_expert_all_positions_mean_q_routed"
+  ],
+  "evaluation": "streamed HF-exact functional forward after native acceptance; downstream natural routing; no rerouting/renormalization at patched q",
+  "normalization": "ratio of means; keep=faithfulness, remove=remaining(completeness), noise=lost paired difference, denoise=recovery"
+}

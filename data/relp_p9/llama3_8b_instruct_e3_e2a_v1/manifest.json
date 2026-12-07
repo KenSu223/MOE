@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "NousResearch/Meta-Llama-3-8B-Instruct",
+    "revision": "53346005fb0ef11d3b6a83b12c895cca40156b6c",
+    "tokenizer_files": [
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "61f3de03a16ca8046b05dc777bce72717022bc8522152eee61a69072272ef54b",
+      "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+      "tokenizer.json": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+      "tokenizer_config.json": "da0e3a7cce6e4d787e85eb1c24d548420e0d7fe2c7a214e192795c46e40d75bb"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "61f3de03a16ca8046b05dc777bce72717022bc8522152eee61a69072272ef54b",
+    "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+    "tokenizer.json": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+    "tokenizer_config.json": "da0e3a7cce6e4d787e85eb1c24d548420e0d7fe2c7a214e192795c46e40d75bb"
+  },
+  "source_revision": "data/relp_p9/llama3_8b_instruct_scan/pairs_e3_e2a.parquet + data/relp_p9/llama3_8b_instruct_scan/case_sets_e3_e2a.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "e3_e2a": {
+      "task": "e3_e2a",
+      "files_sha256": {
+        "discovery": "f7b24af838be786631941dd368c17261419581505405a7e35199912b6065fa91",
+        "calibration": "0c6b66bdb8e2c395dcfdffac70b37bf033224681114f5ae7e2ae6fdb803eb787",
+        "validation": "4ed022fa18c8255daea25a9440844e78b2d769f32120e96f5e76e06e417d7ea2",
+        "test": "01dbd2ef6f3ae062a66df9126b55f64634eafe506533af1eac22d223f6af3323"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 110,
+          "groups": 55,
+          "pairs": 55,
+          "lengths": {
+            "15": 6,
+            "16": 20,
+            "17": 16,
+            "18": 14,
+            "19": 14,
+            "20": 18,
+            "21": 8,
+            "22": 4,
+            "23": 4,
+            "26": 2,
+            "27": 2,
+            "31": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.49,
+            "max": 3
+          },
+          "cases": {
+            "names|o1": 2,
+            "objects|o1": 84,
+            "objects|o2": 24
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 15,
+          "pairs": 15,
+          "lengths": {
+            "15": 4,
+            "16": 4,
+            "17": 4,
+            "18": 4,
+            "19": 6,
+            "20": 2,
+            "21": 4,
+            "24": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.53,
+            "max": 3
+          },
+          "cases": {
+            "objects|o1": 18,
+            "objects|o2": 12
+          }
+        },
+        "validation": {
+          "rows": 60,
+          "groups": 30,
+          "pairs": 30,
+          "lengths": {
+            "15": 2,
+            "16": 14,
+            "17": 8,
+            "18": 2,
+            "19": 12,
+            "20": 6,
+            "21": 6,
+            "22": 6,
+            "23": 2,
+            "32": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.53,
+            "max": 3
+          },
+          "cases": {
+            "names|o1": 2,
+            "objects|o1": 30,
+            "objects|o2": 28
+          }
+        },
+        "test": {
+          "rows": 60,
+          "groups": 30,
+          "pairs": 30,
+          "lengths": {
+            "15": 2,
+            "16": 20,
+            "17": 6,
+            "18": 8,
+            "19": 4,
+            "20": 4,
+            "21": 4,
+            "22": 4,
+            "25": 4,
+            "26": 2,
+            "30": 2
+          },
+          "positions_first_change_to_final": {
+            "mean": 2.63,
+            "max": 4
+          },
+          "cases": {
+            "names|o1": 6,
+            "objects|o1": 34,
+            "objects|o2": 20
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/relp_p9/llama3_8b_instruct_scan/pairs_e3_e2a.parquet",
+        "case_sets": "data/relp_p9/llama3_8b_instruct_scan/case_sets_e3_e2a.json",
+        "source_sha256": {
+          "pairs_e3_e2a.parquet": "dde32513e42386ba5f4b97f221cfab7f498ffaa38314d6398d7e1b3e8d2dd503",
+          "case_sets_e3_e2a.json": "d689376b4827396b2d6769b600a4be91c177055b88ad5e49d6fab7641b6dbb5e"
+        },
+        "case_set_pairs": {
+          "discovery": 55,
+          "validation": 75
+        }
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true,
+      "scan_funnel": {
+        "pool_pairs": 648,
+        "pool_items": 648,
+        "structural_ok_pairs": 648,
+        "structural_reasons": {
+          "ok": 648
+        },
+        "margin_pairs": 575,
+        "items_pass_margin": 575,
+        "assoc_strata_items": {
+          "reverse": 346,
+          "neutral": 153,
+          "one-sided": 113,
+          "associative": 36
+        },
+        "items_pass_used": 130,
+        "selected_pairs": {
+          "discovery": 55,
+          "validation": 75
+        },
+        "selected_preferred_pairs": 75,
+        "margin_rate_pairs": 0.8873,
+        "top1_rate_selected": 0.3,
+        "small_validation": false,
+        "priority": [
+          "preferred",
+          "is_core",
+          "n_pass_dialE",
+          "both_fams",
+          "rank"
+        ],
+        "probe_R": {
+          "R": [
+            "v1",
+            "v2"
+          ],
+          "frac_ge1": {
+            "v1": 0.321830985915493,
+            "v2": 0.5161971830985915
+          },
+          "n_keys": 710,
+          "flag_none_responds": false
+        }
+      },
+      "scan_dir": "data/relp_p9/llama3_8b_instruct_scan",
+      "builder": "scripts/relp_p10_llamamoe_p9prep.py (relp_moe_p9_prepare's OLMoE path, rebound to this model)"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+2026-11-24T03:51:27Z START p10-llama-xcheck-selftest (waited 178s): /home/ubuntu/ext/TransluceAI_circuits/.venv/bin/python scripts/relp_p10_llama_xcheck.py selftest --task simple --rows 6
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:04<00:12,  4.02s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:08<00:09,  4.56s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:13<00:04,  4.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.30s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.75s/it]
+You're using a PreTrainedTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+{
+ "rows": 6,
+ "task": "simple",
+ "seconds_per_alpha": 3.6,
+ "seconds_batched": 0.4,
+ "mlp_0": {
+  "sum_per_alpha": 56.98149871826172,
+  "sum_batched": 58.34784698486328,
+  "sum_released": 4.406113147735596,
+  "max_abs_diff_batched": 0.1423184871673584,
+  "max_abs": 3.6701719760894775,
+  "rel_l2_batched": 0.029585253447294235
+ },
+ "mlp_15": {
+  "sum_per_alpha": 2.8483214378356934,
+  "sum_batched": 2.8524374961853027,
+  "sum_released": 1.982003092765808,
+  "max_abs_diff_batched": 0.0016674026846885681,
+  "max_abs": 0.2028522491455078,
+  "rel_l2_batched": 0.009435378015041351
+ },
+ "mlp_31": {
+  "sum_per_alpha": 19.821521759033203,
+  "sum_batched": 19.828332901000977,
+  "sum_released": 15.058317184448242,
+  "max_abs_diff_batched": 0.0013000965118408203,
+  "max_abs": 1.1021790504455566,
+  "rel_l2_batched": 0.0008464275160804391
+ },
+ "total_effect": 9.791666984558105
+}
+2026-11-24T03:51:56Z END   p10-llama-xcheck-selftest rc=0 (29s)

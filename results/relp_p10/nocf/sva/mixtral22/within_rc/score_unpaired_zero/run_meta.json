@@ -1,0 +1,304 @@
+{
+  "utc": "2026-11-24T08:09:53.683138+00:00",
+  "command": [
+    "scripts/relp_sva_moe_run.py",
+    "score",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2",
+    "--manifest-dir",
+    "data/relp_sva/mixtral22_paper_v1",
+    "--task",
+    "within_rc",
+    "--verification",
+    "results/relp_sva_moe/mixtral22/paper/within_rc/verify/verification.json",
+    "--mode",
+    "unpaired",
+    "--pool",
+    "non_special",
+    "--baseline",
+    "zero",
+    "--output-dir",
+    "results/relp_p10/nocf/sva/mixtral22/within_rc/score_unpaired_zero"
+  ],
+  "task": "within_rc",
+  "manifest_sha256": "5ec2ff6ec7c890aa8078fe27ada7ca72bbab5c0977bc098dae8baaf9d186bbe6",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x22B-v0.1/snapshots/e1cd34ff1747406fb2277635ed25242803009bc2",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_stream.StreamRelP (layer streaming)",
+    "native_reference": "transformers eager attention + eager experts (HF reference loop)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "289373ddfa7e553901931368a57ddf21b0065662cbaf7591e14f486d828e628e"
+      },
+      "generation_config.json": {
+        "sha256": "d90538450467bfd74379882931354f442370a98602d55f215039d59aa78570b7"
+      },
+      "model-00001-of-00059.safetensors": {
+        "size": 4998663696,
+        "mtime_ns": 1794986958279540886
+      },
+      "model-00002-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794986962694303727
+      },
+      "model-00003-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794986936621691964
+      },
+      "model-00004-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794986940392492706
+      },
+      "model-00005-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794986940335495717
+      },
+      "model-00006-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794986953058822479
+      },
+      "model-00007-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794987624598338825
+      },
+      "model-00008-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794986952974827009
+      },
+      "model-00009-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794987008908862929
+      },
+      "model-00010-of-00059.safetensors": {
+        "size": 4806799120,
+        "mtime_ns": 1794987012742660321
+      },
+      "model-00011-of-00059.safetensors": {
+        "size": 4806799136,
+        "mtime_ns": 1794987008571880738
+      },
+      "model-00012-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987007318946953
+      },
+      "model-00013-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987025596980579
+      },
+      "model-00014-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987027043904040
+      },
+      "model-00015-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987028017852520
+      },
+      "model-00016-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987091065521100
+      },
+      "model-00017-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987665882156579
+      },
+      "model-00018-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987038844280237
+      },
+      "model-00019-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987046161893699
+      },
+      "model-00020-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987067181783076
+      },
+      "model-00021-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987081290037564
+      },
+      "model-00022-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987892335234666
+      },
+      "model-00023-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987091776483538
+      },
+      "model-00024-of-00059.safetensors": {
+        "size": 4932529864,
+        "mtime_ns": 1794987104384817604
+      },
+      "model-00025-of-00059.safetensors": {
+        "size": 4995542848,
+        "mtime_ns": 1794987137160086619
+      },
+      "model-00026-of-00059.safetensors": {
+        "size": 4995542848,
+        "mtime_ns": 1794987978439699732
+      },
+      "model-00027-of-00059.safetensors": {
+        "size": 4932628288,
+        "mtime_ns": 1794987906631480376
+      },
+      "model-00028-of-00059.safetensors": {
+        "size": 4806774344,
+        "mtime_ns": 1794987150174399552
+      },
+      "model-00029-of-00059.safetensors": {
+        "size": 4806799144,
+        "mtime_ns": 1794987279361578365
+      },
+      "model-00030-of-00059.safetensors": {
+        "size": 4806799144,
+        "mtime_ns": 1794987993835889518
+      },
+      "model-00031-of-00059.safetensors": {
+        "size": 4806799144,
+        "mtime_ns": 1794987160463856334
+      },
+      "model-00032-of-00059.safetensors": {
+        "size": 4806799144,
+        "mtime_ns": 1794987176700998635
+      },
+      "model-00033-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988044037250630
+      },
+      "model-00034-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794987284311317193
+      },
+      "model-00035-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988159808158954
+      },
+      "model-00036-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988009002093572
+      },
+      "model-00037-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988014993779119
+      },
+      "model-00038-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988894162585855
+      },
+      "model-00039-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988035175717199
+      },
+      "model-00040-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988843777233035
+      },
+      "model-00041-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988900587248331
+      },
+      "model-00042-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988053249765600
+      },
+      "model-00043-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988060034408166
+      },
+      "model-00044-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988689530336807
+      },
+      "model-00045-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988081978250778
+      },
+      "model-00046-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988091359756159
+      },
+      "model-00047-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988091928726182
+      },
+      "model-00048-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988101843203839
+      },
+      "model-00049-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988111461697435
+      },
+      "model-00050-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988122481117551
+      },
+      "model-00051-of-00059.safetensors": {
+        "size": 4806799152,
+        "mtime_ns": 1794988132153608886
+      },
+      "model-00052-of-00059.safetensors": {
+        "size": 4932529864,
+        "mtime_ns": 1794988140857153097
+      },
+      "model-00053-of-00059.safetensors": {
+        "size": 4995542848,
+        "mtime_ns": 1794988633870262128
+      },
+      "model-00054-of-00059.safetensors": {
+        "size": 4995542848,
+        "mtime_ns": 1794988162011042974
+      },
+      "model-00055-of-00059.safetensors": {
+        "size": 4932628288,
+        "mtime_ns": 1794988171930520914
+      },
+      "model-00056-of-00059.safetensors": {
+        "size": 4806774344,
+        "mtime_ns": 1794988263678693760
+      },
+      "model-00057-of-00059.safetensors": {
+        "size": 4806799144,
+        "mtime_ns": 1794988186622748034
+      },
+      "model-00058-of-00059.safetensors": {
+        "size": 4806799144,
+        "mtime_ns": 1794989062888721404
+      },
+      "model-00059-of-00059.safetensors": {
+        "size": 997233472,
+        "mtime_ns": 1794988202885892750
+      },
+      "model.safetensors.index.json": {
+        "sha256": "683424152c6867fc6d0ba639519dbadf1878e4c1e223af10b9645dba18c6a390"
+      },
+      "special_tokens_map.json": {
+        "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+      },
+      "tokenizer.json": {
+        "sha256": "11c08db21487c885d8c792180f0be237f6a261b89a46f128a6a80a3aa4bd1720"
+      },
+      "tokenizer.model": {
+        "size": 493443,
+        "mtime_ns": 1794089243472024529
+      },
+      "tokenizer_config.json": {
+        "sha256": "ddb008229511e51607002ffe28925001c4a9ca4177dc4de3a655d085cc610b99"
+      }
+    }
+  },
+  "model_revision": "e1cd34ff1747406fb2277635ed25242803009bc2",
+  "source_revision": "2d215d4ba016ba8602b69d71fc0f1ad139a427b7",
+  "script_sha256": "59d0d622c15bc4d71c035f2e8aa1258c6c1fe05018021e233dcb8285e37ed981",
+  "status": "complete",
+  "verification_sha256": "22b2526fe190dcec26d78f4e2742fa7170358913782ce0f76bd2b53d6deabd33",
+  "selection_plan_sha256": "2323487b75e8d6c475908799557ec5d813da79baf46c704d821772f2bdf23ae9"
+}

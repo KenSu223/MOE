@@ -1,0 +1,409 @@
+2026-11-24T09:20:01Z START p10-methods-igact02-qwen3_4b-simple (waited 76s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_igact_l02
+ig_activations_sel: endpoint records (1s)
+ig_activations_sel: pairs 40/40 (9s)
+igact done in 9s; completeness {'grad_rw_B': {'pearson': 0.8377249896138373, 'sum_ratio': 1.011160969734192}, 'grad_rw_A': {'pearson': 0.8375898122232736, 'sum_ratio': 1.012802004814148}, 'relp_B': {'pearson': 0.9087157927440553, 'sum_ratio': 0.08830422908067703}, 'relp_A': {'pearson': 0.9096147913733772, 'sum_ratio': 0.08980907499790192}}
+2026-11-24T09:20:21Z END   p10-methods-igact02-qwen3_4b-simple rc=0 (20s)
+2026-11-24T09:22:09Z START p10-methods-x8-qwen3_4b-simple (waited 108s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 6s (320 rows, route mismatches 0)
+2026-11-24T09:22:27Z END   p10-methods-x8-qwen3_4b-simple rc=0 (18s)
+2026-11-24T09:23:00Z START p10-methods-igact02-qwen3_4b-nounpp (waited 33s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_igact_l02
+ig_activations_sel: endpoint records (0s)
+ig_activations_sel: pairs 40/40 (9s)
+igact done in 9s; completeness {'grad_rw_B': {'pearson': 0.909599561370679, 'sum_ratio': 0.9298543334007263}, 'grad_rw_A': {'pearson': 0.9105037938389381, 'sum_ratio': 0.9480925798416138}, 'relp_B': {'pearson': 0.9283700214707887, 'sum_ratio': 0.11594682186841965}, 'relp_A': {'pearson': 0.9255407337009957, 'sum_ratio': 0.11987129598855972}}
+2026-11-24T09:23:18Z END   p10-methods-igact02-qwen3_4b-nounpp rc=0 (18s)
+2026-11-24T09:24:19Z START p10-methods-x8-qwen3_4b-nounpp (waited 61s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:24:26Z END   p10-methods-x8-qwen3_4b-nounpp rc=0 (7s)
+2026-11-24T09:25:15Z START p10-methods-igact02-qwen3_4b-rc (waited 49s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_igact_l02
+ig_activations_sel: endpoint records (0s)
+ig_activations_sel: pairs 40/40 (10s)
+igact done in 10s; completeness {'grad_rw_B': {'pearson': 0.9654774416813984, 'sum_ratio': 0.9404367208480835}, 'grad_rw_A': {'pearson': 0.9654497362835306, 'sum_ratio': 0.9447973370552063}, 'relp_B': {'pearson': 0.9057080996461192, 'sum_ratio': 0.13730384409427643}, 'relp_A': {'pearson': 0.9086778282763092, 'sum_ratio': 0.14153894782066345}}
+2026-11-24T09:25:30Z END   p10-methods-igact02-qwen3_4b-rc rc=0 (15s)
+2026-11-24T09:26:13Z START p10-methods-x8-qwen3_4b-rc (waited 43s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:26:20Z END   p10-methods-x8-qwen3_4b-rc rc=0 (7s)
+2026-11-24T09:27:02Z START p10-methods-igact02-qwen3_4b-within_rc (waited 42s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 40 --layers 0 1 2 --steps 10 --variants grad_rw relp --chunk 40 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_igact_l02
+ig_activations_sel: endpoint records (0s)
+ig_activations_sel: pairs 40/40 (9s)
+igact done in 9s; completeness {'grad_rw_B': {'pearson': 0.9751277126169311, 'sum_ratio': 1.0177518129348755}, 'grad_rw_A': {'pearson': 0.9748819173679664, 'sum_ratio': 1.0223811864852905}, 'relp_B': {'pearson': 0.943415805966185, 'sum_ratio': 0.08680325001478195}, 'relp_A': {'pearson': 0.9479817782916762, 'sum_ratio': 0.08907503634691238}}
+2026-11-24T09:27:16Z END   p10-methods-igact02-qwen3_4b-within_rc rc=0 (14s)
+2026-11-24T09:27:25Z START p10-methods-x8-qwen3_4b-within_rc (waited 9s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py x8 --pairs 40 --layers 0 1 2 --max-exact 10 --perms 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_x8
+x8: units per pair min 3 max 3
+x8: 320 subset rows (40 pairs exact, 0 sampled)
+subset_margins: 320 rows in 1 groups
+x8 done in 2s (320 rows, route mismatches 0)
+2026-11-24T09:27:32Z END   p10-methods-x8-qwen3_4b-within_rc rc=0 (7s)
+2026-11-24T12:09:11Z START p10-methods-igact10-qwen3_4b-simple (waited 558s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_igact10
+ig_activations_sel: endpoint records (6s)
+ig_activations_sel: pairs 20/100 (17s)
+ig_activations_sel: pairs 40/100 (28s)
+ig_activations_sel: pairs 60/100 (39s)
+ig_activations_sel: pairs 80/100 (49s)
+ig_activations_sel: pairs 100/100 (60s)
+igact done in 61s; completeness {'grad_rw_B': {'pearson': 0.8828556879531541, 'sum_ratio': 0.9759848117828369}, 'grad_rw_A': {'pearson': 0.8864057443590825, 'sum_ratio': 1.0377253293991089}, 'relp_B': {'pearson': 0.529032233745842, 'sum_ratio': 0.5500351786613464}, 'relp_A': {'pearson': 0.5297170523233705, 'sum_ratio': 0.5690755248069763}}
+2026-11-24T12:10:27Z END   p10-methods-igact10-qwen3_4b-simple rc=0 (76s)
+2026-11-24T12:23:28Z START p10-methods-igact10-qwen3_4b-nounpp (waited 781s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_igact10
+ig_activations_sel: endpoint records (6s)
+ig_activations_sel: pairs 20/100 (30s)
+ig_activations_sel: pairs 40/100 (53s)
+ig_activations_sel: pairs 60/100 (77s)
+ig_activations_sel: pairs 80/100 (100s)
+ig_activations_sel: pairs 100/100 (124s)
+igact done in 125s; completeness {'grad_rw_B': {'pearson': 0.9479305727830187, 'sum_ratio': 0.9629282355308533}, 'grad_rw_A': {'pearson': 0.9486846634258376, 'sum_ratio': 1.0044811964035034}, 'relp_B': {'pearson': 0.5696289569778309, 'sum_ratio': 0.524298906326294}, 'relp_A': {'pearson': 0.5713864410275191, 'sum_ratio': 0.5396167039871216}}
+2026-11-24T12:25:48Z END   p10-methods-igact10-qwen3_4b-nounpp rc=0 (140s)
+2026-11-24T12:29:11Z START p10-methods-igact10-qwen3_4b-rc (waited 203s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_igact10
+ig_activations_sel: endpoint records (6s)
+ig_activations_sel: pairs 20/100 (33s)
+ig_activations_sel: pairs 40/100 (61s)
+ig_activations_sel: pairs 60/100 (88s)
+ig_activations_sel: pairs 80/100 (115s)
+ig_activations_sel: pairs 100/100 (142s)
+igact done in 143s; completeness {'grad_rw_B': {'pearson': 0.9872092068624206, 'sum_ratio': 0.9753998517990112}, 'grad_rw_A': {'pearson': 0.9872858097050173, 'sum_ratio': 1.0054610967636108}, 'relp_B': {'pearson': 0.6415671867020172, 'sum_ratio': 0.5483231544494629}, 'relp_A': {'pearson': 0.643663855720602, 'sum_ratio': 0.5624343156814575}}
+2026-11-24T12:31:49Z END   p10-methods-igact10-qwen3_4b-rc rc=0 (158s)
+2026-11-24T12:35:49Z START p10-methods-igact10-qwen3_4b-within_rc (waited 240s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py igact --pairs 100 --steps 10 --variants grad_rw relp --neurons --chunk 20 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_igact10
+ig_activations_sel: endpoint records (6s)
+ig_activations_sel: pairs 20/100 (29s)
+ig_activations_sel: pairs 40/100 (53s)
+ig_activations_sel: pairs 60/100 (76s)
+ig_activations_sel: pairs 80/100 (99s)
+ig_activations_sel: pairs 100/100 (123s)
+igact done in 124s; completeness {'grad_rw_B': {'pearson': 0.9788246399048771, 'sum_ratio': 0.9965497255325317}, 'grad_rw_A': {'pearson': 0.9791758188626632, 'sum_ratio': 1.0380629301071167}, 'relp_B': {'pearson': 0.5546837734470633, 'sum_ratio': 0.5183712840080261}, 'relp_A': {'pearson': 0.5559344545752425, 'sum_ratio': 0.5307871699333191}}
+2026-11-24T12:38:08Z END   p10-methods-igact10-qwen3_4b-within_rc rc=0 (139s)
+2026-11-24T17:14:41Z START p10-methods-addback-qwen3_4b-simple (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_addback
+13 rankings, 97 labels, 72 eligible units
+labels 97/97 (33s)
+addback done in 33s
+2026-11-24T17:15:20Z END   p10-methods-addback-qwen3_4b-simple rc=0 (39s)
+2026-11-24T17:15:20Z START p10-methods-addback-qwen3_4b-nounpp (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_addback
+13 rankings, 113 labels, 180 eligible units
+labels 101/113 (54s)
+labels 113/113 (62s)
+addback done in 62s
+2026-11-24T17:16:28Z END   p10-methods-addback-qwen3_4b-nounpp rc=0 (68s)
+2026-11-24T17:16:28Z START p10-methods-addback-qwen3_4b-rc (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_addback
+13 rankings, 129 labels, 216 eligible units
+labels 84/129 (50s)
+labels 129/129 (77s)
+addback done in 77s
+2026-11-24T17:17:50Z END   p10-methods-addback-qwen3_4b-rc rc=0 (82s)
+2026-11-24T17:17:50Z START p10-methods-addback-qwen3_4b-within_rc (waited 0s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores grad=p8_rules/scores_B.npz:grad path_relp=p8_path/scores_path.npz:relp path_grad=p8_path/scores_path.npz:grad ig_inputs_std=p8_path/scores_path_std.npz:grad_rw igact10=p10_igact10/scores_igact.npz:grad_rw_B igact10A=p10_igact10/scores_igact.npz:grad_rw_A hybrid10=p10_igact10/scores_igact.npz:relp_B --rankings relp relp_signed ig_signed exact_signed grad_signed path_relp_signed path_grad_signed ig_inputs_std_signed igact10 igact10_signed igact10A_signed hybrid10 hybrid10_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_addback
+13 rankings, 113 labels, 180 eligible units
+labels 101/113 (54s)
+labels 113/113 (61s)
+addback done in 62s
+2026-11-24T17:18:58Z END   p10-methods-addback-qwen3_4b-within_rc rc=0 (68s)
+2026-11-24T22:12:35Z START p10-methods-neurons-qwen3_4b-simple (waited 257s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_neurons
+neurons: pairs 100/300 (9s)
+neurons: pairs 200/300 (18s)
+neurons: pairs 300/300 (27s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999652928240379, 'max_abs_diff': 0.0062066130340099335, 'ref_max_abs': 0.8879553079605103}
+2026-11-24T22:13:08Z END   p10-methods-neurons-qwen3_4b-simple rc=0 (33s)
+2026-11-24T22:18:17Z START p10-methods-naddback-qwen3_4b-simple (waited 309s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_naddback
+naddback: 10 rankings, 130 labels, 700416 eligible neurons, 80 held-out rows
+labels 130/130 (47s)
+2026-11-24T22:19:10Z END   p10-methods-naddback-qwen3_4b-simple rc=0 (53s)
+2026-11-24T22:24:38Z START p10-methods-neurons-qwen3_4b-nounpp (waited 328s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_neurons
+neurons: pairs 100/300 (15s)
+neurons: pairs 200/300 (30s)
+neurons: pairs 300/300 (45s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999999868537256, 'max_abs_diff': 4.476308822631836e-05, 'ref_max_abs': 0.6791954636573792}
+2026-11-24T22:25:29Z END   p10-methods-neurons-qwen3_4b-nounpp rc=0 (51s)
+2026-11-24T22:29:18Z START p10-methods-naddback-qwen3_4b-nounpp (waited 229s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_naddback
+naddback: 10 rankings, 130 labels, 1751040 eligible neurons, 80 held-out rows
+labels 101/130 (59s)
+labels 130/130 (77s)
+2026-11-24T22:30:40Z END   p10-methods-naddback-qwen3_4b-nounpp rc=0 (82s)
+2026-11-24T22:36:32Z START p10-methods-neurons-qwen3_4b-rc (waited 352s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_neurons
+neurons: pairs 100/300 (17s)
+neurons: pairs 200/300 (34s)
+neurons: pairs 300/300 (51s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.999996292163741, 'max_abs_diff': 0.001206340384669602, 'ref_max_abs': 0.6342106461524963}
+2026-11-24T22:37:30Z END   p10-methods-neurons-qwen3_4b-rc rc=0 (58s)
+2026-11-24T22:42:00Z START p10-methods-naddback-qwen3_4b-rc (waited 270s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_naddback
+naddback: 10 rankings, 130 labels, 2101248 eligible neurons, 80 held-out rows
+labels 84/130 (55s)
+labels 130/130 (84s)
+2026-11-24T22:43:30Z END   p10-methods-naddback-qwen3_4b-rc rc=0 (90s)
+2026-11-24T22:49:52Z START p10-methods-neurons-qwen3_4b-within_rc (waited 382s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py neurons --pairs 0 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_neurons
+neurons: pairs 100/300 (15s)
+neurons: pairs 200/300 (30s)
+neurons: pairs 300/300 (45s)
+check vs Phase-7 endpoint-B aggregate: {'relp_B_vs_phase7_endpointB_pearson': 0.9999999863641169, 'max_abs_diff': 5.576014518737793e-05, 'ref_max_abs': 0.7589783668518066}
+2026-11-24T22:50:43Z END   p10-methods-neurons-qwen3_4b-within_rc rc=0 (51s)
+2026-11-24T22:59:41Z START p10-methods-naddback-qwen3_4b-within_rc (waited 538s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py naddback --igact-sub p10_igact10 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_naddback
+naddback: 10 rankings, 130 labels, 1751040 eligible neurons, 80 held-out rows
+labels 101/130 (60s)
+labels 130/130 (77s)
+2026-11-24T23:01:10Z END   p10-methods-naddback-qwen3_4b-within_rc rc=0 (89s)
+2026-11-25T11:55:05Z START p10-methods-r3neurons-qwen3_4b-l_bind (waited 1493s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py neurons --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3_4b/l_bind --chunk 30 --group-batch 4
+neurons: groups 1/1 (141s)
+neurons done (141s)
+2026-11-25T11:57:29Z END   p10-methods-r3neurons-qwen3_4b-l_bind rc=0 (144s)
+2026-11-25T12:43:54Z START p10-methods-r3naddback-qwen3_4b-l_bind (waited 2785s): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py naddback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3_4b/l_bind --bucket-batch 4
+naddback: 6 rankings, 90 labels, 700416 eligible neurons (5s)
+labels 40/90 (78s)
+labels 80/90 (156s)
+labels 90/90 (175s)
+naddback done (176s)
+2026-11-25T12:46:54Z END   p10-methods-r3naddback-qwen3_4b-l_bind rc=0 (180s)
+2026-11-25T23:42:28Z START p10lo-methods-cfrules-qwen3_4b-simple (waited 517s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_cfrules
+cfrules: pairs 300/300 (14s)
+2026-11-25T23:42:48Z END   p10lo-methods-cfrules-qwen3_4b-simple rc=0 (20s)
+2026-11-25T23:53:48Z START p10lo-methods-path-qwen3_4b-simple (waited 660s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_path
+path: pairs 100/300 (5s)
+path: pairs 200/300 (9s)
+path: pairs 300/300 (14s)
+2026-11-25T23:54:07Z END   p10lo-methods-path-qwen3_4b-simple rc=0 (19s)
+2026-11-26T00:01:57Z START p10lo-methods-repair-qwen3_4b-simple (waited 470s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_sva_moe/qwen3_4b/paper/simple/p10_repair
+21 rankings, 145 labels, 72 eligible units
+labels 145/145 (47s)
+addback done in 48s
+2026-11-26T00:02:50Z END   p10lo-methods-repair-qwen3_4b-simple rc=0 (53s)
+2026-11-26T00:07:55Z START p10lo-methods-cfrules-qwen3_4b-nounpp (waited 305s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_cfrules
+cfrules: pairs 300/300 (17s)
+2026-11-26T00:08:18Z END   p10lo-methods-cfrules-qwen3_4b-nounpp rc=0 (23s)
+2026-11-26T00:17:45Z START p10lo-methods-path-qwen3_4b-nounpp (waited 567s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_path
+path: pairs 100/300 (9s)
+path: pairs 200/300 (17s)
+path: pairs 300/300 (26s)
+2026-11-26T00:18:16Z END   p10lo-methods-path-qwen3_4b-nounpp rc=0 (31s)
+2026-11-26T00:18:29Z START p10lo-methods-repair-qwen3_4b-nounpp (waited 13s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task nounpp --verification results/relp_sva_moe/qwen3_4b/paper/nounpp/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/nounpp --output-dir results/relp_sva_moe/qwen3_4b/paper/nounpp/p10_repair
+21 rankings, 169 labels, 180 eligible units
+labels 101/169 (54s)
+labels 169/169 (91s)
+addback done in 91s
+2026-11-26T00:20:06Z END   p10lo-methods-repair-qwen3_4b-nounpp rc=0 (97s)
+2026-11-26T00:20:22Z START p10lo-methods-cfrules-qwen3_4b-rc (waited 16s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_cfrules
+cfrules: pairs 300/300 (20s)
+2026-11-26T00:20:48Z END   p10lo-methods-cfrules-qwen3_4b-rc rc=0 (26s)
+2026-11-26T00:21:03Z START p10lo-methods-path-qwen3_4b-rc (waited 15s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_path
+path: pairs 100/300 (10s)
+path: pairs 200/300 (20s)
+path: pairs 300/300 (30s)
+2026-11-26T00:21:38Z END   p10lo-methods-path-qwen3_4b-rc rc=0 (35s)
+2026-11-26T00:21:59Z START p10lo-methods-repair-qwen3_4b-rc (waited 21s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task rc --verification results/relp_sva_moe/qwen3_4b/paper/rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/rc --output-dir results/relp_sva_moe/qwen3_4b/paper/rc/p10_repair
+21 rankings, 193 labels, 216 eligible units
+labels 84/193 (51s)
+labels 168/193 (100s)
+labels 193/193 (116s)
+addback done in 116s
+2026-11-26T00:24:01Z END   p10lo-methods-repair-qwen3_4b-rc rc=0 (122s)
+2026-11-26T00:24:32Z START p10lo-methods-cfrules-qwen3_4b-within_rc (waited 31s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py cfrules --pairs 0 --chunk 300 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_cfrules
+cfrules: pairs 300/300 (17s)
+2026-11-26T00:24:54Z END   p10lo-methods-cfrules-qwen3_4b-within_rc rc=0 (22s)
+2026-11-26T00:25:16Z START p10lo-methods-path-qwen3_4b-within_rc (waited 22s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run.py path --pairs 0 --path-steps 4 --coarse 1 2 4 --chunk 100 --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_path
+path: pairs 100/300 (9s)
+path: pairs 200/300 (17s)
+path: pairs 300/300 (26s)
+2026-11-26T00:25:47Z END   p10lo-methods-path-qwen3_4b-within_rc rc=0 (31s)
+2026-11-26T00:27:57Z START p10lo-methods-repair-qwen3_4b-within_rc (waited 130s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p10_llama_engine.py --runner relp_moe_p9_run addback --extra-scores relp1T=p10_path/scores_path.npz:relp_path1_T relp2T=p10_path/scores_path.npz:relp_path2_T relp4T=p10_path/scores_path.npz:relp_path4_T relp2B=p10_path/scores_path.npz:relp_path2_B relp2A=p10_path/scores_path.npz:relp_path2_A relp4B=p10_path/scores_path.npz:relp_path4_B relp4A=p10_path/scores_path.npz:relp_path4_A relpstd4T=p10_path/scores_path.npz:relp_std4_T ig2T=p10_path/scores_path.npz:grad_rw_path2_T ig4T=p10_path/scores_path.npz:grad_rw_path4_T igstd4T=p10_path/scores_path.npz:grad_rw_std4_T relp8=p8_path/scores_path.npz:relp cf=p10_cfrules/scores_B.npz:relp_cf cfrw=p10_cfrules/scores_B.npz:relp_cf_rw gatedet=p10_cfrules/scores_B.npz:relp_gatedet lxt=p10_cfrules/scores_B.npz:relp_lxt nohalf=p10_cfrules/scores_B.npz:relp_nohalf --rankings relp relp_signed ig_signed exact_signed relp1T_signed relp2T_signed relp4T_signed relp2B_signed relp2A_signed relp4B_signed relp4A_signed relpstd4T_signed ig2T_signed ig4T_signed igstd4T_signed relp8_signed cf_signed cfrw_signed gatedet_signed lxt_signed nohalf_signed --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task within_rc --verification results/relp_sva_moe/qwen3_4b/paper/within_rc/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/within_rc --output-dir results/relp_sva_moe/qwen3_4b/paper/within_rc/p10_repair
+21 rankings, 169 labels, 180 eligible units
+labels 101/169 (54s)
+labels 169/169 (90s)
+addback done in 91s
+2026-11-26T00:29:33Z END   p10lo-methods-repair-qwen3_4b-within_rc rc=0 (96s)
+2026-11-26T17:08:36Z START p10lo-methods-r3rules-qwen3_4b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3_4b/l_ioi --bucket-batch 4
+buckets 4/7 (39s)
+buckets 7/7 (57s)
+rules done (57s)
+2026-11-26T17:09:35Z END   p10lo-methods-r3rules-qwen3_4b-l_ioi rc=0 (59s)
+2026-11-26T17:09:36Z START p10lo-methods-r3path-qwen3_4b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3_4b/l_ioi --chunk 40 --bucket-batch 4
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 159, in main
+    res = run_buckets(mv, disc, job, a.bucket_batch)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in run_buckets
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in <lambda>
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 149, in job
+    res = multi_backward(mp, gp, tri, pm[c0:c1].repeat(len(names), 1), ["relp", "grad_rw"])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 276, in multi_backward
+    dq = q_a.float() - q_b.float()
+                       ~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 974.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 637.44 MiB is free. Including non-PyTorch memory, this process has 21.43 GiB memory in use. Of the allocated memory 20.02 GiB is allocated by PyTorch, and 1.08 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26T17:09:46Z END   p10lo-methods-r3path-qwen3_4b-l_ioi rc=1 (10s)
+2026-11-26T17:09:46Z START p10lo-methods-r3path-qwen3_4b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3_4b/l_ioi --chunk 15 --bucket-batch 1
+buckets 1/7 (16s)
+buckets 2/7 (44s)
+buckets 3/7 (52s)
+buckets 4/7 (67s)
+buckets 5/7 (78s)
+buckets 6/7 (86s)
+buckets 7/7 (98s)
+path done (98s)
+2026-11-26T17:11:27Z END   p10lo-methods-r3path-qwen3_4b-l_ioi rc=0 (101s)
+2026-11-26T17:11:27Z START p10lo-methods-r3addback-qwen3_4b-l_ioi (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3_4b/l_ioi --bucket-batch 4
+addback: 24 rankings, 162 labels, 72 eligible role units (3s)
+buckets 4/7 (33s)
+buckets 7/7 (46s)
+rescue / disruption: labels 28/162 (46s)
+buckets 4/7 (79s)
+buckets 7/7 (94s)
+rescue / disruption: labels 56/162 (94s)
+buckets 4/7 (126s)
+buckets 7/7 (140s)
+rescue / disruption: labels 84/162 (140s)
+buckets 4/7 (171s)
+buckets 7/7 (185s)
+rescue / disruption: labels 112/162 (185s)
+buckets 4/7 (217s)
+buckets 7/7 (231s)
+rescue / disruption: labels 140/162 (231s)
+buckets 4/7 (256s)
+buckets 7/7 (268s)
+rescue / disruption: labels 162/162 (268s)
+class means: buckets 4/4 (269s)
+class means done (1s); share of (layer, expert) with >= 1 routed token per class: {'cal_clean': {'subject': 1.0, 'final': 1.0, 'first': 1.0, 'other': 1.0}} (269s)
+role: 162 labels -> 45 unique masks, 45 (mask, baseline) pairs, 28 per pass (269s)
+buckets 4/7 (301s)
+buckets 7/7 (316s)
+role: pairs 28/45 (48s, peak 6.8 GiB) (316s)
+buckets 4/7 (336s)
+buckets 7/7 (345s)
+role: pairs 45/45 (77s, peak 4.7 GiB) (345s)
+addback done (346s)
+2026-11-26T17:17:16Z END   p10lo-methods-r3addback-qwen3_4b-l_ioi rc=0 (349s)
+2026-11-26T17:17:16Z START p10lo-methods-r3rules-qwen3_4b-l_bind (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3_4b/l_bind --bucket-batch 4
+rules done (57s)
+2026-11-26T17:18:15Z END   p10lo-methods-r3rules-qwen3_4b-l_bind rc=0 (59s)
+2026-11-26T17:18:15Z START p10lo-methods-r3path-qwen3_4b-l_bind (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3_4b/l_bind --chunk 40 --bucket-batch 4
+path done (90s)
+2026-11-26T17:19:48Z END   p10lo-methods-r3path-qwen3_4b-l_bind rc=0 (93s)
+2026-11-26T17:19:48Z START p10lo-methods-r3addback-qwen3_4b-l_bind (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_bind_v1 --task l_bind --base-dir results/relp_p9/qwen3_4b/l_bind --bucket-batch 4
+addback: 24 rankings, 162 labels, 72 eligible role units (3s)
+rescue / disruption: labels 21/162 (41s)
+rescue / disruption: labels 42/162 (82s)
+rescue / disruption: labels 63/162 (120s)
+rescue / disruption: labels 84/162 (160s)
+rescue / disruption: labels 105/162 (199s)
+rescue / disruption: labels 126/162 (239s)
+rescue / disruption: labels 147/162 (278s)
+rescue / disruption: labels 162/162 (307s)
+class means: buckets 1/1 (308s)
+class means done (1s); share of (layer, expert) with >= 1 routed token per class: {'cal_clean': {'subject': 1.0, 'final': 1.0, 'first': 1.0, 'other': 1.0}} (308s)
+role: 162 labels -> 43 unique masks, 43 (mask, baseline) pairs, 21 per pass (308s)
+role: pairs 21/43 (39s, peak 8.5 GiB) (347s)
+role: pairs 42/43 (77s, peak 8.5 GiB) (385s)
+role: pairs 43/43 (81s, peak 2.1 GiB) (388s)
+addback done (389s)
+2026-11-26T17:26:20Z END   p10lo-methods-r3addback-qwen3_4b-l_bind rc=0 (392s)
+2026-11-26T17:26:20Z START p10lo-methods-r3rules-qwen3_4b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py rules --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3_4b/e3_e2a --bucket-batch 4
+buckets 4/14 (21s)
+buckets 8/14 (51s)
+buckets 12/14 (63s)
+buckets 14/14 (70s)
+rules done (70s)
+2026-11-26T17:27:32Z END   p10lo-methods-r3rules-qwen3_4b-e3_e2a rc=0 (72s)
+2026-11-26T17:27:32Z START p10lo-methods-r3path-qwen3_4b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3_4b/e3_e2a --chunk 40 --bucket-batch 4
+buckets 4/14 (22s)
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 159, in main
+    res = run_buckets(mv, disc, job, a.bucket_batch)
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in run_buckets
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 746, in lockstep
+    raise c.error
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 718, in body
+    c.result = f(mp)
+               ~^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 103, in <lambda>
+    rr = lockstep(mm, [lambda mp, idx=idx: job(mp, [rows[i] for i in idx], idx) for _, idx in part])
+                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_moe_p10_methods_run3.py", line 149, in job
+    res = multi_backward(mp, gp, tri, pm[c0:c1].repeat(len(names), 1), ["relp", "grad_rw"])
+  File "/home/ubuntu/MOE/moetrace/relp_moe_p8.py", line 276, in multi_backward
+    dq = q_a.float() - q_b.float()
+                       ~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 920.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 507.44 MiB is free. Including non-PyTorch memory, this process has 21.56 GiB memory in use. Of the allocated memory 20.40 GiB is allocated by PyTorch, and 845.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26T17:28:02Z END   p10lo-methods-r3path-qwen3_4b-e3_e2a rc=1 (30s)
+2026-11-26T17:28:02Z START p10lo-methods-r3path-qwen3_4b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py path --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3_4b/e3_e2a --chunk 15 --bucket-batch 1
+buckets 1/14 (6s)
+buckets 2/14 (9s)
+buckets 3/14 (22s)
+buckets 4/14 (35s)
+buckets 5/14 (45s)
+buckets 6/14 (59s)
+buckets 7/14 (74s)
+buckets 8/14 (90s)
+buckets 9/14 (99s)
+buckets 10/14 (102s)
+buckets 11/14 (106s)
+buckets 12/14 (109s)
+buckets 13/14 (113s)
+buckets 14/14 (115s)
+path done (116s)
+2026-11-26T17:30:01Z END   p10lo-methods-r3path-qwen3_4b-e3_e2a rc=0 (119s)
+2026-11-26T17:30:01Z START p10lo-methods-r3addback-qwen3_4b-e3_e2a (waited 0s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_methods_run3.py addback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_e3_e2a_v1 --task e3_e2a --base-dir results/relp_p9/qwen3_4b/e3_e2a --bucket-batch 4
+addback: 24 rankings, 162 labels, 72 eligible role units (3s)
+buckets 4/15 (21s)
+buckets 8/15 (38s)
+buckets 12/15 (46s)
+buckets 15/15 (50s)
+rescue / disruption: labels 24/162 (50s)
+buckets 4/15 (70s)
+buckets 8/15 (90s)
+buckets 12/15 (100s)
+buckets 15/15 (106s)
+rescue / disruption: labels 48/162 (106s)
+buckets 4/15 (125s)
+buckets 8/15 (144s)
+buckets 12/15 (152s)
+buckets 15/15 (157s)
+rescue / disruption: labels 72/162 (157s)
+buckets 4/15 (176s)
+buckets 8/15 (195s)
+buckets 12/15 (203s)
+buckets 15/15 (208s)
+rescue / disruption: labels 96/162 (208s)
+buckets 4/15 (227s)
+buckets 8/15 (246s)
+buckets 12/15 (255s)
+buckets 15/15 (260s)
+rescue / disruption: labels 120/162 (260s)
+buckets 4/15 (279s)
+buckets 8/15 (298s)
+buckets 12/15 (306s)
+buckets 15/15 (311s)
+rescue / disruption: labels 144/162 (311s)
+buckets 4/15 (326s)
+buckets 8/15 (340s)
+buckets 12/15 (347s)
+buckets 15/15 (351s)
+rescue / disruption: labels 162/162 (351s)
+class means: buckets 4/7 (352s)
+class means: buckets 7/7 (353s)
+class means done (2s); share of (layer, expert) with >= 1 routed token per class: {'cal_clean': {'subject': 1.0, 'final': 1.0, 'first': 1.0, 'other': 1.0}} (353s)
+role: 162 labels -> 41 unique masks, 41 (mask, baseline) pairs, 24 per pass (353s)
+buckets 4/15 (373s)
+buckets 8/15 (393s)
+buckets 12/15 (402s)
+buckets 15/15 (406s)
+role: pairs 24/41 (56s, peak 4.8 GiB) (407s)
+buckets 4/15 (421s)
+buckets 8/15 (435s)
+buckets 12/15 (442s)
+buckets 15/15 (446s)
+role: pairs 41/41 (95s, peak 4.1 GiB) (446s)
+addback done (446s)
+2026-11-26T17:37:30Z END   p10lo-methods-r3addback-qwen3_4b-e3_e2a rc=0 (449s)

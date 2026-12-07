@@ -1,0 +1,134 @@
+{
+  "utc": "2026-11-25T14:28:32.251059+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p8_run.py",
+    "rules",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab",
+    "--manifest-dir",
+    "data/relp_sva/llamamoe2_top2_paper_v1",
+    "--task",
+    "within_rc",
+    "--verification",
+    "results/relp_sva_moe/llamamoe2_top2/paper/within_rc/verify/verification.json",
+    "--phase7-dir",
+    "results/relp_sva_moe/llamamoe2_top2/paper/within_rc",
+    "--sub-rows",
+    "3000",
+    "--output-dir",
+    "results/relp_sva_moe/llamamoe2_top2/paper/within_rc/p8_rules"
+  ],
+  "task": "within_rc",
+  "manifest_sha256": "871911120aa023f9644557a75750d1c03edb0e1fda065acbbc23bfe3129a65fb",
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--llama-moe--LLaMA-MoE-v2-3_8B-2_8-sft/snapshots/4f1c13a24d3fdd3f074c965194c5b67870fcbcab",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_llamamoe.LlamaMoeStreamRelP (layer streaming; residual MLP = always-routed expert)",
+    "native_reference": "the checkpoint's modeling_mixtral.py (MixtralDecoderLayer, eager attention), exec'd in-process",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "9da00e4bf747aaaf31002b37a22c528dc2681512edf6ff1cd39b0a27c080eca0"
+      },
+      "generation_config.json": {
+        "sha256": "8c54f1a5e8f4064082d98edcd21ff53e24fbc6913dcb53d38f6f6b8fe26980b2"
+      },
+      "model-00001-of-00004.safetensors": {
+        "size": 4977314560,
+        "mtime_ns": 1795555614019104920
+      },
+      "model-00002-of-00004.safetensors": {
+        "size": 4985941976,
+        "mtime_ns": 1795555604258613243
+      },
+      "model-00003-of-00004.safetensors": {
+        "size": 4990070968,
+        "mtime_ns": 1795555614505079638
+      },
+      "model-00004-of-00004.safetensors": {
+        "size": 1109418960,
+        "mtime_ns": 1795555602264717105
+      },
+      "model.safetensors.index.json": {
+        "sha256": "537a32dda301b21884a9e1e335a174e76cfa102a42f71858a6c99be9d57088d4"
+      },
+      "special_tokens_map.json": {
+        "sha256": "208d307467cabecb563e033fdb478b7c11a1bc6eca9a9c761bf6a303ccfce4c1"
+      },
+      "tokenizer.json": {
+        "sha256": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7"
+      },
+      "tokenizer_config.json": {
+        "sha256": "6f645f7ca04c4bba6eb31c9bc490e6255c095df9e74e4d40fde3ff969037d2d3"
+      },
+      "trainer_state.json": {
+        "sha256": "469b35032657d075ee7dd309ecd2656595c7c7748fa63eb26b7505f0bfc9c9c3"
+      }
+    },
+    "llamamoe_engine_sha256": "01749eb6c5759d1766ac803a8c6d8ef307228b689152bf190c9d81b68932736d",
+    "custom_modeling_sha256": "8d64e036454498aa2d93292dce41613282adad54517c0176ec1ced9af58cafd4",
+    "scale_factor": 4.0,
+    "n_routed": 8,
+    "k_routed": 2,
+    "n_shared": 0
+  },
+  "verification_sha256": "0dffcb22f8549acb86e6bb8eb9d419fe4d7b935759b0bcd7bdea110952deac1f",
+  "script_sha256": "475423e1ac42c8af4a53dd9d5f9f3649fae9f44b3ab13f3b7e17b1ba84a3abe6",
+  "p8_module_sha256": "d28a12caa9cd131f1f8ce57ab3d34c253b3c921bf9690033904292177385a8c5",
+  "patch_module_sha256": "1db02d24d11ca84790bebd7dc982bf31b1ac0171dbf5eaa145afae13e3bd6a6d",
+  "status": "complete",
+  "seconds": 47.18049383163452,
+  "rows": 300,
+  "tau_per_layer": [
+    0.19173432413763938,
+    0.19912732787925752,
+    0.4517893126612661,
+    0.5329179417702037,
+    0.6478513498695343,
+    0.7197012123579093,
+    0.8919830046338078,
+    1.0264746336910187,
+    1.1263456458338572,
+    1.004428129860746,
+    1.043196792849322,
+    1.0122942177713619,
+    1.385714253753477,
+    1.5713706530181435,
+    1.5355481060882172,
+    1.7980699529093844,
+    1.793531006763536,
+    1.683223748495725,
+    1.6124353992227616,
+    1.630660546969983,
+    1.8361779541119283,
+    1.8929832055955136,
+    1.8722537759045619,
+    2.3168989691683435,
+    2.3624329429048823,
+    2.718196782795536,
+    2.632805854343739,
+    2.7191291242683646,
+    2.8675628444145156,
+    3.1889566388467,
+    3.0092219370904942,
+    2.218635560428977
+  ],
+  "seconds_B": 17.710917234420776,
+  "D1_B": {
+    "bit_identical": true,
+    "max_abs": 0.0,
+    "ref_max_abs": 4.942004680633545
+  },
+  "seconds_A": 16.440292835235596,
+  "D1_A": {
+    "bit_identical": true,
+    "max_abs": 0.0,
+    "ref_max_abs": 4.68426513671875
+  }
+}

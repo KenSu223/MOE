@@ -1774,3 +1774,430 @@
 - 2026-11-23T21:50Z [relp-p9] Chinese Phase-9 results summary written (user request, CPU only): docs/relp_moe_phase9_summary.md - conclusions, glossary, methods / cost, steps 1-4 (method, result, claim, table, figure), predictions, 11-23 checks (early site by layer, dense early site, path step, route-switch count), authors' code cross-check incl. ig_fixed, the 14 team questions, 20 figures embedded, 24 table files, caveats, pending decisions, corrections to earlier chat answers. Not committed.
 2026-11-23T21:50Z [relp-p10] Seed literature scan (3 sub-agents, web) folded into docs/relp_moe_phase10_plan.md section 5.1: IG variants and their provenance, RelP / half-rule origin, MoE interpretability incl. five close 2026 papers (arXiv 2611.26075, 2610.24521, 2605.23080, 2606.10703, 2604.02178), evaluation tests / circuit size, venue dates (ICML 2027 paper 2027-01-22; COLM 2027 unannounced). Timeline with a 2026-12-14 venue checkpoint in section 9. Full review = first to-do.
 - 2026-11-23T22:22Z [relp-p9] Pre-commit check (user request to commit and push): tests 139 (p8 / p9 / dense) + 42 (Phase 7 RelP) passed; secret / email scan clean; .gitignore 'Phase 9' block keeps ~1.08 GB of regenerable files on the root disk only (step-4 routes_T*.pt, *_part_NNN.npz chunks merged into their parquet, superseded *_incomplete_<time> runs, dense dev aggregates / interventions, cross-check nodes_*.pt); ~1.07 GB committed (largest file 16 MB). Phase 9 + authors'-code cross-check + Phase 10 plan (plan only) committed and pushed.
+2026-11-23T22:44Z [p10] Llama-3.1-8B downloaded and verified (4 shards = official sha256): /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f
+2026-11-23T22:44Z [relp-p10] Execution started (user decisions 2026-11-23: Llama-3.1-8B + closest Llama-family MoE with a new engine; tiers 0-2 approved, run in order with monitoring; CPU analyses and per-topic deep literature research in parallel). Llama-3.1-8B from NousResearch/Meta-Llama-3.1-8B@1f47e50 (files identical to meta-llama/Llama-3.1-8B; shard sha256 verified). Agents and ownership: docs/relp_moe_phase10_plan.md section 11.
+2026-11-23T22:53:31Z [p10-llama] Llama-3.1-8B snapshot lacked its json files (the download script's --include list was parsed as file names; only *.safetensors, LICENSE, USE_POLICY.md came down). Downloaded config.json, generation_config.json, model.safetensors.index.json, special_tokens_map.json, tokenizer.json, tokenizer_config.json (9.2 MB) at the pinned revision; git blob ids = the repo tree listing (= meta-llama per plan 11.2).
+2026-11-23T22:57Z [p10-gran] Started A8 (position-free experts, CPU) and A10 (no counterfactual, CPU). Finding: score_zero / score_mean are the SAME paired RelP (endpoint A); zero / mean name the keep / remove ablation baseline, not an attribution baseline; no unpaired attribution exists on disk. Finding: position-free ('all' / expert_all_positions) add-back already exists for stage-3 / step-4 cells (Phase 9 addback) and for SVA Qwen3 / Mixtral / OLMoE (p8_addback, Phase-8 rankings only).
+2026-11-23T22:57Z [relp-p10] User approved deleting Mixtral-8x22B (281 GB, revision e1cd34ff) when the NVMe space is needed; to be done by the coordinator after X8 on Mixtral-8x22B finishes and no job uses it.
+2026-11-23T23:01:57Z [p10-mech] X3 outside-engine replication of Mixtral L0E002 DONE (job p10-mech-l0e002-hf, 112 s GPU; scripts/relp_moe_p10_l0e002_hf.py in the authors' env, transformers 4.57.3 / torch 2.9, no moetrace import; 40 discovery pairs x 4 SVA tasks x 2 directions): E002 swap restores 0.90-0.98 of F_A - F_B (9.75 / 8.08 / 6.20 / 7.60 logits), per-pair Pearson vs our engine 0.999 (E2), 0.999 (whole layer-0 MoE), mean diff <= 0.03; co-routed expert, layer-0 attention, embedding skip path, whole MoE except E2: <= 0.03 each. Verdict: real, not an engine bug. results/tables/relp_moe_p10_l0e002_hf.md
+2026-11-23T23:06:07Z [p10-llama] Llama engine: scripts/relp_p10_llama_engine.py (LlamaStreamRelP / LlamaRuleRelP subclass the dense engine; moetrace/relp_dense_stream.py left byte-identical so the Phase-9 dense verification identities stay valid; RoPE = transformers' LlamaRotaryEmbedding, llama3 scaling). tests/test_relp_dense_stream.py: llama added to every parametrised test + 2 Llama tests (tiny llama3-RoPE checkpoint): 43 / 43 pass (GPU queue p10-llama-tests, 187 s). SVA manifests data/relp_sva/llama31_8b_paper_v1 (lock entry llama31_8b; BOS <|begin_of_text|> kept = tokenizer default; 300/40/40/40 per task).
+2026-11-23T23:07:35Z [p10-x1] X1 code: moetrace/relp_moe_p10_eval.py (class means, keep / remove evaluation, two baselines), run3 addback --keep-remove; tests/test_relp_moe_p10_eval.py 14/14 pass (= protocol evaluate() with fixed roles, per-row roles = single-row runs, class means = brute force, 5 families); noise / denoise add-back bit-identical after the change (olmoe/l_ind re-run: 29,568 rows equal, rankings equal).
+2026-11-23T23:08:45Z [p10-gran] X9 chain start (scripts/relp_moe_p10_posfree_chain.sh): position-free SVA add-back, OLMoE smoke first
+2026-11-23T23:08:47Z [p10-gran] X7a chain start (scripts/relp_moe_p10_nocf_chain.sh): unpaired RelP on SVA + held-out tests, six models
+2026-11-23T23:09Z [p10-gran] Chains launched (tier 2, low priority): scripts/relp_moe_p10_posfree_chain.sh (X9, SVA position-free add-back, olmoe/qwen3/mixtral/mixtral22 x 4 tasks, est. ~2.7 GPU-h, 8x22B ~2 h of it) and scripts/relp_moe_p10_nocf_chain.sh (X7 part a: unpaired RelP = Arora et al.'s no-counterfactual variant on SVA, six models, + held-out tests; est. ~1.5 GPU-h). A8 tables written: results/tables/relp_moe_p10_posfree_a8.md.
+2026-11-23T23:10Z [relp-p10] X3 verdict from p10-mech: Mixtral L0E002 replicated outside our engines (Pearson 0.999 per pair) -> real, not a bug. Llama-family MoE chosen: LLaMA-MoE v2 top-2 + residual (top-1 + shared), dense parent Llama-3-8B-Instruct (Llama-4 Scout is not an MoE version of Llama-3.1-8B; fallback if the competence scan fails). Agent p10-llamamoe started (engine on tiny checkpoints until the NVMe is freed). Plan 11.6.
+2026-11-23T23:14:29Z [p10-llama] DONE X5 verify (Llama-3.1-8B, 4 SVA tasks, results/relp_sva_moe/llama31_8b/paper/*/verify)
+2026-11-23T23:17:56Z [p10-gran] X9 model done: olmoe
+2026-11-23T23:34:10Z [p10-gran] X9 model done: qwen3
+2026-11-23T23:47:13Z [p10-llama] X5 SVA pipeline done: llama31_8b/simple
+2026-11-23T23:59:48Z [p10-gran] X9 model done: mixtral
+2026-11-24T01:15:48Z [p10-gran] X7a cell done: olmoe/simple
+2026-11-24T01:40:15Z [p10-gran] X9 model done: mixtral22
+2026-11-24T01:40:15Z [p10-gran] X9 chain done (failures: 0)
+2026-11-24T01:47:53Z [p10-llama] X5 SVA pipeline done: llama31_8b/nounpp
+2026-11-24T01:48:48Z [p10-gran] X7a cell done: olmoe/nounpp
+2026-11-24T01:54:26Z [p10-gran] X7a cell done: olmoe/rc
+2026-11-24T02:01:25Z [p10-gran] X7a cell done: olmoe/within_rc
+2026-11-24T02:10:21Z [p10-llama] X5 SVA pipeline done: llama31_8b/rc
+2026-11-24T02:15:06Z [p10-gran] X7a cell done: qwen3/simple
+2026-11-24T02:27:03Z [p10-gran] X7a cell done: qwen3/nounpp
+2026-11-24T02:38:54Z [p10-gran] X7a cell done: qwen3/rc
+2026-11-24T02:45:07Z [p10-llama] X5 SVA pipeline done: llama31_8b/within_rc
+2026-11-24T02:45:07Z [p10-llama] DONE X5 addback (Llama-3.1-8B held-out add-back, 4 SVA tasks, results/relp_sva_moe/llama31_8b/paper/*/p9_addback)
+2026-11-24T03:01:00Z [p10-gran] X7a cell done: qwen3/within_rc
+2026-11-24T03:16:49Z [p10-llama] DONE X5 neurons (single-neuron patches, 4 SVA tasks)
+2026-11-24T03:16:49Z [p10-llama] DONE X5 chain (part 1, our pipeline; 0 failures)
+2026-11-24T03:22:38Z [p10-gran] X7a cell done: mixtral/simple
+2026-11-24T03:32:55Z [p10-gran] X7a cell done: mixtral/nounpp
+2026-11-24T03:43:42Z [p10-gran] X7a cell done: mixtral/rc
+2026-11-24T03:48Z [relp-p10] Usage limit (~23:15Z-03:30Z) stopped all 13 agents; detached chains survived (p10-llama part 1 finished 03:16Z, p10-gran X9 done, X7a running). All agents resumed from disk 03:50Z; monitor and the Mixtral-8x22B deletion watcher re-armed.
+2026-11-24T03:52:18Z [p10-llama] X5 part 2 launched: scripts/relp_p10_llama_xcheck_chain.sh (authors' code on Llama-3.1-8B: their pipeline relp_fixed / relp_released / ig_fixed / ig_released x 4 SVA tasks + their code on our pairs; batched ig_fixed = per-alpha traces within bf16 noise, selftest results/relp_xcheck/llama31_8b/selftest_igfixed_simple.json). Part-1 table: results/tables/relp_moe_p10_llama_ours.md.
+2026-11-24T03:56:13Z [p10-mech] DONE A11: marked caveat notes added - relp_moe_p9.md section 2.1 (early-site share mixes layers; per-layer table: layer-0 IG path-integral / whole-layer patch Qwen3 0.72, Mixtral-8x7B 0.65, 8x22B 0.54, Qwen3-4B 0.92, Mistral-7B 1.82; RelP 0.02-0.05) and section 7 (route-switch counts include positions before the patch); relp_moe_p8.md section 2.8 note + 5 pointers where route_changes counts are evidence. Nothing else rewritten.
+2026-11-24T03:57Z [relp-p10] lit-novelty done: docs/lit/moe_attribution_novelty.md (65 entries, claim table, related-work paragraph). Method comparison vs exhaustive expert patching (claim h) novel; (a)-(g) partially pre-empted (closest: Xu et al. 2611.26075, Shabalin & Piotrowski 2610.24521, Goodfire 'Neurons as an Interpretable Basis' 2026-11-10, Nguyen 2605.23080, Marks et al., Herbst et al.).
+2026-11-24T03:58Z [relp-p10] lit-relp done: docs/lit/relp_rules.md. Half rule = zero-baseline split (RUDDER / Arras 2019); exact counterfactual product split Δa·(b+b')/2 + Δb·(a+a')/2 sent to p10-methods as X10 variant 'RelP-cf' (+ routing-product version, gate-detached, LXT router split).
+2026-11-24T03:58:42Z [p10-x1] X1 chain start (scripts/relp_moe_p10_x1_chain.sh): keep / remove on the non-SVA tasks, models [olmoe qwen3_4b mistral7b qwen3 mixtral]
+2026-11-24T03:58:45Z [p10-x1] X1 tests 29/29 (incl. a fast mean lookup = engine mean path, fp32 / bf16); OLMoE smoke olmoe/l_ind (engine path, both baselines on every label) 223 s vs 92 s noise/denoise, kept as addback_kr_smoke_enginepath. Chain scripts/relp_moe_p10_x1_chain.sh launched detached (49 cells: olmoe 7, qwen3_4b 10, mistral7b 8, qwen3 12, mixtral 12; patch_batch baseline for signed rankings + random + all, cal_clean for every label).
+2026-11-24T03:58Z [relp-p10] lit-ig and lit-early done (docs/lit/ig_methods.md, docs/lit/early_experts.md). L0E002 not reported elsewhere; robustness checks X3b (hundreds of noun pairs, knockout, k at layer 0, forced routing, Mistral neuron match, no BOS) sent to p10-mech. Correction: 2609.35890 is not an EAP-GP non-replication.
+2026-11-24T04:01Z [p10-gran] DONE A8 (position-free experts, CPU): scripts/relp_moe_p10_posfree_a8.py -> results/tables/relp_moe_p10_posfree_a8.md. Within a task the position-free list = the expert-position list (top-20 overlap 0.96 SVA / 0.88-0.95 other; top 20 expert-positions hold 19-20 distinct experts); across tasks position-free units raise SVA-SVA Jaccard only where early units sit at different positions (Mixtral exact 0.46 vs 0.32, IG 0.46-0.62 vs 0.22-0.33); task families stay disjoint (SVA vs other 0.00-0.13).
+2026-11-24T04:01Z [p10-gran] DONE X9 (position-free add-back): SVA 16 GPU jobs (2.1 GPU-h, 0 failures) + Phase-9 'all' units of the other tasks; scripts/relp_moe_p10_posfree_{run,x9}.py -> results/tables/relp_moe_p10_posfree_x9.md, results/figures/relp_moe_p10_posfree_x9.png. Same curves where the changed word is one token (SVA task means within 0.08); much better for multi-token subjects (Mixtral CounterFact K=20 exact 0.60 -> 0.95, IG 0.56 -> 0.98, RelP 0.51 -> 0.81); Mixtral-8x22B early site stays distributed (exact 0.66 -> 0.68).
+2026-11-24T04:06Z [p10-metrics] DONE A1-A4 (SVA, 7 models incl. Llama-3.1-8B; CPU): results/sections/relp_moe_p10_metrics.md; tables results/tables/relp_moe_p10_{tests,sparsity,combined,tradeoff}.md; figures results/figures/relp_moe_p10_{tests_curves,tests_anatomy,tests_interaction,sparsity_expert,sparsity_neuron,sparsity_granularity,combined,tradeoff}.png; data results/relp_p10/metrics/. Findings: rescue = disruption (Pearson >= 0.997); every single unit keeps <= 0.11; I = 1 - faithfulness - completeness value 0.08-0.69 at K = 20 in MoE (AND along the path); keep tracks slots per layer (Spearman 0.87); Mixtral-8x22B K = 20 sets reach 0.21-0.25 slots per layer, keep 0.5 needs ~0.72 (~72 units); combined-score W 0.14 (completeness) - 0.84 (faithfulness CMD); recommendation: 3-number profile over the log share of routed units + H_3 as summary. Pending: X1 non-SVA keep / remove (chain started 03:58Z; scripts/relp_moe_p10_metrics_nonsva.py ready), p10-methods neuron curves. Re-run: scripts/relp_moe_p10_metrics_all.py
+2026-11-24T04:07Z [relp-p10] p10-metrics A1-A4 (SVA, 7 models) done; follow-ups sent: signed versions of grad / path_relp / path_grad / ig_inputs_std / ig_act (p10-methods), counterfactual keep / remove cell keep_cf (p10-x1). Recommended summary: three-area profile over the routed-unit share + CMD.
+2026-11-24T04:08:51Z [p10-mech] DONE X3b necessity (job p10-mech-l0e002-superexpert, 119 s, outside our engines; 40 pairs x 4 SVA tasks): knocking out L0E002 at the subject leaves the paired difference at 0.99-1.01 of base (zero and re-route alike; all positions 0.97-0.98); its co-routed partner the same; L0E002 is sufficient (swap 0.90-0.98) but not necessary. Super expert L1E3 at <s> (weight 0.90): zeroing removes the massive activation (residual norm 2995 -> 37) and lowers D only 4-16 %; re-routing <s> to the next expert collapses D to ~0 (accuracy 0.13-0.23). results/relp_p10/l0e002/superexpert/
+2026-11-24T04:09:38Z [p10-methods] Code ready and tested (tests/test_relp_moe_p10_methods.py; smoke on OLMoE / Qwen3-4B): moetrace/relp_moe_p10_methods.py (set patches + Shapley for X8, IG over the activations at selected layers with both endpoint conventions and neuron totals, multi-step path triples, counterfactual product rules, neuron-level role evaluation), scripts/relp_moe_p10_methods_{run,run3,common,x8_analyze,analyze}.py, additive --extra-scores / --rankings in scripts/relp_moe_p9_run.py addback. X8 Mixtral-8x22B chain running since 03:48Z (simple done: 10,752 subset rows, units 7-9 per pair; subset patches = Phase-7 single / whole-layer patches at Pearson 0.9999; early site carries 0.99 of F_A - F_B, singles sum to 0.14 of it, Shapley spreads it over L0E007 and the number-dependent second slot). Signed add-back for 8x22B in scripts/relp_moe_p10_methods_chain_m22signed.sh; deletion trigger = the final line written by scripts/relp_moe_p10_methods_chain_m22signed.sh (announced to the coordinator).
+2026-11-24T04:09Z [relp-p10] Mixtral-8x22B deletion trigger changed: all of p10-methods / gran / mech / x1 must log 'DONE mixtral22 all' or 'NO mixtral22' (methods ETA ~06:30Z).
+2026-11-24T04:12:08Z [p10-gran] X7a chain start (scripts/relp_moe_p10_nocf_chain.sh): unpaired RelP on SVA + held-out tests, six models
+2026-11-24T04:12Z [p10-gran] Mixtral-8x22B handling, option (a): the nocf chain (scripts/relp_moe_p10_nocf_chain.sh) was stopped between jobs (its queued mixtral/within_rc test job continues on its own) and restarted with NOCF_MODELS='qwen3_4b mistral7b' (no 8x22B); the 8x22B cells run now as normal-priority jobs p10-gran-nocf-m22-* (scripts/relp_moe_p10_nocf_m22.sh: unpaired scores x 4 tasks + simple held-out tests, ~40 GPU-min). '[p10-gran] DONE mixtral22 all' will be logged by that script when it finishes; X9's 8x22B runs finished at 01:40Z.
+2026-11-24T04:12:44Z [p10-mech] DONE X3b upcycling (CPU, scripts/relp_moe_p10_l0e002_upcycle.py): all 8 Mixtral layer-0 experts are Mistral-7B MLP0 copies neuron for neuron (best match = same index 0.997-0.999, mutual 0.993-0.997); E002 the least drifted (matched cosine 0.42 vs 0.26-0.39). E002's singular-plural write at the noun points like Mistral MLP0's (cosine 0.46-0.48; other experts' unweighted writes 0.17-0.33) and is 10x larger in norm (1.18-1.23 vs 0.12; relative to the residual 0.40 vs 0.35). results/relp_p10/l0e002/upcycle/
+2026-11-24T04:17:05Z [p10-x1] DONE X1 olmoe/l_ioi
+2026-11-24T04:17Z [relp-p10] lit-moe-spec done: docs/lit/moe_specialisation.md (~100 papers). Routing frequency does not predict causal importance (Engmann et al.); writing-against experts and a single layer-0 behaviour expert unreported; behaviours B1-B5 proposed for X7.
+2026-11-24T04:18:16Z [p10-llama] FAIL X5 xcheck theirs relp_fixed simple eval (see logs/relp_p10_llama_xcheck_jobs.log)
+2026-11-24T04:18:38Z [p10-llama] X5 xcheck: their eval.py cannot load their own train.pt under their locked torch 2.9.0 (torch.load default weights_only=True vs pickled SparseAct) -> scripts/relp_p10_llama_xcheck.py sets TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 for 'theirs' (env only). relp_fixed/simple eval failed once (rc=1, 27 s); it is re-run by a second pass of the chain.
+2026-11-24T04:19:02Z [p10-llama] X5 xcheck fix: TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 in scripts/relp_p10_llama_xcheck.py 'theirs' (trusted local train.pt; their repo untouched; the Qwen3-4B cross-check never hit it because its driver reads plain tensors with weights_only=False and never calls their eval.py). Every later theirs-*-eval job of the running chain uses the fixed driver. Fix-up chain scripts/relp_p10_llama_xcheck_fixup.sh: re-runs relp_fixed/simple eval now, then a second (resumable) pass of the chain after the first exits; the first pass's final FAIL line is superseded by the second pass's DONE / FAIL line.
+2026-11-24T04:22:42Z [p10-llamamoe] Stage 0 (no weights yet): small files of the 3 repos downloaded; code read: router softmax fp32 -> top-k -> renormalised -> bf16, expert output x (w x scale_factor 4.0), residual MLP (mlp_residual, 1792) unscaled and added after the routed sum, Llama-3 RoPE theta 5e5 no scaling (cos/sin cached on the CPU at __init__), eager attention / 1/sqrt(128), native transformers Mixtral would drop scale + residual -> confirmed. Engine moetrace/relp_moe_llamamoe.py (subclasses; residual MLP = always-routed engine expert n_routed with weight 1; routing multiplier = 4 x renormalised prob), adapter scripts/relp_p10_llamamoe_engine.py, reference env .venv-llamamoe (py3.12, torch 2.15.0+cu132, transformers 4.42.4) + scripts/relp_p10_llamamoe_hfref.py, tests tests/test_relp_moe_llamamoe.py (queued: p10-llamamoe-tests). Pins llamamoe2_top2 / llamamoe2_res / llama3_8b_instruct in data/relp_sva/models.lock.json (relp_moe_p9_lock.py); SVA manifests data/relp_sva/<key>_paper_v1 = Llama-3.1-8B's row for row (ids, targets, foils, masks; 300/40/40/40). API provenance: NousResearch/Meta-Llama-3-8B-Instruct@53346005 = meta-llama file for file (blob ids, shard LFS sha256). Step-4 candidates built (data/relp_p9/<key>_scan).
+2026-11-24T04:23Z [p10-gran] A10 analysed (scripts/relp_moe_p10_nocf_a10.py -> results/tables/relp_moe_p10_nocf_a10.md; section results/sections/relp_moe_p10_gran.md 3): score_zero / score_mean = one paired list (zero / mean = ablation baseline); zero vs mean ablation keep K=20 EP Qwen3 -0.01 vs 0.27, OLMoE 0.04 vs 0.62. Unpaired RelP (X7a, OLMoE / Qwen3 / Mixtral done): Qwen3 top units = Su et al.'s super experts at position 0 (L1E068, L2E092, L3E082), OLMoE position-0 units; held-out rescue K=20 Qwen3 0.54 vs 0.78 paired, OLMoE 0.74 vs 0.89; Mixtral better at K=5 (0.85 vs 0.40, L0E002). Dense + 8x22B unpaired runs still queued; rerun the script when they land. X7b (B5 code vs prose, B2 German vs English, no counterfactuals) designed in the section, data data/relp_p10/nocf/, launcher scripts/relp_moe_p10_nocf_beh_launch.sh waits for the OLMoE smoke then runs scripts/relp_moe_p10_nocf_beh_chain.sh.
+2026-11-24T04:24Z [relp-p10] p10-gran report: A8 / X9 done, A10 + unpaired RelP (Qwen3 top units = first-token super experts L1E068 / L2E092 / L3E082; held-out rescue 0.54 vs 0.78 paired). Paired B2 (language) / B3 (arithmetic) approved as part of X7 (tier 2, <= 4 GPU-h).
+2026-11-24T04:29:01Z [p10-gran] X7c chain start (scripts/relp_moe_p10_nocf_pairs_chain.sh): paired B2 language / B3 arithmetic, scans now, step-4 runs after the X7b chain
+2026-11-24T04:29Z [p10-gran] X7 part c (coordinator: paired B2 / B3) set up: scripts/relp_moe_p10_nocf_pairs.py (templates, build done on CPU: 203 language pairs (French vs German translation of an English noun, one-shot Spanish example) and 330 arithmetic pairs (second operand of a single-digit +/- with three shots) per model, all structurally valid), chain scripts/relp_moe_p10_nocf_pairs_chain.sh (scans now, step-4 runs after the X7b chain, est. 2.5-3 GPU-h), analysis scripts/relp_moe_p10_nocf_pairs_analyze.py. B1 left to p10-mech's X3b (results/relp_p10/l0e002/).
+2026-11-24T04:31Z [relp-p10] Literature review synthesised: docs/relp_moe_literature_review.md (6 topic reviews in docs/lit/, 281 BibTeX entries merged into docs/lit/references.bib). lit-eval follow-ups sent: route-switch logging under mean ablation for 8x22B (p10-x1, before deletion), score G + Shi et al. tests + size axis (p10-metrics).
+2026-11-24T04:32:43Z [p10-x1] keep_cf / remove_cf (twin sentence B as frozen reference) + routing diagnostics implemented (moetrace/relp_moe_p10_eval.py evaluate_cf / evaluate_diag, scripts/relp_moe_p10_x1_kcf.py for SVA, run3 addback --kcf for non-SVA); chain scripts/relp_moe_p10_x1_kcf_chain.sh launched detached (waits for tests, OLMoE smoke, then Mixtral-8x22B SVA first).
+2026-11-24T04:33Z [p10-gran] Paused (tier-1 queue saturated; low-priority X7 jobs starved). Self-running chains: relp_moe_p10_nocf_m22.sh (normal priority, logs 'DONE mixtral22 all'), relp_moe_p10_nocf_chain.sh (dense unpaired), relp_moe_p10_nocf_beh_launch.sh -> beh_chain (X7b), relp_moe_p10_nocf_pairs_chain.sh (X7c: scans now, step-4 after X7b). Resume p10-gran on '[p10-gran] X7c chain done' or any '[p10-gran] FAIL' line to fill sections 3.3 / 4.2 / 4.4 of results/sections/relp_moe_p10_gran.md (re-run scripts/relp_moe_p10_nocf_{a10,beh_analyze,pairs_analyze}.py).
+2026-11-24T04:38Z [p10-metrics] A3 follow-up on docs/lit/circuit_evaluation.md (CPU, SVA): vocabulary checked (H&N cross-section, Miller et al. Table 3 rows, Chen et al. Cor. 1, Li & Janson partial vs total ablation); rescue = disruption confirmed on the means (r >= 0.997) and explained (per row mean |diff| 0.03-0.12 with opposite signs by direction, cancelled by the balanced direction mix); review scores on log K 1-200: G (capped keep-remove area) Kendall W 0.41 (MoE 0.73), H 0.55 (0.80), CMD 0.86; G < 0 for every ranking in the Mixtral family; G/H undefined on K <= 20 in 15/36 Mixtral-8x22B ranking-task cells; Shi-style tests vs matched random sets (MoE): rescue 83-99 %, completeness 73-96 %, faithfulness 74-79 % (Qwen3/OLMoE), 26 % / 6 % (Mixtral 8x7B / 8x22B) of K <= 20 cells; size axis final = log K for scores, active-unit share for size claims. scripts/relp_moe_p10_metrics_scores.py; tables relp_moe_p10_combined_scores.md, relp_moe_p10_tests_random.md; section updated.
+2026-11-24T04:41Z [relp-p10] p10-metrics follow-up done: scores G / H / CMD (Kendall W MoE 0.73 / 0.80 / 0.88), Shi et al. tests vs random (faithfulness beats random in 6 % of 8x22B cells at K <= 20), size axis log K primary + active-unit share. Proposed D3: three-area profile + H.
+2026-11-24T04:45:57Z [p10-x1] KCF chain start (scripts/relp_moe_p10_x1_kcf_chain.sh): keep_cf (+ routing diagnostics) on SVA (7 models, Mixtral-8x22B first) and the 49 non-SVA X1 cells
+2026-11-24T04:46:12Z [p10-x1] Mixtral-8x22B keep_cf + routing diagnostics (SVA 4 tasks) queued as ONE GPU job p10-x1-kcf-olmoe-mixtral22 (tests + OLMoE smoke first), ~70 GPU-min once it holds the lock; will log '[p10-x1] DONE mixtral22 all' or a NO line. The X1 keep / remove chain uses no Mixtral-8x22B.
+2026-11-24T04:49:45Z [p10-x1] X1 chain (pid 3884581) paused with SIGSTOP after its current cell so that the Mixtral-8x22B group job gets the GPU lock first; resumed (SIGCONT) once that job starts.
+2026-11-24T04:55:04Z [p10-mech] early-probe chain done (failures: 0)
+2026-11-24T04:55:11Z [p10-mech] DONE mixtral22 all (early-layer write probe, job p10-mech-early-probe-mixtral22; no other p10-mech job or chain uses Mixtral-8x22B; scripts/relp_moe_p10_early_probe_chain.sh has finished its last model)
+2026-11-24T04:55:44Z [p10-mech] early-layer write probe complete for mixtral / olmoe / qwen3 / mixtral22 (results/relp_p10/early/probe_*; recomposition = block output bitwise in every model)
+2026-11-24T04:59:47Z [p10-mech] DONE X3b breadth (job p10-mech-l0e002-x3b, 140 s, outside our engines): 302 single-token nouns x 3 verb pairs in '<s> The {noun}', 300-302 competent; E002 is routed for both forms of EVERY competent noun; one expert (always E002) carries >= 90 % of the difference for 97.7 % of nouns (mean 0.98; whole layer 0.99); same / partly shared top-2 sets 66 % / 34 %, no difference between the classes (0.97 / 0.98).
+2026-11-24T04:59:47Z [p10-mech] DONE X3b topk: layer-0 k = 1 / 2 / 3 / 4 (renormalised): E002 alone 0.98 / 0.96 / 0.87 / 0.70 of the difference, whole layer 0.97-0.98 at every k, model unchanged (D 8.15-8.27, accuracy 0.96-0.97); E002 stays the best expert.
+2026-11-24T04:59:47Z [p10-mech] DONE X3b force: nouns forced onto expert e at layer 0 (logits of E002 and e exchanged, both sentences): model unaffected (accuracy 0.96-0.98); the forced expert's swap restores E1 0.88, E3 0.83, E4 0.75, E5 0.74, E7 0.62, E6 0.30, E0 0.16 (E002 0.96) - in the order of how close each expert still is to Mistral-7B MLP0; E002 is not uniquely capable, the router sends nouns to it.
+2026-11-24T04:59:47Z [p10-mech] DONE X3b nobos: without <s> E002 still carries 0.86-0.98 (routed for both nouns in 100 %); no massive activation at the subject (max |coord| <= 15 after layers 0-3, with or without <s>) or at nounpp prepositions; without <s> 'The' at position 0 (832) and 'that' in rc / within_rc (5,170) carry massive activations. results/relp_p10/l0e002/x3b/, results/tables/relp_moe_p10_l0e002_x3b.md
+2026-11-24T05:00Z [relp-p10] X3b verdict: Mixtral L0E002 effect holds for 302 nouns (97.7 % >= 90 % by one expert), survives k = 1-4 at layer 0 (0.98-0.70) and no BOS; other layer-0 experts carry it when nouns are forced onto them -> routing choice, not top-2 and not a unique expert.
+2026-11-24T05:01:26Z [p10-mech] DONE A5 (scripts/relp_moe_p10_rules.py; results/tables/relp_moe_p10_rules.md): 7 models incl. Llama-3.1-8B; half rule on SiLU(g)*u helps the ranking in every model (top-20 MoE 0.91 vs 0.76 without, dense 0.91 vs 0.85) at the cost of a ~10 % underestimate of late writers (slope 1.11 vs 1.00); routing-weight product: frozen weights (LRP-all) = product rule = uniform split = soft top-k at one point (top-20 0.89-0.91); on the 8-step path the gradient through the weights helps only Qwen3 (K=20 0.96 vs 0.89). Step-4 tasks: plain gradient ranks better than RelP (0.79-0.89 vs 0.64-0.76).
+2026-11-24T05:01:26Z [p10-mech] DONE A6 (scripts/relp_moe_p10_early.py + early probe; results/tables/relp_moe_p10_early.md): routing agreement and top-2 do not decide single-expert concentration (8x7B: E002 0.98 of the layer in same- and partly-shared pairs; 8x22B: best single a median 0.01-0.03 even with identical sets); what decides it is the share of the residual difference one expert writes (E002 0.53-0.66 vs <= 0.36 in 8x22B, embedding 0.50) together with the step-like decision. Dense layer-0 MLP site: Qwen3-4B 0.99, Llama-3.1-8B 0.92, Mistral-7B 0.33.
+2026-11-24T05:01:26Z [p10-mech] DONE A9 (scripts/relp_moe_p10_routing.py; results/tables/relp_moe_p10_routing.md): routing frequency / weight screen but do not rank (top-20 overlap with exact 0.01-0.34 vs RelP 0.86-0.96; routing-only top-20 restores 0.02-0.36 held-out, additive estimate, in Qwen3 / 8x22B / OLMoE vs 0.59-1.12 for exact / RelP); Mixtral-8x7B exception via L0E002.
+2026-11-24T05:01:26Z [p10-mech] DONE A7 (dossier in results/sections/relp_moe_p10_mech.md section 4: 17 evidence rows incl. X3 / X3b, super expert L1E3 at <s> with knockouts, p10-gran's unpaired super-expert ranking). Section results/sections/relp_moe_p10_mech.md written.
+2026-11-24T05:02Z [relp-p10] p10-mech finished (X3, X3b, A5, A6, A7, A9, A11; ~10 GPU-min): A6 corrects Phase 9's 8x22B explanation (concentration set by the share of the residual A-B difference one expert writes, not by top-2 or the second slot); A5 half rule inside experts helps ranking; step-4 tasks: plain gradient ranks better than RelP.
+2026-11-24T05:09:04Z [p10-methods] Status: X8 Mixtral-8x22B subsets done for simple / nounpp / rc (within_rc + IG over the activations at layers 0-2 queued; signed add-back running: simple done). Finding (3 tasks): the early site carries 0.97-0.99 of F_A - F_B, single patches sum to 0.07-0.19 of it; threshold game (sum of marginals 0.07-0.19 at the empty coalition, 1.7-1.8 at half, 0.36-0.60 at the full set); EAP-IG tracks the Shapley values (pair r 0.93, top-1 0.93), single patches do not (0.39-0.41, 0.48-0.52), RelP 0.13-0.31. Main chain (X8 rest -> X2 -> X6) and repair chain (X10 + counterfactual product rules, after main) launched detached, waiting. Section draft results/sections/relp_moe_p10_methods.md.
+2026-11-24T05:09Z [relp-p10] X8 on Mixtral-8x22B: EAP-IG matches the Shapley value of the early-site units (per-pair Pearson 0.93; single patches 0.39-0.41, RelP 0.13-0.31); threshold game explained by Owen's multilinear extension. X10 judged on held-out curves; Qwen3 exact interactions added (low priority).
+2026-11-24T05:16:41Z [p10-llamamoe] Engine tests: tests/test_relp_moe_llamamoe.py 41 tests, all pass (first run 36/41: the 4.42 reference needed a flash_attn import stub and eager set on the config object - the repo's MixtralConfig defaults to flash_attention_2 and drops attn_implementation=; one finite-difference check needed eps 0.005). Engine = the repo's own classes in-process AND the full model under transformers 4.42.4 (trust_remote_code, .venv-llamamoe) bit for bit, bf16 and fp32, both variants (MoE outputs per layer, routing sets + multipliers, dense q, final residual, metric). Chains launched detached: scripts/relp_p10_llamamoe_chain.sh (waits for '[relp-p10] NVMe freed', then download -> engine check on the real checkpoints -> competence (+ Llama-3.1-8B, Llama-3-8B-Instruct) -> gate -> SVA pipeline for top-2, top-1+residual, dense parent) and scripts/relp_p10_llamamoe_chain4.sh (six step-4 tasks, p10lo-, after each model's gate).
+2026-11-24T05:20:55Z [p10-x1] DONE X1 olmoe/l_bind
+2026-11-24T05:20:55Z [p10-x1] X1 chain resumed (SIGCONT).
+2026-11-24T05:21:10Z [p10-x1] KCF chain stopped: tests or OLMoE smoke failed (rc=2; logs/relp_moe_p10_x1_test.out, logs/relp_moe_p10_x1_kcf_jobs.log)
+2026-11-24T05:21:27Z [p10-x1] KCF chain start (scripts/relp_moe_p10_x1_kcf_chain.sh): keep_cf (+ routing diagnostics) on SVA (7 models, Mixtral-8x22B first) and the 49 non-SVA X1 cells
+2026-11-24T05:21:38Z [p10-x1] Mixtral-8x22B keep_cf group job: first attempt stopped at its own test step (a test-only edge case for dense E = 1, fixed; module unchanged); re-queued 05:21Z as p10-x1-kcf-olmoe-mixtral22. Expected ~70 GPU-min after it gets the lock; X1 chain paused again until then.
+2026-11-24T05:28:16Z [p10-methods] X8 Mixtral-8x22B subset patches DONE for all 4 SVA tasks (within_rc: singles 0.02 of v(N), marginals rise to 0.95 at the full set); table results/tables/relp_moe_p10_shapley.md (8x22B only until the main chain re-runs it). Added x8sub (exact Qwen3 sub-games: top 8 units by sampled Shapley value, 2^8 subsets, 40 pairs, simple + nounpp; smoke OK) as the first low-priority stage of scripts/relp_moe_p10_methods_chain_repair.sh (relaunched, waits for the main chain). X10 single-pass rules to be judged on held-out curves and rank agreement; layer-0 sums are a calibration diagnostic only.
+2026-11-24T05:28:23Z [p10-llama] X5 xcheck: stopped my own per-stage chain (relp_p10_llama_xcheck_chain.sh + fixup) between jobs: the GPU queue is contended (flock lottery among ~10 high-priority waiters; my last jobs waited 1,000-1,800 s each for 30-100 s of work; 52 jobs left ~ a day, and the queue's 4 h wait timeout would fail stages). Replaced by scripts/relp_p10_llama_xcheck_chain2.sh: the same stages in 6 queue jobs (bundles of <= ~30 min, scripts/relp_p10_llama_xcheck_steps.sh), done = output files. Done so far: theirs relp_fixed + relp_released simple (train + eval).
+2026-11-24T05:29:18Z [p10-llama] X5 handback to coordinator: part 1 DONE; part 2 running in scripts/relp_p10_llama_xcheck_chain2.sh (ends with DONE / FAIL X5 xcheck); section results/sections/relp_moe_p10_llama.md drafted (part 1 + paper's statements), its section 4 to be filled from results/tables/relp_moe_p10_llama_xcheck.md.
+2026-11-24T05:29Z [relp-p10] p10-llama part 1 recorded (Llama-3.1-8B behaves like the other dense models; RelP misses the layer-0 MLP site, rank 11.5; '~200 neurons' supported). Part 2 chain2 running (ETA 3-6 h), then section 4 (paper vs released vs fixed). Llama classes stay in their own module.
+2026-11-24T05:45:05Z [p10-llamamoe] COMPETENCE llama31_8b simple pass=420/420 (manifest rows; source pool: 6/6 -> ~131 usable of 131 eligible)
+2026-11-24T05:45:05Z [p10-llamamoe] COMPETENCE llama31_8b nounpp pass=365/420 (manifest rows; source pool: 1208/1379 -> ~1569 usable of 1791 eligible)
+2026-11-24T05:45:05Z [p10-llamamoe] COMPETENCE llama31_8b rc pass=393/420 (manifest rows; source pool: 1866/2000 -> ~23674 usable of 25374 eligible)
+2026-11-24T05:45:05Z [p10-llamamoe] COMPETENCE llama31_8b within_rc pass=393/420 (manifest rows; source pool: 1901/2000 -> ~2435 usable of 2562 eligible)
+2026-11-24T05:57:26Z [p10-x1] KCF chain stopped: tests or OLMoE smoke failed (rc=2; logs/relp_moe_p10_x1_test.out, logs/relp_moe_p10_x1_kcf_jobs.log)
+2026-11-24T06:58:19Z [p10-llama] X5 xcheck: RelP stages done (theirs fixed / released, ours fixed / released)
+2026-11-24T07:39:54Z [p10-methods] DONE X8 mixtral22
+2026-11-24T07:40:45Z [p10-methods] DONE mixtral22 all (X8 subsets + IG over the activations at layers 0-2 + signed add-back; the 8x22B weights are no longer needed by p10-methods)
+2026-11-24T08:18:55Z [p10-gran] DONE mixtral22 all (nocf mixtral22: unpaired scores x 4 tasks + simple held-out tests complete; no 8x22B work of p10-gran remains)
+2026-11-24T09:01:17Z [p10-llama] DONE X5 xcheck (authors' code on Llama-3.1-8B: their pairs + ours, released + fixed; 0 failures; tables results/tables/relp_moe_p10_llama_{ours,xcheck}.md)
+2026-11-24T09:18:45Z [p10-methods] DONE X8 mixtral
+2026-11-24T09:22:11Z [p10-gran] X7c scans + manifests done (data/relp_p10/nocf/paired/<model>_<task>_v1); waiting for the X7b chain
+2026-11-24T09:25:33Z [p10-gran] FAIL X7b smoke check (logs/relp_moe_p10_nocf_beh_smoke.log); full chain not started
+2026-11-24T09:27:02Z [p10-gran] X7a cell done: qwen3_4b/simple
+2026-11-24T09:27:32Z [p10-methods] DONE X8 qwen3_4b
+2026-11-24T09:31:37Z [p10-gran] X7a cell done: qwen3_4b/nounpp
+2026-11-24T09:34:24Z [p10-methods] DONE X8 mistral7b
+2026-11-24T09:37:09Z [p10-gran] X7a cell done: qwen3_4b/rc
+2026-11-24T09:41:50Z [p10-gran] X7c cell done: olmoe/b3_arith
+2026-11-24T09:45:45Z [p10-methods] DONE X8 llama31_8b
+2026-11-24T09:57:49Z [p10-gran] X7a cell done: qwen3_4b/within_rc
+2026-11-24T10:04:13Z [p10-gran] X7c cell done: olmoe/b2_lang
+2026-11-24T10:26:25Z [p10-gran] X7a cell done: mistral7b/simple
+2026-11-24T10:37:24Z [p10-methods] DONE X8 qwen3
+2026-11-24T10:48:21Z [p10-gran] X7a cell done: mistral7b/nounpp
+2026-11-24T10:53:48Z [p10-gran] X7a cell done: mistral7b/rc
+2026-11-24T11:16:55Z [p10-gran] X7c cell done: qwen3/b3_arith
+2026-11-24T11:19:25Z [p10-methods] DONE X8 olmoe
+2026-11-24T12:23:28Z [p10-gran] X7c cell done: qwen3/b2_lang
+2026-11-24T12:38:08Z [p10-methods] DONE X2 igact qwen3_4b
+2026-11-24T13:06:38Z [p10-gran] X7a cell done: mistral7b/within_rc
+2026-11-24T13:06:38Z [p10-gran] X7a chain done (failures: 0)
+2026-11-24T13:46:30Z [p10-gran] X7c cell done: mixtral/b3_arith
+2026-11-24T13:50:14Z [p10-methods] DONE X2 igact mistral7b
+2026-11-24T14:27:12Z [p10-methods] DONE X2 igact llama31_8b
+2026-11-24T15:00:36Z [p10-gran] X7c cell done: mixtral/b2_lang
+2026-11-24T15:00:38Z [p10-gran] X7c chain done (failures: 0); tables results/tables/relp_moe_p10_nocf_pairs.md
+2026-11-24T15:05:03Z [p10-methods] DONE X2 igact olmoe
+2026-11-24T15:27:30Z [p10-methods] DONE X2 igact qwen3
+2026-11-24T16:19:23Z [p10-methods] DONE X2 igact mixtral
+2026-11-24T16:38:39Z [p10-methods] DONE X2 addback qwen3
+2026-11-24T17:09:00Z [p10-methods] DONE X2 addback mixtral
+2026-11-24T17:14:41Z [p10-methods] DONE X2 addback olmoe
+2026-11-24T17:18:58Z [p10-methods] DONE X2 addback qwen3_4b
+2026-11-24T17:25:18Z [p10-methods] DONE X2 addback mistral7b
+2026-11-24T17:31:38Z [p10-methods] DONE X2 addback llama31_8b
+2026-11-24T18:14:11Z [p10-methods] DONE X6 sva qwen3
+2026-11-24T20:12Z [relp-p10] Second usage limit (~05:30Z-08:40Z) and no coordinator session until 20:10Z. Chains kept running (X8 all models, X2 igact + addback, X6 SVA started; X7a / X7c done; Llama xcheck done 09:01Z). Found: p10-x1 main chain hung since 05:57Z (defunct child; stdout pipe to the dead agent's shell), kcf chain stopped on a failing test -> Mixtral-8x22B not released -> LLaMA-MoE v2 blocked (chain waiting for 52 GB). Resumed p10-x1 (fix + 8x22B first), p10-llama (section 4), p10-gran (X7b smoke failure); monitor and deletion watcher re-armed.
+2026-11-24T20:12:50Z [p10-x1] DONE X1 olmoe/l_ant (cell finished 2026-11-24T05:57:13Z, rc 0; logged late: the X1 chain had been paused with SIGSTOP by p10-x1 at 05:21Z to give the 8x22B job the lock and was never resumed before the usage limit; that chain was killed at 20:13Z and is relaunched)
+2026-11-24T20:12:57Z [p10-x1] KCF chain start (scripts/relp_moe_p10_x1_kcf_chain.sh): keep_cf (+ routing diagnostics) on SVA (7 models, Mixtral-8x22B first) and the 49 non-SVA X1 cells
+2026-11-24T20:13:01Z [p10-x1] test fix (the last assertion of test_routing_diagnostics assumed route switches, impossible in a dense model with one always-routed MLP; all brute-force checks had passed); KCF chain relaunched detached, its first GPU job = tests + OLMoE smoke + Mixtral-8x22B keep_cf / routing diagnostics (p10-x1-kcf-olmoe-mixtral22).
+2026-11-24T20:13:06Z [p10-gran] X7b chain start (scripts/relp_moe_p10_nocf_beh_chain.sh): behaviours code / English / German without counterfactuals, olmoe qwen3 mixtral
+2026-11-24T20:13Z [p10-gran] X7b smoke diagnosis: every stage of the OLMoE smoke ran (scan / calib / attr / eval rc 0; scores finite, F = 0 exactly at the all-zero input, 120 labels evaluated); the check failed only because the 60-candidate smoke left 0 competent English windows for the test split (15 top-1 of 60, all used by discovery / calibration). Not a code bug: the full run has 1,000 candidates per corpus. Full X7b chain launched detached (scripts/relp_moe_p10_nocf_beh_chain.sh, low priority, OLMoE / Qwen3 / Mixtral, est. ~2 GPU-h).
+2026-11-24T20:13:31Z [p10-llama] X5 COMPLETE: results/sections/relp_moe_p10_llama.md section 4 filled (paper vs released vs fixed). Their RelP reproduces the paper on Llama-3.1-8B (F 1.01-1.32 / C <= 0.07 at 200 neurons; F >= 0.8 from 120-183) as released and fixed; missing causal mask moves F <= 0.1; corrected IG over the activations trails RelP slightly at K = 50-200 (mean F 0.17/0.67/1.11 vs 0.25/0.76/1.17), ties from 500 (Qwen3-4B: corrected IG won); released IG (= plain gradient) loses clearly. Part 2: 1.71 GPU-h, 0 failures after the weights_only fix.
+2026-11-24T20:14Z [relp-p10] p10-llama final: Arora et al.'s SVA result reproduces on Llama-3.1-8B with their code (released and fixed); corrected IG over the activations trails RelP narrowly on Llama (wins on Qwen3-4B) -> 'RelP > IG' is model-dependent; missing causal mask barely changes their curves.
+2026-11-24T20:14Z [relp-p10] CORRECTION to my 20:1xZ entry: the p10-x1 X1 chain was not blocked by a full stdout pipe; p10-x1 had paused it with SIGSTOP at 05:21Z (to give the 8x22B kcf job the lock) and the usage limit hit before it was resumed. Lesson: never SIGSTOP a chain as a scheduling tool; use queue priorities or a wait condition inside the chain.
+2026-11-24T20:15Z [p10-gran] DONE X7 part a (unpaired RelP on SVA, six models, 2.6 GPU-h): first-token units top the unpaired lists in 4 of 6 models (Qwen3 = Su et al.'s super experts L1E068 / L2E092 / L3E082 at position 0; OLMoE L2E030; Qwen3-4B layer-6 MLP; Mixtral-8x22B L1E007); completeness worse in 6 / 6 (remove K=20 0.16-0.47 vs 0.06-0.34); rescue at K=5 worse where sinks are scored (Qwen3 0.15 vs 0.45, OLMoE 0.09 vs 0.60), better where one early unit carries the swap (Mixtral 0.86 vs 0.40, Qwen3-4B 0.99 vs 0.55). Section results/sections/relp_moe_p10_gran.md 3.3.
+2026-11-24T20:15Z [p10-gran] DONE X7 part c (paired B2 language / B3 arithmetic, Qwen3 / Mixtral / OLMoE, 3.4 GPU-h, 0 failures): late final-token experts write both decisions (final token, last third of layers 0.60-0.94 of the positive single-expert effect; layers 0-2 <= 0.03); Qwen3 L43E066 alone 0.51 of the arithmetic difference; SAE-labelled Qwen3 L30E076 no effect; IG over the inputs best or tied at K=5 in 5 / 6 cells. Table results/tables/relp_moe_p10_nocf_pairs.md, section 4.4.
+2026-11-24T20:23:40Z [p10-x1] X1 chain relaunched detached (complete cells are skipped)
+2026-11-24T20:23:40Z [p10-x1] X1 chain start (scripts/relp_moe_p10_x1_chain.sh): keep / remove on the non-SVA tasks, models [olmoe qwen3_4b mistral7b qwen3 mixtral]
+2026-11-24T20:30Z [p10-metrics] Loaders made robust (MergedCell per cell: Phase-9 + p10 add-backs on the same rows, clashing names suffixed @source; neuron-level runs (p10_naddback, unit=neuron) kept as neuron curves; twin-reference keep_cf / remove_cf (p10_kcf) normalised by the all-twin state); full re-run OK (logs/relp_moe_p10_metrics_all_rerun3.log). Section updated to signed rankings: dense faithfulness bias gone (signed - |value| +0.04..+0.10 at K = 20-50 dense, <= 0.02 MoE); W (log K, 7 signed, 7 models) H 0.67 (MoE 0.82), G 0.53, faithfulness 0.85, completeness 0.15; IG over the activations (10 steps, 6 models) ties the input path (H 0.55 vs 0.55-0.58 MoE, 0.66 vs 0.66-0.68 dense) at 10-27x the cost; neuron-level X6 (Qwen3, Mixtral) repeats the expert-level order; p10 re-runs replicate Phase 9 (Pearson 1.000, max 0.036); first keep_cf cell (OLMoE simple): twin-reference faithfulness lower than mean (K = 20 0.03 vs 0.60). Pending: X1 (3/49), X6 other models, keep_cf other cells.
+2026-11-24T20:31Z [relp-p10] p10-metrics rerun done: signed rankings remove the dense faithfulness bias; IG over the activations not worth its cost (same H at ~10-25x the passes); first keep_cf data: freezing the rest, not the mean reference, causes low small-K faithfulness.
+2026-11-24T21:18:53Z [p10-x1] DONE KCF olmoe/simple
+2026-11-24T21:18:53Z [p10-x1] DONE KCF mixtral22/simple
+2026-11-24T21:18:53Z [p10-x1] DONE KCF mixtral22/nounpp
+2026-11-24T21:18:53Z [p10-x1] DONE KCF mixtral22/rc
+2026-11-24T21:18:53Z [p10-x1] DONE KCF mixtral22/within_rc
+2026-11-24T21:18:53Z [p10-x1] DONE mixtral22 all (keep_cf + routing diagnostics on the 4 SVA tasks, results/relp_sva_moe/mixtral22/paper/*/p10_kcf); the X1 keep / remove chain uses no Mixtral-8x22B (no step-4 / CounterFact / two-hop cells for it); nothing else of p10-x1 needs the 8x22B checkpoint
+2026-11-24T21:20Z [relp-p10] NVMe freed: Mixtral-8x22B-v0.1 (revision e1cd34ff) deleted (user-approved 2026-11-23) after all four agents released it (mech 04:55Z, methods 07:40Z, gran 08:18Z, x1 21:18Z) and no process, open file, queued job or live chain used it. Removed its 59 exclusive blobs in the shared store (281.2 GB) and its model dir; 1 blob shared with another model kept. Re-download: pinned revision in data/relp_sva/models.lock.json (mixtral22).
+2026-11-24T21:21:28Z [p10-x1] KCF chain start (scripts/relp_moe_p10_x1_kcf_chain.sh): keep_cf (+ routing diagnostics) on SVA (7 models, Mixtral-8x22B first) and the 49 non-SVA X1 cells
+2026-11-24T21:21:28Z [p10-x1] X1 chain start (scripts/relp_moe_p10_x1_chain.sh): keep / remove on the non-SVA tasks, models [olmoe qwen3_4b mistral7b qwen3 mixtral]
+2026-11-24T21:21:32Z [p10-x1] both chains (X1 keep / remove, keep_cf) relaunched detached with a one-retry-at-half-memory guard per cell (they were only waiting for the lock; no GPU work lost).
+2026-11-24T21:26:24Z [p10-methods] DONE X6 sva mixtral
+2026-11-24T21:29:19Z [p10-llamamoe] DONE download (LLaMA-MoE-v2 top-2 @4f1c13a2, residual @a7c9b55c, Llama-3-8B-Instruct @53346005 = meta-llama file for file; shard sha256 = LFS sha256; results/relp_sva_moe/<key>/provenance/)
+2026-11-24T21:30:03Z [p10-x1] DONE X1 olmoe/l_prop
+2026-11-24T21:30:39Z [p10-x1] DONE KCF olmoe/nounpp
+2026-11-24T21:31Z [relp-p10] p10-x1 report: 8x22B keep collapse is caused by freezing the rest of the model, not by routing switches or the mean reference (keep_cf collapses too: 0.003 at K = 20). X1 / keep_cf chains detached, end ~2026-11-25 afternoon.
+2026-11-24T21:32:39Z [p10-llamamoe] DONE hfcheck llamamoe2_top2 ("all_bit_identical": true)
+2026-11-24T21:33:58Z [p10-x1] DONE X1 olmoe/l_ind
+2026-11-24T21:34:25Z [p10-x1] DONE KCF olmoe/rc
+2026-11-24T21:35:49Z [p10-llamamoe] DONE hfcheck llamamoe2_res ("all_bit_identical": true)
+2026-11-24T21:41:46Z [p10-x1] DONE X1 olmoe/e3_e2a
+2026-11-24T21:42:09Z [p10-x1] DONE KCF olmoe/within_rc
+2026-11-24T21:43:47Z [p10-llamamoe] COMPETENCE llamamoe2_top2 simple pass=420/420 (manifest rows; source pool: 6/6 -> ~131 usable of 131 eligible)
+2026-11-24T21:43:47Z [p10-llamamoe] COMPETENCE llamamoe2_top2 nounpp pass=346/420 (manifest rows; source pool: 1127/1379 -> ~1464 usable of 1791 eligible)
+2026-11-24T21:43:47Z [p10-llamamoe] COMPETENCE llamamoe2_top2 rc pass=236/420 (manifest rows; source pool: 1100/2000 -> ~13956 usable of 25374 eligible)
+2026-11-24T21:43:47Z [p10-llamamoe] COMPETENCE llamamoe2_top2 within_rc pass=351/420 (manifest rows; source pool: 1682/2000 -> ~2155 usable of 2562 eligible)
+2026-11-24T21:43:49Z [p10-llamamoe] DONE competence llamamoe2_top2
+2026-11-24T21:46:39Z [p10-x1] DONE X1 olmoe/e1_e2a
+2026-11-24T21:46:55Z [p10-x1] DONE KCF qwen3_4b/simple
+2026-11-24T21:48:50Z [p10-llamamoe] COMPETENCE llamamoe2_res simple pass=420/420 (manifest rows; source pool: 6/6 -> ~131 usable of 131 eligible)
+2026-11-24T21:48:50Z [p10-llamamoe] COMPETENCE llamamoe2_res nounpp pass=278/420 (manifest rows; source pool: 816/1379 -> ~1060 usable of 1791 eligible)
+2026-11-24T21:48:50Z [p10-llamamoe] COMPETENCE llamamoe2_res rc pass=262/420 (manifest rows; source pool: 1285/2000 -> ~16303 usable of 25374 eligible)
+2026-11-24T21:48:50Z [p10-llamamoe] COMPETENCE llamamoe2_res within_rc pass=375/420 (manifest rows; source pool: 1794/2000 -> ~2298 usable of 2562 eligible)
+2026-11-24T21:48:53Z [p10-llamamoe] DONE competence llamamoe2_res
+2026-11-24T21:52:37Z [p10-x1] DONE X1 qwen3_4b/l_ioi
+2026-11-24T21:52:54Z [p10-x1] DONE KCF qwen3_4b/nounpp
+2026-11-24T21:54:49Z [p10-llamamoe] COMPETENCE llama3_8b_instruct simple pass=410/420 (manifest rows; source pool: 6/6 -> ~131 usable of 131 eligible)
+2026-11-24T21:54:49Z [p10-llamamoe] COMPETENCE llama3_8b_instruct nounpp pass=373/420 (manifest rows; source pool: 1198/1379 -> ~1556 usable of 1791 eligible)
+2026-11-24T21:54:49Z [p10-llamamoe] COMPETENCE llama3_8b_instruct rc pass=391/420 (manifest rows; source pool: 1870/2000 -> ~23725 usable of 25374 eligible)
+2026-11-24T21:54:49Z [p10-llamamoe] COMPETENCE llama3_8b_instruct within_rc pass=404/420 (manifest rows; source pool: 1945/2000 -> ~2492 usable of 2562 eligible)
+2026-11-24T21:54:51Z [p10-llamamoe] DONE competence llama3_8b_instruct
+2026-11-24T21:54:51Z [p10-llamamoe] DONE competence llama31_8b
+2026-11-24T21:54:51Z [p10-llamamoe] GATE llamamoe2_top2 go (passed)
+2026-11-24T21:54:51Z [p10-llamamoe] GATE llamamoe2_res go (passed)
+2026-11-24T21:54:51Z [p10-llamamoe] GATE llama3_8b_instruct go (passed)
+2026-11-24T21:58:57Z [p10-x1] DONE X1 qwen3_4b/l_bind
+2026-11-24T21:59:17Z [p10-x1] DONE KCF qwen3_4b/rc
+2026-11-24T22:02:50Z [p10-x1] DONE X1 qwen3_4b/l_ant
+2026-11-24T22:03:05Z [p10-x1] DONE KCF qwen3_4b/within_rc
+2026-11-24T22:06:34Z [p10-x1] DONE X1 qwen3_4b/l_prop
+2026-11-24T22:06:59Z [p10-x1] DONE KCF mistral7b/simple
+2026-11-24T22:08:18Z [p10-methods] DONE X6 sva olmoe
+2026-11-24T22:12:14Z [p10-x1] DONE X1 qwen3_4b/l_ind
+2026-11-24T22:12:35Z [p10-x1] DONE KCF mistral7b/nounpp
+2026-11-24T22:17:52Z [p10-x1] DONE X1 qwen3_4b/e3_e2a
+2026-11-24T22:18:17Z [p10-x1] DONE KCF mistral7b/rc
+2026-11-24T22:24:20Z [p10-x1] DONE X1 qwen3_4b/e3_a2e
+2026-11-24T22:24:38Z [p10-x1] DONE KCF mistral7b/within_rc
+2026-11-24T22:28:53Z [p10-x1] DONE X1 qwen3_4b/e1_e2a
+2026-11-24T22:29:18Z [p10-x1] DONE KCF llama31_8b/simple
+2026-11-24T22:36:10Z [p10-x1] DONE X1 qwen3_4b/e1_a2e
+2026-11-24T22:36:32Z [p10-x1] DONE KCF llama31_8b/nounpp
+2026-11-24T22:41:36Z [p10-x1] DONE X1 qwen3_4b/e3p3_a2e
+2026-11-24T22:42:00Z [p10-x1] DONE KCF llama31_8b/rc
+2026-11-24T22:49:32Z [p10-x1] DONE X1 mistral7b/l_ioi
+2026-11-24T22:49:52Z [p10-x1] DONE KCF llama31_8b/within_rc
+2026-11-24T22:57:50Z [p10-x1] DONE X1 mistral7b/l_bind
+2026-11-24T22:59:41Z [p10-x1] DONE KCF qwen3/simple
+2026-11-24T23:01:10Z [p10-methods] DONE X6 sva qwen3_4b
+2026-11-24T23:05:27Z [p10-x1] DONE X1 mistral7b/l_ant
+2026-11-24T23:07:29Z [p10-x1] DONE KCF qwen3/nounpp
+2026-11-24T23:12:16Z [p10-x1] DONE X1 mistral7b/l_prop
+2026-11-24T23:14:21Z [p10-x1] DONE KCF qwen3/rc
+2026-11-24T23:17:20Z [p10-llamamoe] SVA pipeline done: llamamoe2_top2/simple
+2026-11-24T23:23:40Z [p10-x1] DONE X1 mistral7b/l_ind
+2026-11-24T23:25:38Z [p10-x1] DONE KCF qwen3/within_rc
+2026-11-24T23:31:37Z [p10-x1] DONE KCF mixtral/simple
+2026-11-24T23:40:36Z [p10-x1] DONE X1 mistral7b/e3_e2a
+2026-11-24T23:43:32Z [p10-x1] DONE KCF mixtral/nounpp
+2026-11-24T23:48:59Z [p10-x1] DONE KCF mixtral/rc
+2026-11-24T23:56:35Z [p10-x1] DONE X1 mistral7b/e3_a2e
+2026-11-24T23:59:22Z [p10-x1] DONE KCF mixtral/within_rc
+2026-11-25T00:04:15Z [p10-x1] DONE KCF olmoe/l_ioi
+2026-11-25T00:06:23Z [p10-methods] DONE X6 sva mistral7b
+2026-11-25T00:11:44Z [p10-x1] DONE X1 mistral7b/e3p3_a2e
+2026-11-25T00:13:02Z [p10-x1] DONE KCF olmoe/l_bind
+2026-11-25T00:27:09Z [p10-x1] DONE X1 qwen3/counterfact
+2026-11-25T00:28:09Z [p10-x1] DONE KCF olmoe/l_ant
+2026-11-25T00:35:22Z [p10-x1] DONE X1 qwen3/twohop
+2026-11-25T00:36:27Z [p10-x1] DONE KCF olmoe/l_prop
+2026-11-25T00:56:13Z [p10-x1] DONE X1 qwen3/l_ioi
+2026-11-25T00:57:05Z [p10-x1] DONE KCF olmoe/l_ind
+2026-11-25T01:17:55Z [p10-x1] DONE X1 qwen3/l_bind
+2026-11-25T01:19:57Z [p10-x1] DONE KCF olmoe/e3_e2a
+2026-11-25T01:31:29Z [p10-x1] DONE X1 qwen3/l_ant
+2026-11-25T01:32:29Z [p10-x1] DONE KCF olmoe/e1_e2a
+2026-11-25T01:46:51Z [p10-x1] DONE X1 qwen3/l_prop
+2026-11-25T01:47:53Z [p10-x1] DONE KCF qwen3_4b/l_ioi
+2026-11-25T01:51:56Z [p10-llamamoe] SVA pipeline done: llamamoe2_top2/nounpp
+2026-11-25T01:56:33Z [p10-x1] DONE X1 qwen3/l_ind
+2026-11-25T01:57:37Z [p10-x1] DONE KCF qwen3_4b/l_bind
+2026-11-25T01:59:47Z [p10-methods] DONE X6 sva llama31_8b
+2026-11-25T02:23:27Z [p10-x1] DONE X1 qwen3/e3_e2a
+2026-11-25T02:24:06Z [p10-x1] DONE KCF qwen3_4b/l_ant
+2026-11-25T03:15:19Z [p10-x1] DONE X1 qwen3/e3_a2e
+2026-11-25T03:16:07Z [p10-x1] DONE KCF qwen3_4b/l_prop
+2026-11-25T03:23:00Z [p10-methods] DONE X6 qwen3/counterfact
+2026-11-25T03:39:20Z [p10-x1] DONE X1 qwen3/e1_e2a
+2026-11-25T03:40:18Z [p10-x1] DONE KCF qwen3_4b/l_ind
+2026-11-25T05:09:44Z [p10-x1] DONE X1 qwen3/e1_a2e
+2026-11-25T05:11:01Z [p10-x1] DONE KCF qwen3_4b/e3_e2a
+2026-11-25T05:18Z [relp-p10] Status after session restart: X1 36/49 cells, KCF 41/77, X6 SVA done on 6 models + CounterFact qwen3 (mixtral running), LLaMA-MoE v2 competence passed (top2 / res / Llama-3-8B-Instruct; GATE go) and its SVA pipeline 2/12 tasks, X7b and X10 (low priority) not yet started (starved by tier-1 jobs). No sub-agent alive in this session; chains run on their own; monitor re-armed.
+2026-11-25T05:23:06Z [p10-methods] DONE X6 mixtral/counterfact
+2026-11-25T05:43:32Z [p10-x1] DONE X1 qwen3/e3p3_a2e
+2026-11-25T05:44:49Z [p10-x1] DONE KCF qwen3_4b/e3_a2e
+2026-11-25T06:11:30Z [p10-x1] DONE X1 mixtral/counterfact
+2026-11-25T06:12:28Z [p10-x1] DONE KCF qwen3_4b/e1_e2a
+2026-11-25T07:05:44Z [p10-x1] DONE X1 mixtral/twohop
+2026-11-25T07:07:03Z [p10-x1] DONE KCF qwen3_4b/e1_a2e
+2026-11-25T07:41:10Z [p10-x1] DONE X1 mixtral/l_ioi
+2026-11-25T07:42:19Z [p10-x1] DONE KCF qwen3_4b/e3p3_a2e
+2026-11-25T07:44:17Z [p10-methods] FAIL X6 qwen3/l_bind naddback
+2026-11-25T07:44:17Z [p10-methods] DONE X6 qwen3/l_bind
+2026-11-25T07:45Z [relp-p10] X6 qwen3/l_bind neuron add-back failed twice with CUDA OOM (both --bucket-batch 4 and 1): 6 rankings x 90 labels x 1,747,157 eligible neurons in one bucket; OOM when streaming the next layer's weights. Needs label chunking inside scripts/relp_moe_p10_methods_run3.py naddback (p10-methods' file). Plan: after the methods main chain ends, a fix-up agent adds label chunking, re-runs every failed X6 cell, and writes the methods section (X2 / X6 / X8 / X10).
+2026-11-25T08:23:14Z [p10-x1] DONE X1 mixtral/l_bind
+2026-11-25T08:24:42Z [p10-x1] DONE KCF mistral7b/l_ioi
+2026-11-25T09:15:54Z [p10-x1] DONE X1 mixtral/l_ant
+2026-11-25T09:17:26Z [p10-x1] DONE KCF mistral7b/l_bind
+2026-11-25T09:39:03Z [p10-x1] DONE X1 mixtral/l_prop
+2026-11-25T09:39:53Z [p10-x1] DONE KCF mistral7b/l_ant
+2026-11-25T09:41:55Z [p10-methods] FAIL X6 mixtral/l_bind naddback
+2026-11-25T09:41:55Z [p10-methods] DONE X6 mixtral/l_bind
+2026-11-25T10:21:33Z [p10-x1] DONE X1 mixtral/l_ind
+2026-11-25T10:22:33Z [p10-x1] DONE KCF mistral7b/l_prop
+2026-11-25T10:28:09Z [p10-llamamoe] SVA pipeline done: llamamoe2_top2/rc
+2026-11-25T11:04:08Z [p10-x1] DONE X1 mixtral/e3_e2a
+2026-11-25T11:05:36Z [p10-x1] DONE KCF mistral7b/l_ind
+2026-11-25T11:15:55Z [p10-methods] p10-methods2 took over from p10-methods. X6 naddback OOM fix: new runner scripts/relp_moe_p10_methods_run3b.py (memory-bounded naddback; forms run3's evaluation groups exactly and splits them over lockstep clients under --pass-gb; same output format). Fix chain scripts/relp_moe_p10_methods_chain_fix.sh launched detached: check on qwen3/counterfact vs run3 (scripts/relp_moe_p10_methods_run3b_check.py), then each l_bind cell once the main chain has passed it, then analyze.py all after the main chain ends; GPU jobs p10-methods-fix-*.
+2026-11-25T11:27:55Z [p10-x1] DONE X1 mixtral/e3_a2e
+2026-11-25T11:29:34Z [p10-x1] DONE KCF mistral7b/e3_e2a
+2026-11-25T11:30:12Z [p10-methods] FAIL X6 olmoe/l_bind naddback
+2026-11-25T11:30:12Z [p10-methods] DONE X6 olmoe/l_bind
+2026-11-25T11:31:58Z [p10-methods] X6 run3b smoke: OLMoE l_bind, first 12 validation + 12 test rows, run3 naddback (unbounded) vs run3b (--pass-gb 0.15 -> 5 passes): 4,320 records, keys in the same order, margins bit-identical (max |diff| 0).
+2026-11-25T11:43:35Z [p10-methods] X6 run3b check on qwen3/counterfact: rc=0 (0 = identical, 2 = keys identical, margins differ; logs/relp_moe_p10_methods_run3b_check.json)
+2026-11-25T11:54:00Z [p10-x1] DONE X1 mixtral/e1_e2a
+2026-11-25T11:55:05Z [p10-x1] DONE KCF mistral7b/e3_a2e
+2026-11-25T12:06:59Z [p10-methods] DONE X6 qwen3/l_bind naddback (fixed runner)
+2026-11-25T12:07:29Z [p10-methods] p10-methods2 handback: run3b check on qwen3/counterfact bit-identical to run3 (31,500 records); DONE qwen3/l_bind (fixed runner); fix chain (scripts/relp_moe_p10_methods_chain_fix.sh) running mixtral l_bind, then olmoe / qwen3_4b / mistral7b l_bind as the main chain passes them, then analyze.py all. Section results/sections/relp_moe_p10_methods.md: 1b (X8 other models), 2 (X2), 3 (X6 SVA + CounterFact) written; l_bind and X10 pending. analyze.py repair now also writes rank agreement (results/relp_p10/repair/rank_agreement.parquet).
+2026-11-25T12:08Z [relp-p10] p10-methods2: l_bind neuron add-back OOM fixed (run3b, bit-identical checks); X8 all models, X2 complete (IG over the activations not the better IG at 10-27x cost), X6 l_bind Qwen3 shows the early-site miss at neuron level (RelP 0.08 vs IG 0.70-0.73 at K = 50). X10 waits for the low-priority repair chain (late 2026-11-26).
+2026-11-25T12:08:40Z [p10-methods] X2 check (coordinator): Mixtral-8x7B path_grad_signed (router-frozen input path) = ig_signed (conductance) in the add-back table is REAL, not an alias. Separate columns (p9_path8 grad vs grad_rw); per pair max |diff| 1.1-3.2 logits; unit means Pearson 0.9994-0.9999; top-K sets identical to K = 20 (49-50/50 at K = 50); held-out values differ by <= 0.004-0.066. In Qwen3 the routing-weight term matters (unit r 0.89-0.97); OLMoE 0.99. Written into results/sections/relp_moe_p10_methods.md section 2.
+2026-11-25T12:42:37Z [p10-x1] DONE X1 mixtral/e1_a2e
+2026-11-25T12:43:54Z [p10-x1] DONE KCF mistral7b/e3p3_a2e
+2026-11-25T12:46:54Z [p10-methods] DONE X6 qwen3_4b/l_bind
+2026-11-25T13:15:09Z [p10-methods] DONE X6 mixtral/l_bind naddback (fixed runner)
+2026-11-25T13:51:05Z [p10-x1] DONE X1 mixtral/e3p3_a2e
+2026-11-25T13:51:42Z [p10-x1] DONE X1 all (49 cells)
+2026-11-25T13:54:32Z [p10-x1] DONE KCF qwen3/counterfact
+2026-11-25T13:55Z [relp-p10] X1 complete (49 cells); metrics re-run: across the 31 MoE non-SVA cells IG over the inputs (conductance) is the best ranking on rescue 26 / 31, faithfulness 27 / 31, completeness 14 / 31 (RelP 9, exact 6).
+2026-11-25T14:02:21Z [p10-methods] DONE X6 olmoe/l_bind naddback (fixed runner)
+2026-11-25T14:04:22Z [p10-x1] DONE KCF qwen3/twohop
+2026-11-25T14:10:27Z [p10-x1] DONE KCF qwen3/l_ioi
+2026-11-25T14:11:56Z [p10-methods] FAIL X6 mistral7b/l_bind naddback
+2026-11-25T14:11:56Z [p10-methods] DONE X6 mistral7b/l_bind
+2026-11-25T14:12:15Z [p10-methods] main chain ended with 4 failures (see logs/relp_moe_p10_methods_chain.log)
+2026-11-25T14:17:08Z [p10-x1] DONE KCF qwen3/l_bind
+2026-11-25T14:22:29Z [p10-methods] DONE X6 mistral7b/l_bind naddback (fixed runner)
+2026-11-25T14:22:49Z [p10-methods] DONE X6 fix all
+2026-11-25T14:25:06Z [p10-x1] DONE KCF qwen3/l_ant
+2026-11-25T14:26:27Z [p10-methods] X6 l_bind written (section 3 of results/sections/relp_moe_p10_methods.md; all 5 cells complete, analysis 14:22Z): neuron rescue at K = 50 conductance 0.38-0.81 / EAP-IG 0.35-0.84 vs RelP 0.06-0.12 (RelP + input interpolation identical, r 0.999-1.000), plain gradient 0.25-0.57; RelP never reaches 50 % up to K = 2,000, IG 50 % at 50-100 neurons; IG top-50 = 33-48 subject-token neurons (many at layers 0-4), RelP top-50 = 0 subject-token neurons; RelP's subject-role score sum 0.02-0.09 vs conductance 5-19 logits (expert-level Phase-9 scores agree). Run-status section 6 updated; repair chain started 14:13Z (Qwen3 x8sub waiting for the GPU, low priority).
+2026-11-25T14:26Z [relp-p10] X6 l_bind (5 models) done: RelP misses the early site at neuron level too (rescue K = 50 0.06-0.12 vs IG 0.35-0.84); not caused by the half rule. Repair chain (Qwen3 sub-games, X10) started 14:13Z at low priority.
+2026-11-25T14:28:20Z [p10-x1] DONE KCF qwen3/l_prop
+2026-11-25T14:31:09Z [p10-x1] DONE KCF qwen3/l_ind
+2026-11-25T14:39:39Z [p10-x1] DONE KCF qwen3/e3_e2a
+2026-11-25T14:46:02Z [p10-x1] DONE KCF qwen3/e3_a2e
+2026-11-25T14:48:28Z [p10-llamamoe] SVA pipeline done: llamamoe2_top2/within_rc
+2026-11-25T14:48:28Z [p10-llamamoe] DONE sva llamamoe2_top2 (verify, scores, validation / test, endpointB, patch_full, noise, probe, rules, path, freeze, addback; results/relp_sva_moe/llamamoe2_top2/paper/*)
+2026-11-25T14:52:36Z [p10-x1] DONE KCF qwen3/e1_e2a
+2026-11-25T15:00:01Z [p10-x1] DONE KCF qwen3/e1_a2e
+2026-11-25T15:08:10Z [p10-x1] DONE KCF qwen3/e3p3_a2e
+2026-11-25T15:16:09Z [p10-x1] DONE KCF mixtral/counterfact
+2026-11-25T15:19:22Z [p10-llamamoe] DONE neurons llamamoe2_top2 (single-neuron patches, 4 SVA tasks)
+2026-11-25T15:22:33Z [p10-x1] DONE KCF mixtral/twohop
+2026-11-25T15:29:18Z [p10-x1] DONE KCF mixtral/l_ioi
+2026-11-25T15:37:02Z [p10-x1] DONE KCF mixtral/l_bind
+2026-11-25T15:42:36Z [p10-x1] DONE KCF mixtral/l_ant
+2026-11-25T15:48:34Z [p10-x1] DONE KCF mixtral/l_prop
+2026-11-25T15:57:06Z [p10-x1] DONE KCF mixtral/l_ind
+2026-11-25T16:05:54Z [p10-x1] DONE KCF mixtral/e3_e2a
+2026-11-25T16:12:01Z [p10-x1] DONE KCF mixtral/e3_a2e
+2026-11-25T16:15:11Z [p10-x1] DONE KCF mixtral/e1_e2a
+2026-11-25T16:23:17Z [p10-x1] DONE KCF mixtral/e1_a2e
+2026-11-25T16:32:00Z [p10-x1] DONE KCF mixtral/e3p3_a2e
+2026-11-25T16:32:01Z [p10-x1] DONE KCF all (28 SVA + 49 non-SVA cells)
+2026-11-25T16:37:15Z [p10-llamamoe] READY step-4 manifest llamamoe2_top2/l_ioi {'discovery': 256, 'calibration': 30, 'validation': 112, 'test': 114} (data/relp_p9/llamamoe2_top2_l_ioi_v1)
+2026-11-25T16:37:15Z [p10-llamamoe] READY step-4 manifest llamamoe2_top2/l_bind {'discovery': 256, 'calibration': 32, 'validation': 112, 'test': 112} (data/relp_p9/llamamoe2_top2_l_bind_v1)
+2026-11-25T16:37:15Z [p10-llamamoe] READY step-4 manifest llamamoe2_top2/l_ant {'discovery': 246, 'calibration': 30, 'validation': 108, 'test': 114} (data/relp_p9/llamamoe2_top2_l_ant_v1)
+2026-11-25T16:37:15Z [p10-llamamoe] READY step-4 manifest llamamoe2_top2/l_prop {'discovery': 254, 'calibration': 30, 'validation': 116, 'test': 110} (data/relp_p9/llamamoe2_top2_l_prop_v1)
+2026-11-25T16:37:16Z [p10-llamamoe] READY step-4 manifest llamamoe2_top2/l_ind {'discovery': 256, 'calibration': 32, 'validation': 112, 'test': 112} (data/relp_p9/llamamoe2_top2_l_ind_v1)
+2026-11-25T16:38:33Z [p10-llamamoe] SVA pipeline done: llamamoe2_res/simple
+2026-11-25T16:59:51Z [p10-methods] DONE X8 qwen3 sub-games
+2026-11-25T17:10:40Z [p10-llamamoe] DONE step4 llamamoe2_top2/l_ioi
+2026-11-25T17:13:14Z [p10-llamamoe] SVA pipeline done: llamamoe2_res/nounpp
+2026-11-25T17:22:57Z [p10-gran] X7b model done: olmoe
+2026-11-25T17:58:02Z [p10-llamamoe] DONE step4 llamamoe2_top2/l_bind
+2026-11-25T18:11:44Z [p10-gran] X7b model done: qwen3
+2026-11-25T18:14:44Z [p10-llamamoe] SVA pipeline done: llamamoe2_res/rc
+2026-11-25T19:25:35Z [p10-llamamoe] SVA pipeline done: llamamoe2_res/within_rc
+2026-11-25T19:25:35Z [p10-llamamoe] DONE sva llamamoe2_res (verify, scores, validation / test, endpointB, patch_full, noise, probe, rules, path, freeze, addback; results/relp_sva_moe/llamamoe2_res/paper/*)
+2026-11-25T19:50:20Z [p10-gran] X7b model done: mixtral
+2026-11-25T19:50:27Z [p10-gran] X7b chain done (failures: 0); tables results/tables/relp_moe_p10_nocf_beh.md
+2026-11-25T20:05:13Z [p10-llamamoe] DONE step4 llamamoe2_top2/l_ant
+2026-11-25T20:07:44Z [p10-llamamoe] DONE neurons llamamoe2_res (single-neuron patches, 4 SVA tasks)
+2026-11-25T20:21:54Z [p10-methods] DONE X10 sva qwen3
+2026-11-25T21:14:44Z [p10-llamamoe] SVA pipeline done: llama3_8b_instruct/simple
+2026-11-25T21:21:43Z [p10-llamamoe] DONE step4 llamamoe2_top2/l_prop
+2026-11-25T22:21:18Z [p10-methods] DONE X10 sva mixtral
+2026-11-25T22:32:37Z [p10-llamamoe] SVA pipeline done: llama3_8b_instruct/nounpp
+2026-11-25T22:43:38Z [p10-llamamoe] DONE step4 llamamoe2_top2/l_ind
+2026-11-25T22:43:38Z [p10-llamamoe] DONE step4 llamamoe2_top2 (5 cells complete)
+2026-11-25T22:47:40Z [p10-llamamoe] READY step-4 manifest llamamoe2_res/l_ioi {'discovery': 256, 'calibration': 30, 'validation': 112, 'test': 114} (data/relp_p9/llamamoe2_res_l_ioi_v1)
+2026-11-25T22:47:41Z [p10-llamamoe] READY step-4 manifest llamamoe2_res/l_bind {'discovery': 256, 'calibration': 32, 'validation': 112, 'test': 112} (data/relp_p9/llamamoe2_res_l_bind_v1)
+2026-11-25T22:47:41Z [p10-llamamoe] READY step-4 manifest llamamoe2_res/l_ant {'discovery': 102, 'calibration': 30, 'validation': 48, 'test': 48} (data/relp_p9/llamamoe2_res_l_ant_v1)
+2026-11-25T22:47:41Z [p10-llamamoe] READY step-4 manifest llamamoe2_res/l_prop {'discovery': 256, 'calibration': 30, 'validation': 112, 'test': 114} (data/relp_p9/llamamoe2_res_l_prop_v1)
+2026-11-25T22:47:41Z [p10-llamamoe] READY step-4 manifest llamamoe2_res/l_ind {'discovery': 256, 'calibration': 32, 'validation': 112, 'test': 112} (data/relp_p9/llamamoe2_res_l_ind_v1)
+2026-11-25T23:09:48Z [p10-llamamoe] SVA pipeline done: llama3_8b_instruct/rc
+2026-11-25T23:30:21Z [p10-llamamoe] DONE step4 llamamoe2_res/l_ioi
+2026-11-25T23:33:51Z [p10-methods] DONE X10 sva olmoe
+2026-11-25T23:42:28Z [p10-llamamoe] SVA pipeline done: llama3_8b_instruct/within_rc
+2026-11-25T23:42:28Z [p10-llamamoe] DONE sva llama3_8b_instruct (verify, scores, validation / test, endpointB, patch_full, noise, probe, rules, path, freeze, addback; results/relp_sva_moe/llama3_8b_instruct/paper/*)
+2026-11-26T00:07:55Z [p10-llamamoe] DONE neurons llama3_8b_instruct (single-neuron patches, 4 SVA tasks)
+2026-11-26T00:07:55Z [p10-llamamoe] DONE chain (stage all; 0 failures)
+2026-11-26T00:20:22Z [p10-llamamoe] DONE step4 llamamoe2_res/l_bind
+2026-11-26T00:29:34Z [p10-methods] DONE X10 sva qwen3_4b
+2026-11-26T00:30:34Z [p10-llamamoe] DONE step4 llamamoe2_res/l_ant
+2026-11-26T00:46:29Z [p10-llamamoe] DONE step4 llamamoe2_res/l_prop
+2026-11-26T00:55:53Z [p10-methods] DONE X10 sva mistral7b
+2026-11-26T01:08:50Z [p10-llamamoe] DONE step4 llamamoe2_res/l_ind
+2026-11-26T01:08:50Z [p10-llamamoe] DONE step4 llamamoe2_res (5 cells complete)
+2026-11-26T01:14:07Z [p10-llamamoe] READY step-4 manifest llama3_8b_instruct/l_ioi {'discovery': 256, 'calibration': 30, 'validation': 112, 'test': 114} (data/relp_p9/llama3_8b_instruct_l_ioi_v1)
+2026-11-26T01:14:07Z [p10-llamamoe] READY step-4 manifest llama3_8b_instruct/l_bind {'discovery': 244, 'calibration': 32, 'validation': 76, 'test': 80} (data/relp_p9/llama3_8b_instruct_l_bind_v1)
+2026-11-26T01:14:08Z [p10-llamamoe] READY step-4 manifest llama3_8b_instruct/l_ant {'discovery': 252, 'calibration': 30, 'validation': 108, 'test': 114} (data/relp_p9/llama3_8b_instruct_l_ant_v1)
+2026-11-26T01:14:08Z [p10-llamamoe] READY step-4 manifest llama3_8b_instruct/l_prop {'discovery': 256, 'calibration': 30, 'validation': 106, 'test': 120} (data/relp_p9/llama3_8b_instruct_l_prop_v1)
+2026-11-26T01:14:08Z [p10-llamamoe] READY step-4 manifest llama3_8b_instruct/e3_e2a {'discovery': 110, 'calibration': 30, 'validation': 60, 'test': 60} (data/relp_p9/llama3_8b_instruct_e3_e2a_v1)
+2026-11-26T01:39:14Z [p10-llamamoe] DONE step4 llama3_8b_instruct/l_ioi
+2026-11-26T01:42:47Z [p10-methods] DONE X10 sva llama31_8b
+2026-11-26T02:51:08Z [p10-llamamoe] DONE step4 llama3_8b_instruct/l_bind
+2026-11-26T05:16:41Z [p10-methods] DONE X10 other-tasks qwen3
+2026-11-26T05:17:27Z [p10-llamamoe] DONE step4 llama3_8b_instruct/l_ant
+2026-11-26T08:16:58Z [p10-llamamoe] DONE step4 llama3_8b_instruct/l_prop
+2026-11-26T12:05:43Z [p10-llamamoe] FAIL step4 llama3_8b_instruct/e3_e2a/neuronpatch rc=1 (logs/relp_p10_llamamoe_jobs4.log)
+2026-11-26T12:05:43Z [p10-llamamoe] DONE step4 llama3_8b_instruct (4 cells complete)
+2026-11-26T12:05:43Z [p10-llamamoe] chain4 ended with failures (see logs/relp_p10_llamamoe_chain4.log)
+2026-11-26T16:29:35Z [p10-methods] DONE X10 other-tasks mixtral
+2026-11-26T17:08:36Z [p10-methods] DONE X10 other-tasks olmoe
+2026-11-26T17:37:30Z [p10-methods] DONE X10 other-tasks qwen3_4b
+2026-11-26T18:25:58Z [p10-methods] DONE X10 other-tasks mistral7b
+2026-11-26T18:26:22Z [p10-methods] repair chain DONE (X10 + product rules)
+2026-11-29T19:03Z [relp-p10] Status 2026-11-29: ALL Phase 10 GPU work finished by 2026-11-26 18:26Z (X1 49/49, keep_cf 77/77, X2, X6 incl. l_bind fix, X8 + Qwen3 sub-games, X10, X7a/b/c, X9, LLaMA-MoE v2 SVA for 3 models + step-4 14/15 cells); one failure: llama3_8b_instruct/e3_e2a neuronpatch OOM (re-run requested). GPU idle since. Write-ups requested from p10-methods2 (X10), p10-gran (X7b), p10-llamamoe (section + re-run), p10-metrics (final prose), p10-x1 (final section); then the coordinator's Phase 10 synthesis.
+2026-11-29T19:04:28Z [p10-llamamoe] DONE step4 llama3_8b_instruct/e3_e2a (neuronpatch re-run with --sub-rows 300 --buf-gb 2 after the chain4 OOM)
+2026-11-29T19:05Z [p10-gran] DONE X7 part b (code / English / German without counterfactual pairs; OLMoE, Qwen3, Mixtral; 1.5 GPU-h, 0 failures): zero-baseline RelP picks the first-token super experts in every corpus (generic: removing its top 20 costs the other corpora 0.11-0.73); dataset-mean (resample) baseline picks German experts that match the paired B2 test (OLMoE top 3 identical; Qwen3 L45E041) and are specific (Qwen3 German 0.67 vs 0.06 elsewhere); routing frequency / specificity sets weaker in 8 of 9 cells; Mixtral routing-'English-specific' L1E003 = the literature's super expert (removes 0.41 of the English margin alone, 0.17 of the others). DONE X7 (parts a-c). Section results/sections/relp_moe_p10_gran.md complete (4.2 filled, tidied).
+2026-11-29T19:05Z [p10-gran] Correction to the previous line: Mixtral L1E003 alone removes 0.42 (not 0.41) of the English margin (0.17 of the others).
+2026-11-29T19:08:04Z [p10-methods] DONE X10 write-up (results/sections/relp_moe_p10_methods.md section 4; analyze.py all re-run incl. rank agreement): 23 cells; held-out rescue K = 5 / 20 mean RelP 0.39 / 0.74, RelP + 2-step input interpolation 0.46 / 0.76, RelP-cf 0.54 / 0.77, no half rule 0.54 / 0.78, gate detached 0.38 / 0.71, LXT 0.39 / 0.69, IG over the inputs 2 steps 0.70 / 0.88 (within 0.05 of best in 22/23 cells at K = 20). RelP-cf (single pass) closes the RelP-to-IG gap on SVA (Mixtral / dense at K = 5, Qwen3 at K = 20: 0.97 vs 0.78) and l_ioi (Mixtral, Mistral), not on l_bind (every RelP variant fails; IG 0.72-1.00). Qwen3 exact sub-games added to section 1b (8 units carry 0.89-0.96 of F_A - F_B, singles 0.02-0.04, leave-one-out sum 0.79-1.02: AND of ~8 experts). Sections 6-7 updated. All p10-methods items complete; nothing running.
+2026-11-29T19:08Z [relp-p10] X10 result: RelP-cf (exact counterfactual split of the gate product) is a partial single-pass repair of RelP (K = 5 rescue 0.54 vs RelP 0.39, IG 0.70; closes the gap in several cells); 2-step IG within 0.05 of the best in 22 / 23 cells at ~3x RelP cost.
+2026-11-29T19:08:36Z [p10-x1] results/sections/relp_moe_p10_x1.md finalised: main table (keep / keep_cf / remove / rescue, K = 5 / 20 / 50, 7 SVA models + 5 non-SVA models), 2 x 2 reading (twin reference lowers faithfulness in SVA, 7 / 7 models, but raises it in the non-SVA tasks, 5 / 5, via the shared prefix; Spearman 0.60 with the prefix share over 77 cells; rescue > keep_cf in 72 / 77 cells), routing answer for Mixtral-8x22B / 8x7B / Qwen3 / OLMoE (switching does not explain the keep collapse). GPU: X1 9.7 h, keep_cf 3.6 h.
+2026-11-29T19:09Z [relp-p10] p10-x1 final: twin reference lowers faithfulness on SVA but raises it on non-SVA tasks (shared prefix kept); rescue > keep_cf in 72 / 77 cells -> freezing the rest causes low faithfulness; routing switches do not explain the keep collapse.
+2026-11-29T19:09:47Z [p10-llamamoe] DONE section results/sections/relp_moe_p10_llamamoe.md (tables results/tables/relp_moe_p10_llamamoe.md, figures relp_moe_p10_llamamoe_{curves,early}.png, script scripts/relp_p10_llamamoe_analyze.py). Engine bit-identical to the checkpoints' own code (transformers 4.42.4) on the real models; verify 1444/1444 x 12. Early site: dense parent layer-0 MLP 0.93 of F_A-F_B; top-1+residual: residual MLP E7 0.62 (routed L0 expert ~0); top-2: no single expert (L0E5 0.17, L0E4 0.11, L1E3 0.22; whole L0 0.70, non-additive). RelP's early gap: no routing part; half rule 71-72 % (dense, residual MLP), nonlinearity 80 % (top-2; Mixtral 72 %). Rescue K=5 IG / exact / RelP: 0.92/0.87/0.53 (top-2), 0.94/0.85/0.67 (top-1+res), 0.99/0.98/0.77 (dense). Neurons for 80 %: 31-53 / 27-45 vs dense 32-40 (no Mixtral-like 2.4-3.6x); cross-task Jaccard (4 common step-4 tasks) 0.068 / 0.071 vs dense 0.059 (Mixtral 0.002 vs Mistral 0.020). Step-4 cells: MoEs 5 each (e3_e2a insufficient after the association-neutral filter), dense 5 (l_ind insufficient: induction fails). ~6.7 GPU-h. Not committed.
+2026-11-29T19:10Z [relp-p10] p10-llamamoe final: within one parent top-2 does not create a single layer-0 expert (partitioned experts; Mixtral's experts are full MLP copies); Mixtral's keep collapse is not a top-2 property; Phase 9's 'MoE needs more but more specific neurons' reverses for LLaMA-MoE (neuron-pool size).
+2026-11-29T19:28Z [p10-metrics] FINAL A1-A4: re-ran relp_moe_p10_metrics_all.py with all GPU data (10 SVA models incl. LLaMA-MoE-v2 top-2 / residual + Llama-3-8B-Instruct, keep_cf 28 SVA + 49 non-SVA cells, X6 neurons, X1 49/49 cells). Fixed a non-SVA loader bug (role units and whole experts share ranking names; Cell now keeps one unit type; SVA tables unchanged); non-SVA now reported per unit type. Section results/sections/relp_moe_p10_metrics.md updated (summary, 4.3 final recommendation D3, section 6 non-SVA / full 2x2 / neurons / new models).
+2026-11-29T19:30Z [relp-p10] Phase 10 COMPLETE: synthesis results/sections/relp_moe_p10.md and Chinese summary docs/relp_moe_phase10_summary.md written; all agents finished; nothing committed; open decisions D3 / D4 / D7, optional gap runs, commit.

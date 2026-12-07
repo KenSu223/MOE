@@ -1,0 +1,99 @@
+Generated 2026-11-29 19:03Z from 49 complete cells: mixtral/counterfact, mixtral/twohop, qwen3/counterfact, qwen3/twohop, mistral7b/e3_a2e, mistral7b/e3_e2a, mistral7b/e3p3_a2e, mistral7b/l_ant, mistral7b/l_bind, mistral7b/l_ind, mistral7b/l_ioi, mistral7b/l_prop, mixtral/e1_a2e, mixtral/e1_e2a, mixtral/e3_a2e, mixtral/e3_e2a, mixtral/e3p3_a2e, mixtral/l_ant, mixtral/l_bind, mixtral/l_ind, mixtral/l_ioi, mixtral/l_prop, olmoe/e1_e2a, olmoe/e3_e2a, olmoe/l_ant, olmoe/l_bind, olmoe/l_ind, olmoe/l_ioi, olmoe/l_prop, qwen3/e1_a2e, qwen3/e1_e2a, qwen3/e3_a2e, qwen3/e3_e2a, qwen3/e3p3_a2e, qwen3/l_ant, qwen3/l_bind, qwen3/l_ind, qwen3/l_ioi, qwen3/l_prop, qwen3_4b/e1_a2e, qwen3_4b/e1_e2a, qwen3_4b/e3_a2e, qwen3_4b/e3_e2a, qwen3_4b/e3p3_a2e, qwen3_4b/l_ant, qwen3_4b/l_bind, qwen3_4b/l_ind, qwen3_4b/l_ioi, qwen3_4b/l_prop.
+
+**expert at a role position (primary unit), baseline cal_clean** (cells: faithfulness / completeness = keep / remove, normalised, mean over the model's tasks; tasks per model {'qwen3': 12, 'mixtral': 12, 'olmoe': 7, 'qwen3_4b': 10, 'mistral7b': 8})
+
+| ranking | Qwen3-30B-A3B K=5 | Qwen3-30B-A3B K=20 | Qwen3-30B-A3B K=50 | Mixtral-8x7B K=5 | Mixtral-8x7B K=20 | Mixtral-8x7B K=50 | OLMoE K=5 | OLMoE K=20 | OLMoE K=50 | Qwen3-4B (dense) K=5 | Qwen3-4B (dense) K=20 | Qwen3-4B (dense) K=50 | Mistral-7B (dense) K=5 | Mistral-7B (dense) K=20 | Mistral-7B (dense) K=50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exact, signed | 0.02 / 0.78 | 0.07 / 0.62 | 0.13 / 0.52 | 0.00 / 0.78 | 0.01 / 0.46 | 0.03 / 0.21 | 0.08 / 0.65 | 0.19 / 0.40 | 0.30 / 0.28 | 0.01 / 0.18 | 0.14 / 0.08 | 0.20 / 0.03 | 0.00 / 0.45 | 0.09 / 0.09 | 0.06 / 0.04 |
+| RelP, signed | 0.02 / 0.81 | 0.06 / 0.67 | 0.14 / 0.57 | -0.00 / 0.82 | 0.00 / 0.57 | -0.02 / 0.25 | 0.06 / 0.72 | 0.19 / 0.44 | 0.32 / 0.32 | 0.00 / 0.54 | 0.13 / 0.11 | 0.17 / 0.06 | 0.00 / 0.73 | 0.00 / 0.07 | 0.02 / 0.01 |
+| IG inputs, signed | 0.02 / 0.86 | 0.08 / 0.67 | 0.17 / 0.50 | 0.00 / 0.74 | 0.00 / 0.21 | 0.02 / 0.08 | 0.10 / 0.70 | 0.23 / 0.43 | 0.33 / 0.26 | 0.00 / 0.14 | 0.14 / 0.05 | 0.19 / 0.03 | 0.00 / 0.21 | 0.02 / 0.03 | 0.03 / 0.01 |
+| exact |value| | 0.00 / 0.95 | 0.05 / 0.93 | 0.09 / 0.80 | 0.00 / 1.12 | 0.01 / 0.78 | 0.02 / 0.38 | 0.07 / 0.83 | 0.18 / 0.55 | 0.27 / 0.43 | 0.01 / 0.29 | 0.08 / 0.13 | 0.07 / 0.03 | 0.00 / 0.79 | 0.04 / 0.17 | 0.03 / 0.02 |
+| RelP |value| | 0.01 / 0.99 | 0.03 / 1.00 | 0.09 / 0.90 | -0.00 / 1.22 | 0.00 / 1.04 | -0.03 / 0.63 | 0.06 / 0.87 | 0.18 / 0.69 | 0.30 / 0.49 | -0.01 / 1.11 | 0.08 / 0.21 | 0.06 / 0.03 | -0.00 / 1.30 | -0.02 / 0.33 | 0.03 / 0.02 |
+| IG inputs |value| | 0.01 / 0.97 | 0.06 / 0.87 | 0.13 / 0.74 | 0.00 / 0.79 | 0.00 / 0.30 | 0.02 / 0.11 | 0.09 / 0.85 | 0.22 / 0.57 | 0.31 / 0.40 | 0.00 / 0.19 | 0.08 / 0.07 | 0.05 / 0.03 | 0.00 / 0.30 | 0.00 / 0.06 | 0.03 / 0.02 |
+| gradient |value| | 0.00 / 0.98 | 0.03 / 0.96 | 0.07 / 0.81 | 0.00 / 1.18 | 0.00 / 0.89 | 0.01 / 0.45 | 0.05 / 0.86 | 0.17 / 0.56 | 0.26 / 0.44 | 0.00 / 1.02 | 0.02 / 0.30 | 0.04 / 0.03 | 0.00 / 1.19 | 0.01 / 0.54 | 0.05 / 0.02 |
+| RelP 8-step path |value| | 0.01 / 0.98 | 0.05 / 1.01 | 0.11 / 0.88 | 0.00 / 1.22 | 0.00 / 0.98 | -0.01 / 0.53 | 0.07 / 0.87 | 0.20 / 0.68 | 0.30 / 0.45 | 0.00 / 1.02 | 0.07 / 0.20 | 0.08 / 0.08 | 0.00 / 1.25 | -0.03 / 0.24 | 0.04 / 0.02 |
+| Lu order | 0.01 / 0.89 | 0.01 / 0.86 | 0.02 / 0.80 | -0.00 / 0.89 | -0.00 / 0.71 | 0.00 / 0.53 | 0.02 / 0.82 | 0.02 / 0.78 | 0.03 / 0.66 | 0.00 / 0.59 | 0.00 / 0.46 | - | 0.00 / 0.67 | 0.00 / 0.43 | - |
+| random (3 seeds) | 0.00 / 0.99 | 0.01 / 1.05 | 0.01 / 1.06 | 0.00 / 1.19 | -0.00 / 1.07 | 0.00 / 0.96 | 0.00 / 0.98 | 0.01 / 0.98 | 0.02 / 0.90 | -0.01 / 1.11 | 0.08 / 0.21 | 0.06 / 0.03 | -0.00 / 1.30 | -0.02 / 0.33 | 0.03 / 0.02 |
+
+**expert at a role position (primary unit), baseline patch_batch** (cells: faithfulness / completeness = keep / remove, normalised, mean over the model's tasks; tasks per model {'qwen3': 12, 'mixtral': 12, 'olmoe': 7, 'qwen3_4b': 10, 'mistral7b': 8})
+
+| ranking | Qwen3-30B-A3B K=5 | Qwen3-30B-A3B K=20 | Qwen3-30B-A3B K=50 | Mixtral-8x7B K=5 | Mixtral-8x7B K=20 | Mixtral-8x7B K=50 | OLMoE K=5 | OLMoE K=20 | OLMoE K=50 | Qwen3-4B (dense) K=5 | Qwen3-4B (dense) K=20 | Qwen3-4B (dense) K=50 | Mistral-7B (dense) K=5 | Mistral-7B (dense) K=20 | Mistral-7B (dense) K=50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exact, signed | 0.03 / 0.78 | 0.11 / 0.62 | 0.19 / 0.52 | 0.00 / 0.79 | 0.01 / 0.48 | 0.07 / 0.23 | 0.07 / 0.66 | 0.18 / 0.41 | 0.28 / 0.28 | 0.01 / 0.25 | 0.15 / 0.10 | 0.20 / 0.04 | 0.00 / 0.54 | 0.10 / 0.10 | 0.07 / 0.05 |
+| RelP, signed | 0.03 / 0.81 | 0.09 / 0.67 | 0.19 / 0.57 | 0.00 / 0.82 | 0.01 / 0.59 | 0.02 / 0.28 | 0.07 / 0.73 | 0.18 / 0.45 | 0.29 / 0.32 | 0.00 / 0.57 | 0.14 / 0.13 | 0.17 / 0.07 | 0.00 / 0.72 | 0.00 / 0.08 | 0.02 / 0.01 |
+| IG inputs, signed | 0.03 / 0.88 | 0.12 / 0.69 | 0.22 / 0.53 | 0.00 / 0.82 | 0.01 / 0.24 | 0.06 / 0.08 | 0.10 / 0.70 | 0.21 / 0.44 | 0.30 / 0.27 | 0.00 / 0.19 | 0.14 / 0.06 | 0.19 / 0.03 | 0.00 / 0.31 | 0.03 / 0.03 | 0.05 / 0.01 |
+| exact |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| RelP |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| IG inputs |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| gradient |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| RelP 8-step path |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| Lu order | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| random (3 seeds) | 0.00 / 0.99 | 0.01 / 1.05 | 0.02 / 1.06 | -0.00 / 1.19 | 0.00 / 1.08 | 0.00 / 0.98 | 0.00 / 0.98 | 0.01 / 0.98 | 0.02 / 0.90 | -0.00 / 1.12 | 0.07 / 0.24 | 0.06 / 0.03 | 0.00 / 1.32 | -0.01 / 0.38 | 0.05 / 0.03 |
+
+**whole expert at every position, baseline cal_clean** (cells: faithfulness / completeness = keep / remove, normalised, mean over the model's tasks; tasks per model {'qwen3': 12, 'mixtral': 12, 'olmoe': 7, 'qwen3_4b': 10, 'mistral7b': 8})
+
+| ranking | Qwen3-30B-A3B K=5 | Qwen3-30B-A3B K=20 | Qwen3-30B-A3B K=50 | Mixtral-8x7B K=5 | Mixtral-8x7B K=20 | Mixtral-8x7B K=50 | OLMoE K=5 | OLMoE K=20 | OLMoE K=50 | Qwen3-4B (dense) K=5 | Qwen3-4B (dense) K=20 | Qwen3-4B (dense) K=50 | Mistral-7B (dense) K=5 | Mistral-7B (dense) K=20 | Mistral-7B (dense) K=50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exact, signed | 0.02 / 0.75 | 0.11 / 0.60 | 0.20 / 0.48 | 0.00 / 0.68 | 0.01 / 0.35 | 0.09 / 0.09 | 0.09 / 0.64 | 0.26 / 0.33 | 0.42 / 0.20 | 0.01 / 0.06 | 0.51 / 0.00 | - | 0.00 / 0.27 | 0.59 / 0.00 | - |
+| RelP, signed | 0.05 / 0.80 | 0.11 / 0.66 | 0.21 / 0.54 | -0.00 / 0.81 | 0.00 / 0.50 | 0.06 / 0.15 | 0.08 / 0.70 | 0.26 / 0.37 | 0.45 / 0.23 | 0.01 / 0.59 | 0.49 / 0.02 | - | 0.00 / 0.67 | 0.54 / 0.00 | - |
+| IG inputs, signed | 0.06 / 0.86 | 0.17 / 0.64 | 0.32 / 0.48 | 0.00 / 0.68 | 0.01 / 0.14 | 0.18 / 0.01 | 0.12 / 0.69 | 0.32 / 0.36 | 0.54 / 0.16 | 0.01 / 0.02 | 0.68 / 0.00 | - | 0.02 / 0.01 | 1.01 / 0.00 | - |
+| exact |value| | 0.01 / 0.93 | 0.07 / 0.90 | 0.13 / 0.76 | 0.00 / 0.98 | 0.01 / 0.59 | 0.05 / 0.19 | 0.07 / 0.78 | 0.18 / 0.45 | 0.34 / 0.25 | 0.01 / 0.07 | 0.32 / 0.00 | - | 0.00 / 0.43 | 0.20 / 0.01 | - |
+| RelP |value| | 0.02 / 0.98 | 0.06 / 0.98 | 0.12 / 0.85 | -0.00 / 1.21 | 0.01 / 0.91 | 0.03 / 0.36 | 0.06 / 0.81 | 0.19 / 0.54 | 0.36 / 0.31 | -0.00 / 1.06 | 0.23 / 0.03 | - | 0.00 / 1.22 | 0.16 / 0.03 | - |
+| IG inputs |value| | 0.03 / 0.96 | 0.11 / 0.83 | 0.21 / 0.69 | 0.00 / 0.70 | 0.01 / 0.21 | 0.15 / 0.02 | 0.09 / 0.77 | 0.26 / 0.45 | 0.40 / 0.22 | 0.01 / 0.03 | 0.37 / 0.00 | - | 0.02 / 0.01 | 0.63 / 0.00 | - |
+| gradient |value| | 0.00 / 0.93 | 0.04 / 0.92 | 0.10 / 0.76 | 0.00 / 1.15 | 0.00 / 0.73 | 0.01 / 0.34 | 0.05 / 0.77 | 0.18 / 0.45 | 0.31 / 0.27 | 0.00 / 0.91 | 0.14 / 0.08 | - | 0.00 / 1.01 | 0.02 / 0.06 | - |
+| RelP 8-step path |value| | 0.02 / 0.98 | 0.08 / 0.99 | 0.15 / 0.84 | 0.00 / 1.20 | 0.00 / 0.88 | 0.07 / 0.29 | 0.07 / 0.81 | 0.22 / 0.54 | 0.37 / 0.29 | 0.01 / 0.98 | 0.26 / 0.03 | - | 0.00 / 1.23 | 0.21 / 0.03 | - |
+| Lu order | 0.01 / 0.87 | 0.02 / 0.84 | 0.02 / 0.78 | 0.00 / 0.88 | 0.00 / 0.66 | 0.00 / 0.44 | 0.02 / 0.81 | 0.02 / 0.76 | 0.03 / 0.63 | 0.00 / 0.56 | -0.03 / 0.11 | - | 0.00 / 0.58 | 0.10 / 0.04 | - |
+| random (3 seeds) | 0.01 / 1.00 | 0.01 / 1.03 | 0.02 / 1.02 | 0.00 / 1.10 | 0.00 / 1.03 | 0.00 / 0.85 | 0.00 / 1.00 | 0.01 / 1.01 | 0.02 / 0.94 | -0.00 / 1.06 | 0.23 / 0.03 | - | 0.00 / 1.22 | 0.16 / 0.03 | - |
+
+**whole expert at every position, baseline patch_batch** (cells: faithfulness / completeness = keep / remove, normalised, mean over the model's tasks; tasks per model {'qwen3': 12, 'mixtral': 12, 'olmoe': 7, 'qwen3_4b': 10, 'mistral7b': 8})
+
+| ranking | Qwen3-30B-A3B K=5 | Qwen3-30B-A3B K=20 | Qwen3-30B-A3B K=50 | Mixtral-8x7B K=5 | Mixtral-8x7B K=20 | Mixtral-8x7B K=50 | OLMoE K=5 | OLMoE K=20 | OLMoE K=50 | Qwen3-4B (dense) K=5 | Qwen3-4B (dense) K=20 | Qwen3-4B (dense) K=50 | Mistral-7B (dense) K=5 | Mistral-7B (dense) K=20 | Mistral-7B (dense) K=50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exact, signed | 0.03 / 0.75 | 0.15 / 0.60 | 0.27 / 0.47 | 0.00 / 0.69 | 0.01 / 0.35 | 0.13 / 0.10 | 0.09 / 0.64 | 0.25 / 0.34 | 0.40 / 0.20 | 0.01 / 0.08 | 0.52 / 0.00 | - | 0.01 / 0.32 | 0.65 / 0.00 | - |
+| RelP, signed | 0.05 / 0.80 | 0.15 / 0.65 | 0.27 / 0.54 | 0.00 / 0.81 | 0.01 / 0.52 | 0.10 / 0.15 | 0.08 / 0.71 | 0.25 / 0.37 | 0.43 / 0.24 | 0.01 / 0.60 | 0.50 / 0.02 | - | 0.00 / 0.67 | 0.60 / -0.00 | - |
+| IG inputs, signed | 0.07 / 0.88 | 0.20 / 0.65 | 0.39 / 0.49 | 0.00 / 0.73 | 0.01 / 0.17 | 0.22 / 0.01 | 0.11 / 0.69 | 0.30 / 0.37 | 0.51 / 0.16 | 0.01 / 0.03 | 0.73 / 0.00 | - | 0.02 / 0.02 | 1.07 / 0.00 | - |
+| exact |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| RelP |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| IG inputs |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| gradient |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| RelP 8-step path |value| | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| Lu order | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| random (3 seeds) | 0.01 / 1.00 | 0.01 / 1.03 | 0.02 / 1.03 | 0.00 / 1.10 | 0.00 / 1.04 | 0.00 / 0.87 | 0.00 / 1.00 | 0.01 / 1.01 | 0.02 / 0.93 | -0.00 / 1.06 | 0.24 / 0.03 | - | 0.00 / 1.24 | 0.17 / 0.04 | - |
+
+**Baseline difference** (patch_batch - cal_clean on labels that have both, K = 5 / 20 / 50, per task and label)
+
+| model | unit | test | mean | mean abs | max abs | n |
+|---|---|---|---|---|---|---|
+| Mistral-7B (dense) | all | faithfulness | +0.016 | 0.020 | 0.180 | 96 |
+| Mistral-7B (dense) | all | completeness | +0.011 | 0.019 | 0.139 | 96 |
+| Mistral-7B (dense) | role | faithfulness | +0.008 | 0.012 | 0.100 | 144 |
+| Mistral-7B (dense) | role | completeness | +0.024 | 0.031 | 0.343 | 144 |
+| Mixtral-8x7B | all | faithfulness | +0.008 | 0.011 | 0.277 | 216 |
+| Mixtral-8x7B | all | completeness | +0.011 | 0.030 | 0.186 | 216 |
+| Mixtral-8x7B | role | faithfulness | +0.007 | 0.010 | 0.256 | 216 |
+| Mixtral-8x7B | role | completeness | +0.016 | 0.030 | 0.380 | 216 |
+| OLMoE | all | faithfulness | -0.006 | 0.021 | 0.281 | 126 |
+| OLMoE | all | completeness | +0.001 | 0.014 | 0.057 | 126 |
+| OLMoE | role | faithfulness | -0.007 | 0.016 | 0.134 | 126 |
+| OLMoE | role | completeness | +0.003 | 0.015 | 0.072 | 126 |
+| Qwen3-30B-A3B | all | faithfulness | +0.019 | 0.023 | 0.273 | 216 |
+| Qwen3-30B-A3B | all | completeness | +0.001 | 0.014 | 0.111 | 216 |
+| Qwen3-30B-A3B | role | faithfulness | +0.017 | 0.020 | 0.248 | 216 |
+| Qwen3-30B-A3B | role | completeness | +0.004 | 0.016 | 0.136 | 216 |
+| Qwen3-4B (dense) | all | faithfulness | +0.006 | 0.017 | 0.128 | 120 |
+| Qwen3-4B (dense) | all | completeness | +0.003 | 0.017 | 0.114 | 120 |
+| Qwen3-4B (dense) | role | faithfulness | +0.001 | 0.010 | 0.104 | 180 |
+| Qwen3-4B (dense) | role | completeness | +0.020 | 0.028 | 0.181 | 180 |
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3065: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3066: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3065: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3066: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3065: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/ubuntu/MOE/.venv-analysis/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3066: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+

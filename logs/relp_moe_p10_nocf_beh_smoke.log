@@ -1,0 +1,24 @@
+2026-11-24T09:02:56Z START p10lo-gran-x7b-smoke-scan (waited 18413s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_nocf_run.py scan --model olmoe --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --out /tmp/claude-1000/-home-ubuntu-MOE/61769e71-ece8-4768-95a4-78ce5a685d2a/scratchpad/x7b_smoke_olmoe --small 60 --chunk 8
+scan 180/180 (34s)
+{"code": {"candidates": 60, "top1": 31, "rule": "top-1, then rank <= 5", "discovery": 15, "calibration": 15, "test": 11}, "en": {"candidates": 60, "top1": 15, "rule": "top-1, then rank <= 5", "discovery": 15, "calibration": 14, "test": 0}, "de": {"candidates": 60, "top1": 24, "rule": "top-1, then rank <= 5", "discovery": 15, "calibration": 15, "test": 8}}
+2026-11-24T09:03:40Z END   p10lo-gran-x7b-smoke-scan rc=0 (44s)
+2026-11-24T09:22:27Z START p10lo-gran-x7b-smoke-calib (waited 1127s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_nocf_run.py calib --model olmoe --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --out /tmp/claude-1000/-home-ubuntu-MOE/61769e71-ece8-4768-95a4-78ce5a685d2a/scratchpad/x7b_smoke_olmoe --small 60 --chunk 8
+2026-11-24T09:23:00Z END   p10lo-gran-x7b-smoke-calib rc=0 (33s)
+2026-11-24T09:23:18Z START p10lo-gran-x7b-smoke-attr (waited 18s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_nocf_run.py attr --model olmoe --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --out /tmp/claude-1000/-home-ubuntu-MOE/61769e71-ece8-4768-95a4-78ce5a685d2a/scratchpad/x7b_smoke_olmoe --small 60 --chunk 8
+attr code 8/15 (14s)
+attr code 15/15 (22s)
+attr en 8/15 (31s)
+attr en 15/15 (40s)
+attr de 8/15 (48s)
+attr de 15/15 (57s)
+2026-11-24T09:24:19Z END   p10lo-gran-x7b-smoke-attr rc=0 (61s)
+2026-11-24T09:24:26Z START p10lo-gran-x7b-smoke-eval (waited 7s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_moe_p10_nocf_run.py eval --model olmoe --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --out /tmp/claude-1000/-home-ubuntu-MOE/61769e71-ece8-4768-95a4-78ce5a685d2a/scratchpad/x7b_smoke_olmoe --small 60 --chunk 8
+labels 89/120 (33s)
+labels 120/120 (45s)
+2026-11-24T09:25:15Z END   p10lo-gran-x7b-smoke-eval rc=0 (49s)
+SMOKE OK
+scores_code.npz F x / mean-emb / zero / resample: 19.46 4.13 0.0 3.11 | relp zero pf sum 70.60022735595703 F 19.455799102783203
+scores_de.npz F x / mean-emb / zero / resample: 20.89 3.49 0.0 4.27 | relp zero pf sum 82.35440063476562 F 20.88834571838379
+scores_en.npz F x / mean-emb / zero / resample: 20.03 6.78 0.0 4.6 | relp zero pf sum 70.23948669433594 F 20.02621078491211
+eval rows 4560 27 labels
+FAIL: empty split in en: {'discovery': 15, 'calibration': 14, 'test': 0}

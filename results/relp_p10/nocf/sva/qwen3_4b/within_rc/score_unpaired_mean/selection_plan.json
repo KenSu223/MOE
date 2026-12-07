@@ -1,0 +1,34 @@
+{
+  "mode": "unpaired",
+  "endpoint": "A",
+  "pool": "non_special",
+  "baseline": "mean_q_routed",
+  "neuron_budgets": [
+    1,
+    5,
+    10,
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "expert_budgets": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "random_seeds": [
+    101,
+    102,
+    103
+  ],
+  "ranking": "abs(mean(signed score))",
+  "expert_aggregation": "sum over all neurons before ranking",
+  "mean_baseline": "E[q | expert selected], per layer-position-expert on calibration A only; applied to live-routed experts",
+  "discovery_sha256": "b56eb82001f31812065bcd5bac48454316842ee6456b7e75e25b127a10e7df3e",
+  "n_discovery": 300,
+  "aggregate_sha256": "6e59586b53c16b58ec17c4d104a720745ae6e492fdfb8eb49a114a5c800e1b4f"
+}

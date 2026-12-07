@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "profile": "p9",
+  "seed": 12,
+  "model": {
+    "repository": "NousResearch/Meta-Llama-3-8B-Instruct",
+    "revision": "53346005fb0ef11d3b6a83b12c895cca40156b6c",
+    "tokenizer_files": [
+      "config.json",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "tokenizer_sha256": {
+      "config.json": "61f3de03a16ca8046b05dc777bce72717022bc8522152eee61a69072272ef54b",
+      "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+      "tokenizer.json": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+      "tokenizer_config.json": "da0e3a7cce6e4d787e85eb1c24d548420e0d7fe2c7a214e192795c46e40d75bb"
+    }
+  },
+  "tokenizer_sha256": {
+    "config.json": "61f3de03a16ca8046b05dc777bce72717022bc8522152eee61a69072272ef54b",
+    "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+    "tokenizer.json": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+    "tokenizer_config.json": "da0e3a7cce6e4d787e85eb1c24d548420e0d7fe2c7a214e192795c46e40d75bb"
+  },
+  "source_revision": "data/relp_p9/llama3_8b_instruct_scan/pairs_l_ioi.parquet + data/relp_p9/llama3_8b_instruct_scan/case_sets_l_ioi.json",
+  "tokenization": "raw prefix, add_special_tokens=True, no chat template, no padding",
+  "roles": {
+    "subject": "last changed token (the swapped word; one token in every row)",
+    "final": "last token"
+  },
+  "prepare_script_sha256": "88e2769d0379ffba3b4b1c0800955a84a30b12299f4c72d0f38d157fd5066950",
+  "tasks": {
+    "l_ioi": {
+      "task": "l_ioi",
+      "files_sha256": {
+        "discovery": "084a888e5e93ca265f223569758e7b8341cdeea4fa2a0e2cc5ac0469f67323da",
+        "calibration": "bce7d52c32d4813c1d3267dbe8621b1d1a94445164bca8a9a52a550cd0d0dff2",
+        "validation": "b36572438c4c4cc1fcc85d7a703b68f87f8b23382be34df98a96ad78f48c7571",
+        "test": "da0e78bcf8cc578cf66b15b0d3939dbbc30924b88034dc2bc637d45d576fc115"
+      },
+      "audit": {
+        "discovery": {
+          "rows": 256,
+          "groups": 128,
+          "pairs": 128,
+          "lengths": {
+            "15": 36,
+            "16": 84,
+            "17": 22,
+            "18": 40,
+            "19": 28,
+            "20": 18,
+            "21": 28
+          },
+          "positions_first_change_to_final": {
+            "mean": 5.18,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 134,
+            "BABA": 122
+          }
+        },
+        "calibration": {
+          "rows": 30,
+          "groups": 15,
+          "pairs": 15,
+          "lengths": {
+            "15": 4,
+            "16": 16,
+            "18": 2,
+            "19": 8
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.93,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 10,
+            "BABA": 20
+          }
+        },
+        "validation": {
+          "rows": 112,
+          "groups": 56,
+          "pairs": 56,
+          "lengths": {
+            "15": 8,
+            "16": 68,
+            "17": 4,
+            "18": 8,
+            "19": 12,
+            "20": 6,
+            "21": 6
+          },
+          "positions_first_change_to_final": {
+            "mean": 4.84,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 54,
+            "BABA": 58
+          }
+        },
+        "test": {
+          "rows": 114,
+          "groups": 57,
+          "pairs": 57,
+          "lengths": {
+            "15": 28,
+            "16": 40,
+            "17": 8,
+            "18": 8,
+            "19": 12,
+            "20": 8,
+            "21": 10
+          },
+          "positions_first_change_to_final": {
+            "mean": 5.0,
+            "max": 7
+          },
+          "cases": {
+            "ABBA": 52,
+            "BABA": 62
+          }
+        }
+      },
+      "source": {
+        "pair_file": "data/relp_p9/llama3_8b_instruct_scan/pairs_l_ioi.parquet",
+        "case_sets": "data/relp_p9/llama3_8b_instruct_scan/case_sets_l_ioi.json",
+        "source_sha256": {
+          "pairs_l_ioi.parquet": "a31f69444a013d0d07baf6d465a70af1285060fc05113c2a6d298c16c2679f7f",
+          "case_sets_l_ioi.json": "b052c9679797d8c646a7d656e9d56d2a91146da5b6667554e7d040137a2f1390"
+        },
+        "case_set_pairs": {
+          "discovery": 128,
+          "validation": 128
+        }
+      },
+      "ids_checked_with": "pinned tokenizer of this model",
+      "id_check_failures": 0,
+      "split_rule": "discovery = case-set discovery pairs; held-out pairs -> groups (items) shuffled with random.Random(12): calibration until >= 15 pairs and 4 rows of one length, rest halved into validation / test",
+      "group_id": "item (Phase-6 src_pair_id; Phase-3 IOI: pair_id)",
+      "selection_uses_model_outputs": true,
+      "scan_funnel": {
+        "pool_pairs": 1600,
+        "pool_items": 1600,
+        "structural_ok_pairs": 1600,
+        "structural_reasons": {
+          "ok": 1600
+        },
+        "margin_pairs": 1597,
+        "items_pass_margin": 1597,
+        "assoc_strata_items": null,
+        "items_pass_used": 1597,
+        "selected_pairs": {
+          "discovery": 128,
+          "validation": 128
+        },
+        "selected_preferred_pairs": 255,
+        "margin_rate_pairs": 0.9981,
+        "top1_rate_selected": 0.4648,
+        "small_validation": false,
+        "priority": [
+          "preferred",
+          "both_fams",
+          "rank"
+        ],
+        "probe_R": null
+      },
+      "scan_dir": "data/relp_p9/llama3_8b_instruct_scan",
+      "builder": "scripts/relp_p10_llamamoe_p9prep.py (relp_moe_p9_prepare's OLMoE path, rebound to this model)"
+    }
+  }
+}

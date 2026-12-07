@@ -43,6 +43,12 @@ def main():
     p.add_argument("--chunk", type=int, default=4, help="igact: pairs per pass")
     p.add_argument("--eval-chunk", type=int, default=1040)
     p.add_argument("--max-rows", type=int, default=0, help="smoke only")
+    # Phase 10 (p10-methods, additive; defaults reproduce the Phase-9 behaviour): extra rankings from other score files
+    p.add_argument("--extra-scores", nargs="*", default=[],
+                   help="addback: NAME=RELPATH:COLUMN (sparse score file under --phase7-dir, per-pair rows); adds NAME (|value|) "
+                        "and NAME_signed (helpful units first)")
+    p.add_argument("--rankings", nargs="*", default=None,
+                   help="addback: evaluate only these rankings (random sets need 'relp' in the list)")
     a = p.parse_args()
     import numpy as np
     import pandas as pd
@@ -132,6 +138,14 @@ def main():
             for col, name in cols.items():
                 if col in sp.columns:
                     vals[name] = dense(sp, col, nr)
+    extra_rows = {}
+    for spec in a.extra_scores:                  # Phase 10: NAME=RELPATH:COLUMN
+        name, rest = spec.split("=", 1)
+        rel, col = rest.rsplit(":", 1)
+        sp = D.load_sparse(p7 / rel)
+        nr = int(sp.row.max()) + 1
+        vals[name] = dense(sp, col, nr)
+        extra_rows[name] = nr
     # nominate-then-patch: method's top N re-ranked by the exact discovery mean, then the method's remaining order
     order = {k_: S.rank_indices(v_, elig, int(elig.sum())) for k_, v_ in vals.items()}
     ex_abs = xv.reshape(-1).abs()
@@ -152,7 +166,8 @@ def main():
             cost[f"nom_union_{N}"] = len(u)
     order.update(nominated)
     cand = torch.where(elig.reshape(-1))[0]                      # signed rankings (helpful units first; the protocol ranks by |value|)
-    for nm_, src_ in (("exact_signed", "exact"), ("relp_signed", "relp_B"), ("ig_signed", "ig_inputs")):
+    for nm_, src_ in (("exact_signed", "exact"), ("relp_signed", "relp_B"), ("ig_signed", "ig_inputs")) + \
+            tuple((f"{x}_signed", x) for x in extra_rows):
         if src_ in vals:
             order[nm_] = cand[torch.argsort(-vals[src_].reshape(-1)[cand], stable=True)]
     # Lu's order, as in Phase 8 (final position only)
@@ -167,6 +182,11 @@ def main():
         rest = sorted([e for e in cand if cnt[e] < (n_disc + 1) // 2], key=lambda e: -float(xv[l, T - 1, e]))
         lu += [l * T * E + (T - 1) * E + e for e in rec + rest]
     order["lu"] = torch.tensor(lu, dtype=torch.long)
+    if a.rankings is not None:                   # Phase 10: subset of rankings
+        missing = [x for x in a.rankings if x not in order]
+        if missing:
+            p.error(f"unknown rankings {missing}; available {sorted(order)}")
+        order = {k_: order[k_] for k_ in a.rankings}
     Label = namedtuple("Label", "ranking seed budget")
     plan = json.loads((p7 / "score_mean/selection_plan.json").read_text())
     qmean = torch.load(p7 / "score_mean/aggregate.pt", map_location="cpu", weights_only=True)["qmean"]
@@ -207,6 +227,7 @@ def main():
     pd.DataFrame(rr).to_parquet(out / "interventions.parquet", index=False)
     S.write_json(out / "summary.json", summ)
     done(rows=len(rows), rankings=list(order), nominate_cost_units=cost, n_disc=n_disc, n_igact_pairs=n_igact,
+         extra_scores=a.extra_scores, extra_score_pairs=extra_rows,
          nominate_semantics="top N of the method re-ranked by |exact discovery mean| (exhaustive grid), rest in the method's order")
     print(f"addback done in {time.time() - t0:.0f}s", flush=True)
 
