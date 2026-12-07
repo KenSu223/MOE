@@ -22,7 +22,7 @@ results are told. Decisions for the team are collected in section 9.
   Working title: **"Thresholds, Not Routers: What Attribution Methods Miss in Mixture-of-Experts Language Models"** (alternatives in
   section 3.3; "Coalitions, Not Routers" if the paper leads with the Shapley part).
 - **Use the MoE as a testbed, not as the villain.** "MoE breaks attribution" is not what the data say (the early-site miss happens in dense
-  models too; in Mixtral and LLaMA-MoE the router plays no part in RelP's miss). What the MoE gives us is a unit that is discrete, routed
+  models too; on SVA the router plays no part in RelP's miss in Mixtral and LLaMA-MoE). What the MoE gives us is a unit that is discrete, routed
   and sparse per token, so exhaustive single-expert patching and exact all-subset (Shapley) references are tractable; that is what makes
   the evaluation possible, and the MoE-specific findings (routing channel, routing statistics vs causal effect, upcycled experts, super
   experts under a zero baseline) become results of the evaluation rather than its premise.
@@ -48,7 +48,7 @@ bit-identical to the reference implementations; ~66 GPU-h in Phase 10 alone.
 | C1 | Every method finds the late final-position experts that write the answer | strong | last-8-layer Pearson 0.96-0.997 between methods and exhaustive patching (Phases 7-9) |
 | C2 | Single-point methods (RelP, gradient) miss early sites; IG over the inputs is the best selector | strong | 31 MoE non-SVA cells: best on rescue 26, faithfulness 25, H 25, completeness 14; SVA K = 20 rescue 0.94-0.99 in every MoE; dense 14-16 / 18 |
 | C3 | Early sites are read through a threshold; single-point methods miss every early site, single patches miss the coalition ones; single patches are not a gold standard | strong, novel, with a stated prevalence | all-subset patching at layers 0-2 of the changed token: **additive, one unit** in Mixtral-8x7B (L0E002 0.95-0.99 of the joint effect), Qwen3-4B, Llama-3.1-8B (single patches = Shapley, r 1.00); **threshold / AND** in Mixtral-8x22B (singles sum 0.02-0.19), Mistral-7B (0.14-0.50), Qwen3-30B-A3B (near-pure AND of ~8 experts, singles 0.02-0.04); **none** in OLMoE. RelP's summed scores are 0.02-0.08 of the joint effect at every early site, additive ones included (linearisation through the step; Phase 9 path check: 81-92 % of the margin changes in the steepest 1/8 of the input path). Shapley agreement EAP-IG 0.93 vs single patches 0.38, RelP 0.19-0.35 (8x22B); what predicts the class: the share of the residual A-B difference one unit writes (E002 0.53-0.66, 8x22B <= 0.36); bf16 noise floor amplified by routing near-ties |
-| C4 | The router adds one channel, not the failure itself | medium-strong | Qwen3 early site: later top-k switches 60-87 % + weights 7-28 % of RelP's error; Mixtral / LLaMA-MoE: linearisation (72-80 %), dense: 71-72 % half rule; Llama-3.1-8B: RelP ranks the decisive layer-0 MLP 11.5th; neuron level: RelP's top 50 hold no subject-token neuron in 5 / 5 models (IG 33-48) |
+| C4 | The router adds one channel, not the failure itself; its size depends on the task | medium-strong | share of RelP's early-site error carried by later routing (set switches + weights; Phase 8 freeze decomposition): Qwen3 SVA 91 %, CounterFact 61 %, two-hop 36 %; Mixtral SVA 1 %, CounterFact 20 %, two-hop 46 %; LLaMA-MoE SVA <= 2 %; the rest is linearisation (Mixtral / LLaMA-MoE SVA: expert nonlinearity + norms 72-80 %; dense: 71-72 % half rule); Llama-3.1-8B: RelP ranks the decisive layer-0 MLP 11.5th; neuron level: RelP's top 50 hold no subject-token neuron in 5 / 5 models (IG 33-48) |
 | C5 | The tests are three experiments in a 2 x 2 and disagree by design; small-set faithfulness is low because the rest is frozen | strong | rescue = disruption (r >= 0.997); interaction 1 - F - C 0.08-0.69 (AND); units for 50 %: rescue 1-7.5, completeness 2-17, faithfulness 14-72; rescue > keep_cf in 72 / 77 cells; routing switches do not explain the collapse |
 | C6 | Routing statistics do not rank causal importance; routing-labelled experts can be causally inert | medium (agrees with Engmann et al.) | routing top-20 overlap with exhaustive patching 0.01-0.34 (RelP 0.86-0.96); routing-chosen sets restore 0.02-0.36; Qwen3 L30E076 "arithmetic", L30E113 "Python" no effect |
 | C7 | One Mixtral layer-0 expert carries noun number: real, sufficient not necessary, from upcycling, not from top-2 | strong but single-model | replicated outside our engines (r 0.999), 302 nouns, k = 1-4, forced routing, Mistral-7B neuron match, LLaMA-MoE control |
@@ -110,8 +110,9 @@ Keep Sarah's order of questions, but insert the explanation right after the tran
 2. **Why** (the spine): early sites are read through a threshold; two faces of corner bias (linearising at one point misses every
    early site; patching one unit at a time misses the coalition sites); the taxonomy of early sites across models (additive / threshold /
    AND / none) and what predicts it; Shapley = path integral along the diagonal; who tracks it and who does not.
-3. **The router** (Sarah's second element): one channel (later routing switches), hidden by a frozen router; present in Qwen3, absent in
-   Mixtral / LLaMA-MoE; and routing statistics are not attributions (C6; Sarah's "routing-paper behaviours" and "zero baseline" fold in
+3. **The router** (Sarah's second element): one channel (later routing switches), hidden by a frozen router; it carries 20-91 % of RelP's
+   early-site error in five of the six Qwen3 / Mixtral task cells measured and 1-2 % on SVA in Mixtral and LLaMA-MoE, so it depends on the
+   task, not on the model; and routing statistics are not attributions (C6; Sarah's "routing-paper behaviours" and "zero baseline" fold in
    here: unpaired attribution ranks the first-token super experts).
 4. **The tests** (Sarah's third element): three experiments in a 2 x 2; the AND / OR reading follows from the same coalition structure;
    what to report.
@@ -125,8 +126,9 @@ Three framing devices from the exemplar studies (section 7) make S+B concrete:
   *Router hypothesis*: attribution fails on MoEs because top-k routing is discrete and frozen in the backward pass.
   *Threshold hypothesis*: attribution fails where later layers read an early write through a threshold - one unit's large write, or a
   coalition of units that matter only together - in any architecture.
-  The data separate them: dense siblings fail at the same early sites; in Mixtral and LLaMA-MoE the router plays no part in RelP's miss; in
-  Qwen3 the routing channel carries 60-87 % of the early-site error. So the router hypothesis is right where it applies and is not the main
+  The data separate them: dense siblings fail at the same early sites, and the linearisation part of the miss is the same in both; later
+  routing carries 20-91 % of RelP's early-site error in five of six Qwen3 / Mixtral task cells and 1-2 % in the others (Mixtral and
+  LLaMA-MoE on SVA). So the router hypothesis is right where it applies and is not the main
   obstacle.
 - **Dense siblings as the skyline** (Wang et al., ICLR 2025, report cross-architecture numbers between a floor and a within-architecture
   ceiling). Random sets are the floor, the exhaustive / Shapley references the target, the dense sibling the skyline; the MoE-specific part
@@ -169,8 +171,8 @@ Back", ICML 2026).
 > layer writes a difference that later layers read through a threshold. Methods that linearise at one point credit such sites with 2-8 %
 > of their effect; patching one unit at a time is exact where a single unit carries the site but recovers only 2-19 % where the threshold
 > needs a coalition of units. Input-path IG integrates through the threshold, tracks the Shapley values, and is the best selector in 25 of
-> 31 MoE settings. The router adds one channel - effects carried by later expert switches, large in one model family and absent in two -
-> but the threshold failure appears in dense models too. The same structure explains why the circuit tests disagree. We give practical
+> 31 MoE settings. The router adds one channel - effects carried by later expert switches, from negligible to most of the early-site error
+> depending on the task - but the threshold failure appears in dense models too. The same structure explains why the circuit tests disagree. We give practical
 > recommendations, including a two-step IG that costs three RelP passes.
 
 (Numbers to be re-derived from the frozen paper tables before submission; section 8.)
@@ -232,6 +234,43 @@ binding is the test (attention / norms are the suspected loss), and the comparis
 and AtP* on MIB and our MoE cells. A pilot (attention-product split on binding, Qwen3 and Mixtral) costs a few GPU-h and would also
 strengthen § 7 of the ICML paper if it works.
 
+### 3.7 Which findings are MoE-specific? (assessed 2026-12-07, after the user asked)
+
+Most of the method findings hold in the dense siblings too. Sorted honestly:
+
+| kind | finding | evidence | MoE-specific? |
+|---|---|---|---|
+| general | every method finds the late answer-writing units | dense and MoE alike | no |
+| general | single-point methods miss early sites; IG over the inputs is the best selector | RelP gives the layer-0 site 3 % in Qwen3-4B, ranks Llama-3.1-8B's layer-0 MLP 11.5th; IG best in 14-16 / 18 dense cells; binding at neuron level in MoE and dense | no |
+| general | early sites are threshold games; coalitions defeat single patches | Mistral-7B (dense) is a threshold game | no |
+| general | the tests disagree by design (AND / OR, freezing) | dense and MoE alike | no |
+| general | MoE circuits need more but more specific neurons | holds for Mixtral vs Mistral only; LLaMA-MoE = its parent | no (Phase 9 claim withdrawn) |
+| **MoE-only** | **routing channel**: effects carried by later expert switches, invisible to any frozen-router method | 20-91 % of RelP's early-site error in 5 of 6 Qwen3 / Mixtral task cells (Qwen3 SVA 91 %, CounterFact 61 %, two-hop 36 %; Mixtral CounterFact 20 %, two-hop 46 %), 1-2 % on SVA in Mixtral and LLaMA-MoE | yes |
+| **MoE-amplified** | **exhaustive single-expert patching is a weaker reference in MoEs** | bf16 noise floor 3x the dense sibling's (Qwen3 0.20 logits; routing near-ties; fp32 removes it); exact single patches trail IG by >= 0.05 held-out rescue (SVA, K = 5 or 20) in 5 of 6 MoEs (Qwen3, 8x22B, OLMoE, LLaMA-MoE x2) vs 1 of 4 dense (Mistral-7B) | yes in degree; the mechanism (fragmentation of one dense unit into several experts) is a hypothesis to test (below) |
+| **MoE-amplified** | **how the MLP was cut into experts decides whether an early site is one unit or a coalition** | upcycled full copies keep one unit (Mixtral-8x7B L0E002 0.95-0.99, a copy of Mistral's MLP0); partitioned experts split it (LLaMA-MoE top-2: 0.17 / 0.11 / 0.22 vs whole layer 0.70, while its parent's layer-0 MLP carries 0.93); fine-grained Qwen3-30B-A3B is a near-pure AND of ~8 experts vs one unit in dense Qwen3-4B | yes; needs the matched-parent Shapley check below |
+| **MoE-only practice** | routing statistics are not attributions; routing- / SAE-labelled experts can be causally inert | top-20 overlap with exhaustive patching 0.01-0.34 vs RelP 0.86-0.96; Qwen3 L30E076 "arithmetic", L30E113 "Python" no effect | yes (only MoEs have routing statistics) |
+| **MoE-only practice** | reporting pitfalls: circuit size as a share of all units makes MoEs look E / k times sparser; the swap at an MoE site has five semantics; expert-at-position vs position-free units | E / k = 16 / 8 / 4 (Qwen3 / OLMoE / Mixtral); semantics change no ranking; position-free units fix multi-token subjects (Mixtral CounterFact K = 20 exact 0.60 -> 0.95) | yes |
+| **MoE-enabled** | exact set-level references are tractable | few discrete units per token at the early site, all 2^n subsets patched (6-9 players in the Mixtrals) | the measurement is |
+
+**How to tell it.** The question is MoE-specific even where the answer is "as in dense": practitioners now attribute at expert
+granularity, treat exhaustive expert patching as ground truth and read routing statistics as attributions; we test whether that is safe.
+The dense siblings are the control that separates what transfers from what the MoE adds, which no earlier MoE-attribution paper could do
+(the "skyline" device of Wang et al., ICLR 2025, and the "qualified yes" of the Mamba transfer paper, section 7.1). Concretely:
+- Abstract and introduction say plainly that the main failure is general, then name the three things the MoE changes: (1) a routing
+  channel no frozen-router method can see, task-dependent and sometimes most of the error; (2) a weaker exhaustive reference (noise from
+  routing near-ties; early writes split over experts); (3) routing statistics, sizes and units that mislead if read as in dense models.
+- Every figure carries a dense column; each MoE-specific claim is stated as a difference to the dense sibling, not in isolation.
+- Title: a question with the answer ("Do Attribution Methods Transfer to Mixture-of-Experts LLMs? Mostly - Except Where Effects Travel
+  Through the Router or Split Across Experts") fits this framing better than "Thresholds, Not Routers", which advertises the general part.
+  If the team prefers the general claim as the headline, option B (MoE as testbed, title without MoE in the claim) is the honest
+  alternative, at the price of the dense benchmarks a general claim invites (MIB, more dense families).
+
+**Cheap checks that would firm up the MoE-amplified rows** (CPU or <= 2 GPU-h each):
+1. All-subset Shapley at the early site of LLaMA-MoE top-2 and top-1 + shared next to their dense parent (X8 code as is): the matched-parent
+   test of "partitioning a dense unit into experts turns a one-unit site into a coalition".
+2. The routing-channel decomposition on LLaMA-MoE's other tasks (only SVA exists) and on OLMoE (no early site on SVA; other tasks unknown).
+3. The noise floor of single patches in every MoE vs its dense sibling (exists for Qwen3 vs Qwen3-4B and OLMoE fp32 vs bf16).
+
 ## 4. Recommended main-text outline (8 pages)
 
 | § | content | pages | figures / tables | source |
@@ -291,7 +330,7 @@ parquet sources (one script per figure under `paper/figures/`, sharing a style f
 | result | main text | appendix |
 |---|---|---|
 | RelP-paper reproduction (C9) | one sentence in § 2 or § 8 ("our RelP equals the authors' on their model; ...") | M, full |
-| LLaMA-MoE (top-2 vs top-1 + shared) | as a control in § 5 and § 6 (router plays no part; top-2 does not make keep hard) | L |
+| LLaMA-MoE (top-2 vs top-1 + shared) | as a control in § 5 and § 6 (router plays no part on SVA; top-2 does not make keep hard) | L |
 | neurons | one panel or sentence in § 3 (same order at neuron level; binding: RelP's top 50 hold no subject-token neuron) | E |
 | position-free experts | one sentence in § 2 (unit choice) | F |
 | IG over the activations | one sentence in § 3 (same quality at 10-27x the cost) | C / D |
@@ -452,12 +491,14 @@ revised after review to add sampled Shapley values).
 1. Storyline: S+B (recommended), S as is, or another option of section 3.1; within S+B, results first (scoreboard, then "why";
    recommended) or theory first.
 2. Title shape: claim ("Thresholds, Not Routers ..." / "Coalitions, Not Routers ..."), testbed ("Experts as Ground Truth ..."), or question
-   ("Do attribution methods transfer ...").
+   with the answer ("Do Attribution Methods Transfer to Mixture-of-Experts LLMs? Mostly - ..."; fits the MoE-specific framing of section 3.7
+   best).
 2a. ICML contribution type: Datasets, Evaluations and Benchmarks (recommended for S+B, section 7.4) or General.
 2b. Figure 1: concept + real site (recommended) or the headline result (error decomposition MoE vs dense + scoreboard).
 2c. Whether to run the five CPU analyses of section 7.3 (all on disk; 7.3.1 and 7.3.2 matter most, because they decide how strongly § 4 can
    state the boundary of the IG-Shapley link).
 3. D3 (tests and summary score) and D4 (headline unit) from the Phase 10 report section 10.
 4. Venue: ICML 2027 vs COLM 2027 (the 2026-12-14 checkpoint in the Phase 10 plan).
-5. Whether to run the two optional gap experiments and the reviewer controls of section 8 (AtP* / GradDrop, bottom-K rows).
+5. Whether to run the two optional gap experiments, the reviewer controls of section 8 (AtP* / GradDrop, bottom-K rows), and the three
+   checks of section 3.7 (matched-parent Shapley on LLaMA-MoE first).
 6. Repository visibility before submission / anonymised code release; no upstream bug report during review (D6).
