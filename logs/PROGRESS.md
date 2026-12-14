@@ -2300,3 +2300,4 @@
 2026-12-14T09:02:48Z [p11-tests] X9b neuron-level RelP-cf done (24 task cells; failures so far: 0)
 2026-12-14T09:03:28Z [p11-tests] X9 chain DONE (keep_cf 41 task cells, neuron-level RelP-cf 24 task cells; 0 failures)
 2026-12-14T16:59Z [relp-p11] PHASE 11 COMPLETE: all GPU work done 09:03Z (11.5 GPU-h); X9b neuron-level paragraph written by the coordinator (p11-tests session ended first); synthesis results/sections/relp_moe_p11.md, Chinese summary docs/relp_moe_phase11_summary.md; not committed.
+2026-12-14T17:28Z [relp-p11] Phase 11 committed and pushed as ca9fd21 (216 MB; regenerable tensors / routes / aliases gitignored).

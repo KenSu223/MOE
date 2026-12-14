@@ -1,6 +1,6 @@
 # 第十一阶段结果总结（中文）
 
-时间：2026 年 12 月 7 日那周开会；12 月 13 日写计划并开始执行，14 日 09:03（UTC）全部跑完。GPU 合计 11.5 小时，没有未解决的失败。尚未提交。
+时间：2026 年 12 月 7 日那周开会；12 月 13 日写计划并开始执行，14 日 09:03（UTC）全部跑完。GPU 合计 11.5 小时，没有未解决的失败。已于 2026-12-14 提交并推送（ca9fd21）。
 
 英文总报告：`results/sections/relp_moe_p11.md`；计划、决定和每项状态：`docs/relp_moe_phase11_plan.md`；五份文献综述在 `docs/lit/`
 （`relp_drawback_novelty.md`、`coalitions_interactions.md`、`ig_vs_shapley.md`、`moe_mechanisms_align.md`、`dense_mechanisms_align.md`）。
