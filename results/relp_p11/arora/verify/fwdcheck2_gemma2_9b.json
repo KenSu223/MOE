@@ -1,0 +1,27 @@
+{
+ "model": "gemma2_9b",
+ "task": "nounpp",
+ "n": 40,
+ "plain_margin_mean": 5.696875095367432,
+ "logit_max": 29.875,
+ "norm_convention": [
+  "Gemma2RMSNorm: eps=1e-06 from 'eps', weight offset 1.0"
+ ],
+ "n_norms_wrapped": 169,
+ "final_logit_softcap_wrapped": "SoftcapIdentityHead",
+ "exact_gate": {
+  "bit_identical_logits": true,
+  "max_abs_logit_diff": 0.0,
+  "max_abs_margin_diff": 0.0
+ },
+ "their_gate_rule": {
+  "max_abs_logit_diff": 0.5625,
+  "max_abs_margin_diff": 0.1875,
+  "mean_margin_diff": 0.0031250000465661287,
+  "bf16_step_at_max_logit": 0.125
+ },
+ "passed": true,
+ "torch": "2.9.0+cu128",
+ "transformers": "4.57.3",
+ "nnsight": "0.3.7"
+}

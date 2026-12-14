@@ -1,0 +1,84 @@
+{
+  "utc": "2026-12-14T04:06:02.103466+00:00",
+  "command": [
+    "/home/ubuntu/MOE/scripts/relp_moe_p10_x1_kcf.py",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+    "--manifest-dir",
+    "data/relp_sva/qwen3_paper_v1",
+    "--task",
+    "within_rc",
+    "--verification",
+    "results/relp_sva_moe/qwen3/paper/within_rc/verify/verification.json",
+    "--phase7-dir",
+    "results/relp_sva_moe/qwen3/paper/within_rc",
+    "--output-dir",
+    "results/relp_p11/tests/qwen3/within_rc/kcf",
+    "--gb",
+    "7.0",
+    "--kinds",
+    "keep_cf",
+    "--diag-budgets"
+  ],
+  "task": "within_rc",
+  "status": "complete",
+  "script_sha256": "58a151c31a9b0e8ee57ec6e9ae1ae15537d809067d79b0c98b581bb9dfa93fee",
+  "p10_module_sha256": "ed76041574a406402036b2d5bb92f75c281a09fb5a30419c9127a8362078e0c3",
+  "p9_run_sha256": "be1969e5b18cc1bf360ed01b43457ce26790eb103f206096b84404a1cd40f1c2",
+  "seconds": 68.8148546218872,
+  "rows": 80,
+  "labels": 109,
+  "unique_masks": 91,
+  "masks_per_pass": 388,
+  "kinds": [
+    "keep_cf"
+  ],
+  "definitions": {
+    "keep_cf": "input A; every MoE unit outside the set := its value in the unintervened twin run B (frozen, full semantics incl. routing at the replaced site); the set runs live",
+    "remove_cf": "input A; the set := B's values (frozen), the rest live (= the add-back's noise)",
+    "empty_cf": "every unit at every non-special position := B's value"
+  },
+  "normalization": "(m - m_empty_cf) / (m_A - m_empty_cf), ratio of means",
+  "labels_from": "scripts/relp_moe_p9_run.py addback with a recording evaluate() (same rows, rankings, budgets, seeds)",
+  "diag": null,
+  "p11_wrapper": {
+    "utc": "2026-12-14T04:07:10.920930+00:00",
+    "command": [
+      "scripts/relp_p11_tests_kcf_sva.py",
+      "--model-dir",
+      "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-30B-A3B-Base/snapshots/1b75feb79f60b8dc6c5bc769a898c206a1c6a4f9",
+      "--manifest-dir",
+      "data/relp_sva/qwen3_paper_v1",
+      "--task",
+      "within_rc",
+      "--verification",
+      "results/relp_sva_moe/qwen3/paper/within_rc/verify/verification.json",
+      "--phase7-dir",
+      "results/relp_sva_moe/qwen3/paper/within_rc",
+      "--output-dir",
+      "results/relp_p11/tests/qwen3/within_rc/kcf",
+      "--gb",
+      "7"
+    ],
+    "script_sha256": "8b9ec7ac1f57e9f905fae89423135c276768c13a04301d9c2cae3d2877d36f3a",
+    "extra_scores": [
+      "relp2T=p10_path/scores_path.npz:relp_path2_T",
+      "ig2T=p10_path/scores_path.npz:grad_rw_path2_T",
+      "cf=p10_cfrules/scores_B.npz:relp_cf",
+      "cfrw=p10_cfrules/scores_B.npz:relp_cf_rw",
+      "nohalf=p10_cfrules/scores_B.npz:relp_nohalf"
+    ],
+    "rankings": [
+      "relp",
+      "relp_signed",
+      "ig_signed",
+      "exact_signed",
+      "cf_signed",
+      "cfrw_signed",
+      "nohalf_signed",
+      "ig2T_signed",
+      "relp2T_signed"
+    ],
+    "note": "scripts/relp_moe_p10_x1_kcf.py called unchanged; its relp_moe_p9_run.py addback label recorder got --extra-scores / --rankings appended (the X10 p10_repair rankings)"
+  }
+}

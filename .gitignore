@@ -73,3 +73,14 @@ results/relp_p9/qwen3/l_ioi/p10_path/scores_path.npz
 results/relp_sva_moe/qwen3/paper/nounpp/p10_path/scores_path.npz
 results/relp_sva_moe/qwen3/paper/rc/p10_path/scores_path.npz
 results/relp_p8/qwen3/counterfact/p10_naddback_check3b/
+
+# Phase 11 (2026-12-13/14): kept on the root disk only -
+#  node-score tensors of the authors'-pipeline runs (their pickled train.pt and our plain-tensor nodes_export.pt, 200 files, 1.5 GB),
+#  verification node dumps (nodes.pt / nodes_*.pt), corpus routing records (inputs of the pair statistics; the statistics are
+#  committed), and the Hugging Face cache aliases (symlinks into the NVMe; rebuilt by scripts/relp_p11_arora.py alias)
+results/relp_p11/**/train.pt
+results/relp_p11/**/nodes_export.pt
+results/relp_p11/**/nodes.pt
+results/relp_p11/**/nodes_*.pt
+results/relp_p11/**/routes.pt
+results/relp_p11/arora/hf_alias/

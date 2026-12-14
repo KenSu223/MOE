@@ -1,0 +1,33 @@
+2026-12-13T20:54:50Z START p11lo-tests-smoke-olmoe (waited 48s, low priority): bash -c 
+/home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_kcf_sva.py --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --verification results/relp_sva_moe/olmoe/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/simple --output-dir results/relp_p11/tests/olmoe/simple/kcf --gb 7 && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_kcf_r3.py --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_p9/olmoe_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/olmoe/l_ioi --output-dir results/relp_p11/tests/olmoe/l_ioi/kcf --gb 7 --bucket-batch 4 && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_neurons.py scores --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --verification results/relp_sva_moe/olmoe/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/simple --output-dir results/relp_p11/tests/olmoe/simple/nscores --chunk 100 && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_neurons.py naddback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --verification results/relp_sva_moe/olmoe/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/simple --output-dir results/relp_p11/tests/olmoe/simple/naddback
+9 rankings, 97 labels, 479 eligible units
+labels 97/97 (1s)
+addback done in 1s
+labels recorded: 97 (9s)
+79 unique masks, 890 masks per pass
+masks 79/79 (18s, peak 1.9 GiB)
+kcf done in 19s
+p11 kcf (SVA) done
+24 rankings, 217 labels, 788 eligible role units, 226 held-out rows (6s)
+role: 89 labels -> 70 unique masks, 39 per pass (6s)
+buckets 4/7 (41s)
+buckets 7/7 (54s)
+role: masks 39/70 (47s) (54s)
+buckets 4/7 (74s)
+buckets 7/7 (111s)
+role: masks 70/70 (105s) (111s)
+p11 kcf (role units) done (111s)
+scores: pairs 100/300 (8s)
+scores: pairs 200/300 (15s)
+scores: pairs 300/300 (23s)
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_p11_tests_neurons.py", line 207, in <module>
+    main()
+    ~~~~^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_tests_neurons.py", line 125, in main
+    ex.index_put_((torch.tensor(sp.layer.values), torch.tensor(sp.pos.values), torch.tensor(sp.expert.values)),
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  torch.tensor(sp[r_].values, dtype=torch.float64), accumulate=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: tensors used as indices must be long, int, byte or bool tensors
+2026-12-13T20:57:51Z END   p11lo-tests-smoke-olmoe rc=1 (181s)

@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-14T06:16:16.999000+00:00",
+  "command": [
+    "scripts/relp_p11_moe_x6.py",
+    "sva",
+    "--model",
+    "olmoe",
+    "--task",
+    "simple"
+  ],
+  "status": "complete",
+  "seconds": 30.410236120224,
+  "model": "olmoe",
+  "task": "simple",
+  "rows": 80,
+  "labels": 24,
+  "unique_masks": 19,
+  "budgets": [
+    5,
+    20,
+    50
+  ],
+  "rankings": [
+    "relp",
+    "relp_signed",
+    "exact_signed",
+    "ig_signed",
+    "ig_inputs"
+  ],
+  "script_sha256": "ce5e719dac85cabe3fc27fdc6941b49e7f22bc5ee17c093aaa7485c04d7b5f05",
+  "mean": "score_mean/aggregate.pt qmean (per absolute position; mean_q_routed of the SVA protocol)",
+  "variants": {
+    "live": "routing recomputed (Phase 9 / 10)",
+    "hold": "top-k sets and weights of the unablated run A",
+    "hset": "top-k sets of run A, weights recomputed on the set"
+  }
+}

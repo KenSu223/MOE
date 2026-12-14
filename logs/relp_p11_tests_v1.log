@@ -1,0 +1,22 @@
+2026-12-13T21:03:49Z START p11lo-tests-v1-qwen3_4b (waited 52s, low priority): /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_v1.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-root data/relp_sva/qwen3_4b_paper_v1 --output-dir results/relp_p11/tests/v1/qwen3_4b --hf-check 20
+subset_margins: 600 rows in 3 groups (16s)
+bfloat16 simple: exact 10.368, relp 0.1902 (ratio 0.0183), relp_cf ratio 0.339, grad ratio 0.0233 (17s)
+subset_margins: 600 rows in 3 groups (27s)
+bfloat16 nounpp: exact 6.857, relp 0.1006 (ratio 0.0147), relp_cf ratio 0.355, grad ratio 0.0093 (28s)
+subset_margins: 600 rows in 3 groups (40s)
+bfloat16 rc: exact 5.798, relp 0.0972 (ratio 0.0168), relp_cf ratio 0.312, grad ratio 0.0181 (42s)
+subset_margins: 600 rows in 3 groups (52s)
+bfloat16 within_rc: exact 8.337, relp 0.1409 (ratio 0.0169), relp_cf ratio 0.317, grad ratio 0.0126 (54s)
+subset_margins: 600 rows in 3 groups (73s)
+float32 simple: exact 10.376, relp 0.1900 (ratio 0.0183), relp_cf ratio 0.340, grad ratio 0.0233 (76s)
+subset_margins: 600 rows in 3 groups (99s)
+float32 nounpp: exact 6.839, relp 0.0998 (ratio 0.0146), relp_cf ratio 0.354, grad ratio 0.0091 (104s)
+subset_margins: 600 rows in 3 groups (128s)
+float32 rc: exact 5.780, relp 0.0970 (ratio 0.0168), relp_cf ratio 0.311, grad ratio 0.0182 (133s)
+subset_margins: 600 rows in 3 groups (159s)
+float32 within_rc: exact 8.345, relp 0.1404 (ratio 0.0168), relp_cf ratio 0.320, grad ratio 0.0127 (163s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 4419.25it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:12,  5.44it/s]Loading weights:  25%|██▍       | 99/398 [00:00<00:00, 420.34it/s]Loading weights:  39%|███▊      | 154/398 [00:00<00:00, 320.50it/s]Loading weights:  49%|████▉     | 195/398 [00:00<00:00, 266.38it/s]Loading weights:  57%|█████▋    | 228/398 [00:00<00:00, 229.27it/s]Loading weights:  64%|██████▍   | 255/398 [00:01<00:00, 213.85it/s]Loading weights:  70%|███████   | 279/398 [00:01<00:00, 180.56it/s]Loading weights:  75%|███████▌  | 300/398 [00:01<00:00, 178.85it/s]Loading weights:  81%|████████  | 322/398 [00:01<00:00, 184.46it/s]Loading weights:  87%|████████▋ | 345/398 [00:01<00:00, 191.31it/s]Loading weights:  92%|█████████▏| 366/398 [00:01<00:00, 193.19it/s]Loading weights:  97%|█████████▋| 388/398 [00:01<00:00, 193.48it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 216.05it/s]
+hf check: {'bfloat16/simple': {'max_abs_diff_F_A': 0.15469741821289062, 'max_abs_diff_F_B': 0.15469741821289062, 'mean_abs_F': 4.956250190734863}, 'bfloat16/nounpp': {'max_abs_diff_F_A': 0.1972905397415161, 'max_abs_diff_F_B': 0.12601423263549805, 'mean_abs_F': 3.625}, 'bfloat16/rc': {'max_abs_diff_F_A': 0.09137296676635742, 'max_abs_diff_F_B': 0.12510061264038086, 'mean_abs_F': 2.559375047683716}, 'bfloat16/within_rc': {'max_abs_diff_F_A': 0.08053922653198242, 'max_abs_diff_F_B': 0.1424546241760254, 'mean_abs_F': 4.146874904632568}, 'float32/simple': {'max_abs_diff_F_A': 5.1021575927734375e-05, 'max_abs_diff_F_B': 5.1021575927734375e-05, 'mean_abs_F': 4.957636833190918}, 'float32/nounpp': {'max_abs_diff_F_A': 5.5789947509765625e-05, 'max_abs_diff_F_B': 5.650520324707031e-05, 'mean_abs_F': 3.6295745372772217}, 'float32/rc': {'max_abs_diff_F_A': 6.151199340820312e-05, 'max_abs_diff_F_B': 9.107589721679688e-05, 'mean_abs_F': 2.556307077407837}, 'float32/within_rc': {'max_abs_diff_F_A': 4.57763671875e-05, 'max_abs_diff_F_B': 6.23464584350586e-05, 'mean_abs_F': 4.131858825683594}} (174s)
+V1 done (174s)
+2026-12-13T21:06:47Z END   p11lo-tests-v1-qwen3_4b rc=0 (178s)

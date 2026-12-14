@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-13T21:03:50.901674+00:00",
+  "command": [
+    "scripts/relp_p11_tests_v1.py",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "--manifest-root",
+    "data/relp_sva/qwen3_4b_paper_v1",
+    "--output-dir",
+    "results/relp_p11/tests/v1/qwen3_4b",
+    "--hf-check",
+    "20"
+  ],
+  "script_sha256": "6a3208c5b7a91b364717cbea671fca4df1110b1559c87708b7a04d57d43a4185",
+  "dense_engine_sha256": "a1ba8c1dd467572012ad3bc91c52a063ab8f16572d8d069c1fe2624a01d9e416",
+  "torch": "2.15.0+cu132",
+  "status": "complete",
+  "seconds": 173.6423659324646,
+  "tasks": [
+    "simple",
+    "nounpp",
+    "rc",
+    "within_rc"
+  ],
+  "dtypes": [
+    "bfloat16",
+    "float32"
+  ],
+  "pairs": 300,
+  "hf_check_pairs": 20,
+  "definitions": {
+    "score": "RelP endpoint B, summed at layer 0 and the first changed position, mean over discovery pairs",
+    "exact": "F(B with the layer-0 MLP output at that position from A) - F(B), downstream recomputed",
+    "ratio": "sum of scores / sum of exact effects (ratio of means)"
+  }
+}

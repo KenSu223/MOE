@@ -1,0 +1,28 @@
+{
+ "torch.float64": {
+  "max_abs_error_autograd": 1.7763568394002505e-15,
+  "max_abs_error_algebra": 1.7763568394002505e-15,
+  "max_abs_delta_h": 15.145864292394933,
+  "rel_error_autograd": 1.172832929905623e-16,
+  "half_rule_rel_error": 0.998572994147765,
+  "forward_equals_product": true
+ },
+ "torch.float32": {
+  "max_abs_error_autograd": 7.432871456103385e-07,
+  "max_abs_error_algebra": 8.881784197001252e-16,
+  "max_abs_delta_h": 13.393530368562164,
+  "rel_error_autograd": 5.5495983893463377e-08,
+  "half_rule_rel_error": 0.9350903198815311,
+  "forward_equals_product": true
+ },
+ "torch.bfloat16": {
+  "max_abs_error_autograd": 0.0472412109375,
+  "max_abs_error_algebra": 0.0,
+  "max_abs_delta_h": 12.677016258239746,
+  "rel_error_autograd": 0.0037265244419635722,
+  "half_rule_rel_error": 0.9725458452555008,
+  "forward_equals_product": true
+ },
+ "passed": true,
+ "note": "gradients are taken in the tensor dtype (bf16 rounding of (b + b')/2 limits bf16); the identity is exact in exact arithmetic: (a - a')(b + b')/2 + (b - b')(a + a')/2 = ab - a'b'"
+}

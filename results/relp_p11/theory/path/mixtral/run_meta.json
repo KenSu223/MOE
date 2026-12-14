@@ -1,0 +1,198 @@
+{
+  "utc": "2026-12-13T21:11:26.542939+00:00",
+  "command": [
+    "scripts/relp_p11_theory_path.py",
+    "--model-key",
+    "mixtral",
+    "--model-dir",
+    "/opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0",
+    "--manifest-dir",
+    "data/relp_sva/mixtral_paper_v1",
+    "--output-dir",
+    "results/relp_p11/theory/path/mixtral",
+    "--steps",
+    "16",
+    "--pairs",
+    "40"
+  ],
+  "identity": {
+    "model_dir": "/opt/dlami/nvme/hf/hub/models--mistralai--Mixtral-8x7B-v0.1/snapshots/fc7ac94680e38d7348cfa806e51218e6273104b0",
+    "dtype": "torch.bfloat16",
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "engine": "relp_moe_stream.StreamRelP (layer streaming)",
+    "native_reference": "transformers eager attention + eager experts (HF reference loop)",
+    "engine_sha256": "61264b0f8064834a1da9ea5b8fed5b7706cc84ee7a7c5e2d71d235af02367237",
+    "sva_sha256": "803376f6c3432c16a781745e76fef390fd2945e2b1ce7c40617c5a67eec7152d",
+    "weights_sha256": "566f069bc28d82f6ecf5f49b44bfa641e7fb4d117d7b935601d62fe107edcf64",
+    "arch_sha256": "c053a46130513f4c50afcce9d9b13ffc292c5c3b5b3c676939fe1cba834c09a2",
+    "files": {
+      "config.json": {
+        "sha256": "9d56d04b36d0fd12ff54ae4c5bac769cc176e254e64ff71144614b6318b40793"
+      },
+      "generation_config.json": {
+        "sha256": "40e6ecbcedfc2b67b7fa8ba37216c9546c18c00242020b2b34f0b58c3558f680"
+      },
+      "model-00001-of-00019.safetensors": {
+        "size": 4892809584,
+        "mtime_ns": 1794089135486720967
+      },
+      "model-00002-of-00019.safetensors": {
+        "size": 4983004016,
+        "mtime_ns": 1794089139253521391
+      },
+      "model-00003-of-00019.safetensors": {
+        "size": 4983004016,
+        "mtime_ns": 1794089129661029628
+      },
+      "model-00004-of-00019.safetensors": {
+        "size": 4899035200,
+        "mtime_ns": 1794089136722655484
+      },
+      "model-00005-of-00019.safetensors": {
+        "size": 4983004016,
+        "mtime_ns": 1794089137967589523
+      },
+      "model-00006-of-00019.safetensors": {
+        "size": 4983004016,
+        "mtime_ns": 1794089140495455590
+      },
+      "model-00007-of-00019.safetensors": {
+        "size": 4899035248,
+        "mtime_ns": 1794089120463516939
+      },
+      "model-00008-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089121836444198
+      },
+      "model-00009-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089211044727504
+      },
+      "model-00010-of-00019.safetensors": {
+        "size": 4899035248,
+        "mtime_ns": 1794089213610592619
+      },
+      "model-00011-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089228631805379
+      },
+      "model-00012-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089218982310816
+      },
+      "model-00013-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089211243717044
+      },
+      "model-00014-of-00019.safetensors": {
+        "size": 4899035248,
+        "mtime_ns": 1794089216060463861
+      },
+      "model-00015-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089225473970786
+      },
+      "model-00016-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089224785006874
+      },
+      "model-00017-of-00019.safetensors": {
+        "size": 4899035248,
+        "mtime_ns": 1794089239785218501
+      },
+      "model-00018-of-00019.safetensors": {
+        "size": 4983004072,
+        "mtime_ns": 1794089250270666964
+      },
+      "model-00019-of-00019.safetensors": {
+        "size": 4221679088,
+        "mtime_ns": 1794089258129254024
+      },
+      "model.safetensors.index.json": {
+        "sha256": "a8f30ebfaf569d5cc6358a32009342a3e73d4553a340cc38a6319457d9dc13e6"
+      },
+      "special_tokens_map.json": {
+        "sha256": "96bdbb8504d9967606e5f661ccc7cbbac44a3661af863a7a58614670a0ccab33"
+      },
+      "tokenizer.json": {
+        "sha256": "fc4f0bd70b3709312d9d1d9e5ba674794b6bc5abc17429897a540f93882f25fc"
+      },
+      "tokenizer.model": {
+        "size": 493443,
+        "mtime_ns": 1794089243472024529
+      },
+      "tokenizer_config.json": {
+        "sha256": "747ec99bae3fd9d7bf9c3b9172e5ca0d82ca0d23d64a58ef1752b612f196817b"
+      }
+    }
+  },
+  "status": "complete",
+  "script_sha256": "f410513119659810dcae0d76647e982916f93af9ddfe19d6bbb95120c22a47eb",
+  "manifest_sha256": "13e229594a708749ad12367b3186c568d1c32fd333e59a126265a1bfff459302",
+  "verification_sha256": {
+    "simple": "3b2a7f4f6e1a039c6d9d79a5dd392677fd2db724a691d2424fc7d87c37687d4f",
+    "nounpp": "0c32477089386543d21fa2d1b236f5e8ab56a1e35d09b667a708293071dc8008",
+    "rc": "3aab51db3dfee27bd147b3ebe703814e744a6469e7ff8208f811875d818614c1",
+    "within_rc": "46ce3b62cca84d5b097f4c2eda1a7dfe3de45c7af5b5127d8492c27a019a94fb"
+  },
+  "steps": 16,
+  "layers": [
+    0,
+    1,
+    2
+  ],
+  "pairs": 40,
+  "seconds": 101.06147885322571,
+  "seconds_forward": 91.59337067604065,
+  "dense": false,
+  "checks": {
+    "layer_replication_bit_exact": true,
+    "simple": {
+      "pos": 2,
+      "T": 3,
+      "route_mismatch_vs_x8_units": 0,
+      "max_rel_step0_vs_baseB": 0.02313747637431213,
+      "max_rel_stepK_vs_baseA": 0.02313747637431213,
+      "margin_step0_minus_baseB_maxabs": 0.3198251724243164,
+      "margin_stepK_minus_baseA_maxabs": 0.3198251724243164,
+      "margin_baseA_minus_x8_maxabs": 0.0,
+      "margin_baseB_minus_x8_maxabs": 0.0
+    },
+    "nounpp": {
+      "pos": 2,
+      "T": 6,
+      "route_mismatch_vs_x8_units": 0,
+      "max_rel_step0_vs_baseB": 0.02262766878488598,
+      "max_rel_stepK_vs_baseA": 0.025485652096185293,
+      "margin_step0_minus_baseB_maxabs": 0.19857311248779297,
+      "margin_stepK_minus_baseA_maxabs": 0.23892879486083984,
+      "margin_baseA_minus_x8_maxabs": 0.0,
+      "margin_baseB_minus_x8_maxabs": 0.0
+    },
+    "rc": {
+      "pos": 2,
+      "T": 7,
+      "route_mismatch_vs_x8_units": 0,
+      "max_rel_step0_vs_baseB": 0.022556389576250925,
+      "max_rel_stepK_vs_baseA": 0.022556389576250925,
+      "margin_step0_minus_baseB_maxabs": 0.1756129264831543,
+      "margin_stepK_minus_baseA_maxabs": 0.2282559871673584,
+      "margin_baseA_minus_x8_maxabs": 0.0,
+      "margin_baseB_minus_x8_maxabs": 0.0
+    },
+    "within_rc": {
+      "pos": 5,
+      "T": 6,
+      "route_mismatch_vs_x8_units": 0,
+      "max_rel_step0_vs_baseB": 1.0,
+      "max_rel_stepK_vs_baseA": 1.0,
+      "margin_step0_minus_baseB_maxabs": 0.0985112190246582,
+      "margin_stepK_minus_baseA_maxabs": 0.29726219177246094,
+      "margin_baseA_minus_x8_maxabs": 0.0,
+      "margin_baseB_minus_x8_maxabs": 0.0
+    }
+  },
+  "semantics": "path rows: embeddings e_B + (j/K)(e_A - e_B) at every position (A and B differ only at the changed position), natural forward with own routing; c_e = routing weight x expert output at the changed position"
+}

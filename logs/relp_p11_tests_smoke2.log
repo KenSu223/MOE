@@ -1,0 +1,29 @@
+2026-12-13T20:58:44Z START p11lo-tests-smoke2 (waited 22s, low priority): bash -c 
+/home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_neurons.py scores --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --verification results/relp_sva_moe/olmoe/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/simple --output-dir results/relp_p11/tests/olmoe/simple/nscores --chunk 100 && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_neurons.py naddback --model-dir /opt/dlami/nvme/hf/hub/models--allenai--OLMoE-1B-7B-0125/snapshots/9b0c1aa87e34a20052389dce1f0cf01da783f654 --manifest-dir data/relp_sva/olmoe_paper_v1 --task simple --verification results/relp_sva_moe/olmoe/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/olmoe/paper/simple --output-dir results/relp_p11/tests/olmoe/simple/naddback && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_neurons.py scores --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_p11/tests/qwen3_4b/simple/nscores --chunk 100 && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_neurons.py naddback --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_sva/qwen3_4b_paper_v1 --task simple --verification results/relp_sva_moe/qwen3_4b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/qwen3_4b/paper/simple --output-dir results/relp_p11/tests/qwen3_4b/simple/naddback && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_kcf_sva.py --model-dir /opt/dlami/nvme/hf/hub/models--NousResearch--Meta-Llama-3.1-8B/snapshots/1f47e50cdbe801ad8a5174156ec3a0655108fb9f --manifest-dir data/relp_sva/llama31_8b_paper_v1 --task simple --verification results/relp_sva_moe/llama31_8b/paper/simple/verify/verification.json --phase7-dir results/relp_sva_moe/llama31_8b/paper/simple --output-dir results/relp_p11/tests/llama31_8b/simple/kcf --gb 7 && /home/ubuntu/MOE/.venv-relp/bin/python scripts/relp_p11_tests_kcf_r3.py --model-dir /opt/dlami/nvme/hf/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539 --manifest-dir data/relp_p9/qwen3_4b_l_ioi_v1 --task l_ioi --base-dir results/relp_p9/qwen3_4b/l_ioi --output-dir results/relp_p11/tests/qwen3_4b/l_ioi/kcf --gb 7 --bucket-batch 4
+scores: pairs 100/300 (15s)
+scores: pairs 200/300 (23s)
+scores: pairs 300/300 (30s)
+checks: {'relp_vs_phase7_endpointB': {'pearson': 0.9999478757690545, 'max_abs_diff': 0.005671955645084381, 'ref_max_abs': 0.46917271614074707}, 'relp_vs_p10_cfrules': {'pearson_expert': 0.9999845803937202, 'max_abs_diff_expert': 0.011502072761456206, 'ref_max_abs': 1.6999019867181777, 'neuron_sum_vs_expert_max_abs_diff': 1.0933012450919932e-07}, 'relp_nohalf_vs_p10_cfrules': {'pearson_expert': 0.9999730420086355, 'max_abs_diff_expert': 0.013834871326883658, 'ref_max_abs': 1.6999019867181777, 'neuron_sum_vs_expert_max_abs_diff': 5.473925290822024e-08}, 'relp_cf_vs_p10_cfrules': {'pearson_expert': 0.9999847501982213, 'max_abs_diff_expert': 0.020157467027505205, 'ref_max_abs': 5.45941778977712, 'neuron_sum_vs_expert_max_abs_diff': 3.1876834860611325e-07}, 'relp_cf_rw_vs_p10_cfrules': {'pearson_expert': 0.9999742650296433, 'max_abs_diff_expert': 0.02544962193816902, 'ref_max_abs': 4.87378977616628, 'neuron_sum_vs_expert_max_abs_diff': 2.784258477106505e-07}} (31s)
+naddback: 4 rankings, 70 labels, 490496 eligible neurons, 80 held-out rows (0s)
+labels 70/70 (24s)
+scores: pairs 100/300 (8s)
+scores: pairs 200/300 (10s)
+scores: pairs 300/300 (13s)
+checks: {'relp_vs_phase7_endpointB': {'pearson': 0.9999652928240379, 'max_abs_diff': 0.0062066130340099335, 'ref_max_abs': 0.8879553079605103}, 'relp_vs_p10_cfrules': {'pearson_expert': 0.9999789975851426, 'max_abs_diff_expert': 0.01564637541770935, 'ref_max_abs': 2.7126406621932984, 'neuron_sum_vs_expert_max_abs_diff': 1.3036552903855636e-07}, 'relp_nohalf_vs_p10_cfrules': {'pearson_expert': 0.9999587826091672, 'max_abs_diff_expert': 0.019909694294134778, 'ref_max_abs': 2.6329772528012594, 'neuron_sum_vs_expert_max_abs_diff': 8.39164977506357e-08}, 'relp_cf_vs_p10_cfrules': {'pearson_expert': 0.9999867764219861, 'max_abs_diff_expert': 0.020060741206010188, 'ref_max_abs': 3.517791764040788, 'neuron_sum_vs_expert_max_abs_diff': 1.5120584029304496e-07}} (13s)
+naddback: 3 rankings, 60 labels, 700416 eligible neurons, 80 held-out rows (0s)
+labels 60/60 (23s)
+9 rankings, 73 labels, 64 eligible units
+labels 73/73 (1s)
+addback done in 1s
+labels recorded: 73 (5s)
+28 unique masks, 791 masks per pass
+masks 28/28 (18s, peak 3.2 GiB)
+kcf done in 18s
+p11 kcf (SVA) done
+24 rankings, 163 labels, 72 eligible role units, 226 held-out rows (3s)
+role: 67 labels -> 27 unique masks, 78 per pass (3s)
+buckets 4/7 (23s)
+buckets 7/7 (33s)
+role: masks 27/27 (30s) (33s)
+p11 kcf (role units) done (33s)
+2026-12-13T21:01:40Z END   p11lo-tests-smoke2 rc=0 (176s)

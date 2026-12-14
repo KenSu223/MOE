@@ -1,0 +1,1151 @@
+2026-12-13T22:02:24Z START p11-bench-ioi-gpt2 (waited 82s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model gpt2 --n 100
+/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+{
+ "atp/resid_pre": {
+  "template_mean_grid": 0.8468350433591165,
+  "pooled": 0.8277058548243212
+ },
+ "atp/attn_out": {
+  "template_mean_grid": 0.9693480871046986,
+  "pooled": 0.9421574217918705
+ },
+ "atp/mlp_out": {
+  "template_mean_grid": 0.6789958971202229,
+  "pooled": 0.6250461544917943
+ },
+ "relp_readme/resid_pre": {
+  "template_mean_grid": 0.9569986670961312,
+  "pooled": 0.9270892919066513
+ },
+ "relp_readme/attn_out": {
+  "template_mean_grid": 0.9710858679270732,
+  "pooled": 0.9441621755562741
+ },
+ "relp_readme/mlp_out": {
+  "template_mean_grid": 0.9776250229130107,
+  "pooled": 0.920061048324328
+ },
+ "relp/resid_pre": {
+  "template_mean_grid": 0.9858313794818896,
+  "pooled": 0.9537167059977684
+ },
+ "relp/attn_out": {
+  "template_mean_grid": 0.9504588759661915,
+  "pooled": 0.9236639424602413
+ },
+ "relp/mlp_out": {
+  "template_mean_grid": 0.9915794147071733,
+  "pooled": 0.9358146911290698
+ },
+ "eapig2/resid_pre": {
+  "template_mean_grid": 0.9316994537969545,
+  "pooled": 0.9173914722619573
+ },
+ "eapig2/attn_out": {
+  "template_mean_grid": 0.982080818505642,
+  "pooled": 0.9664298785272838
+ },
+ "eapig2/mlp_out": {
+  "template_mean_grid": 0.9426839018361736,
+  "pooled": 0.872407295692596
+ }
+}
+2026-12-13T22:03:02Z END   p11-bench-ioi-gpt2 rc=0 (38s)
+2026-12-13T22:05:21Z START p11-bench-sva-gpt2-simple (waited 139s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model gpt2 --task simple --n 100
+/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+{
+ "model": "gpt2",
+ "task": "simple",
+ "n": 100,
+ "T": 3,
+ "changed_positions": [
+  2
+ ],
+ "gated_mlp": false,
+ "clean_margin_mean": 4.6004899311065675,
+ "units": {
+  "ap": {
+   "L0_changed": -9.127048759460449,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "L0_changed_over_clean_margin": -1.9839297327328562
+  },
+  "atp": {
+   "L0_changed": -0.11551625791937113,
+   "ratio_to_ap": 0.012656474284706237,
+   "rank_L0_changed": 7,
+   "top1": "(11, 2)",
+   "pearson_mlp_grid": 0.38664938285852535,
+   "layers0_2_sum_ratio": 0.022921659155820822
+  },
+  "relp_readme": {
+   "L0_changed": -0.06740538084879517,
+   "ratio_to_ap": 0.007385232907726888,
+   "rank_L0_changed": 9,
+   "top1": "(11, 2)",
+   "pearson_mlp_grid": 0.37544814423296985,
+   "layers0_2_sum_ratio": 0.016575288073291363
+  },
+  "relp": {
+   "L0_changed": -0.4206352373957634,
+   "ratio_to_ap": 0.046086664866314304,
+   "rank_L0_changed": 7,
+   "top1": "(11, 2)",
+   "pearson_mlp_grid": 0.46221757644321987,
+   "layers0_2_sum_ratio": 0.08199611156672282
+  },
+  "eapig2": {
+   "L0_changed": -0.24885912992060186,
+   "ratio_to_ap": 0.02726611158537443,
+   "rank_L0_changed": 7,
+   "top1": "(11, 2)",
+   "pearson_mlp_grid": 0.4223212787373241,
+   "layers0_2_sum_ratio": 0.03999774658205798
+  }
+ }
+}
+2026-12-13T22:05:32Z END   p11-bench-sva-gpt2-simple rc=0 (11s)
+2026-12-13T22:08:00Z START p11-bench-sva-gpt2-nounpp (waited 148s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model gpt2 --task nounpp --n 100
+/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+{
+ "model": "gpt2",
+ "task": "nounpp",
+ "n": 100,
+ "T": 6,
+ "changed_positions": [
+  2
+ ],
+ "gated_mlp": false,
+ "clean_margin_mean": 3.268950669765472,
+ "units": {
+  "ap": {
+   "L0_changed": -6.350882902145385,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "L0_changed_over_clean_margin": -1.9427894586739125
+  },
+  "atp": {
+   "L0_changed": 0.08953573640435934,
+   "ratio_to_ap": -0.014098155765730362,
+   "rank_L0_changed": 14,
+   "top1": "(11, 5)",
+   "pearson_mlp_grid": 0.3454894043413063,
+   "layers0_2_sum_ratio": -0.013799136417702052
+  },
+  "relp_readme": {
+   "L0_changed": 0.15991573875769974,
+   "ratio_to_ap": -0.025180079875772667,
+   "rank_L0_changed": 10,
+   "top1": "(11, 5)",
+   "pearson_mlp_grid": 0.3214787014945357,
+   "layers0_2_sum_ratio": -0.02952265626557372
+  },
+  "relp": {
+   "L0_changed": -0.07226787390187382,
+   "ratio_to_ap": 0.011379185384989712,
+   "rank_L0_changed": 14,
+   "top1": "(11, 5)",
+   "pearson_mlp_grid": 0.403477110108819,
+   "layers0_2_sum_ratio": 0.02336037392710389
+  },
+  "eapig2": {
+   "L0_changed": -0.1527346404083073,
+   "ratio_to_ap": 0.0240493554615394,
+   "rank_L0_changed": 12,
+   "top1": "(11, 5)",
+   "pearson_mlp_grid": 0.43288408647269255,
+   "layers0_2_sum_ratio": 0.04028715395646813
+  }
+ }
+}
+2026-12-13T22:08:12Z END   p11-bench-sva-gpt2-nounpp rc=0 (12s)
+2026-12-13T22:10:30Z START p11-bench-ioi-pythia410m (waited 138s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model pythia410m --n 100
+/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+{
+ "atp/resid_pre": {
+  "template_mean_grid": 0.7368033187931542,
+  "pooled": 0.7187547438063762
+ },
+ "atp/attn_out": {
+  "template_mean_grid": 0.8594593135447044,
+  "pooled": 0.828965100638396
+ },
+ "atp/mlp_out": {
+  "template_mean_grid": 0.5106556386084548,
+  "pooled": 0.4567894726607146
+ },
+ "relp_readme/resid_pre": {
+  "template_mean_grid": 0.7462864708647476,
+  "pooled": 0.7311247902157502
+ },
+ "relp_readme/attn_out": {
+  "template_mean_grid": 0.8800740750727204,
+  "pooled": 0.8536280095386434
+ },
+ "relp_readme/mlp_out": {
+  "template_mean_grid": 0.5195413038193136,
+  "pooled": 0.46876055279750384
+ },
+ "relp/resid_pre": {
+  "template_mean_grid": 0.8781859460360464,
+  "pooled": 0.8588880583520182
+ },
+ "relp/attn_out": {
+  "template_mean_grid": 0.8651974351648142,
+  "pooled": 0.8462472398171497
+ },
+ "relp/mlp_out": {
+  "template_mean_grid": 0.8953168462056774,
+  "pooled": 0.825953812622201
+ },
+ "eapig2/resid_pre": {
+  "template_mean_grid": 0.8495724904416508,
+  "pooled": 0.8319960892183217
+ },
+ "eapig2/attn_out": {
+  "template_mean_grid": 0.8796889898924984,
+  "pooled": 0.8595118730598363
+ },
+ "eapig2/mlp_out": {
+  "template_mean_grid": 0.8929310743729107,
+  "pooled": 0.8143565814241742
+ }
+}
+2026-12-13T22:12:27Z END   p11-bench-ioi-pythia410m rc=0 (117s)
+2026-12-13T22:14:14Z START p11-bench-sva-pythia410m-simple (waited 107s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model pythia410m --task simple --n 100
+/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+{
+ "model": "pythia410m",
+ "task": "simple",
+ "n": 100,
+ "T": 3,
+ "changed_positions": [
+  2
+ ],
+ "gated_mlp": false,
+ "clean_margin_mean": 5.426886386871338,
+ "units": {
+  "ap": {
+   "L0_changed": -10.581281485557556,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "L0_changed_over_clean_margin": -1.949788650662684
+  },
+  "atp": {
+   "L0_changed": -0.6106003586202859,
+   "ratio_to_ap": 0.057705709790794,
+   "rank_L0_changed": 6,
+   "top1": "(18, 2)",
+   "pearson_mlp_grid": 0.5636321076674828,
+   "layers0_2_sum_ratio": 0.07935867559174715
+  },
+  "relp_readme": {
+   "L0_changed": -0.45563182421028614,
+   "ratio_to_ap": 0.043060174217289304,
+   "rank_L0_changed": 7,
+   "top1": "(18, 2)",
+   "pearson_mlp_grid": 0.5288891907709877,
+   "layers0_2_sum_ratio": 0.06561655540203153
+  },
+  "relp": {
+   "L0_changed": -0.7520184565335513,
+   "ratio_to_ap": 0.07107064088220175,
+   "rank_L0_changed": 6,
+   "top1": "(18, 2)",
+   "pearson_mlp_grid": 0.5922113705274353,
+   "layers0_2_sum_ratio": 0.0788865330411626
+  },
+  "eapig2": {
+   "L0_changed": -3.326479011774063,
+   "ratio_to_ap": 0.3143739268551159,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "pearson_mlp_grid": 0.8893977887930615,
+   "layers0_2_sum_ratio": 0.35863445292843954
+  }
+ }
+}
+2026-12-13T22:14:39Z END   p11-bench-sva-pythia410m-simple rc=0 (25s)
+2026-12-13T22:16:26Z START p11-bench-sva-pythia410m-nounpp (waited 107s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model pythia410m --task nounpp --n 100
+/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+{
+ "model": "pythia410m",
+ "task": "nounpp",
+ "n": 100,
+ "T": 6,
+ "changed_positions": [
+  2
+ ],
+ "gated_mlp": false,
+ "clean_margin_mean": 3.5514656496047974,
+ "units": {
+  "ap": {
+   "L0_changed": -6.971573643684387,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "L0_changed_over_clean_margin": -1.9630131138844535
+  },
+  "atp": {
+   "L0_changed": -0.12559359811246396,
+   "ratio_to_ap": 0.018015100253045504,
+   "rank_L0_changed": 16,
+   "top1": "(18, 2)",
+   "pearson_mlp_grid": 0.39657784524100986,
+   "layers0_2_sum_ratio": 0.019382019629200622
+  },
+  "relp_readme": {
+   "L0_changed": -0.03353956568986177,
+   "ratio_to_ap": 0.0048109031624797615,
+   "rank_L0_changed": 34,
+   "top1": "(18, 2)",
+   "pearson_mlp_grid": 0.352446632961088,
+   "layers0_2_sum_ratio": 0.006762494751223258
+  },
+  "relp": {
+   "L0_changed": -0.4418677031248808,
+   "ratio_to_ap": 0.06338134339657629,
+   "rank_L0_changed": 5,
+   "top1": "(18, 2)",
+   "pearson_mlp_grid": 0.5306664656763013,
+   "layers0_2_sum_ratio": 0.07003235128578564
+  },
+  "eapig2": {
+   "L0_changed": -2.3286800270527603,
+   "ratio_to_ap": 0.3340250201849812,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "pearson_mlp_grid": 0.9051784127425198,
+   "layers0_2_sum_ratio": 0.3811094097174147
+  }
+ }
+}
+2026-12-13T22:16:54Z END   p11-bench-sva-pythia410m-nounpp rc=0 (28s)
+2026-12-13T22:18:42Z START p11-bench-ioi-qwen2_0p5b (waited 108s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model qwen2_0p5b --n 100
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+{
+ "atp/resid_pre": {
+  "template_mean_grid": 0.6916183310031793,
+  "pooled": 0.6576516417940207
+ },
+ "atp/attn_out": {
+  "template_mean_grid": 0.9492417949119192,
+  "pooled": 0.9157132721459059
+ },
+ "atp/mlp_out": {
+  "template_mean_grid": 0.7026404911643629,
+  "pooled": 0.6315266786564919
+ },
+ "relp_readme/resid_pre": {
+  "template_mean_grid": 0.886482767500482,
+  "pooled": 0.8629663471763056
+ },
+ "relp_readme/attn_out": {
+  "template_mean_grid": 0.945798424236149,
+  "pooled": 0.9227406081760571
+ },
+ "relp_readme/mlp_out": {
+  "template_mean_grid": 0.9357016807969822,
+  "pooled": 0.8787869999976721
+ },
+ "relp/resid_pre": {
+  "template_mean_grid": 0.9286571511334788,
+  "pooled": 0.903794111466528
+ },
+ "relp/attn_out": {
+  "template_mean_grid": 0.9443641222316602,
+  "pooled": 0.9182280738947161
+ },
+ "relp/mlp_out": {
+  "template_mean_grid": 0.9671545935070385,
+  "pooled": 0.915326035029264
+ },
+ "relp_cf/resid_pre": {
+  "template_mean_grid": 0.9447954045030443,
+  "pooled": 0.8998738206502347
+ },
+ "relp_cf/attn_out": {
+  "template_mean_grid": 0.9766199059397138,
+  "pooled": 0.9456606762984894
+ },
+ "relp_cf/mlp_out": {
+  "template_mean_grid": 0.890478079216443,
+  "pooled": 0.7763117754607419
+ },
+ "eapig2/resid_pre": {
+  "template_mean_grid": 0.8603824019856533,
+  "pooled": 0.8266380303842624
+ },
+ "eapig2/attn_out": {
+  "template_mean_grid": 0.9361891612736661,
+  "pooled": 0.89909239982783
+ },
+ "eapig2/mlp_out": {
+  "template_mean_grid": 0.923276483712316,
+  "pooled": 0.8155325689962943
+ }
+}
+2026-12-13T22:21:09Z END   p11-bench-ioi-qwen2_0p5b rc=0 (147s)
+2026-12-13T22:24:01Z START p11-bench-sva-qwen2_0p5b-simple (waited 172s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model qwen2_0p5b --task simple --n 100
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+{
+ "model": "qwen2_0p5b",
+ "task": "simple",
+ "n": 100,
+ "T": 2,
+ "changed_positions": [
+  1
+ ],
+ "gated_mlp": true,
+ "clean_margin_mean": 4.888385925292969,
+ "units": {
+  "ap": {
+   "L0_changed": -9.60911015510559,
+   "rank_L0_changed": 1,
+   "top1": "(0, 1)",
+   "L0_changed_over_clean_margin": -1.9657020337504758
+  },
+  "atp": {
+   "L0_changed": -0.4268460942804813,
+   "ratio_to_ap": 0.04442098044361433,
+   "rank_L0_changed": 8,
+   "top1": "(23, 1)",
+   "pearson_mlp_grid": 0.49102601755450276,
+   "layers0_2_sum_ratio": 0.05963333097252296
+  },
+  "relp_readme": {
+   "L0_changed": -0.40057692155241964,
+   "ratio_to_ap": 0.04168720256990517,
+   "rank_L0_changed": 8,
+   "top1": "(23, 1)",
+   "pearson_mlp_grid": 0.4859599530169034,
+   "layers0_2_sum_ratio": 0.05687626058176603
+  },
+  "relp": {
+   "L0_changed": -0.8061984246969223,
+   "ratio_to_ap": 0.08389938419725228,
+   "rank_L0_changed": 7,
+   "top1": "(23, 1)",
+   "pearson_mlp_grid": 0.5780433415299698,
+   "layers0_2_sum_ratio": 0.11308331760888621
+  },
+  "relp_cf": {
+   "L0_changed": -17.914094390869142,
+   "ratio_to_ap": 1.8642823426632154,
+   "rank_L0_changed": 1,
+   "top1": "(0, 1)",
+   "pearson_mlp_grid": 0.946435652652669,
+   "layers0_2_sum_ratio": 2.3607566327090246
+  },
+  "eapig2": {
+   "L0_changed": -2.762605061382055,
+   "ratio_to_ap": 0.2874985317880039,
+   "rank_L0_changed": 1,
+   "top1": "(0, 1)",
+   "pearson_mlp_grid": 0.8532471154202865,
+   "layers0_2_sum_ratio": 0.3597088521275738
+  }
+ }
+}
+2026-12-13T22:24:42Z END   p11-bench-sva-qwen2_0p5b-simple rc=0 (41s)
+2026-12-13T22:27:51Z START p11-bench-sva-qwen2_0p5b-nounpp (waited 189s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model qwen2_0p5b --task nounpp --n 100
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+Loaded pretrained model Qwen/Qwen2-0.5B into HookedTransformer
+{
+ "model": "qwen2_0p5b",
+ "task": "nounpp",
+ "n": 100,
+ "T": 5,
+ "changed_positions": [
+  1
+ ],
+ "gated_mlp": true,
+ "clean_margin_mean": 2.8829039669036867,
+ "units": {
+  "ap": {
+   "L0_changed": -5.648891110420227,
+   "rank_L0_changed": 1,
+   "top1": "(0, 1)",
+   "L0_changed_over_clean_margin": -1.9594447734890321
+  },
+  "atp": {
+   "L0_changed": -0.12295896414667368,
+   "ratio_to_ap": 0.02176692057665219,
+   "rank_L0_changed": 15,
+   "top1": "(21, 4)",
+   "pearson_mlp_grid": 0.47993474995341795,
+   "layers0_2_sum_ratio": 0.03758437832830476
+  },
+  "relp_readme": {
+   "L0_changed": -0.216794805880636,
+   "ratio_to_ap": 0.038378294366610374,
+   "rank_L0_changed": 10,
+   "top1": "(21, 4)",
+   "pearson_mlp_grid": 0.5200593010149626,
+   "layers0_2_sum_ratio": 0.05990605238159255
+  },
+  "relp": {
+   "L0_changed": -0.5337894903123379,
+   "ratio_to_ap": 0.09449456183138018,
+   "rank_L0_changed": 5,
+   "top1": "(21, 4)",
+   "pearson_mlp_grid": 0.6209739794604767,
+   "layers0_2_sum_ratio": 0.13583999411605027
+  },
+  "relp_cf": {
+   "L0_changed": -11.23764857441187,
+   "ratio_to_ap": 1.989354787470118,
+   "rank_L0_changed": 1,
+   "top1": "(0, 1)",
+   "pearson_mlp_grid": 0.9454986149949515,
+   "layers0_2_sum_ratio": 2.5486875405670157
+  },
+  "eapig2": {
+   "L0_changed": -2.132959104925394,
+   "ratio_to_ap": 0.3775889928185784,
+   "rank_L0_changed": 1,
+   "top1": "(0, 1)",
+   "pearson_mlp_grid": 0.8931748350609462,
+   "layers0_2_sum_ratio": 0.48703421897341226
+  }
+ }
+}
+2026-12-13T22:28:34Z END   p11-bench-sva-qwen2_0p5b-nounpp rc=0 (43s)
+2026-12-13T22:32:30Z START p11-bench-ioi-gemma2_2b (waited 236s): env HF_HUB_CACHE=/home/ubuntu/MOE/results/relp_p11/arora/hf_alias/hub HF_HUB_OFFLINE=1 /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model gemma2_2b --n 100
+You are offline and the cache for model files in Transformers v4.22.0 has been updated while your local cache seems to be the one of a previous version. It is very likely that all your calls to any `from_pretrained()` method will fail. Remove the offline mode and enable internet connection to have your cache be updated automatically, then you can go back to offline mode.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  8.27it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.95it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.43it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.33it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.47it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.24it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.53it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 362, in <module>
+    main()
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 358, in main
+    {"ioi": cmd_ioi, "sva": cmd_sva}[a.cmd](a)
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 263, in cmd_ioi
+    res = run_methods(a.model, groups, COMPONENTS, gated)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 229, in run_methods
+    ap, base = act_patch(m, *g[:4], comps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 211, in act_patch
+    lg2 = m.run_with_hooks(rows, fwd_hooks=[(nm, hk)])[:, -1, :].float()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/FarnoushRJ_RelP/TransformerLens/transformer_lens/hook_points.py", line 455, in run_with_hooks
+    return hooked_model.forward(*model_args, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/FarnoushRJ_RelP/TransformerLens/transformer_lens/HookedTransformer.py", line 593, in forward
+    logits = self.unembed(residual)  # [batch, pos, d_vocab]
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/FarnoushRJ_RelP/TransformerLens/transformer_lens/components/unembed.py", line 31, in forward
+    return batch_addmm(self.b_U, self.W_U, residual)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/FarnoushRJ_RelP/TransformerLens/transformer_lens/utilities/addmm.py", line 33, in batch_addmm
+    x = vanilla_addmm(bias, x.view(-1, x.size(-1)), weight)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/FarnoushRJ_RelP/TransformerLens/transformer_lens/utilities/addmm.py", line 18, in vanilla_addmm
+    return torch.addmm(input, mat1, mat2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.06 GiB. GPU 0 has a total capacity of 22.06 GiB of which 5.83 GiB is free. Including non-PyTorch memory, this process has 16.22 GiB memory in use. Of the allocated memory 15.49 GiB is allocated by PyTorch, and 448.34 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2026-12-13T22:33:10Z END   p11-bench-ioi-gemma2_2b rc=1 (40s)
+2026-12-13T22:36:23Z START p11-bench-sva-gemma2_2b-simple (waited 193s): env HF_HUB_CACHE=/home/ubuntu/MOE/results/relp_p11/arora/hf_alias/hub HF_HUB_OFFLINE=1 /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model gemma2_2b --task simple --n 100
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  8.41it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  8.12it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.57it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.46it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.55it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.32it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.70it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.61it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.57it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.34it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.72it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.63it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.54it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.67it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.59it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.47it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.24it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.53it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.55it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.67it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.59it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.55it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.29it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.59it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+{
+ "model": "gemma2_2b",
+ "task": "simple",
+ "n": 100,
+ "T": 3,
+ "changed_positions": [
+  2
+ ],
+ "gated_mlp": true,
+ "clean_margin_mean": 7.931936006546021,
+ "units": {
+  "ap": {
+   "L0_changed": -1.8852849674224854,
+   "rank_L0_changed": 8,
+   "top1": "(22, 2)",
+   "L0_changed_over_clean_margin": -0.2376828262187956
+  },
+  "atp": {
+   "L0_changed": -0.3413458892703056,
+   "ratio_to_ap": 0.1810579807131148,
+   "rank_L0_changed": 12,
+   "top1": "(22, 2)",
+   "pearson_mlp_grid": 0.9473928157366739,
+   "layers0_2_sum_ratio": 0.2592747064806211
+  },
+  "relp_readme": {
+   "L0_changed": -0.2689226030930877,
+   "ratio_to_ap": 0.14264294668447494,
+   "rank_L0_changed": 12,
+   "top1": "(22, 2)",
+   "pearson_mlp_grid": 0.9430454748326129,
+   "layers0_2_sum_ratio": 0.2004385421462342
+  },
+  "relp": {
+   "L0_changed": -0.48874944508075713,
+   "ratio_to_ap": 0.2592443336292885,
+   "rank_L0_changed": 11,
+   "top1": "(22, 2)",
+   "pearson_mlp_grid": 0.9661438053518765,
+   "layers0_2_sum_ratio": 0.3503615983334766
+  },
+  "relp_cf": {
+   "L0_changed": -10.68175897359848,
+   "ratio_to_ap": 5.665859091955904,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "pearson_mlp_grid": 0.7939522808893199,
+   "layers0_2_sum_ratio": 6.688514741035513
+  },
+  "eapig2": {
+   "L0_changed": -1.6164399188756944,
+   "ratio_to_ap": 0.8573981900920001,
+   "rank_L0_changed": 8,
+   "top1": "(22, 2)",
+   "pearson_mlp_grid": 0.9914908136127877,
+   "layers0_2_sum_ratio": 1.0190930763632011
+  }
+ }
+}
+2026-12-13T22:38:36Z END   p11-bench-sva-gemma2_2b-simple rc=0 (133s)
+2026-12-13T22:38:36Z START p11-bench-ioi-gemma2_2b-rerun (waited 248s): env HF_HOME=/opt/dlami/nvme/hf WANDB_MODE=disabled HF_HUB_CACHE=/home/ubuntu/MOE/results/relp_p11/arora/hf_alias/hub HF_HUB_OFFLINE=1 /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model gemma2_2b --n 100
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  8.34it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  8.05it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.53it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.42it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.57it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.35it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.74it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.65it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 365, in <module>
+    main()
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 361, in main
+    {"ioi": cmd_ioi, "sva": cmd_sva}[a.cmd](a)
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 266, in cmd_ioi
+    res = run_methods(a.model, groups, COMPONENTS, gated)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 232, in run_methods
+    ap, base = act_patch(m, *g[:4], comps)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 214, in act_patch
+    lg2 = m.run_with_hooks(rows, fwd_hooks=[(nm, hk)])[:, -1, :].float()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/FarnoushRJ_RelP/TransformerLens/transformer_lens/hook_points.py", line 455, in run_with_hooks
+    return hooked_model.forward(*model_args, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/FarnoushRJ_RelP/TransformerLens/transformer_lens/HookedTransformer.py", line 595, in forward
+    logits = self.cfg.output_logits_soft_cap * F.tanh(
+                                               ^^^^^^^
+  File "/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/torch/nn/functional.py", line 2003, in tanh
+    return input.tanh()
+           ^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.07 GiB is free. Including non-PyTorch memory, this process has 20.98 GiB memory in use. Of the allocated memory 19.11 GiB is allocated by PyTorch, and 1.57 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2026-12-13T22:43:15Z END   p11-bench-ioi-gemma2_2b-rerun rc=1 (279s)
+2026-12-13T22:44:59Z START p11-bench-sva-gemma2_2b-nounpp (waited 383s): env HF_HUB_CACHE=/home/ubuntu/MOE/results/relp_p11/arora/hf_alias/hub HF_HUB_OFFLINE=1 /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model gemma2_2b --task nounpp --n 100
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  8.31it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  8.05it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.53it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.41it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.54it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.31it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.69it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.52it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.28it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.69it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.59it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.27it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.65it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.56it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.48it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.23it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.65it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.55it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.57it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.70it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.61it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.56it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.29it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.66it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.58it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Traceback (most recent call last):
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 365, in <module>
+    p.add_argument("--n", type=int, default=100)
+    ^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 361, in main
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 329, in cmd_sva
+    install_cf()
+          ^^^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 241, in run_methods
+    for meth in METHODS:
+                    ^^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 241, in <listcomp>
+    for meth in METHODS:
+                     ^^^^
+  File "/home/ubuntu/MOE/scripts/relp_p11_bench.py", line 174, in attributions
+    logits = m.run_with_hooks(toks_o, fwd_hooks=hooks)
+    ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/torch/_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/torch/autograd/__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/torch/autograd/graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 586.00 MiB. GPU 0 has a total capacity of 22.06 GiB of which 225.44 MiB is free. Including non-PyTorch memory, this process has 21.83 GiB memory in use. Of the allocated memory 20.68 GiB is allocated by PyTorch, and 864.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2026-12-13T22:47:37Z END   p11-bench-sva-gemma2_2b-nounpp rc=1 (158s)
+2026-12-13T22:49:33Z START p11-bench-ioi-gemma2_2b-rerun2 (waited 242s): bash -c cd /home/ubuntu/MOE && export HF_HOME=/opt/dlami/nvme/hf WANDB_MODE=disabled && /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model gpt2 --n 100 && env HF_HUB_CACHE=/home/ubuntu/MOE/results/relp_p11/arora/hf_alias/hub HF_HUB_OFFLINE=1 /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model gemma2_2b --n 100
+/home/ubuntu/ext/relp_bench_env/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+Loaded pretrained model gpt2-small into HookedTransformer
+{
+ "atp/resid_pre": {
+  "template_mean_grid": 0.84683503711831,
+  "pooled": 0.8277058459866958
+ },
+ "atp/attn_out": {
+  "template_mean_grid": 0.9693480930295421,
+  "pooled": 0.9421574395085692
+ },
+ "atp/mlp_out": {
+  "template_mean_grid": 0.678995926356542,
+  "pooled": 0.6250462933826376
+ },
+ "relp_readme/resid_pre": {
+  "template_mean_grid": 0.9569986631044537,
+  "pooled": 0.9270892893777519
+ },
+ "relp_readme/attn_out": {
+  "template_mean_grid": 0.9710858718699508,
+  "pooled": 0.9441621953024947
+ },
+ "relp_readme/mlp_out": {
+  "template_mean_grid": 0.9776250243511855,
+  "pooled": 0.9200610615421639
+ },
+ "relp/resid_pre": {
+  "template_mean_grid": 0.9858313784601814,
+  "pooled": 0.9537167185032468
+ },
+ "relp/attn_out": {
+  "template_mean_grid": 0.9504588795342115,
+  "pooled": 0.9236639697460785
+ },
+ "relp/mlp_out": {
+  "template_mean_grid": 0.9915794143576017,
+  "pooled": 0.9358147058956031
+ },
+ "eapig2/resid_pre": {
+  "template_mean_grid": 0.9316994477377004,
+  "pooled": 0.9173914615503572
+ },
+ "eapig2/attn_out": {
+  "template_mean_grid": 0.9820808149042899,
+  "pooled": 0.9664298886417715
+ },
+ "eapig2/mlp_out": {
+  "template_mean_grid": 0.9426839065497847,
+  "pooled": 0.8724072819198653
+ }
+}
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  8.30it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  8.02it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.49it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.38it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.63it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.36it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.75it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.67it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.56it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.32it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.69it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.55it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.31it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.53it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.31it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.67it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.59it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.57it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.31it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.56it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+{
+ "atp/resid_pre": {
+  "template_mean_grid": 0.28530246327100534,
+  "pooled": 0.27585437107649535
+ },
+ "atp/attn_out": {
+  "template_mean_grid": 0.8990235537740694,
+  "pooled": 0.823395485516534
+ },
+ "atp/mlp_out": {
+  "template_mean_grid": 0.8689337947547668,
+  "pooled": 0.8189803551969709
+ },
+ "relp_readme/resid_pre": {
+  "template_mean_grid": 0.6928594419570955,
+  "pooled": 0.6708963638631958
+ },
+ "relp_readme/attn_out": {
+  "template_mean_grid": 0.9024434748523619,
+  "pooled": 0.836225483454613
+ },
+ "relp_readme/mlp_out": {
+  "template_mean_grid": 0.8535228804430659,
+  "pooled": 0.8173142749283042
+ },
+ "relp/resid_pre": {
+  "template_mean_grid": 0.7425957832081347,
+  "pooled": 0.7163903533426144
+ },
+ "relp/attn_out": {
+  "template_mean_grid": 0.8994160455341905,
+  "pooled": 0.8327592339065149
+ },
+ "relp/mlp_out": {
+  "template_mean_grid": 0.7815050778920435,
+  "pooled": 0.7497263511358795
+ },
+ "relp_cf/resid_pre": {
+  "template_mean_grid": 0.8667080799849126,
+  "pooled": 0.8308019556750816
+ },
+ "relp_cf/attn_out": {
+  "template_mean_grid": 0.9438031170234417,
+  "pooled": 0.858865542507877
+ },
+ "relp_cf/mlp_out": {
+  "template_mean_grid": 0.6910195413243162,
+  "pooled": 0.5978038677799224
+ },
+ "eapig2/resid_pre": {
+  "template_mean_grid": 0.6256308890756881,
+  "pooled": 0.5770235696832715
+ },
+ "eapig2/attn_out": {
+  "template_mean_grid": 0.8808414359940382,
+  "pooled": 0.8045437351451645
+ },
+ "eapig2/mlp_out": {
+  "template_mean_grid": 0.7727448210702036,
+  "pooled": 0.6282573673984365
+ }
+}
+2026-12-13T23:00:22Z END   p11-bench-ioi-gemma2_2b-rerun2 rc=0 (649s)
+2026-12-13T23:00:22Z START p11-bench-ioi-qwen2_7b (waited 765s): /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py ioi --model qwen2_7b --n 100
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.46it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.37it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.32it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.52it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.46it/s]
+WARNING:root:With reduced precision, it is advised to use `from_pretrained_no_processing` instead of `from_pretrained`.
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-7B into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.62it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.66it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.64it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.75it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.71it/s]
+WARNING:root:With reduced precision, it is advised to use `from_pretrained_no_processing` instead of `from_pretrained`.
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-7B into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.53it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.56it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.56it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.66it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.62it/s]
+WARNING:root:With reduced precision, it is advised to use `from_pretrained_no_processing` instead of `from_pretrained`.
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-7B into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.64it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.63it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.62it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.69it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.66it/s]
+WARNING:root:With reduced precision, it is advised to use `from_pretrained_no_processing` instead of `from_pretrained`.
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-7B into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.59it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.61it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.65it/s]
+WARNING:root:With reduced precision, it is advised to use `from_pretrained_no_processing` instead of `from_pretrained`.
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-7B into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.63it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.65it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.64it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.73it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.70it/s]
+WARNING:root:With reduced precision, it is advised to use `from_pretrained_no_processing` instead of `from_pretrained`.
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-7B into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.60it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.63it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.65it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.73it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.69it/s]
+WARNING:root:With reduced precision, it is advised to use `from_pretrained_no_processing` instead of `from_pretrained`.
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model Qwen/Qwen2-7B into HookedTransformer
+{
+ "atp/resid_pre": {
+  "template_mean_grid": 0.2994427420553038,
+  "pooled": 0.2813852218427267
+ },
+ "atp/attn_out": {
+  "template_mean_grid": 0.4101914284558359,
+  "pooled": 0.42592280150975853
+ },
+ "atp/mlp_out": {
+  "template_mean_grid": 0.39379862116952236,
+  "pooled": 0.3643642430591952
+ },
+ "relp_readme/resid_pre": {
+  "template_mean_grid": 0.545881934510023,
+  "pooled": 0.5263553313494279
+ },
+ "relp_readme/attn_out": {
+  "template_mean_grid": 0.5210569573370034,
+  "pooled": 0.5249824481680995
+ },
+ "relp_readme/mlp_out": {
+  "template_mean_grid": 0.5135563487489708,
+  "pooled": 0.4238749311679337
+ },
+ "relp/resid_pre": {
+  "template_mean_grid": 0.6025652301264366,
+  "pooled": 0.5781124160797596
+ },
+ "relp/attn_out": {
+  "template_mean_grid": 0.5657507545937237,
+  "pooled": 0.5637036903780901
+ },
+ "relp/mlp_out": {
+  "template_mean_grid": 0.5345350713113328,
+  "pooled": 0.41762155006394347
+ },
+ "relp_cf/resid_pre": {
+  "template_mean_grid": 0.8854100621528069,
+  "pooled": 0.8326439258806289
+ },
+ "relp_cf/attn_out": {
+  "template_mean_grid": 0.7267315424980055,
+  "pooled": 0.6957191525741981
+ },
+ "relp_cf/mlp_out": {
+  "template_mean_grid": 0.67054608296415,
+  "pooled": 0.45581757275089957
+ },
+ "eapig2/resid_pre": {
+  "template_mean_grid": 0.3334333127636551,
+  "pooled": 0.3104274920416718
+ },
+ "eapig2/attn_out": {
+  "template_mean_grid": 0.4196586901668868,
+  "pooled": 0.42485782428704116
+ },
+ "eapig2/mlp_out": {
+  "template_mean_grid": 0.3997315658316358,
+  "pooled": 0.3424103034997612
+ }
+}
+2026-12-13T23:11:46Z END   p11-bench-ioi-qwen2_7b rc=0 (684s)
+2026-12-13T23:11:46Z START p11-bench-sva-gemma2_2b-nounpp-rerun (waited 1372s): env HF_HOME=/opt/dlami/nvme/hf WANDB_MODE=disabled HF_HUB_CACHE=/home/ubuntu/MOE/results/relp_p11/arora/hf_alias/hub HF_HUB_OFFLINE=1 /home/ubuntu/ext/relp_bench_env/.venv/bin/python scripts/relp_p11_bench.py sva --model gemma2_2b --task nounpp --n 100
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  8.29it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.98it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.44it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  8.34it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.54it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.29it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.69it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.55it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.69it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.54it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.30it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.60it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.47it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.22it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.61it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.53it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.48it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.24it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.53it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+WARNING:root:You tried to specify center_unembed=True for a model using logit softcap, but this can't be done! Softcapping is not invariant upon adding a constant Setting center_unembed=False instead.
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  7.55it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  7.28it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  7.56it/s]
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loaded pretrained model google/gemma-2-2b into HookedTransformer
+{
+ "model": "gemma2_2b",
+ "task": "nounpp",
+ "n": 100,
+ "T": 6,
+ "changed_positions": [
+  2
+ ],
+ "gated_mlp": true,
+ "clean_margin_mean": 5.142464942932129,
+ "units": {
+  "ap": {
+   "L0_changed": -0.9267941188812255,
+   "rank_L0_changed": 7,
+   "top1": "(22, 5)",
+   "L0_changed_over_clean_margin": -0.18022371161810707
+  },
+  "atp": {
+   "L0_changed": -0.0013292251341044904,
+   "ratio_to_ap": 0.0014342183523014338,
+   "rank_L0_changed": 93,
+   "top1": "(22, 5)",
+   "pearson_mlp_grid": 0.965555605362382,
+   "layers0_2_sum_ratio": -0.07952612006052345
+  },
+  "relp_readme": {
+   "L0_changed": -0.08239928795024752,
+   "ratio_to_ap": 0.08890786666807443,
+   "rank_L0_changed": 21,
+   "top1": "(22, 5)",
+   "pearson_mlp_grid": 0.9613178991597945,
+   "layers0_2_sum_ratio": 0.17283851231927785
+  },
+  "relp": {
+   "L0_changed": -0.26289777778089046,
+   "ratio_to_ap": 0.2836636232632185,
+   "rank_L0_changed": 14,
+   "top1": "(22, 5)",
+   "pearson_mlp_grid": 0.978410445086727,
+   "layers0_2_sum_ratio": 0.4780914061774663
+  },
+  "relp_cf": {
+   "L0_changed": -6.258937340378761,
+   "ratio_to_ap": 6.753320087889858,
+   "rank_L0_changed": 1,
+   "top1": "(0, 2)",
+   "pearson_mlp_grid": 0.7698653665217843,
+   "layers0_2_sum_ratio": 9.262484005951704
+  },
+  "eapig2": {
+   "L0_changed": -0.9103827000036836,
+   "ratio_to_ap": 0.9822922712356517,
+   "rank_L0_changed": 7,
+   "top1": "(22, 5)",
+   "pearson_mlp_grid": 0.989411099521395,
+   "layers0_2_sum_ratio": 1.2890594122537307
+  }
+ }
+}
+2026-12-13T23:14:20Z END   p11-bench-sva-gemma2_2b-nounpp-rerun rc=0 (154s)
