@@ -742,6 +742,9 @@ Three patterns were used and are documented in PLAYBOOK.md:
 - Phase 10 literature: `docs/relp_moe_literature_review.md` (synthesis by paper question, novelty table, corrections), topic reviews
   `docs/lit/{moe_attribution_novelty,ig_methods,relp_rules,circuit_evaluation,moe_specialisation,early_experts,llama_moe_candidates}.md`,
   merged BibTeX `docs/lit/references.bib`.
+- Paper math (2026-12-18): `paper/methods_math.md` - every unit, intervention, test, attribution method, game-theoretic reference, score and
+  diagnostic as the code implements it (LaTeX, with `file:line` pointers; section 9 = differences from published methods and small code
+  inconsistencies to fix before the paper numbers are frozen).
 - Paper plan for ICML 2027 (2026-12-07): `docs/paper_storyline_icml2027.md` (storyline options, recommended S+B outline, figures, cut list,
   positioning, reviewer controls, ICML 2027 rules, decisions); exemplar / reviewer studies `docs/lit/paper_exemplars_{benchmarks,moe,theory,findings}.md`,
   `docs/lit/paper_reviewer_expectations.md`.
